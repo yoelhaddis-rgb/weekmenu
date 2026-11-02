@@ -1,0 +1,411 @@
+{
+  "_meta": {
+    "toelichting": "Receptenpool: 7 keuken-families x 8 recepten (56). Hoeveelheden voor 2 personen, in de eenheid van het ingrediënt in ingredienten.json. Kan later verder uitgebreid worden.",
+    "porties": 2
+  },
+  "recepten": [
+    {
+      "id": "it-pasta-alla-norma", "naam": "Pasta alla Norma", "keuken": "italiaans", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "spaghetti", "hoeveelheid": 250 }, { "id": "aubergine", "hoeveelheid": 2 }, { "id": "tomaten", "hoeveelheid": 400 },
+        { "id": "knoflook", "hoeveelheid": 2 }, { "id": "basilicum", "hoeveelheid": 8 }, { "id": "parmezaan", "hoeveelheid": 30 },
+        { "id": "olijfolie", "hoeveelheid": 30 }
+      ]
+    },
+    {
+      "id": "it-tomaat-mozzarella-pasta", "naam": "Tomaat-mozzarellapasta", "keuken": "italiaans", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "spaghetti", "hoeveelheid": 250 }, { "id": "tomaten", "hoeveelheid": 300 }, { "id": "mozzarella", "hoeveelheid": 150 },
+        { "id": "basilicum", "hoeveelheid": 8 }, { "id": "knoflook", "hoeveelheid": 2 }, { "id": "olijfolie", "hoeveelheid": 20 }
+      ]
+    },
+    {
+      "id": "it-tomatenrisotto", "naam": "Tomatenrisotto met parmezaan", "keuken": "italiaans", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "risottorijst", "hoeveelheid": 200 }, { "id": "tomaten", "hoeveelheid": 300 }, { "id": "ui", "hoeveelheid": 1 },
+        { "id": "knoflook", "hoeveelheid": 1 }, { "id": "parmezaan", "hoeveelheid": 40 }, { "id": "olijfolie", "hoeveelheid": 20 },
+        { "id": "basilicum", "hoeveelheid": 5 }, { "id": "bouillonblokjes", "hoeveelheid": 1 }
+      ]
+    },
+    {
+      "id": "it-kip-tomaat-mozzarella", "naam": "Kip uit de oven met tomaat en mozzarella", "keuken": "italiaans", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "tomaten", "hoeveelheid": 250 }, { "id": "mozzarella", "hoeveelheid": 100 },
+        { "id": "basilicum", "hoeveelheid": 5 }, { "id": "knoflook", "hoeveelheid": 1 }, { "id": "olijfolie", "hoeveelheid": 15 }
+      ]
+    },
+    {
+      "id": "az-nasi-goreng", "naam": "Nasi goreng met ei", "keuken": "aziatisch", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "rijst", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 },
+        { "id": "wokgroente", "hoeveelheid": 300 }, { "id": "ei", "hoeveelheid": 2 }, { "id": "ketjap", "hoeveelheid": 30 },
+        { "id": "sojasaus", "hoeveelheid": 15 }, { "id": "zonnebloemolie", "hoeveelheid": 20 }
+      ]
+    },
+    {
+      "id": "az-kip-teriyaki", "naam": "Kip teriyaki met rijst", "keuken": "aziatisch", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "rijst", "hoeveelheid": 200 }, { "id": "sojasaus", "hoeveelheid": 40 },
+        { "id": "ketjap", "hoeveelheid": 15 }, { "id": "wokgroente", "hoeveelheid": 300 }, { "id": "knoflook", "hoeveelheid": 1 },
+        { "id": "gember", "hoeveelheid": 15 }, { "id": "zonnebloemolie", "hoeveelheid": 15 }
+      ]
+    },
+    {
+      "id": "az-roerbak-noedels", "naam": "Roerbaknoedels met groente en ei", "keuken": "aziatisch", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "mienoedels", "hoeveelheid": 200 }, { "id": "wokgroente", "hoeveelheid": 300 }, { "id": "knoflook", "hoeveelheid": 2 },
+        { "id": "sojasaus", "hoeveelheid": 30 }, { "id": "ei", "hoeveelheid": 2 }, { "id": "gember", "hoeveelheid": 10 },
+        { "id": "zonnebloemolie", "hoeveelheid": 20 }
+      ]
+    },
+    {
+      "id": "az-thaise-rode-curry", "naam": "Thaise rode curry met kip", "keuken": "aziatisch", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "kokosmelk", "hoeveelheid": 400 }, { "id": "rode_currypasta", "hoeveelheid": 40 }, { "id": "kipfilet", "hoeveelheid": 300 },
+        { "id": "paprika", "hoeveelheid": 1 }, { "id": "rijst", "hoeveelheid": 200 }, { "id": "zonnebloemolie", "hoeveelheid": 10 }
+      ]
+    },
+    {
+      "id": "mx-burrito-bowl", "naam": "Burrito bowl met zwarte bonen", "keuken": "mexicaans", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "rijst", "hoeveelheid": 150 }, { "id": "zwarte_bonen", "hoeveelheid": 0.5 }, { "id": "mais", "hoeveelheid": 0.5 },
+        { "id": "avocado", "hoeveelheid": 1 }, { "id": "tomaten", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 },
+        { "id": "limoen", "hoeveelheid": 1 }, { "id": "kruidenmix_mexicaans", "hoeveelheid": 1 }
+      ]
+    },
+    {
+      "id": "mx-kip-fajitas", "naam": "Kip fajita's", "keuken": "mexicaans", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "paprika", "hoeveelheid": 2 }, { "id": "ui", "hoeveelheid": 1 },
+        { "id": "wraps", "hoeveelheid": 4 }, { "id": "kruidenmix_mexicaans", "hoeveelheid": 1 }, { "id": "zure_room", "hoeveelheid": 75 },
+        { "id": "geraspte_kaas", "hoeveelheid": 50 }
+      ]
+    },
+    {
+      "id": "mx-quesadillas", "naam": "Quesadilla's met bonen en kaas", "keuken": "mexicaans", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "wraps", "hoeveelheid": 4 }, { "id": "zwarte_bonen", "hoeveelheid": 0.5 }, { "id": "geraspte_kaas", "hoeveelheid": 100 },
+        { "id": "paprika", "hoeveelheid": 1 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "zure_room", "hoeveelheid": 75 },
+        { "id": "tomaten", "hoeveelheid": 150 }
+      ]
+    },
+    {
+      "id": "mx-chili-sin-carne", "naam": "Chili sin carne met rijst", "keuken": "mexicaans", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "kidneybonen", "hoeveelheid": 1 }, { "id": "mais", "hoeveelheid": 0.5 }, { "id": "tomatenblokjes", "hoeveelheid": 1 },
+        { "id": "ui", "hoeveelheid": 1 }, { "id": "paprika", "hoeveelheid": 1 }, { "id": "rijst", "hoeveelheid": 150 },
+        { "id": "kruidenmix_mexicaans", "hoeveelheid": 1 }
+      ]
+    },
+    {
+      "id": "nl-boerenkoolstamppot", "naam": "Boerenkoolstamppot met rookworst", "keuken": "nederlands", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "aardappelen", "hoeveelheid": 600 }, { "id": "boerenkool", "hoeveelheid": 400 }, { "id": "rookworst", "hoeveelheid": 1 },
+        { "id": "melk", "hoeveelheid": 50 }, { "id": "boter", "hoeveelheid": 20 }
+      ]
+    },
+    {
+      "id": "nl-hutspot-gehaktbal", "naam": "Hutspot met gehaktbal", "keuken": "nederlands", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "aardappelen", "hoeveelheid": 600 }, { "id": "wortelen", "hoeveelheid": 400 }, { "id": "ui", "hoeveelheid": 2 },
+        { "id": "gehakt", "hoeveelheid": 300 }, { "id": "boter", "hoeveelheid": 20 }, { "id": "melk", "hoeveelheid": 50 },
+        { "id": "ei", "hoeveelheid": 1 }
+      ]
+    },
+    {
+      "id": "nl-spinaziestamppot-ei", "naam": "Spinaziestamppot met gebakken ei", "keuken": "nederlands", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "aardappelen", "hoeveelheid": 600 }, { "id": "spinazie", "hoeveelheid": 400 }, { "id": "ei", "hoeveelheid": 2 },
+        { "id": "ui", "hoeveelheid": 1 }, { "id": "boter", "hoeveelheid": 20 }, { "id": "melk", "hoeveelheid": 50 }
+      ]
+    },
+    {
+      "id": "nl-kip-champignonroomsaus", "naam": "Kip met champignonroomsaus", "keuken": "nederlands", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "champignons", "hoeveelheid": 250 }, { "id": "room", "hoeveelheid": 100 },
+        { "id": "aardappelen", "hoeveelheid": 600 }, { "id": "sperziebonen", "hoeveelheid": 300 }, { "id": "boter", "hoeveelheid": 20 },
+        { "id": "ui", "hoeveelheid": 1 }
+      ]
+    },
+    {
+      "id": "it-spaghetti-arrabbiata", "naam": "Spaghetti arrabbiata", "keuken": "italiaans", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "spaghetti", "hoeveelheid": 250 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 3 },
+        { "id": "rode_peper", "hoeveelheid": 1 }, { "id": "olijfolie", "hoeveelheid": 25 }, { "id": "basilicum", "hoeveelheid": 5 },
+        { "id": "parmezaan", "hoeveelheid": 20 }
+      ]
+    },
+    {
+      "id": "az-bami-goreng-kip", "naam": "Bami goreng met kip", "keuken": "aziatisch", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "mienoedels", "hoeveelheid": 200 }, { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "wokgroente", "hoeveelheid": 300 },
+        { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 }, { "id": "ketjap", "hoeveelheid": 40 },
+        { "id": "sojasaus", "hoeveelheid": 15 }, { "id": "zonnebloemolie", "hoeveelheid": 20 }
+      ]
+    },
+    {
+      "id": "mx-tacos-gehakt", "naam": "Tacos met gehakt", "keuken": "mexicaans", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "gehakt", "hoeveelheid": 300 }, { "id": "wraps", "hoeveelheid": 4 }, { "id": "kruidenmix_mexicaans", "hoeveelheid": 1 },
+        { "id": "tomaten", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "zure_room", "hoeveelheid": 75 },
+        { "id": "geraspte_kaas", "hoeveelheid": 50 }, { "id": "avocado", "hoeveelheid": 1 }
+      ]
+    },
+    {
+      "id": "nl-zalm-puree-broccoli", "naam": "Zalm met aardappelpuree en broccoli", "keuken": "nederlands", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "zalm", "hoeveelheid": 250 }, { "id": "aardappelen", "hoeveelheid": 600 }, { "id": "broccoli", "hoeveelheid": 400 },
+        { "id": "boter", "hoeveelheid": 20 }, { "id": "melk", "hoeveelheid": 50 }
+      ]
+    },
+    {
+      "id": "gr-griekse-salade-pita", "naam": "Griekse salade met feta en pita", "keuken": "grieks", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "komkommer", "hoeveelheid": 1 }, { "id": "tomaten", "hoeveelheid": 300 }, { "id": "ui", "hoeveelheid": 1 },
+        { "id": "olijven", "hoeveelheid": 50 }, { "id": "feta", "hoeveelheid": 100 }, { "id": "pita", "hoeveelheid": 4 },
+        { "id": "olijfolie", "hoeveelheid": 20 }, { "id": "oregano", "hoeveelheid": 2 }
+      ]
+    },
+    {
+      "id": "gr-kip-gyros", "naam": "Kip gyros met tzatziki en pita", "keuken": "grieks", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "pita", "hoeveelheid": 4 }, { "id": "griekse_yoghurt", "hoeveelheid": 150 },
+        { "id": "komkommer", "hoeveelheid": 0.5 }, { "id": "tomaten", "hoeveelheid": 150 }, { "id": "ui", "hoeveelheid": 1 },
+        { "id": "knoflook", "hoeveelheid": 2 }, { "id": "citroen", "hoeveelheid": 1 }, { "id": "oregano", "hoeveelheid": 2 },
+        { "id": "olijfolie", "hoeveelheid": 15 }
+      ]
+    },
+    {
+      "id": "gr-gevulde-paprikas", "naam": "Gevulde paprika's met rijst en feta", "keuken": "grieks", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "paprika", "hoeveelheid": 2 }, { "id": "rijst", "hoeveelheid": 150 }, { "id": "tomatenblokjes", "hoeveelheid": 1 },
+        { "id": "ui", "hoeveelheid": 1 }, { "id": "feta", "hoeveelheid": 80 }, { "id": "oregano", "hoeveelheid": 2 },
+        { "id": "olijfolie", "hoeveelheid": 20 }
+      ]
+    },
+    {
+      "id": "gr-keftedes-rijst", "naam": "Keftedes in tomatensaus met rijst", "keuken": "grieks", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "gehakt", "hoeveelheid": 300 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "ui", "hoeveelheid": 1 },
+        { "id": "knoflook", "hoeveelheid": 2 }, { "id": "rijst", "hoeveelheid": 150 }, { "id": "oregano", "hoeveelheid": 2 },
+        { "id": "olijfolie", "hoeveelheid": 15 }, { "id": "ei", "hoeveelheid": 1 }
+      ]
+    },
+    {
+      "id": "gr-ovenschotel-aubergine-feta", "naam": "Ovenschotel met aubergine, courgette en feta", "keuken": "grieks", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "aubergine", "hoeveelheid": 1 }, { "id": "courgette", "hoeveelheid": 1 }, { "id": "tomatenblokjes", "hoeveelheid": 1 },
+        { "id": "ui", "hoeveelheid": 1 }, { "id": "feta", "hoeveelheid": 100 }, { "id": "olijfolie", "hoeveelheid": 30 },
+        { "id": "oregano", "hoeveelheid": 2 }, { "id": "knoflook", "hoeveelheid": 2 }
+      ]
+    },
+    {
+      "id": "in-kip-tikka-masala", "naam": "Kip tikka masala met rijst", "keuken": "indiaas", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "kokosmelk", "hoeveelheid": 200 },
+        { "id": "griekse_yoghurt", "hoeveelheid": 75 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 },
+        { "id": "gember", "hoeveelheid": 10 }, { "id": "currypoeder", "hoeveelheid": 10 }, { "id": "rijst", "hoeveelheid": 200 }
+      ]
+    },
+    {
+      "id": "in-linzendal-spinazie", "naam": "Linzendal met spinazie en rijst", "keuken": "indiaas", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "rode_linzen", "hoeveelheid": 200 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "kokosmelk", "hoeveelheid": 200 },
+        { "id": "spinazie", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 },
+        { "id": "gember", "hoeveelheid": 10 }, { "id": "currypoeder", "hoeveelheid": 8 }, { "id": "rijst", "hoeveelheid": 150 }
+      ]
+    },
+    {
+      "id": "in-kikkererwtencurry", "naam": "Kikkererwtencurry met spinazie", "keuken": "indiaas", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "kikkererwten", "hoeveelheid": 1 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "kokosmelk", "hoeveelheid": 200 },
+        { "id": "spinazie", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 },
+        { "id": "currypoeder", "hoeveelheid": 8 }, { "id": "rijst", "hoeveelheid": 150 }
+      ]
+    },
+    {
+      "id": "in-aloo-gobi-naan", "naam": "Aloo gobi met naan", "keuken": "indiaas", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "aardappelen", "hoeveelheid": 500 }, { "id": "bloemkool", "hoeveelheid": 1 }, { "id": "ui", "hoeveelheid": 1 },
+        { "id": "knoflook", "hoeveelheid": 2 }, { "id": "gember", "hoeveelheid": 10 }, { "id": "currypoeder", "hoeveelheid": 8 },
+        { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "naan", "hoeveelheid": 2 }
+      ]
+    },
+    {
+      "id": "in-butter-chicken-naan", "naam": "Butter chicken met naan", "keuken": "indiaas", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "room", "hoeveelheid": 100 },
+        { "id": "boter", "hoeveelheid": 20 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 },
+        { "id": "gember", "hoeveelheid": 10 }, { "id": "currypoeder", "hoeveelheid": 10 }, { "id": "naan", "hoeveelheid": 2 }
+      ]
+    },
+    {
+      "id": "tr-kofte-bulgur", "naam": "Köfte met bulgur en yoghurt", "keuken": "turks", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "gehakt", "hoeveelheid": 300 }, { "id": "bulgur", "hoeveelheid": 150 }, { "id": "ui", "hoeveelheid": 1 },
+        { "id": "knoflook", "hoeveelheid": 1 }, { "id": "komijn", "hoeveelheid": 3 }, { "id": "paprikapoeder", "hoeveelheid": 3 },
+        { "id": "griekse_yoghurt", "hoeveelheid": 100 }, { "id": "tomaten", "hoeveelheid": 200 }, { "id": "komkommer", "hoeveelheid": 0.5 },
+        { "id": "ei", "hoeveelheid": 1 }
+      ]
+    },
+    {
+      "id": "tr-kip-kebab-bulgur", "naam": "Kipkebab met bulgur en salade", "keuken": "turks", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "bulgur", "hoeveelheid": 150 }, { "id": "komkommer", "hoeveelheid": 0.5 },
+        { "id": "tomaten", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "griekse_yoghurt", "hoeveelheid": 75 },
+        { "id": "knoflook", "hoeveelheid": 2 }, { "id": "paprikapoeder", "hoeveelheid": 3 }, { "id": "komijn", "hoeveelheid": 2 },
+        { "id": "olijfolie", "hoeveelheid": 15 }
+      ]
+    },
+    {
+      "id": "tr-menemen-pita", "naam": "Menemen met pita", "keuken": "turks", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "ei", "hoeveelheid": 4 }, { "id": "paprika", "hoeveelheid": 2 }, { "id": "tomaten", "hoeveelheid": 300 },
+        { "id": "ui", "hoeveelheid": 1 }, { "id": "pita", "hoeveelheid": 2 }, { "id": "paprikapoeder", "hoeveelheid": 2 },
+        { "id": "olijfolie", "hoeveelheid": 20 }
+      ]
+    },
+    {
+      "id": "tr-kikkererwten-pilav", "naam": "Kikkererwtenpilav met groente", "keuken": "turks", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "kikkererwten", "hoeveelheid": 1 }, { "id": "bulgur", "hoeveelheid": 150 }, { "id": "tomatenblokjes", "hoeveelheid": 1 },
+        { "id": "ui", "hoeveelheid": 1 }, { "id": "paprika", "hoeveelheid": 1 }, { "id": "komijn", "hoeveelheid": 3 },
+        { "id": "olijfolie", "hoeveelheid": 20 }
+      ]
+    },
+    {
+      "id": "tr-gevulde-aubergine-gehakt", "naam": "Gevulde aubergine met gehakt", "keuken": "turks", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "aubergine", "hoeveelheid": 2 }, { "id": "gehakt", "hoeveelheid": 200 }, { "id": "tomaten", "hoeveelheid": 250 },
+        { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 }, { "id": "paprika", "hoeveelheid": 1 },
+        { "id": "olijfolie", "hoeveelheid": 30 }, { "id": "paprikapoeder", "hoeveelheid": 2 }
+      ]
+    },
+    {
+      "id": "it-pasta-champignon-room", "naam": "Pasta met champignons en room", "keuken": "italiaans", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "spaghetti", "hoeveelheid": 250 }, { "id": "champignons", "hoeveelheid": 250 }, { "id": "room", "hoeveelheid": 100 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 }, { "id": "parmezaan", "hoeveelheid": 30 }, { "id": "olijfolie", "hoeveelheid": 15 }
+      ]
+    },
+    {
+      "id": "it-zalm-pasta-citroen", "naam": "Pasta met zalm, room en citroen", "keuken": "italiaans", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "spaghetti", "hoeveelheid": 250 }, { "id": "zalm", "hoeveelheid": 250 }, { "id": "room", "hoeveelheid": 100 }, { "id": "citroen", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 1 }, { "id": "olijfolie", "hoeveelheid": 10 }
+      ]
+    },
+    {
+      "id": "it-risotto-champignon", "naam": "Risotto met champignons", "keuken": "italiaans", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "risottorijst", "hoeveelheid": 200 }, { "id": "champignons", "hoeveelheid": 250 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 1 }, { "id": "parmezaan", "hoeveelheid": 40 }, { "id": "boter", "hoeveelheid": 20 }, { "id": "bouillonblokjes", "hoeveelheid": 2 }
+      ]
+    },
+    {
+      "id": "az-kokos-groentecurry", "naam": "Thaise groentecurry met rijst", "keuken": "aziatisch", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "kokosmelk", "hoeveelheid": 400 }, { "id": "rode_currypasta", "hoeveelheid": 40 }, { "id": "wokgroente", "hoeveelheid": 300 }, { "id": "paprika", "hoeveelheid": 1 }, { "id": "rijst", "hoeveelheid": 200 }, { "id": "zonnebloemolie", "hoeveelheid": 10 }
+      ]
+    },
+    {
+      "id": "az-zalm-teriyaki", "naam": "Zalm teriyaki met rijst en broccoli", "keuken": "aziatisch", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "zalm", "hoeveelheid": 250 }, { "id": "rijst", "hoeveelheid": 200 }, { "id": "sojasaus", "hoeveelheid": 30 }, { "id": "ketjap", "hoeveelheid": 15 }, { "id": "broccoli", "hoeveelheid": 400 }, { "id": "gember", "hoeveelheid": 10 }, { "id": "knoflook", "hoeveelheid": 1 }, { "id": "zonnebloemolie", "hoeveelheid": 10 }
+      ]
+    },
+    {
+      "id": "az-gehakt-roerbak", "naam": "Roerbakgehakt met rijst en wokgroente", "keuken": "aziatisch", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "gehakt", "hoeveelheid": 300 }, { "id": "rijst", "hoeveelheid": 200 }, { "id": "wokgroente", "hoeveelheid": 300 }, { "id": "ketjap", "hoeveelheid": 30 }, { "id": "sojasaus", "hoeveelheid": 15 }, { "id": "knoflook", "hoeveelheid": 2 }, { "id": "gember", "hoeveelheid": 10 }, { "id": "zonnebloemolie", "hoeveelheid": 15 }
+      ]
+    },
+    {
+      "id": "mx-kip-enchiladas", "naam": "Kip-enchiladas uit de oven", "keuken": "mexicaans", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "wraps", "hoeveelheid": 4 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "geraspte_kaas", "hoeveelheid": 100 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "paprika", "hoeveelheid": 1 }, { "id": "kruidenmix_mexicaans", "hoeveelheid": 1 }
+      ]
+    },
+    {
+      "id": "mx-gevulde-paprika-bonen", "naam": "Gevulde paprika met bonen en rijst", "keuken": "mexicaans", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "paprika", "hoeveelheid": 2 }, { "id": "zwarte_bonen", "hoeveelheid": 0.5 }, { "id": "mais", "hoeveelheid": 0.5 }, { "id": "rijst", "hoeveelheid": 150 }, { "id": "geraspte_kaas", "hoeveelheid": 60 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "kruidenmix_mexicaans", "hoeveelheid": 1 }
+      ]
+    },
+    {
+      "id": "mx-guacamole-wraps", "naam": "Wraps met guacamole en bonen", "keuken": "mexicaans", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "wraps", "hoeveelheid": 4 }, { "id": "avocado", "hoeveelheid": 2 }, { "id": "tomaten", "hoeveelheid": 200 }, { "id": "limoen", "hoeveelheid": 1 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "zwarte_bonen", "hoeveelheid": 0.5 }, { "id": "zure_room", "hoeveelheid": 75 }
+      ]
+    },
+    {
+      "id": "nl-bloemkool-kaassaus", "naam": "Bloemkool in kaassaus met aardappelen", "keuken": "nederlands", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "aardappelen", "hoeveelheid": 600 }, { "id": "bloemkool", "hoeveelheid": 1 }, { "id": "geraspte_kaas", "hoeveelheid": 100 }, { "id": "melk", "hoeveelheid": 200 }, { "id": "boter", "hoeveelheid": 30 }
+      ]
+    },
+    {
+      "id": "nl-sperziebonen-gehakt", "naam": "Sperziebonen met gehakt en aardappelen", "keuken": "nederlands", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "aardappelen", "hoeveelheid": 600 }, { "id": "sperziebonen", "hoeveelheid": 400 }, { "id": "gehakt", "hoeveelheid": 300 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "boter", "hoeveelheid": 20 }, { "id": "melk", "hoeveelheid": 50 }
+      ]
+    },
+    {
+      "id": "nl-champignon-kaas-oven", "naam": "Aardappel-champignonschotel uit de oven", "keuken": "nederlands", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "aardappelen", "hoeveelheid": 600 }, { "id": "champignons", "hoeveelheid": 250 }, { "id": "geraspte_kaas", "hoeveelheid": 100 }, { "id": "room", "hoeveelheid": 100 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "boter", "hoeveelheid": 20 }, { "id": "melk", "hoeveelheid": 100 }
+      ]
+    },
+    {
+      "id": "gr-kip-feta-oven", "naam": "Kip uit de oven met feta en groente", "keuken": "grieks", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "feta", "hoeveelheid": 100 }, { "id": "tomaten", "hoeveelheid": 250 }, { "id": "courgette", "hoeveelheid": 1 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "rijst", "hoeveelheid": 150 }, { "id": "oregano", "hoeveelheid": 2 }, { "id": "olijfolie", "hoeveelheid": 20 }
+      ]
+    },
+    {
+      "id": "gr-spinazie-feta-pita", "naam": "Spinazie-fetaschotel met pita", "keuken": "grieks", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "spinazie", "hoeveelheid": 200 }, { "id": "feta", "hoeveelheid": 100 }, { "id": "ei", "hoeveelheid": 2 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "pita", "hoeveelheid": 4 }, { "id": "olijfolie", "hoeveelheid": 20 }
+      ]
+    },
+    {
+      "id": "gr-zalm-citroen-rijst", "naam": "Zalm met citroen, courgette en rijst", "keuken": "grieks", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "zalm", "hoeveelheid": 250 }, { "id": "rijst", "hoeveelheid": 150 }, { "id": "citroen", "hoeveelheid": 1 }, { "id": "courgette", "hoeveelheid": 1 }, { "id": "oregano", "hoeveelheid": 2 }, { "id": "olijfolie", "hoeveelheid": 15 }
+      ]
+    },
+    {
+      "id": "in-gehakt-keema", "naam": "Keema: gehakt met tomaat en rijst", "keuken": "indiaas", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "gehakt", "hoeveelheid": 300 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 }, { "id": "gember", "hoeveelheid": 10 }, { "id": "currypoeder", "hoeveelheid": 10 }, { "id": "rijst", "hoeveelheid": 200 }
+      ]
+    },
+    {
+      "id": "in-bloemkool-linzencurry", "naam": "Bloemkool-linzencurry met rijst", "keuken": "indiaas", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "rode_linzen", "hoeveelheid": 150 }, { "id": "bloemkool", "hoeveelheid": 1 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "kokosmelk", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 }, { "id": "gember", "hoeveelheid": 10 }, { "id": "currypoeder", "hoeveelheid": 8 }, { "id": "rijst", "hoeveelheid": 150 }
+      ]
+    },
+    {
+      "id": "in-kip-spinazie-curry", "naam": "Kipcurry met spinazie", "keuken": "indiaas", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "spinazie", "hoeveelheid": 200 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "kokosmelk", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 }, { "id": "gember", "hoeveelheid": 10 }, { "id": "currypoeder", "hoeveelheid": 10 }, { "id": "rijst", "hoeveelheid": 200 }
+      ]
+    },
+    {
+      "id": "tr-linzensoep-pita", "naam": "Turkse linzensoep met pita", "keuken": "turks", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "rode_linzen", "hoeveelheid": 150 }, { "id": "wortelen", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "komijn", "hoeveelheid": 3 }, { "id": "paprikapoeder", "hoeveelheid": 2 }, { "id": "bouillonblokjes", "hoeveelheid": 2 }, { "id": "olijfolie", "hoeveelheid": 20 }, { "id": "citroen", "hoeveelheid": 1 }, { "id": "pita", "hoeveelheid": 2 }
+      ]
+    },
+    {
+      "id": "tr-gevulde-paprika-bulgur", "naam": "Gevulde paprika met bulgur en yoghurt", "keuken": "turks", "vegetarisch": true,
+      "ingredienten": [
+        { "id": "paprika", "hoeveelheid": 2 }, { "id": "bulgur", "hoeveelheid": 150 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "komijn", "hoeveelheid": 3 }, { "id": "paprikapoeder", "hoeveelheid": 2 }, { "id": "griekse_yoghurt", "hoeveelheid": 100 }, { "id": "olijfolie", "hoeveelheid": 20 }
+      ]
+    },
+    {
+      "id": "tr-zalm-bulgur", "naam": "Zalm met bulgur en yoghurtsaus", "keuken": "turks", "vegetarisch": false,
+      "ingredienten": [
+        { "id": "zalm", "hoeveelheid": 250 }, { "id": "bulgur", "hoeveelheid": 150 }, { "id": "komkommer", "hoeveelheid": 0.5 }, { "id": "tomaten", "hoeveelheid": 200 }, { "id": "citroen", "hoeveelheid": 1 }, { "id": "paprikapoeder", "hoeveelheid": 2 }, { "id": "griekse_yoghurt", "hoeveelheid": 75 }, { "id": "olijfolie", "hoeveelheid": 15 }
+      ]
+    }
+  ]
+}
