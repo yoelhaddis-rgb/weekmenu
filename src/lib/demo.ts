@@ -57,7 +57,7 @@ export function demoContext(today: string = todayInAmsterdam()): MenuContext & {
 const nl = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 2 });
 
 /** "Kidneybonen (blik)" als "kidneybonen": kleine letters, en een eenheid die al in de naam staat valt weg. */
-function plainName(ingredient: Ingredient): string {
+export function plainName(ingredient: Ingredient): string {
   const suffix = ` (${ingredient.eenheid})`;
   const name = ingredient.naam.endsWith(suffix) ? ingredient.naam.slice(0, -suffix.length) : ingredient.naam;
   return name.charAt(0).toLowerCase() + name.slice(1);
@@ -102,13 +102,17 @@ export function reuseHighlights(
   return result;
 }
 
+/** Een hoeveelheid als tekst, bijvoorbeeld "250 g spaghetti" of "2 ui" (de eenheid "stuk" laten we weg). */
+export function quantityText(amount: number, ingredient: Ingredient): string {
+  const unit = ingredient.eenheid === "stuk" ? "" : `${ingredient.eenheid} `;
+  return `${nl.format(amount)} ${unit}${plainName(ingredient)}`;
+}
+
 /** De ingrediëntenregels van een recept, bijvoorbeeld "250 g spaghetti" of "2 teen knoflook". */
 export function recipeLines(recipe: Recipe, ingredients: Record<string, Ingredient>): string[] {
   return recipe.ingredienten.map((line) => {
     const ingredient = ingredients[line.id];
-    if (!ingredient) return `${nl.format(line.hoeveelheid)} ${line.id}`;
-    const unit = ingredient.eenheid === "stuk" ? "" : `${ingredient.eenheid} `;
-    return `${nl.format(line.hoeveelheid)} ${unit}${plainName(ingredient)}`;
+    return ingredient ? quantityText(line.hoeveelheid, ingredient) : `${nl.format(line.hoeveelheid)} ${line.id}`;
   });
 }
 
