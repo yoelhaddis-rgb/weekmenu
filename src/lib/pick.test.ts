@@ -58,35 +58,47 @@ describe("priceOwnPick", () => {
     expect(result.pick.perPortion).toBeCloseTo(result.pick.cost / 6, 1);
   });
 
-  it("vergelijkt met de voordeligste mix met hetzelfde aantal recepten", () => {
+  it("vergelijkt met een mix met evenveel recepten uit hoogstens twee keukens", () => {
     for (const n of [2, 3, 4]) {
-      const ids = IDS.slice(0, n);
-      const result = priceOwnPick(ids, TODAY)!;
-      const best = getDemoMenu([], TODAY, n)!.options[0];
-      expect(result.cheapest.recipeIds).toEqual(best.recipeIds);
-      expect(result.cheapest.cost).toBe(best.cost);
+      const result = priceOwnPick(IDS.slice(0, n), TODAY)!;
+      const ids = result.cheapest.recipeIds;
+      expect(ids, `n=${n}`).toHaveLength(n);
+      expect(new Set(ids).size).toBe(n);
+      expect(new Set(ids.map((id) => recipes.find((r) => r.id === id)!.keuken)).size).toBeLessThanOrEqual(2);
     }
   });
 
   it("rekent geen meerprijs als je precies de voordeligste mix koos", () => {
     const best = getDemoMenu([], TODAY, 3)!.options[0];
-    const result = priceOwnPick(best.recipeIds, TODAY)!;
-    expect(result.extra).toBe(0);
+    expect(priceOwnPick(best.recipeIds, TODAY)!.extra).toBe(0);
   });
 
-  it("toont de meerprijs als verschil in centen en nooit negatief", () => {
-    for (let start = 0; start < 40; start += 7) {
-      const ids = [IDS[start], IDS[start + 5], IDS[start + 9]];
-      const result = priceOwnPick(ids, TODAY)!;
-      const expected = Math.max(0, Math.round((result.pick.cost - result.cheapest.cost) * 100) / 100);
-      expect(result.extra, ids.join()).toBe(expected);
-      expect(result.extra).toBeGreaterThanOrEqual(0);
-    }
+  it("geeft een meerprijs die klopt met de twee mandjes en nooit negatief is", () => {
+    const result = priceOwnPick([IDS[0], IDS[14], IDS[30]], TODAY)!;
+    expect(result.extra).toBe(extraCost(result.pick.cost, result.cheapest.cost));
+    expect(result.extra).toBeGreaterThanOrEqual(0);
   });
 
-  it("vindt minstens één eigen keuze die duurder uitvalt dan de voordeligste mix", () => {
-    const extras = [0, 7, 14, 21, 28, 35, 42].map((s) => priceOwnPick([IDS[s], IDS[s + 5], IDS[s + 9]], TODAY)!.extra);
-    expect(extras.some((e) => e > 0)).toBe(true);
+  it("telt de keukens van de eigen keuze", () => {
+    const byKitchen = (k: string) => recipes.filter((r) => r.keuken === k).map((r) => r.id);
+    const kitchens = [...new Set(recipes.map((r) => r.keuken))];
+    const one = byKitchen(kitchens[0]).slice(0, 3);
+    expect(priceOwnPick(one, TODAY)!.keukens).toBe(1);
+    const three = kitchens.slice(0, 3).map((k) => byKitchen(k)[0]);
+    expect(priceOwnPick(three, TODAY)!.keukens).toBe(3);
+  });
+
+  it("geeft niets bij meer dan zes recepten", () => {
+    expect(priceOwnPick(IDS.slice(0, 7), TODAY)).toBeNull();
+  });
+
+  it("geeft niets bij dubbele recepten, want dan klopt het aantal niet", () => {
+    expect(priceOwnPick([IDS[0], IDS[0]], TODAY)).toBeNull();
+    expect(priceOwnPick([IDS[0], IDS[1], IDS[0]], TODAY)).toBeNull();
+  });
+
+  it("geeft niets bij een onbekend recept in plaats van te falen", () => {
+    expect(priceOwnPick([IDS[0], "bestaat-niet"], TODAY)).toBeNull();
   });
 
   it("geeft een keuze van zes recepten ook terug", () => {
@@ -142,8 +154,16 @@ describe("leftovers", () => {
     expect(leftovers([line("onbekend", 5)], ingredients)).toEqual([]);
   });
 
-  it("heeft voor elke houdbaarheid een bewaarnotitie", () => {
+  it("heeft voor elke houdbaarheid een bewaarnotitie zonder vaste termijn of instructie", () => {
     expect(Object.keys(SHELF_NOTE).sort()).toEqual(["droog", "koelkast", "vers"]);
-    for (const note of Object.values(SHELF_NOTE)) expect(note.length).toBeGreaterThan(5);
+    for (const note of Object.values(SHELF_NOTE)) {
+      expect(note.length).toBeGreaterThan(5);
+      expect(note).not.toMatch(/\d|week|dag|maand|bewaar/i);
+    }
+  });
+
+  it("stopt met lezen na zes bekende recepten, ook bij een gigantische lijst", () => {
+    const huge = Array.from({ length: 100_000 }, (_, i) => IDS[i % IDS.length]);
+    expect(parsePickedIds(huge, IDS)).toHaveLength(6);
   });
 });

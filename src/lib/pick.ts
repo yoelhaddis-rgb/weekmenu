@@ -2,10 +2,11 @@ import {
   MAX_RECIPES_PER_MENU,
   MIN_RECIPES_PER_MENU,
 } from "./algorithm/select";
+import { NoProductsError } from "./algorithm/basket";
 import type { BasketLine, Houdbaarheid, Ingredient } from "./algorithm/types";
 import { todayInAmsterdam } from "./context";
 import { demoContext, getDemoMenu, plainName, quantityText } from "./demo";
-import { recomputeOption } from "./weekly/menu";
+import { recomputeOption, UnknownRecipeError } from "./weekly/menu";
 import type { MenuOption } from "./weekly/types";
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -19,9 +20,10 @@ export function parsePickedIds(raw: string | string[] | undefined, recipeIds: st
   const known = new Set(recipeIds);
   const picked: string[] = [];
   for (const value of values) {
+    if (picked.length >= MAX_RECIPES_PER_MENU) break;
     if (known.has(value) && !picked.includes(value)) picked.push(value);
   }
-  return picked.slice(0, MAX_RECIPES_PER_MENU);
+  return picked;
 }
 
 export interface OwnPick {
@@ -29,8 +31,10 @@ export interface OwnPick {
   pick: MenuOption;
   /** De voordeligste mix met hetzelfde aantal recepten (hoogstens twee keukens). */
   cheapest: MenuOption;
-  /** Wat de eigen keuze meer kost dan de voordeligste mix, in euro; nooit negatief. */
+  /** Wat de eigen keuze meer kost dan onze voordeligste mix, in euro; nooit negatief. */
   extra: number;
+  /** Uit hoeveel keukens de eigen keuze komt; onze mix gebruikt er hoogstens twee. */
+  keukens: number;
 }
 
 /** Wat de eigen keuze meer kost dan de voordeligste mix; een goedkopere keuze geeft nul, geen negatief bedrag. */
@@ -39,23 +43,32 @@ export function extraCost(pickCost: number, cheapestCost: number): number {
 }
 
 /**
- * Prijst de gekozen recepten en zet ze naast de voordeligste mix met evenveel recepten, zodat de bezoeker ziet wat
- * de vrije keuze kost. De voordeligste mix is begrensd tot twee keukens, een eigen keuze kan er meer combineren;
- * is die toevallig goedkoper dan rekenen we geen meerprijs.
+ * Prijst de gekozen recepten en zet ze naast onze voordeligste mix met evenveel recepten, zodat de bezoeker ziet wat
+ * de vrije keuze kost. Onze mix is de beste volgens het algoritme (kosten plus een afvalstraf, hoogstens twee keukens),
+ * niet bewezen de allergoedkoopste; daarom noemt de pagina hem "onze voordeligste mix". Is de eigen keuze goedkoper,
+ * dan rekenen we geen meerprijs. Geeft null bij een ongeldige keuze: te weinig, te veel, dubbele of onbekende recepten.
  */
 export function priceOwnPick(recipeIds: string[], today: string = todayInAmsterdam()): OwnPick | null {
   if (recipeIds.length < MIN_RECIPES_PER_MENU || recipeIds.length > MAX_RECIPES_PER_MENU) return null;
+  if (new Set(recipeIds).size !== recipeIds.length) return null;
   const cheapest = getDemoMenu([], today, recipeIds.length)?.options[0];
   if (!cheapest) return null;
-  const pick = recomputeOption(demoContext(today), [], recipeIds, []);
-  return { pick, cheapest, extra: extraCost(pick.cost, cheapest.cost) };
+  const ctx = demoContext(today);
+  try {
+    const pick = recomputeOption(ctx, [], recipeIds, []);
+    const keukens = new Set(recipeIds.map((id) => ctx.recipes.find((r) => r.id === id)?.keuken)).size;
+    return { pick, cheapest, extra: extraCost(pick.cost, cheapest.cost), keukens };
+  } catch (error) {
+    if (error instanceof UnknownRecipeError || error instanceof NoProductsError) return null;
+    throw error;
+  }
 }
 
-/** Wat een bezoeker erover moet weten; een indicatie, geen bewaaradvies: de verpakking is leidend. */
+/** Een indicatie per soort, geen bewaaradvies en geen termijn: de verpakking is leidend. */
 export const SHELF_NOTE: Record<Houdbaarheid, string> = {
-  vers: "snel opmaken, bewaar gekoeld",
-  koelkast: "houdt een paar weken",
-  droog: "lang houdbaar in de kast",
+  vers: "snel opmaken",
+  koelkast: "meestal een tijd houdbaar",
+  droog: "meestal lang houdbaar",
 };
 
 export interface Leftover {

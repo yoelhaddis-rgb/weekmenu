@@ -72,6 +72,10 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
 
       <PriceNotice snapshotDate={ctx.snapshotDate} />
 
+      <Link href="/demo/kies" className={secondary}>
+        Liever zelf je gerechten kiezen?
+      </Link>
+
       <form method="get" className={`${card} space-y-3`}>
         <h2 className="text-lg font-semibold">Welke keuken(s) wil je?</h2>
         <p className="text-sm/6 opacity-80">
