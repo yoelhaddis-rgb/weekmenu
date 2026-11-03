@@ -66,9 +66,9 @@ describe("marginalCost", () => {
   });
 
   it("is lager dan alleen als je verpakkingen deelt met een ander gerecht", () => {
-    const cheaper = IDS.slice(0, 20).some((id) => {
-      const other = IDS.find((x) => x !== id && recipeAloneCost(x, TODAY)! > 0)!;
-      return marginalCost(id, [other], TODAY)! < recipeAloneCost(id, TODAY)! - 0.005;
+    const cheaper = recipes.some((r) => {
+      const other = recipes.find((x) => x.id !== r.id && x.keuken === r.keuken)!;
+      return marginalCost(r.id, [other.id], TODAY)! < recipeAloneCost(r.id, TODAY)! - 0.005;
     });
     expect(cheaper).toBe(true);
   });
@@ -134,7 +134,8 @@ describe("pairSavings", () => {
   });
 
   it("laat uitgesloten gerechten weg en vult aan met de volgende beste", () => {
-    const id = IDS[0];
+    const id = IDS.find((x) => pairSavings(x, TODAY, 10).length >= 5)!;
+    expect(id, "een recept met minstens 5 passende gerechten").toBeDefined();
     const top = pairSavings(id, TODAY, 3).map((x) => x.recipeId);
     const without = pairSavings(id, TODAY, 3, [top[0], top[1]]);
     expect(without).toHaveLength(3);

@@ -13,7 +13,7 @@ Voor familie, vrienden en LinkedIn-contacten die iets meer willen betalen voor b
 ## Launchlijst (akkoord eigenaar 2026-11-02, maximaal 5 items)
 1. Aantal recepten kiezen (2–6, standaard 3). **Af voor rekenkern en demo** (`/demo?n=5`, prijs per portie, HelloFresh-vergelijking alleen bij 3); reviewer-punten verwerkt. *Nog te doen:* doorvoeren in de wekelijkse pilot (klantvoorkeur, bericht, `message.ts` zegt nog "3 maaltijden").
 2. "Kies zelf" met overblijfsels en eerlijke vergelijking met de voordeligste mix. **Af in code** (`/demo/kies`, rekenkern `src/lib/pick.ts`, reviewer APPROVE en punten verwerkt, op de branches `night/2026-11-02/kies-zelf-*`). *Nog te doen:* eindcontrole in de browser van de laatste versie, en eigenaar beslist welke branches blijven.
-3. Uitleg en stappen per gerecht, met een plek voor een foto. **Alle 56 AI-afbeeldingen staan in `public/recepten/`** (lijst in `src/lib/recipe-images.ts`, getest; `npx tsx scripts/missing-images.ts` meldt 56 van 56). Altijd tonen met label "AI-afbeelding"; kaart zonder foto als terugval. *Nog te doen:* uitleg, bereidingstijd en 4 tot 6 stappen per gerecht. De batchbestanden in `docs/chatgpt-fotos-deel-2/` zijn niet meer nodig; vragen per gerecht ("Maak nummer N, vierkant (1:1) ... geen blikken, potjes, verpakkingen of tekst") werkte beter dan vijf per gesprek.
+3. Uitleg en stappen per gerecht, met foto. **Af in code**: `/demo/recept/[id]` (foto met label, ingrediënten, kosten alleen en bovenop je keuze, stappen, "past goed erbij"), 56 teksten (beschrijving, tijd, 4 tot 6 stappen) door AI geschreven en door een controleur nagelopen (26 recepten verbeterd). **Alle 56 AI-foto's staan in `public/recepten/`** (`npx tsx scripts/missing-images.ts` meldt 56 van 56). *Nog te doen:* eigenaar proeflees de stappen en tijden (ik kan niet proeven).
 4. Filter vegetarisch/pescotarisch, "lust ik niet" (tot 3 ingrediënten), label "eiwitfocus", aantal personen.
 5. Allergiemelding met feedbackvraag "welke allergie heb jij?" (nog géén allergiefilter).
 
@@ -31,6 +31,12 @@ Voor familie, vrienden en LinkedIn-contacten die iets meer willen betalen voor b
 - Antwoorden: eerste gebruiker (budgetstel of sporter), opslag van eigen recepten (telefoon of e-mail), akkoord op de launchlijst.
 - Controleren: rode currypasta op het etiket (garnalenpasta?) bepaalt of de Thaise curry vegetarisch heet; kookstappen laten proeflezen.
 - Zelf een AH-mandje openen met de demolink: gedaan, het mandje klopte.
+
+## Beslissingen voor de eigenaar (uit de receptteksten)
+- **Parmezaan en "vegetarisch":** parmezaan/grana padano wordt meestal met dierlijk stremsel gemaakt. 5 recepten met parmezaan staan nu als vegetarisch (de vlag in `data/recepten.json`, chip op de pagina). In de beschrijving staat het woord niet meer. Houden we de vlag, of noemen we het "vegetarisch (met parmezaan)"?
+- **Kaassaus zonder bloem:** `nl-bloemkool-kaassaus` heeft geen bloem of maizena in de lijst, dus de saus is dun. Voeg bloem toe aan de ingrediënten, of hernoem naar "bloemkool met kaas uit de oven".
+- **Tacos met wraps:** `mx-tacos-gehakt` heet "tacos" maar gebruikt wraps (taco shells staan niet in de catalogus). Hernoemen of taco shells toevoegen?
+- **Keuze bij klikken op een recept:** wat je net aanvinkte maar nog niet met "Bereken mijn mandje" hebt gestuurd, gaat verloren als je op een recept klikt (geen JavaScript). Oplossing kan later met een klein stukje client-code.
 
 ## Open punten van reviewers (geen blokkers)
 Verpakkingsgrootte wordt niet vergeleken in de prijscontrole, kapotte bonusdatum laat catalogus falen, herhaalde antwoorden niet begrensd, "Bedankt" ook bij niet-opgeslagen antwoord, uitschieters in afwijkingsstatistiek.

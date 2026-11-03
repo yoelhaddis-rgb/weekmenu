@@ -6,7 +6,6 @@ import { loadIngredients, loadRecipes } from "@/lib/data";
 import { demoContext } from "@/lib/demo";
 import { formatDateNl, formatEuro } from "@/lib/format";
 import { leftovers, parsePickedIds, priceOwnPick, SHELF_NOTE, type OwnPick } from "@/lib/pick";
-import { pickHref } from "@/lib/recipe-detail";
 import { siteConfig } from "@/lib/site";
 import { clientKeyFrom } from "@/lib/web/client";
 import { getGuard } from "@/lib/web/guard";
@@ -57,7 +56,8 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
         <h1 className="text-2xl font-semibold">Kies zelf je gerechten</h1>
         <p className="text-sm/6 opacity-80">
           Kies {MIN_RECIPES_PER_MENU} tot {MAX_RECIPES_PER_MENU} gerechten voor 2 personen. Je ziet meteen wat je mandje
-          ongeveer kost, wat je meer betaalt dan bij de voordeligste mix en wat er overblijft. We slaan niets van je op.
+          ongeveer kost, wat je meer betaalt dan bij de voordeligste mix en wat er overblijft. Tik op een gerecht voor foto, uitleg
+          en stappen; vink het vakje links aan om het te kiezen. We slaan niets van je op.
         </p>
       </header>
 
@@ -86,6 +86,8 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
       )}
 
       <form method="get" className="space-y-4">
+        {/* Standaardknop voor Enter: zonder deze zou Enter op een vakje het eerste recept openen. */}
+        <button type="submit" tabIndex={-1} aria-hidden="true" className="sr-only">Bereken mijn mandje</button>
         {kitchens.map((kitchen) => (
           <fieldset key={kitchen} className="space-y-2">
             <legend className="mb-1 text-lg font-semibold">{ucfirst(kitchen)}</legend>
@@ -103,21 +105,22 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
                       className="size-5"
                     />
                   </label>
-                  <Link
-                    href={pickHref(`/demo/recept/${recipe.id}`, picked)}
-                    className="flex min-w-0 flex-1 items-center gap-3 rounded-xl p-2"
+                  <button
+                    type="submit"
+                    formAction={`/demo/recept/${recipe.id}`}
+                    className="flex min-w-0 flex-1 items-center gap-3 rounded-xl p-2 text-left"
                   >
                     <RecipePhoto id={recipe.id} name={recipe.naam} size="thumb" />
                     <span className="min-w-0">
                       <span className="block font-semibold">{recipe.naam}</span>
                       <span className="text-xs opacity-70">
-                        {recipe.tijd ? `${recipe.tijd} min` : ""}
+                        {recipe.tijd ? `ca. ${recipe.tijd} min` : ""}
                         {recipe.tijd && recipe.vegetarisch ? " · " : ""}
                         {recipe.vegetarisch ? "vegetarisch" : ""}
                       </span>
                       <span className="mt-0.5 block text-xs underline">Bekijk recept</span>
                     </span>
-                  </Link>
+                  </button>
                 </div>
               ))}
           </fieldset>

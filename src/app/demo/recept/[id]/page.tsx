@@ -65,15 +65,17 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const othersRecipes = recipes.filter((r) => others.includes(r.id));
 
   const alone = recipeAloneCost(recipeId)!;
-  const extra = others.length > 0 ? marginalCost(recipeId, others)! : null;
-  const shared = sharedIngredients(recipe, othersRecipes, ingredients);
+  // Zit de keuze vol en hoort dit gerecht er niet bij, dan kun je het niet toevoegen: dan tonen we geen "bovenop" vergelijking.
+  const comparable = others.length > 0 && others.length < MAX_RECIPES_PER_MENU;
+  const extra = comparable ? marginalCost(recipeId, others)! : null;
+  const shared = comparable ? sharedIngredients(recipe, othersRecipes, ingredients) : [];
   const pairs = pairSavings(recipeId, undefined, 3, selected);
   const ctx = demoContext();
   const { feedbackUrl } = siteConfig();
   const nameOf = (id: string) => recipes.find((r) => r.id === id)?.naam ?? id;
 
   return (
-    <main className="mx-auto max-w-xl space-y-4 px-4 py-6">
+    <main className="mx-auto max-w-xl space-y-4 px-4 pb-28 pt-6">
       <p className="text-sm">
         <Link className="underline" href={pickHref("/demo/kies", selected)}>← Terug naar je keuze</Link>
       </p>
@@ -84,7 +86,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         <RecipePhoto id={recipe.id} name={recipe.naam} size="large" />
         <h1 className="text-2xl font-semibold">{recipe.naam}</h1>
         <p className="flex flex-wrap gap-2 text-xs">
-          {recipe.tijd && <span className="rounded-lg bg-current/10 px-2.5 py-1">{recipe.tijd} min</span>}
+          {recipe.tijd && <span className="rounded-lg bg-current/10 px-2.5 py-1">ca. {recipe.tijd} min</span>}
           {recipe.vegetarisch && <span className="rounded-lg bg-current/10 px-2.5 py-1">vegetarisch</span>}
           <span className="rounded-lg bg-current/10 px-2.5 py-1">voor 2 personen</span>
         </p>
@@ -145,7 +147,9 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       {pairs.length > 0 && (
         <section className={`${card} space-y-2`} aria-labelledby="past">
           <h2 id="past" className="text-lg font-semibold">Past goed erbij</h2>
-          <p className="text-sm/6 opacity-80">Deze gerechten delen verpakkingen met dit gerecht, dus samen kopen scheelt.</p>
+          <p className="text-sm/6 opacity-80">
+            Deze gerechten delen verpakkingen met dit gerecht. Het voordeel geldt als je die producten nog niet in huis hebt.
+          </p>
           <ul className="space-y-1">
             {pairs.map((pair) => (
               <li key={pair.recipeId}>
@@ -153,8 +157,16 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                   href={pickHref(`/demo/recept/${pair.recipeId}`, selected)}
                   className="flex min-h-11 items-center justify-between gap-3 text-sm/6"
                 >
-                  <span className="underline">{nameOf(pair.recipeId)}</span>
-                  <span className="shrink-0 text-right opacity-70">scheelt ca. {formatEuro(pair.saving)}</span>
+                  <span className="min-w-0">
+                    <span className="block underline">{nameOf(pair.recipeId)}</span>
+                    <span className="block text-xs/5 opacity-70">
+                      {listAnd(sharedIngredients(recipe, recipes.filter((r) => r.id === pair.recipeId), ingredients)) || "gedeelde verpakkingen"}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-right text-xs/5 opacity-70">
+                    scheelt ca. {formatEuro(pair.saving)}
+                    <span className="block">naast dit gerecht</span>
+                  </span>
                 </Link>
               </li>
             ))}

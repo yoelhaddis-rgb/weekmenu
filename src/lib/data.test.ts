@@ -227,6 +227,10 @@ describe("receptteksten", () => {
   const BRANDS = /albert heijn|\bAH\b|hellofresh|knorr|honig|maggi|old el paso|ketjap manis van/i;
   const MEAT = /\b(kip|kipfilet|gehakt|rundergehakt|zalm|rookworst|vlees|vis|spek|ham)\b/i;
 
+  it("gebruikt alleen kleine letters, cijfers en streepjes in recept-id's, want ze staan in de URL", () => {
+    for (const r of recipes) expect(r.id).toMatch(/^[a-z0-9-]+$/);
+  });
+
   it("geeft elk recept een beschrijving, een tijd en 4 tot 6 stappen", () => {
     for (const r of recipes) {
       expect(typeof r.beschrijving, r.id).toBe("string");
