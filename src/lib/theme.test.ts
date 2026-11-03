@@ -4,7 +4,9 @@ import { describe, expect, it } from "vitest";
 import { contrastRatio } from "./contrast";
 
 const css = readFileSync(join(process.cwd(), "src", "app", "globals.css"), "utf8");
-const [lightCss, darkCss = ""] = css.split("prefers-color-scheme: dark");
+const darkMatch = /@media \(prefers-color-scheme: dark\)\s*\{([\s\S]*?)\n\}/.exec(css);
+const darkCss = darkMatch?.[1] ?? "";
+const lightCss = css.replace(darkMatch?.[0] ?? "", "");
 
 function tokens(block: string): Record<string, string> {
   return Object.fromEntries([...block.matchAll(/--([a-z-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)].map((m) => [m[1], m[2]]));
@@ -25,6 +27,10 @@ const PAIRS: [string, string, number][] = [
   ["on-terra", "terra", 4.5],
   ["on-ink", "ink", 7],
   ["on-mustard", "mustard", 4.5],
+  ["on-terra", "terra-dark", 4.5],
+  ["on-ink", "olive", 4.5],
+  ["olive", "sage", 4.5],
+  ["soft", "sage", 4.5],
 ];
 
 /** Zoals `color-mix(in srgb, a p%, b)` in de CSS: per kanaal gemengd. */
@@ -35,6 +41,18 @@ function mix(a: string, b: string, p: number): string {
 
 describe("thema: kleurcontrast", () => {
   for (const [name, set] of [["licht", light], ["donker", dark]] as const) {
+    it(`houdt gedempte tekst (opacity-70) en randen van knoppen leesbaar (${name})`, () => {
+      for (const bg of ["paper", "card"]) {
+        expect(contrastRatio(mix(set.ink, set[bg], 0.7), set[bg]), `${name}: ink 70% op ${bg}`).toBeGreaterThanOrEqual(4.5);
+      }
+      // border-soft/80 om een knop: randen van bedieningselementen vragen 3:1 (WCAG 1.4.11)
+      expect(contrastRatio(mix(set.soft, set.paper, 0.8), set.paper), `${name}: knoprand`).toBeGreaterThanOrEqual(3);
+    });
+
+    it(`houdt tekst op het gekleurde meldingsblok (30% mosterd) leesbaar (${name})`, () => {
+      expect(contrastRatio(set.ink, mix(set.mustard, set.card, 0.3)), `${name}: ink op mosterd/30`).toBeGreaterThanOrEqual(4.5);
+    });
+
     it(`houdt de tekst in het aandachtsblokje leesbaar (${name})`, () => {
       // .notice: 26% mosterd over papier
       const background = mix(set.mustard, set.paper, 0.26);

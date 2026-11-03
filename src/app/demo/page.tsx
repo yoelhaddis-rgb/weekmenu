@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const AH_PREFIX = "https://www.ah.nl/";
 const button = "block w-full rounded-xl px-4 py-3.5 text-center text-base font-semibold";
 const primary = `${button} bg-terra text-on-terra active:bg-terra-dark`;
-const secondary = `${button} border border-line bg-card text-ink`;
+const secondary = `${button} border border-soft/80 bg-card text-ink`;
 const card = "rounded-2xl border border-line bg-card p-4";
 const ucfirst = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 

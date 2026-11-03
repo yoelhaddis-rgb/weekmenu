@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { BasketLine, Ingredient } from "./algorithm/types";
 import { loadRecipes } from "./data";
 import { getDemoMenu } from "./demo";
-import { extraCost, leftovers, parsePickedIds, priceOwnPick, SHELF_NOTE } from "./pick";
+import { extraCost, leftovers, parsePickedIds, priceOwnPick, priceSummary, SHELF_NOTE } from "./pick";
 
 const TODAY = "2026-10-06";
 const recipes = loadRecipes();
@@ -165,5 +165,34 @@ describe("leftovers", () => {
   it("stopt met lezen na zes bekende recepten, ook bij een gigantische lijst", () => {
     const huge = Array.from({ length: 100_000 }, (_, i) => IDS[i % IDS.length]);
     expect(parsePickedIds(huge, IDS)).toHaveLength(6);
+  });
+});
+
+describe("priceSummary", () => {
+  it("geeft niets zonder gerechten", () => {
+    expect(priceSummary([], TODAY)).toBeNull();
+  });
+
+  it("geeft ook voor één gerecht een prijs, voor 2 personen", () => {
+    const one = priceSummary([IDS[0]], TODAY)!;
+    expect(one.count).toBe(1);
+    expect(one.cost).toBeGreaterThan(0);
+    expect(one.perPortion).toBeCloseTo(one.cost / 2, 1);
+  });
+
+  it("komt bij 2 tot 6 gerechten overeen met het mandje van de eigen keuze", () => {
+    for (const n of [2, 3, 5, 6]) {
+      const ids = IDS.slice(0, n);
+      const summary = priceSummary(ids, TODAY)!;
+      expect(summary.count).toBe(n);
+      expect(summary.cost).toBe(priceOwnPick(ids, TODAY)!.pick.cost);
+      expect(summary.perPortion).toBeCloseTo(summary.cost / (n * 2), 1);
+    }
+  });
+
+  it("geeft niets bij meer dan zes, dubbele of onbekende gerechten", () => {
+    expect(priceSummary(IDS.slice(0, 7), TODAY)).toBeNull();
+    expect(priceSummary([IDS[0], IDS[0]], TODAY)).toBeNull();
+    expect(priceSummary([IDS[0], "bestaat-niet"], TODAY)).toBeNull();
   });
 });

@@ -2,28 +2,42 @@ import Image from "next/image";
 import { recipeImageUrl } from "@/lib/recipe-images";
 
 /**
- * De AI-foto van een recept met het label "AI-afbeelding" eronder. Alle plekken die een receptfoto tonen gebruiken dit,
- * zodat het label overal meekomt. Zonder foto tonen we een neutraal vlak en geen label.
+ * De AI-foto van een recept met het label "AI-afbeelding". Alle plekken die een receptfoto tonen gebruiken dit, zodat het
+ * label overal meekomt (op de kaart en de grote foto als pil op de foto, bij het miniatuur eronder). Zonder foto tonen we
+ * een neutraal vlak en geen label.
  */
-export function RecipePhoto({ id, name, size }: { id: string; name: string; size: "thumb" | "large" }) {
+export function RecipePhoto({ id, name, size }: { id: string; name: string; size: "thumb" | "card" | "large" }) {
   const src = recipeImageUrl(id);
+  const alt = `${name} (AI-afbeelding)`;
+
+  if (size === "thumb") {
+    return (
+      <span className="block w-[72px] shrink-0">
+        <span className="block size-[72px] overflow-hidden rounded-lg bg-sage">
+          {src && <Image src={src} alt={alt} width={72} height={72} className="size-[72px] object-cover" />}
+        </span>
+        {src && <span className="mt-0.5 block text-center text-[10px]/3 text-soft">AI-afbeelding</span>}
+      </span>
+    );
+  }
+
   const large = size === "large";
   return (
-    <span className={large ? "block w-full max-w-[420px]" : "block w-[72px] shrink-0"}>
-      <span className={`block overflow-hidden bg-current/10 ${large ? "aspect-square rounded-2xl" : "size-[72px] rounded-lg"}`}>
-        {src && (
-          <Image
-            src={src}
-            alt={`${name} (AI-afbeelding)`}
-            width={large ? 640 : 72}
-            height={large ? 640 : 72}
-            priority={large}
-            className={large ? "size-full object-cover" : "size-[72px] object-cover"}
-          />
-        )}
-      </span>
+    <span className={`relative block overflow-hidden bg-sage ${large ? "aspect-square w-full max-w-[420px] rounded-2xl" : "aspect-[4/3] w-full"}`}>
       {src && (
-        <span className={`mt-0.5 block opacity-70 ${large ? "text-xs/4" : "text-center text-[10px]/3"}`}>AI-afbeelding</span>
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={large ? "(max-width: 640px) 100vw, 420px" : "(max-width: 640px) 50vw, 240px"}
+          priority={large}
+          className="object-cover"
+        />
+      )}
+      {src && (
+        <span className="absolute bottom-1.5 left-1.5 rounded-full bg-ink/75 px-2 py-0.5 text-[10px]/3 text-on-ink">
+          AI-afbeelding
+        </span>
       )}
     </span>
   );

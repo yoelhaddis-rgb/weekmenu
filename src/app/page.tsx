@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 const button = "block rounded-xl px-5 py-3.5 text-center text-base font-semibold";
 const primary = `${button} bg-terra text-on-terra active:bg-terra-dark`;
-const secondary = `${button} border border-line bg-card text-ink`;
+const secondary = `${button} border border-soft/80 bg-card text-ink`;
 const card = "rounded-2xl border border-line bg-card p-4";
 
 export default function Home() {

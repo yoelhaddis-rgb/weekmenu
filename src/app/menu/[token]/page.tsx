@@ -25,7 +25,7 @@ const SWAP_SHOWN = 12;
 const MIN_WASTE_SHOWN = 0.5;
 const button = "w-full rounded-xl px-4 py-3.5 text-base font-semibold";
 const primary = `${button} bg-terra text-on-terra active:bg-terra-dark`;
-const secondary = `${button} border border-line bg-card text-ink`;
+const secondary = `${button} border border-soft/80 bg-card text-ink`;
 const card = "rounded-2xl border border-line bg-card p-4";
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -521,7 +521,7 @@ function ShoppingList({ option }: { option: PublicMenuOption }) {
           <li key={`${line.ingredientId}:${line.productId}`}>
             <label className="flex min-h-11 items-center gap-3">
               <input type="checkbox" aria-label={`${line.count}× ${line.name}`} className="size-5 shrink-0" />
-              <span>{line.count}× {line.name} <span className="opacity-60">({formatEuro(line.lineCost)})</span></span>
+              <span>{line.count}× {line.name} <span className="opacity-70">({formatEuro(line.lineCost)})</span></span>
             </label>
           </li>
         ))}

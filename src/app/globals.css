@@ -6,6 +6,7 @@
  * De contrastverhoudingen worden bewaakt in src/lib/theme.test.ts.
  */
 :root {
+  color-scheme: light dark;
   --paper: #fbf5ea;
   --card: #fffdf8;
   --ink: #2e2a1e;
@@ -13,7 +14,7 @@
   --line: #e8dec9;
   --terra: #b94a29;
   --terra-dark: #9a3b1f;
-  --olive: #5e6b35;
+  --olive: #566230;
   --mustard: #e3a52b;
   --sage: #dde3c6;
   --on-terra: #ffffff;
@@ -63,18 +64,22 @@ body {
 }
 
 /* Titels in de serif; tekst blijft in de schreefloze letter. */
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
 }
 
 /* Aandachtsblokje (bijvoorbeeld "prijzen zijn een momentopname"): warm geel in plaats van een felle waarschuwing. */
-.notice {
-  background: color-mix(in srgb, var(--mustard) 26%, var(--paper));
-  border: 1px solid color-mix(in srgb, var(--mustard) 70%, var(--paper));
-  color: var(--ink);
-  border-radius: 0.75rem;
-  padding: 0.75rem 1rem;
-  font-size: 0.875rem;
+@layer components {
+  .notice {
+    background: color-mix(in srgb, var(--mustard) 26%, var(--paper));
+    border: 1px solid color-mix(in srgb, var(--mustard) 70%, var(--paper));
+    color: var(--ink);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+  }
 }

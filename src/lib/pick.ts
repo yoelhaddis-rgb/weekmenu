@@ -64,6 +64,30 @@ export function priceOwnPick(recipeIds: string[], today: string = todayInAmsterd
   }
 }
 
+export interface PriceSummary {
+  count: number;
+  /** Kosten van het mandje in euro. */
+  cost: number;
+  /** Per portie, voor 2 personen. */
+  perPortion: number;
+}
+
+/**
+ * De korte prijsopgave voor de balk onderaan het keuzescherm: werkt al bij één gerecht (dan zonder vergelijking).
+ * Null bij geen keuze, meer dan zes, dubbele of onbekende gerechten.
+ */
+export function priceSummary(recipeIds: string[], today: string = todayInAmsterdam()): PriceSummary | null {
+  if (recipeIds.length < 1 || recipeIds.length > MAX_RECIPES_PER_MENU) return null;
+  if (new Set(recipeIds).size !== recipeIds.length) return null;
+  try {
+    const { cost } = recomputeOption(demoContext(today), [], recipeIds, []);
+    return { count: recipeIds.length, cost, perPortion: round2(cost / (recipeIds.length * 2)) };
+  } catch (error) {
+    if (error instanceof UnknownRecipeError || error instanceof NoProductsError) return null;
+    throw error;
+  }
+}
+
 /** Een indicatie per soort, geen bewaaradvies en geen termijn: de verpakking is leidend. */
 export const SHELF_NOTE: Record<Houdbaarheid, string> = {
   vers: "snel opmaken",

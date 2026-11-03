@@ -1,0 +1,198 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { loadIngredients, loadRecipes } from "@/lib/data";
+import { demoContext } from "@/lib/demo";
+import { formatDateNl, formatEuro } from "@/lib/format";
+import { leftovers, parsePickedIds, priceOwnPick, SHELF_NOTE } from "@/lib/pick";
+import { pickHref } from "@/lib/recipe-detail";
+import { siteConfig } from "@/lib/site";
+import { clientKeyFrom } from "@/lib/web/client";
+import { getGuard } from "@/lib/web/guard";
+import { PriceNotice } from "../../price-notice";
+import { RecipePhoto } from "../../recipe-photo";
+
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Jouw mandje",
+  description: "Wat je mandje ongeveer kost, wat je meer betaalt dan de voordeligste mix en wat er overblijft.",
+};
+
+const AH_PREFIX = "https://www.ah.nl/";
+const button = "block w-full rounded-xl px-4 py-3.5 text-center text-base font-semibold";
+const secondary = `${button} border border-soft/80 bg-card text-ink`;
+const card = "rounded-2xl border border-line bg-card p-4";
+const ucfirst = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+const SHELF_DOT = { vers: "bg-terra", koelkast: "bg-mustard", droog: "bg-olive" } as const;
+
+export default async function BasketPage({ searchParams }: { searchParams: Promise<{ r?: string | string[] }> }) {
+  const guard = getGuard();
+  if (!guard.admit(clientKeyFrom(await headers())).allowed) {
+    return (
+      <main className="mx-auto max-w-xl space-y-4 px-4 py-6">
+        <h1 className="text-xl font-semibold">Even geduld</h1>
+        <p className="text-base/7">Er zijn te veel verzoeken gedaan. Probeer het over een minuutje opnieuw.</p>
+      </main>
+    );
+  }
+
+  const recipes = loadRecipes();
+  const ingredients = loadIngredients();
+  const picked = parsePickedIds((await searchParams).r, recipes.map((x) => x.id));
+  const result = priceOwnPick(picked);
+  // Te weinig gerechten gekozen: terug naar het keuzescherm, met de keuze die er is.
+  if (!result) redirect(pickHref("/demo/kies", picked));
+
+  const { pick, cheapest, extra, keukens } = result;
+  const ctx = demoContext();
+  const { feedbackUrl } = siteConfig();
+  const s = pick.savings;
+  const left = leftovers(pick.basket.lines, ingredients);
+  const safeUrl = pick.url !== null && pick.url.startsWith(AH_PREFIX) ? pick.url : null;
+  const count = pick.recipeIds.length;
+  const nameOf = (id: string) => recipes.find((x) => x.id === id)?.naam ?? id;
+  const names = (ids: string[]) => ids.map(nameOf).join(" · ");
+
+  return (
+    <main className="mx-auto max-w-xl space-y-4 px-4 pb-32 pt-6">
+      <p className="text-sm">
+        <Link className="underline" href={pickHref("/demo/kies", picked)}>← Pas je keuze aan</Link>
+      </p>
+
+      <PriceNotice snapshotDate={ctx.snapshotDate} />
+
+      <header className="space-y-2">
+        <h1 className="text-3xl font-semibold leading-tight">Jouw mandje</h1>
+        <p className="font-display text-5xl font-semibold leading-none">ca. {formatEuro(pick.cost)}</p>
+        <p className="text-sm text-soft">
+          {formatEuro(pick.perPortion)} per portie · {count} gerechten voor 2 personen
+        </p>
+        {extra > 0 ? (
+          <p className="inline-block -rotate-1 rounded-md bg-mustard px-3 py-1 text-sm font-semibold text-on-mustard">
+            {formatEuro(extra)} meer dan onze voordeligste mix
+          </p>
+        ) : (
+          <p className="inline-block rounded-md bg-sage px-3 py-1 text-sm font-semibold text-ink">Net zo voordelig als onze mix</p>
+        )}
+      </header>
+
+      <section className={`${card} space-y-3`} aria-labelledby="gekozen">
+        <h2 id="gekozen" className="text-lg font-semibold">Je gekozen gerechten</h2>
+        <ul className="space-y-3">
+          {pick.recipeIds.map((id) => (
+            <li key={id}>
+              <Link href={pickHref(`/demo/recept/${id}`, picked)} className="flex items-center gap-3">
+                <RecipePhoto id={id} name={nameOf(id)} size="thumb" />
+                <span className="font-display text-base font-medium leading-snug underline">{nameOf(id)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={`${card} space-y-2`} aria-labelledby="meer">
+        <h2 id="meer" className="text-lg font-semibold">Wat betaal je meer?</h2>
+        {extra > 0 ? (
+          <p className="text-sm/6">
+            Zelf kiezen kost ongeveer <strong>{formatEuro(extra)} meer</strong> dan onze voordeligste mix van {count} gerechten (
+            {formatEuro(cheapest.cost)}: {names(cheapest.recipeIds)}). Dat is de prijs van je eigen keuze; je kiest ook wat je
+            lekker vindt.
+          </p>
+        ) : (
+          <p className="text-sm/6">
+            Dit is al zo voordelig als onze voordeligste mix voor {count} gerechten ({formatEuro(cheapest.cost)}).
+          </p>
+        )}
+        <p className="text-xs/5 text-soft">
+          Onze mix combineert hoogstens 2 keukens
+          {keukens > 2 ? `; jij koos uit ${keukens} keukens, en dat scheelt al snel in de prijs` : ""}. Prijzen van{" "}
+          {formatDateNl(ctx.snapshotDate)}.
+        </p>
+        {s && s.percentage > 0 && (
+          <p className="text-sm/6">
+            Ten opzichte van HelloFresh ({formatEuro(ctx.reference.prijsPerPortie)} per portie op {formatDateNl(ctx.reference.datum)},
+            zonder bezorging) ben je met deze keuze nog ongeveer {s.percentage}% goedkoper uit.
+          </p>
+        )}
+      </section>
+
+      <section className={`${card} space-y-2`} aria-labelledby="over">
+        <h2 id="over" className="text-lg font-semibold">Wat blijft er over?</h2>
+        {left.length === 0 ? (
+          <p className="text-sm/6">Bijna niets: je gebruikt de verpakkingen goed op.</p>
+        ) : (
+          <>
+            <p className="text-sm/6 text-soft">
+              Je koopt hele verpakkingen. Dit blijft over en zit niet in een lagere prijs verwerkt:
+            </p>
+            <ul className="space-y-1 text-sm/6">
+              {left.map((item) => (
+                <li key={item.ingredientId} className="flex justify-between gap-3">
+                  <span className="flex items-center gap-2">
+                    <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${SHELF_DOT[item.houdbaarheid]}`} />
+                    {ucfirst(item.tekst)}
+                  </span>
+                  <span className="shrink-0 text-right text-soft">{SHELF_NOTE[item.houdbaarheid]}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs/5 text-soft">Een indicatie: lees altijd de houdbaarheid op de verpakking.</p>
+          </>
+        )}
+      </section>
+
+      <section className={`${card} space-y-2`} aria-labelledby="lijst">
+        <h2 id="lijst" className="text-lg font-semibold">Boodschappenlijst</h2>
+        <ul className="space-y-1 text-sm/6">
+          {pick.shoppingList.map((line) => (
+            <li key={`${line.ingredientId}:${line.productId}`} className="flex justify-between gap-3">
+              <span>{line.count}× {line.name}</span>
+              <span className="shrink-0 text-soft">{formatEuro(line.lineCost)}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-xs/5 text-soft">
+          Opent Albert Heijn. Je moet daar zelf ingelogd zijn; controleer het mandje en betaal zelf. Wij zien niets van je account.
+        </p>
+      </section>
+
+      {feedbackUrl && (
+        <section className={`${card} space-y-2`}>
+          <h2 className="text-lg font-semibold">Wat vind je ervan?</h2>
+          <p className="text-sm/6 text-soft">Dit is een experiment. Elke reactie helpt, ook als iets niet klopt.</p>
+          <a href={feedbackUrl} className={secondary} rel="noopener noreferrer" target="_blank">Geef je reactie</a>
+        </section>
+      )}
+
+      <footer className="space-y-2 pt-4 text-xs/5 text-soft">
+        <p>
+          Prijzen zijn een momentopname van {formatDateNl(ctx.snapshotDate)} en kunnen in de winkel of de AH-app afwijken.
+          Weekmenu is niet verbonden aan Albert Heijn of HelloFresh.
+        </p>
+        <p>
+          <a className="underline" href="/privacy">Privacy</a> · <a className="underline" href="/voorwaarden">Voorwaarden</a>
+        </p>
+      </footer>
+
+      {safeUrl && (
+        <div className="fixed inset-x-0 bottom-0 z-20 px-3 pb-3">
+          <div className="mx-auto flex max-w-xl items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-on-ink shadow-lg">
+            <div className="min-w-0">
+              <span className="block text-sm font-semibold">Klaar?</span>
+              <span className="block text-xs opacity-80">Je betaalt zelf bij AH</span>
+            </div>
+            <a
+              href={safeUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+              className="shrink-0 rounded-xl bg-terra px-4 py-2.5 text-sm font-semibold text-on-terra active:bg-terra-dark"
+            >
+              Vul mijn AH-mandje
+            </a>
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}

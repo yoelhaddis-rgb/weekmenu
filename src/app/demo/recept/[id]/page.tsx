@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 const button = "block w-full rounded-xl px-4 py-3.5 text-center text-base font-semibold";
 const primary = `${button} bg-terra text-on-terra active:bg-terra-dark`;
-const secondary = `${button} border border-line bg-card text-ink`;
+const secondary = `${button} border border-soft/80 bg-card text-ink`;
 const card = "rounded-2xl border border-line bg-card p-4";
 const listAnd = (items: string[]) =>
   items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} en ${items[items.length - 1]}`;

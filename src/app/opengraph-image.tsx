@@ -15,12 +15,12 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 80,
-          background: "#065f46",
-          color: "#ffffff",
+          background: "#fbf5ea",
+          color: "#2e2a1e",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ fontSize: 34, opacity: 0.8 }}>Weekmenu · pilot</div>
+        <div style={{ fontSize: 34, color: "#b94a29", fontWeight: 700 }}>Weekmenu · pilot</div>
         <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.1, marginTop: 24 }}>
           Een weekmenu dat past bij je Albert Heijn-mandje
         </div>
