@@ -1,8 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { DM_Sans, Fraunces } from "next/font/google";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const { siteUrl } = siteConfig();
+
+// Titels in een serif (kookboek), tekst in een rustige schreefloze letter. next/font haalt ze bij het bouwen binnen.
+const display = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
+const sans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
 
 export const metadata: Metadata = {
   ...(siteUrl && { metadataBase: new URL(siteUrl) }),
@@ -21,8 +26,8 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="nl">
-      <body className="antialiased">{children}</body>
+    <html lang="nl" className={`${display.variable} ${sans.variable}`}>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }

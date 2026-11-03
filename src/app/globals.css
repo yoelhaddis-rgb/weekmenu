@@ -1,19 +1,80 @@
 @import "tailwindcss";
 
+/*
+ * Thema "Keukenpapier": warm papier, inktbruine tekst, tomaatrode knoppen, olijfgroen voor vegetarisch en mosterdgeel
+ * voor voordeel. Blauw laten we weg: eten ziet er in warme tinten beter uit, en AH en HelloFresh hebben hun eigen kleur.
+ * De contrastverhoudingen worden bewaakt in src/lib/theme.test.ts.
+ */
 :root {
-  --background: #fafaf7;
-  --foreground: #1c1c1a;
+  --paper: #fbf5ea;
+  --card: #fffdf8;
+  --ink: #2e2a1e;
+  --soft: #6b6350;
+  --line: #e8dec9;
+  --terra: #b94a29;
+  --terra-dark: #9a3b1f;
+  --olive: #5e6b35;
+  --mustard: #e3a52b;
+  --sage: #dde3c6;
+  --on-terra: #ffffff;
+  --on-ink: #fbf5ea;
+  --on-mustard: #3a2a05;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #121211;
-    --foreground: #ededea;
+    --paper: #1e1a14;
+    --card: #2a251d;
+    --ink: #f3ebdd;
+    --soft: #b8ae98;
+    --line: #3c352a;
+    --terra: #e8785a;
+    --terra-dark: #f08d72;
+    --olive: #a9b877;
+    --mustard: #e9b84a;
+    --sage: #34392a;
+    --on-terra: #2b1208;
+    --on-ink: #1e1a14;
+    --on-mustard: #3a2a05;
   }
 }
 
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-terra: var(--terra);
+  --color-terra-dark: var(--terra-dark);
+  --color-olive: var(--olive);
+  --color-mustard: var(--mustard);
+  --color-sage: var(--sage);
+  --color-on-terra: var(--on-terra);
+  --color-on-ink: var(--on-ink);
+  --color-on-mustard: var(--on-mustard);
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Titels in de serif; tekst blijft in de schreefloze letter. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+/* Aandachtsblokje (bijvoorbeeld "prijzen zijn een momentopname"): warm geel in plaats van een felle waarschuwing. */
+.notice {
+  background: color-mix(in srgb, var(--mustard) 26%, var(--paper));
+  border: 1px solid color-mix(in srgb, var(--mustard) 70%, var(--paper));
+  color: var(--ink);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
 }

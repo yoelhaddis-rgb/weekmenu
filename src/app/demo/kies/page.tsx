@@ -20,9 +20,9 @@ export const metadata: Metadata = {
 
 const AH_PREFIX = "https://www.ah.nl/";
 const button = "block w-full rounded-xl px-4 py-3.5 text-center text-base font-semibold";
-const primary = `${button} bg-emerald-700 text-white active:bg-emerald-800`;
-const secondary = `${button} border border-current/30`;
-const card = "rounded-2xl border border-current/15 bg-white/60 p-4 dark:bg-white/5";
+const primary = `${button} bg-terra text-on-terra active:bg-terra-dark`;
+const secondary = `${button} border border-line bg-card text-ink`;
+const card = "rounded-2xl border border-line bg-card p-4";
 const ucfirst = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 export default async function PickPage({ searchParams }: { searchParams: Promise<{ r?: string | string[] }> }) {
@@ -64,7 +64,7 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
       <PriceNotice snapshotDate={ctx.snapshotDate} />
 
       {tooMany && (
-        <p role="status" className="rounded-xl bg-amber-100 px-4 py-3 text-sm text-amber-900">
+        <p role="status" className="notice">
           Je koos er meer dan {MAX_RECIPES_PER_MENU}; we gebruikten de eerste {MAX_RECIPES_PER_MENU}.
         </p>
       )}

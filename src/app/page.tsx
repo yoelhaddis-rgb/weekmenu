@@ -6,9 +6,9 @@ import { PriceNotice } from "./price-notice";
 export const dynamic = "force-dynamic";
 
 const button = "block rounded-xl px-5 py-3.5 text-center text-base font-semibold";
-const primary = `${button} bg-emerald-700 text-white active:bg-emerald-800`;
-const secondary = `${button} border border-current/30`;
-const card = "rounded-2xl border border-current/15 bg-white/60 p-4 dark:bg-white/5";
+const primary = `${button} bg-terra text-on-terra active:bg-terra-dark`;
+const secondary = `${button} border border-line bg-card text-ink`;
+const card = "rounded-2xl border border-line bg-card p-4";
 
 export default function Home() {
   const ctx = demoContext();

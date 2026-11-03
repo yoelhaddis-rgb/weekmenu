@@ -24,9 +24,9 @@ const SWAP_SHOWN = 12;
 /** Pas bij zoveel overblijvende verse producten noemen we verspilling. */
 const MIN_WASTE_SHOWN = 0.5;
 const button = "w-full rounded-xl px-4 py-3.5 text-base font-semibold";
-const primary = `${button} bg-emerald-700 text-white active:bg-emerald-800`;
-const secondary = `${button} border border-current/30`;
-const card = "rounded-2xl border border-current/15 bg-white/60 p-4 dark:bg-white/5";
+const primary = `${button} bg-terra text-on-terra active:bg-terra-dark`;
+const secondary = `${button} border border-line bg-card text-ink`;
+const card = "rounded-2xl border border-line bg-card p-4";
 
 function Shell({ children }: { children: React.ReactNode }) {
   return <main className="mx-auto max-w-xl space-y-4 px-4 py-6">{children}</main>;
@@ -96,7 +96,7 @@ export default async function MenuPage({
       {notice && (
         <p
           role="status"
-          className={`rounded-xl px-4 py-3 text-sm ${notice.tone === "ok" ? "bg-emerald-100 text-emerald-900" : "bg-amber-100 text-amber-900"}`}
+          className={`rounded-xl px-4 py-3 text-sm ${notice.tone === "ok" ? "bg-sage text-ink" : "bg-mustard/30 text-ink"}`}
         >
           {notice.text}
         </p>
@@ -174,7 +174,7 @@ function OptionCard({
   recipes: Map<string, string>;
 }) {
   return (
-    <form action={choose} className={`${card} ${chosen ? "border-emerald-700 ring-2 ring-emerald-700" : ""}`}>
+    <form action={choose} className={`${card} ${chosen ? "border-terra ring-2 ring-terra" : ""}`}>
       <input type="hidden" name="token" value={token} />
       <input type="hidden" name="option" value={index} />
       <div className="flex items-baseline justify-between">
@@ -185,7 +185,7 @@ function OptionCard({
       </div>
       <div className="mt-2"><Recipes option={option} recipes={recipes} /></div>
       {chosen ? (
-        <p className="mt-3 text-sm font-semibold text-emerald-800 dark:text-emerald-400">Gekozen</p>
+        <p className="mt-3 text-sm font-semibold text-olive">Gekozen</p>
       ) : (
         <button type="submit" className={`${secondary} mt-3`}>Kies deze</button>
       )}

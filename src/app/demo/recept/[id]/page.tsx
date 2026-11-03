@@ -36,9 +36,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 const button = "block w-full rounded-xl px-4 py-3.5 text-center text-base font-semibold";
-const primary = `${button} bg-emerald-700 text-white active:bg-emerald-800`;
-const secondary = `${button} border border-current/30`;
-const card = "rounded-2xl border border-current/15 bg-white/60 p-4 dark:bg-white/5";
+const primary = `${button} bg-terra text-on-terra active:bg-terra-dark`;
+const secondary = `${button} border border-line bg-card text-ink`;
+const card = "rounded-2xl border border-line bg-card p-4";
 const listAnd = (items: string[]) =>
   items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} en ${items[items.length - 1]}`;
 
@@ -116,7 +116,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               <span className="font-semibold">ca. {formatEuro(extra)}</span>
             </p>
             {shared.length > 0 && (
-              <p className="rounded-xl bg-emerald-50 px-3 py-2 text-sm/6 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100">
+              <p className="rounded-xl bg-sage px-3 py-2 text-sm/6 text-ink">
                 Je gebruikt hier ook {listAnd(shared)}, dat koop je dan maar één keer.
               </p>
             )}
@@ -134,7 +134,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           <ol className="space-y-3">
             {recipe.stappen.map((stap, i) => (
               <li key={i} className="flex gap-3 text-sm/6">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-semibold text-emerald-900">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-terra text-xs font-semibold text-on-terra">
                   {i + 1}
                 </span>
                 <span>{stap}</span>
@@ -178,13 +178,13 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         {inSelection ? (
           <>
             <Link href={pickHref("/demo/kies", selected)} className={primary}>Terug naar je keuze</Link>
-            <Link href={pickHref("/demo/kies", others)} className={`${secondary} bg-white dark:bg-neutral-900`}>
+            <Link href={pickHref("/demo/kies", others)} className={`${secondary}`}>
               Haal uit mijn keuze
             </Link>
           </>
         ) : others.length >= MAX_RECIPES_PER_MENU ? (
           <>
-            <p className="rounded-xl bg-amber-100 px-4 py-3 text-sm text-amber-900">
+            <p className="notice">
               Je keuze zit vol ({MAX_RECIPES_PER_MENU} gerechten). Haal er eerst een weg als je dit gerecht wilt.
             </p>
             <Link href={pickHref("/demo/kies", others)} className={primary}>Terug naar je keuze</Link>

@@ -18,7 +18,7 @@ export default function Privacy() {
   return (
     <main className="mx-auto max-w-xl space-y-4 px-5 py-10 text-base/7">
       {!email && !feedbackUrl && (
-        <p className="rounded-lg bg-amber-100 px-3 py-2 text-sm text-amber-900">
+        <p className="notice">
           Contactgegevens ontbreken nog (stel WEEKMENU_CONTACT_EMAIL in).
         </p>
       )}
