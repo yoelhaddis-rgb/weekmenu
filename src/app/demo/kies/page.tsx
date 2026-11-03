@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { MAX_RECIPES_PER_MENU, MIN_RECIPES_PER_MENU } from "@/lib/algorithm/select";
@@ -7,11 +6,12 @@ import { loadIngredients, loadRecipes } from "@/lib/data";
 import { demoContext } from "@/lib/demo";
 import { formatDateNl, formatEuro } from "@/lib/format";
 import { leftovers, parsePickedIds, priceOwnPick, SHELF_NOTE, type OwnPick } from "@/lib/pick";
-import { recipeImageUrl } from "@/lib/recipe-images";
+import { pickHref } from "@/lib/recipe-detail";
 import { siteConfig } from "@/lib/site";
 import { clientKeyFrom } from "@/lib/web/client";
 import { getGuard } from "@/lib/web/guard";
 import { PriceNotice } from "../../price-notice";
+import { RecipePhoto } from "../../recipe-photo";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -92,20 +92,33 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
             {recipes
               .filter((x) => x.keuken === kitchen)
               .map((recipe) => (
-                <label key={recipe.id} className={`${card} flex min-h-11 items-center gap-3 !p-3`}>
-                  <input
-                    type="checkbox"
-                    name="r"
-                    value={recipe.id}
-                    defaultChecked={picked.includes(recipe.id)}
-                    className="size-5 shrink-0"
-                  />
-                  <Photo id={recipe.id} name={recipe.naam} />
-                  <span className="min-w-0">
-                    <span className="block font-semibold">{recipe.naam}</span>
-                    {recipe.vegetarisch && <span className="text-xs opacity-70">vegetarisch</span>}
-                  </span>
-                </label>
+                <div key={recipe.id} className={`${card} flex items-center gap-1 !p-1`}>
+                  <label className="flex size-11 shrink-0 items-center justify-center">
+                    <input
+                      type="checkbox"
+                      name="r"
+                      value={recipe.id}
+                      defaultChecked={picked.includes(recipe.id)}
+                      aria-label={`Kies ${recipe.naam}`}
+                      className="size-5"
+                    />
+                  </label>
+                  <Link
+                    href={pickHref(`/demo/recept/${recipe.id}`, picked)}
+                    className="flex min-w-0 flex-1 items-center gap-3 rounded-xl p-2"
+                  >
+                    <RecipePhoto id={recipe.id} name={recipe.naam} size="thumb" />
+                    <span className="min-w-0">
+                      <span className="block font-semibold">{recipe.naam}</span>
+                      <span className="text-xs opacity-70">
+                        {recipe.tijd ? `${recipe.tijd} min` : ""}
+                        {recipe.tijd && recipe.vegetarisch ? " · " : ""}
+                        {recipe.vegetarisch ? "vegetarisch" : ""}
+                      </span>
+                      <span className="mt-0.5 block text-xs underline">Bekijk recept</span>
+                    </span>
+                  </Link>
+                </div>
               ))}
           </fieldset>
         ))}
@@ -138,18 +151,6 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
         </p>
       </footer>
     </main>
-  );
-}
-
-function Photo({ id, name }: { id: string; name: string }) {
-  const src = recipeImageUrl(id);
-  return (
-    <span className="block w-[72px] shrink-0">
-      <span className="block size-[72px] overflow-hidden rounded-lg bg-current/10">
-        {src && <Image src={src} alt={`${name} (AI-afbeelding)`} width={72} height={72} className="size-[72px] object-cover" />}
-      </span>
-      {src && <span className="mt-0.5 block text-center text-[10px]/3 opacity-70">AI-afbeelding</span>}
-    </span>
   );
 }
 

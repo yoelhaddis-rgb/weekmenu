@@ -19,6 +19,12 @@ export interface Recipe {
   keuken: string;
   vegetarisch: boolean;
   ingredienten: RecipeLine[];
+  /** Korte uitleg voor op de receptpagina (hoogstens 160 tekens). */
+  beschrijving?: string;
+  /** Totale bereidingstijd in minuten. */
+  tijd?: number;
+  /** Bereidingsstappen, 4 tot 6. */
+  stappen?: string[];
 }
 
 /** Een concreet AH-product dat een generiek ingrediënt kan vervullen. */

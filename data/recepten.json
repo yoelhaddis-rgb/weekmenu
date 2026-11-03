@@ -10,6 +10,14 @@
         { "id": "spaghetti", "hoeveelheid": 250 }, { "id": "aubergine", "hoeveelheid": 2 }, { "id": "tomaten", "hoeveelheid": 400 },
         { "id": "knoflook", "hoeveelheid": 2 }, { "id": "basilicum", "hoeveelheid": 8 }, { "id": "parmezaan", "hoeveelheid": 30 },
         { "id": "olijfolie", "hoeveelheid": 30 }
+      ],
+      "beschrijving": "Spaghetti met zachte gebakken aubergine in een tomatensaus met knoflook en basilicum. Vegetarisch, met parmezaan over de pasta.", "tijd": 35,
+      "stappen": [
+        "Zet een grote pan water met een snufje zout op voor de spaghetti. Snijd de aubergines in blokjes van ongeveer 2 cm, de tomaten in stukjes en hak de knoflook fijn.",
+        "Verhit de olijfolie in een grote koekenpan en bak de aubergine 8 tot 10 minuten op middelhoog vuur tot hij zacht en bruin is. Voeg een snufje zout toe.",
+        "Kook de spaghetti volgens de verpakking. Schep een kopje kookwater apart en giet de pasta daarna af.",
+        "Voeg de knoflook en de tomaten toe aan de aubergine. Laat het 10 minuten zachtjes pruttelen tot er een saus ontstaat en breng op smaak met zout en peper.",
+        "Meng de spaghetti door de saus en maak hem zo nodig losser met een scheutje kookwater. Scheur de basilicum erover en rasp de parmezaan erover."
       ]
     },
     {
@@ -17,6 +25,14 @@
       "ingredienten": [
         { "id": "spaghetti", "hoeveelheid": 250 }, { "id": "tomaten", "hoeveelheid": 300 }, { "id": "mozzarella", "hoeveelheid": 150 },
         { "id": "basilicum", "hoeveelheid": 8 }, { "id": "knoflook", "hoeveelheid": 2 }, { "id": "olijfolie", "hoeveelheid": 20 }
+      ],
+      "beschrijving": "Spaghetti met verse tomaat, knoflook en zachte stukjes mozzarella, afgemaakt met basilicum. Snel klaar en vegetarisch.", "tijd": 25,
+      "stappen": [
+        "Zet een pan water met zout op en kook de spaghetti volgens de verpakking. Schep een kopje kookwater apart voor je afgiet.",
+        "Snijd de tomaten in stukjes en de mozzarella in blokjes. Hak de knoflook fijn.",
+        "Verhit de olijfolie in een koekenpan en bak de knoflook 1 minuut op laag vuur, zodat hij niet bruin wordt.",
+        "Voeg de tomaten toe en laat ze 8 minuten zachtjes pruttelen tot ze zacht zijn. Breng op smaak met zout en peper.",
+        "Meng de spaghetti door de saus met een scheutje kookwater. Roer de mozzarella erdoor, scheur de basilicum erover en serveer meteen."
       ]
     },
     {
@@ -25,6 +41,14 @@
         { "id": "risottorijst", "hoeveelheid": 200 }, { "id": "tomaten", "hoeveelheid": 300 }, { "id": "ui", "hoeveelheid": 1 },
         { "id": "knoflook", "hoeveelheid": 1 }, { "id": "parmezaan", "hoeveelheid": 40 }, { "id": "olijfolie", "hoeveelheid": 20 },
         { "id": "basilicum", "hoeveelheid": 5 }, { "id": "bouillonblokjes", "hoeveelheid": 1 }
+      ],
+      "beschrijving": "Romige risotto met tomaat, ui en knoflook, afgemaakt met parmezaan en verse basilicum. Vegetarisch.", "tijd": 40,
+      "stappen": [
+        "Los het bouillonblokje op in 700 ml kokend water en houd de bouillon warm op laag vuur. Snijd de ui en de knoflook fijn en de tomaten in kleine stukjes.",
+        "Verhit de olijfolie in een brede pan. Bak de ui 3 minuten tot hij zacht is en bak de knoflook 1 minuut mee.",
+        "Voeg de risottorijst toe en roer 1 minuut tot de korrels glanzen.",
+        "Schep steeds een soeplepel bouillon bij de rijst en roer tot die is opgenomen. Herhaal dit ongeveer 18 minuten tot de rijst beetgaar en romig is, en roer halverwege de tomaten erdoor.",
+        "Haal de pan van het vuur en roer de parmezaan erdoor. Scheur de basilicum erover en breng op smaak met peper."
       ]
     },
     {
@@ -32,6 +56,14 @@
       "ingredienten": [
         { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "tomaten", "hoeveelheid": 250 }, { "id": "mozzarella", "hoeveelheid": 100 },
         { "id": "basilicum", "hoeveelheid": 5 }, { "id": "knoflook", "hoeveelheid": 1 }, { "id": "olijfolie", "hoeveelheid": 15 }
+      ],
+      "beschrijving": "Kip uit de oven met tomaat, knoflook en gesmolten mozzarella, met basilicum erover. Weinig werk, de oven doet de rest.", "tijd": 40,
+      "stappen": [
+        "Verwarm de oven voor op 200 graden. Snijd de kipfilet in plakken van ongeveer 1,5 cm dik en leg ze in een ovenschaal.",
+        "Snijd de tomaten in stukken en hak de knoflook fijn. Verdeel ze over de kip, besprenkel met de olijfolie en strooi er zout en peper over.",
+        "Zet de schaal 20 minuten in de oven.",
+        "Snijd de mozzarella in plakjes en leg die op de kip. Bak nog 5 tot 8 minuten tot de kaas gesmolten is en de kip helemaal gaar is, zonder roze in het midden.",
+        "Scheur de basilicum over de schaal en serveer direct."
       ]
     },
     {
@@ -40,6 +72,14 @@
         { "id": "rijst", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 },
         { "id": "wokgroente", "hoeveelheid": 300 }, { "id": "ei", "hoeveelheid": 2 }, { "id": "ketjap", "hoeveelheid": 30 },
         { "id": "sojasaus", "hoeveelheid": 15 }, { "id": "zonnebloemolie", "hoeveelheid": 20 }
+      ],
+      "beschrijving": "Vegetarisch roergebakken rijst met wokgroente en een spiegelei erop. Zoetzout van de ketjap en sojasaus, lekker als je rijst van gisteren over hebt.", "tijd": 30,
+      "stappen": [
+        "Kook de rijst gaar volgens de verpakking en laat hem goed uitlekken. Snijd ondertussen de ui fijn en hak de knoflook.",
+        "Verhit de helft van de olie in een wok of grote koekenpan en bak de eieren als spiegelei. Leg ze apart op een bord.",
+        "Verhit de rest van de olie en bak de ui en knoflook 2 minuten. Voeg de wokgroente toe en bak 4 tot 5 minuten op hoog vuur.",
+        "Roer de rijst, de ketjap manis en de sojasaus erdoor en bak nog 3 minuten, tot alles heet is.",
+        "Schep de rijst op twee borden en leg op elk bord een spiegelei."
       ]
     },
     {
@@ -48,6 +88,14 @@
         { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "rijst", "hoeveelheid": 200 }, { "id": "sojasaus", "hoeveelheid": 40 },
         { "id": "ketjap", "hoeveelheid": 15 }, { "id": "wokgroente", "hoeveelheid": 300 }, { "id": "knoflook", "hoeveelheid": 1 },
         { "id": "gember", "hoeveelheid": 15 }, { "id": "zonnebloemolie", "hoeveelheid": 15 }
+      ],
+      "beschrijving": "Malse stukjes kip in een glanzende, zoetzoute saus met gember en knoflook, met rijst en gebakken wokgroente.", "tijd": 35,
+      "stappen": [
+        "Kook de rijst gaar volgens de verpakking. Snijd de kipfilet in blokjes, hak de knoflook fijn en rasp of snijd de gember zo fijn mogelijk.",
+        "Verhit de helft van de olie in een koekenpan en bak de kip 6 tot 8 minuten rondom bruin, tot er geen rauw of roze meer in zit.",
+        "Voeg de knoflook en gember toe en bak 1 minuut. Giet de sojasaus, de ketjap manis en een scheut water erbij en laat 2 minuten inkoken tot de saus plakkerig is.",
+        "Verhit de rest van de olie in een wok en roerbak de wokgroente 4 tot 5 minuten.",
+        "Serveer de rijst met de kip en de groente, en schep de saus uit de pan eroverheen."
       ]
     },
     {
@@ -56,6 +104,14 @@
         { "id": "mienoedels", "hoeveelheid": 200 }, { "id": "wokgroente", "hoeveelheid": 300 }, { "id": "knoflook", "hoeveelheid": 2 },
         { "id": "sojasaus", "hoeveelheid": 30 }, { "id": "ei", "hoeveelheid": 2 }, { "id": "gember", "hoeveelheid": 10 },
         { "id": "zonnebloemolie", "hoeveelheid": 20 }
+      ],
+      "beschrijving": "Vegetarische noedels met knapperige wokgroente, ei en een frisse snuf gember en knoflook. Snel klaar en lekker hartig door de sojasaus.", "tijd": 25,
+      "stappen": [
+        "Kook de noedels gaar volgens de verpakking, giet ze af en spoel ze kort met koud water. Hak de knoflook fijn en snijd de gember in kleine stukjes.",
+        "Verhit de olie in een wok en bak de knoflook en gember 1 minuut op middelhoog vuur.",
+        "Voeg de wokgroente toe en roerbak 4 minuten. Schuif de groente opzij en breek de eieren in de wok. Roer ze snel tot roerei dat helemaal stevig is.",
+        "Doe de noedels en de sojasaus erbij en roerbak alles nog 2 tot 3 minuten, tot de noedels heet zijn.",
+        "Proef en voeg eventueel peper toe voordat je serveert."
       ]
     },
     {
@@ -63,6 +119,14 @@
       "ingredienten": [
         { "id": "kokosmelk", "hoeveelheid": 400 }, { "id": "rode_currypasta", "hoeveelheid": 40 }, { "id": "kipfilet", "hoeveelheid": 300 },
         { "id": "paprika", "hoeveelheid": 1 }, { "id": "rijst", "hoeveelheid": 200 }, { "id": "zonnebloemolie", "hoeveelheid": 10 }
+      ],
+      "beschrijving": "Romige curry met kokosmelk, rode currypasta, kip en paprika, geserveerd met rijst. Pittig-aromatisch met een zachte, ronde saus.", "tijd": 35,
+      "stappen": [
+        "Kook de rijst gaar volgens de verpakking. Snijd de kipfilet in blokjes en de paprika in reepjes.",
+        "Verhit de olie in een pan en bak de currypasta 1 minuut op middelhoog vuur, tot het gaat geuren.",
+        "Voeg de kip toe en bak 4 minuten, tot hij aan alle kanten wit is. Giet de kokosmelk erbij en roer goed.",
+        "Doe de paprika erbij en laat de curry 10 tot 12 minuten zachtjes pruttelen, tot de kip helemaal gaar is en er geen rauw of roze meer in zit.",
+        "Proef en voeg eventueel een snufje zout toe. Serveer de curry met de rijst."
       ]
     },
     {
@@ -71,6 +135,14 @@
         { "id": "rijst", "hoeveelheid": 150 }, { "id": "zwarte_bonen", "hoeveelheid": 0.5 }, { "id": "mais", "hoeveelheid": 0.5 },
         { "id": "avocado", "hoeveelheid": 1 }, { "id": "tomaten", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 },
         { "id": "limoen", "hoeveelheid": 1 }, { "id": "kruidenmix_mexicaans", "hoeveelheid": 1 }
+      ],
+      "beschrijving": "Kleurige bowl met rijst, gekruide zwarte bonen en mais, avocado en een frisse tomatensalsa met limoen. Vegetarisch.", "tijd": 30,
+      "stappen": [
+        "Kook de rijst in water met een snufje zout volgens de verpakking. Giet af en houd de rijst afgedekt warm.",
+        "Snijd de ui fijn en de tomaten in kleine blokjes. Meng de tomaten met de helft van de ui en het sap van een halve limoen. Voeg zout en peper toe voor de salsa.",
+        "Verhit wat olie in een pan en bak de rest van de ui 3 minuten. Voeg de afgespoelde zwarte bonen, de mais, de kruidenmix en een scheutje water toe en laat 5 minuten warm worden.",
+        "Halveer de avocado, verwijder de pit en snijd het vruchtvlees in plakjes of blokjes.",
+        "Verdeel de rijst over twee kommen en leg de bonen en mais, de salsa en de avocado erop. Knijp de rest van de limoen erover."
       ]
     },
     {
@@ -79,6 +151,14 @@
         { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "paprika", "hoeveelheid": 2 }, { "id": "ui", "hoeveelheid": 1 },
         { "id": "wraps", "hoeveelheid": 4 }, { "id": "kruidenmix_mexicaans", "hoeveelheid": 1 }, { "id": "zure_room", "hoeveelheid": 75 },
         { "id": "geraspte_kaas", "hoeveelheid": 50 }
+      ],
+      "beschrijving": "Gekruide reepjes kip met paprika en ui in warme wraps, met zure room en geraspte kaas. Zelf vullen en opvouwen.", "tijd": 30,
+      "stappen": [
+        "Snijd de kipfilet in reepjes, de paprika's in repen en de ui in halve ringen.",
+        "Verhit wat olie in een grote pan op hoog vuur en bak de kip 5 tot 6 minuten tot er geen rauw of roze meer in zit. Voeg de kruidenmix toe en roer goed.",
+        "Voeg de ui en de paprika toe en bak 6 tot 8 minuten tot de groente zacht is, maar nog een beetje stevig blijft.",
+        "Verwarm de wraps ongeveer 20 seconden per kant in een droge koekenpan.",
+        "Vul de wraps met de kip en groente, de zure room en de geraspte kaas. Vouw ze dicht en eet ze uit het vuistje."
       ]
     },
     {
@@ -87,6 +167,14 @@
         { "id": "wraps", "hoeveelheid": 4 }, { "id": "zwarte_bonen", "hoeveelheid": 0.5 }, { "id": "geraspte_kaas", "hoeveelheid": 100 },
         { "id": "paprika", "hoeveelheid": 1 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "zure_room", "hoeveelheid": 75 },
         { "id": "tomaten", "hoeveelheid": 150 }
+      ],
+      "beschrijving": "Krokant gebakken wraps gevuld met zwarte bonen, paprika en gesmolten kaas, met tomaat en zure room erbij. Vegetarisch.", "tijd": 30,
+      "stappen": [
+        "Snijd de paprika en de ui fijn en de tomaten in blokjes. Spoel de zwarte bonen af en laat ze uitlekken.",
+        "Bak de paprika en de ui in een beetje olie 6 minuten tot ze zacht zijn. Voeg de bonen toe, verwarm 2 minuten en schep alles uit de pan.",
+        "Leg de wraps neer en verdeel de kaas en het bonenmengsel over de ene helft van elke wrap. Vouw de wraps dubbel.",
+        "Bak de gevouwen wraps in een droge of licht ingevette koekenpan 2 tot 3 minuten per kant tot ze goudbruin zijn en de kaas gesmolten is.",
+        "Snijd de quesadilla's in driehoeken en serveer met de tomaten en de zure room."
       ]
     },
     {
@@ -95,6 +183,14 @@
         { "id": "kidneybonen", "hoeveelheid": 1 }, { "id": "mais", "hoeveelheid": 0.5 }, { "id": "tomatenblokjes", "hoeveelheid": 1 },
         { "id": "ui", "hoeveelheid": 1 }, { "id": "paprika", "hoeveelheid": 1 }, { "id": "rijst", "hoeveelheid": 150 },
         { "id": "kruidenmix_mexicaans", "hoeveelheid": 1 }
+      ],
+      "beschrijving": "Stevige chili met kidneybonen, mais en paprika in een gekruide tomatensaus, geserveerd met rijst. Vegetarisch.", "tijd": 40,
+      "stappen": [
+        "Snijd de ui en de paprika in kleine stukjes. Spoel de kidneybonen en de mais af en laat ze uitlekken.",
+        "Verhit wat olie in een ruime pan en bak de ui en de paprika 5 minuten. Voeg de kruidenmix toe en bak 1 minuut mee.",
+        "Voeg de tomatenblokjes, de kidneybonen, de mais en een scheut water toe. Laat 15 tot 20 minuten zachtjes pruttelen en roer af en toe. Breng op smaak met zout en peper.",
+        "Kook ondertussen de rijst in water met een snufje zout volgens de verpakking en giet af.",
+        "Schep de rijst op twee borden en de chili erbij."
       ]
     },
     {
@@ -102,6 +198,14 @@
       "ingredienten": [
         { "id": "aardappelen", "hoeveelheid": 600 }, { "id": "boerenkool", "hoeveelheid": 400 }, { "id": "rookworst", "hoeveelheid": 1 },
         { "id": "melk", "hoeveelheid": 50 }, { "id": "boter", "hoeveelheid": 20 }
+      ],
+      "beschrijving": "Een stevige stamppot van aardappel en boerenkool, geserveerd met plakken rookworst. Hartig, zacht en lekker om te stampen.", "tijd": 35,
+      "stappen": [
+        "Schil de aardappelen en snijd ze in stukken. Kook ze 10 minuten in water met een snuf zout.",
+        "Leg de boerenkool bovenop de aardappelen en kook alles nog 10 minuten mee, tot de aardappelen zacht zijn.",
+        "Leg de rookworst in een pan met heet water en laat hem 8 minuten zachtjes warm worden. Laat het water niet hard koken.",
+        "Giet de aardappelen en boerenkool af. Stamp ze met de boter en de melk tot een grove puree en breng op smaak met peper en zout.",
+        "Snijd de rookworst in plakken en serveer hem op de stamppot."
       ]
     },
     {
@@ -110,6 +214,14 @@
         { "id": "aardappelen", "hoeveelheid": 600 }, { "id": "wortelen", "hoeveelheid": 400 }, { "id": "ui", "hoeveelheid": 2 },
         { "id": "gehakt", "hoeveelheid": 300 }, { "id": "boter", "hoeveelheid": 20 }, { "id": "melk", "hoeveelheid": 50 },
         { "id": "ei", "hoeveelheid": 1 }
+      ],
+      "beschrijving": "Een grove stamp van aardappel, wortel en ui met stevige gehaktballen. Zoetig van de wortel en hartig van het gehakt.", "tijd": 45,
+      "stappen": [
+        "Schil de aardappelen, de wortelen en de uien. Snijd de aardappelen en wortelen in stukken, de ene ui grof en de andere ui heel fijn.",
+        "Kook de aardappelen, wortelen en de grof gesneden ui 20 tot 25 minuten in water met een snuf zout, tot alles zacht is.",
+        "Meng ondertussen het gehakt met de fijne ui, het ei, peper en zout. Maak er vier gehaktballen van.",
+        "Bak de gehaktballen in een beetje olie ongeveer 12 minuten op middelhoog vuur. Draai ze regelmatig, tot ze bruin zijn en er geen rauw of roze meer in zit.",
+        "Giet de groenten af en stamp ze met de boter en de melk tot een grove hutspot. Serveer met de gehaktballen."
       ]
     },
     {
@@ -117,6 +229,14 @@
       "ingredienten": [
         { "id": "aardappelen", "hoeveelheid": 600 }, { "id": "spinazie", "hoeveelheid": 400 }, { "id": "ei", "hoeveelheid": 2 },
         { "id": "ui", "hoeveelheid": 1 }, { "id": "boter", "hoeveelheid": 20 }, { "id": "melk", "hoeveelheid": 50 }
+      ],
+      "beschrijving": "Vegetarische stamppot met spinazie en gebakken ui, met een gebakken ei erbovenop. Zacht, romig en snel klaar.", "tijd": 35,
+      "stappen": [
+        "Schil de aardappelen en snijd ze in stukken. Kook ze 20 minuten in water met een snuf zout, tot ze zacht zijn.",
+        "Snijd de ui fijn en bak hem 4 minuten in een beetje olie, tot hij zacht is. Roer de spinazie erdoor en bak tot de bladeren geslonken zijn.",
+        "Giet de aardappelen af en stamp ze met de boter en de melk tot een grove puree.",
+        "Roer de spinazie met de ui door de puree en breng op smaak met peper en zout.",
+        "Bak de eieren in een beetje olie of boter 3 minuten op middelhoog vuur. Leg een ei op elke portie stamppot."
       ]
     },
     {
@@ -125,6 +245,14 @@
         { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "champignons", "hoeveelheid": 250 }, { "id": "room", "hoeveelheid": 100 },
         { "id": "aardappelen", "hoeveelheid": 600 }, { "id": "sperziebonen", "hoeveelheid": 300 }, { "id": "boter", "hoeveelheid": 20 },
         { "id": "ui", "hoeveelheid": 1 }
+      ],
+      "beschrijving": "Malse stukjes kip in een romige champignonsaus, met aardappelen en sperziebonen ernaast. Een warm gerecht voor doordeweeks.", "tijd": 40,
+      "stappen": [
+        "Schil de aardappelen, snijd ze in stukken en kook ze 20 minuten in water met een snuf zout.",
+        "Maak de sperziebonen schoon en kook ze in een andere pan 8 tot 10 minuten, tot ze zacht maar nog stevig zijn.",
+        "Snijd de kipfilet in stukjes en bak ze in de boter 6 tot 8 minuten op middelhoog vuur, tot er geen rauw of roze meer in zit. Haal de kip uit de pan.",
+        "Snijd de ui fijn en de champignons in plakjes. Bak ze in dezelfde pan 5 minuten, giet de kookroom erbij en laat 3 minuten zachtjes pruttelen.",
+        "Doe de kip terug in de saus en breng op smaak met peper en zout. Giet de aardappelen en bonen af en serveer ze erbij."
       ]
     },
     {
@@ -133,6 +261,14 @@
         { "id": "spaghetti", "hoeveelheid": 250 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 3 },
         { "id": "rode_peper", "hoeveelheid": 1 }, { "id": "olijfolie", "hoeveelheid": 25 }, { "id": "basilicum", "hoeveelheid": 5 },
         { "id": "parmezaan", "hoeveelheid": 20 }
+      ],
+      "beschrijving": "Pittige tomatensaus met knoflook en rode peper over spaghetti, met basilicum en parmezaan. Vegetarisch.", "tijd": 25,
+      "stappen": [
+        "Zet een pan water met zout op. Hak de knoflook fijn en snijd de rode peper in fijne ringetjes. Haal de zaadjes eruit als je het minder pittig wilt en was daarna je handen.",
+        "Kook de spaghetti volgens de verpakking. Schep een kopje kookwater apart en giet de pasta af.",
+        "Verhit de olijfolie in een pan en bak de knoflook en de rode peper 1 minuut op laag vuur.",
+        "Voeg de tomatenblokjes toe en laat de saus 12 minuten zachtjes pruttelen. Breng op smaak met zout en peper.",
+        "Meng de spaghetti door de saus met een scheutje kookwater. Scheur de basilicum erover en rasp de parmezaan erover."
       ]
     },
     {
@@ -141,6 +277,14 @@
         { "id": "mienoedels", "hoeveelheid": 200 }, { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "wokgroente", "hoeveelheid": 300 },
         { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 }, { "id": "ketjap", "hoeveelheid": 40 },
         { "id": "sojasaus", "hoeveelheid": 15 }, { "id": "zonnebloemolie", "hoeveelheid": 20 }
+      ],
+      "beschrijving": "Gebakken noedels met kip, wokgroente en ui, gekruid met ketjap manis en sojasaus. Hartig en een beetje zoet.", "tijd": 30,
+      "stappen": [
+        "Kook de noedels gaar volgens de verpakking, giet ze af en laat ze uitlekken. Snijd de kipfilet in kleine stukjes, de ui in halve ringen en hak de knoflook fijn.",
+        "Verhit de helft van de olie in een wok en bak de kip 6 tot 8 minuten, tot er geen rauw of roze meer in zit. Haal de kip uit de wok.",
+        "Verhit de rest van de olie en bak de ui en knoflook 2 minuten. Voeg de wokgroente toe en roerbak 4 tot 5 minuten.",
+        "Doe de kip en de noedels terug in de wok en voeg de ketjap manis en de sojasaus toe. Roerbak alles 3 minuten, tot het goed heet is.",
+        "Proef en breng eventueel op smaak met peper."
       ]
     },
     {
@@ -149,6 +293,14 @@
         { "id": "gehakt", "hoeveelheid": 300 }, { "id": "wraps", "hoeveelheid": 4 }, { "id": "kruidenmix_mexicaans", "hoeveelheid": 1 },
         { "id": "tomaten", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "zure_room", "hoeveelheid": 75 },
         { "id": "geraspte_kaas", "hoeveelheid": 50 }, { "id": "avocado", "hoeveelheid": 1 }
+      ],
+      "beschrijving": "Gekruid rundergehakt in warme wraps, met verse tomaat, avocado, zure room en geraspte kaas. Zelf vullen aan tafel.", "tijd": 30,
+      "stappen": [
+        "Snijd de ui fijn en de tomaten in blokjes. Halveer de avocado, verwijder de pit en snijd het vruchtvlees in plakjes.",
+        "Verhit wat olie in een koekenpan en bak de ui 2 minuten. Voeg het gehakt toe en bak het 6 tot 8 minuten rul, tot er geen rauw of roze meer in zit.",
+        "Roer de kruidenmix en een scheutje water door het gehakt en laat 2 tot 3 minuten doorwarmen.",
+        "Verwarm de wraps ongeveer 20 seconden per kant in een droge koekenpan.",
+        "Zet alles op tafel en laat iedereen zijn eigen wrap vullen met gehakt, tomaat, avocado, zure room en kaas."
       ]
     },
     {
@@ -156,6 +308,14 @@
       "ingredienten": [
         { "id": "zalm", "hoeveelheid": 250 }, { "id": "aardappelen", "hoeveelheid": 600 }, { "id": "broccoli", "hoeveelheid": 400 },
         { "id": "boter", "hoeveelheid": 20 }, { "id": "melk", "hoeveelheid": 50 }
+      ],
+      "beschrijving": "Gebakken zalm op een gladde aardappelpuree, met broccoli erbij. Een eenvoudig gerecht dat snel op tafel staat.", "tijd": 35,
+      "stappen": [
+        "Schil de aardappelen, snijd ze in stukken en kook ze 20 minuten in water met een snuf zout, tot ze zacht zijn.",
+        "Snijd de broccoli in roosjes en kook ze in een andere pan 5 minuten. Giet ze af.",
+        "Wrijf de zalm in met peper en zout. Bak hem in een beetje olie 4 tot 5 minuten per kant op middelhoog vuur, tot er helemaal geen rauw meer in zit.",
+        "Giet de aardappelen af en stamp ze met de boter en de melk tot een gladde puree. Breng op smaak met peper en zout.",
+        "Serveer de zalm met de puree en de broccoli."
       ]
     },
     {
@@ -164,6 +324,14 @@
         { "id": "komkommer", "hoeveelheid": 1 }, { "id": "tomaten", "hoeveelheid": 300 }, { "id": "ui", "hoeveelheid": 1 },
         { "id": "olijven", "hoeveelheid": 50 }, { "id": "feta", "hoeveelheid": 100 }, { "id": "pita", "hoeveelheid": 4 },
         { "id": "olijfolie", "hoeveelheid": 20 }, { "id": "oregano", "hoeveelheid": 2 }
+      ],
+      "beschrijving": "Frisse salade met knapperige komkommer, tomaat, olijven en brokkelige feta, met warme pita erbij. Vegetarisch.", "tijd": 20,
+      "stappen": [
+        "Snijd de komkommer en de tomaten in stukken. Snijd de ui in dunne halve ringen.",
+        "Doe de groenten met de olijven in een grote kom en meng alles goed door elkaar.",
+        "Besprenkel de salade met de olijfolie en strooi de oregano erover. Breng op smaak met peper en een beetje zout.",
+        "Verkruimel de feta over de salade en schep alles nog één keer om.",
+        "Warm de pitabroodjes kort op in de broodrooster of in een droge koekenpan. Serveer ze bij de salade."
       ]
     },
     {
@@ -173,6 +341,14 @@
         { "id": "komkommer", "hoeveelheid": 0.5 }, { "id": "tomaten", "hoeveelheid": 150 }, { "id": "ui", "hoeveelheid": 1 },
         { "id": "knoflook", "hoeveelheid": 2 }, { "id": "citroen", "hoeveelheid": 1 }, { "id": "oregano", "hoeveelheid": 2 },
         { "id": "olijfolie", "hoeveelheid": 15 }
+      ],
+      "beschrijving": "Sappige kipreepjes met oregano en citroen in een warme pita, met koele tzatziki van yoghurt, komkommer en knoflook.", "tijd": 35,
+      "stappen": [
+        "Snijd de kipfilet in dunne reepjes. Meng ze met 1 geperste teen knoflook, de oregano, het sap van de halve citroen, peper en zout, en laat ze 10 minuten staan.",
+        "Rasp de komkommer en knijp het vocht eruit. Meng de komkommer met de yoghurt, de andere geperste teen knoflook, een scheutje citroensap en een snufje zout tot tzatziki.",
+        "Snijd de tomaten in blokjes en de ui in dunne ringen.",
+        "Verhit de olijfolie in een koekenpan op middelhoog vuur. Bak de kip 6 tot 8 minuten tot hij goudbruin is en helemaal gaar, zodat er geen rauw of roze meer in zit.",
+        "Warm de pitabroodjes op. Vul ze met de kip, de tomaat, de ui en een flinke lepel tzatziki."
       ]
     },
     {
@@ -181,6 +357,14 @@
         { "id": "paprika", "hoeveelheid": 2 }, { "id": "rijst", "hoeveelheid": 150 }, { "id": "tomatenblokjes", "hoeveelheid": 1 },
         { "id": "ui", "hoeveelheid": 1 }, { "id": "feta", "hoeveelheid": 80 }, { "id": "oregano", "hoeveelheid": 2 },
         { "id": "olijfolie", "hoeveelheid": 20 }
+      ],
+      "beschrijving": "Zachte paprika's gevuld met rijst in tomatensaus en afgemaakt met feta uit de oven. Vegetarisch.", "tijd": 55,
+      "stappen": [
+        "Verwarm de oven voor op 200 graden. Kook de rijst volgens de verpakking en giet hem af.",
+        "Snijd de bovenkant van de paprika's af en haal de zaadlijst eruit. Zet de paprika's rechtop in een ovenschaal.",
+        "Snipper de ui en bak hem 3 minuten in de olijfolie. Voeg de tomatenblokjes en de oregano toe en laat 5 minuten zachtjes pruttelen. Breng op smaak met peper en zout.",
+        "Meng de rijst door de saus en verkruimel de helft van de feta erover. Roer alles goed door elkaar.",
+        "Vul de paprika's met het rijstmengsel en strooi de rest van de feta erover. Bak ze 25 tot 30 minuten in de oven, tot de paprika's zacht zijn."
       ]
     },
     {
@@ -189,6 +373,14 @@
         { "id": "gehakt", "hoeveelheid": 300 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "ui", "hoeveelheid": 1 },
         { "id": "knoflook", "hoeveelheid": 2 }, { "id": "rijst", "hoeveelheid": 150 }, { "id": "oregano", "hoeveelheid": 2 },
         { "id": "olijfolie", "hoeveelheid": 15 }, { "id": "ei", "hoeveelheid": 1 }
+      ],
+      "beschrijving": "Gekruide gehaktballetjes in een tomatensaus met oregano, geserveerd op een bedje rijst.", "tijd": 40,
+      "stappen": [
+        "Snipper de ui en pers de knoflook. Kook de rijst volgens de verpakking.",
+        "Meng het gehakt met de helft van de ui, de helft van de knoflook, het ei, de helft van de oregano, peper en zout. Draai er kleine balletjes van.",
+        "Verhit de olijfolie in een hoge pan en bak de balletjes in 5 minuten rondom bruin. Haal ze uit de pan.",
+        "Bak de rest van de ui en knoflook 2 minuten in dezelfde pan. Voeg de tomatenblokjes en de rest van de oregano toe en breng op smaak met peper en zout.",
+        "Leg de balletjes terug in de saus. Laat ze 10 tot 12 minuten zachtjes garen tot ze helemaal gaar zijn en er geen rauw of roze meer in zit. Serveer ze op de rijst."
       ]
     },
     {
@@ -197,6 +389,14 @@
         { "id": "aubergine", "hoeveelheid": 1 }, { "id": "courgette", "hoeveelheid": 1 }, { "id": "tomatenblokjes", "hoeveelheid": 1 },
         { "id": "ui", "hoeveelheid": 1 }, { "id": "feta", "hoeveelheid": 100 }, { "id": "olijfolie", "hoeveelheid": 30 },
         { "id": "oregano", "hoeveelheid": 2 }, { "id": "knoflook", "hoeveelheid": 2 }
+      ],
+      "beschrijving": "Zachte aubergine en courgette in tomatensaus, bedekt met een goudkleurig laagje feta uit de oven. Vegetarisch.", "tijd": 55,
+      "stappen": [
+        "Verwarm de oven voor op 200 graden. Snijd de aubergine en de courgette in blokjes, de ui in halve ringen en hak de knoflook fijn.",
+        "Meng de groenten in een ovenschaal met 20 ml van de olijfolie, de oregano, peper en zout. Zet de schaal 20 minuten in de oven.",
+        "Meng de tomatenblokjes met de knoflook. Haal de schaal uit de oven en giet de tomaat over de groenten.",
+        "Verkruimel de feta over de schotel en besprenkel hem met de rest van de olijfolie.",
+        "Zet de schaal nog 15 tot 20 minuten in de oven, tot de groenten zacht zijn en de feta goudkleurig is. Laat hem 5 minuten staan voor je opschept."
       ]
     },
     {
@@ -205,6 +405,14 @@
         { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "kokosmelk", "hoeveelheid": 200 },
         { "id": "griekse_yoghurt", "hoeveelheid": 75 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 },
         { "id": "gember", "hoeveelheid": 10 }, { "id": "currypoeder", "hoeveelheid": 10 }, { "id": "rijst", "hoeveelheid": 200 }
+      ],
+      "beschrijving": "Stukjes kip in een romige, milde tomatensaus met yoghurt, kokosmelk, gember en currypoeder. Lekker met rijst.", "tijd": 40,
+      "stappen": [
+        "Snijd de ui fijn, hak de knoflook en rasp of snijd de gember zo fijn mogelijk. Snijd de kipfilet in blokjes.",
+        "Verhit een scheut olie in een pan en bak de ui 3 minuten. Voeg de knoflook, gember en het currypoeder toe en bak 1 minuut.",
+        "Voeg de kip toe en bak 4 minuten. Giet de tomatenblokjes en de kokosmelk erbij en laat 15 minuten zachtjes pruttelen, tot de kip helemaal gaar is en er geen rauw of roze meer in zit.",
+        "Kook ondertussen de rijst gaar volgens de verpakking.",
+        "Haal de pan van het vuur en roer de Griekse yoghurt erdoor. Proef, voeg zout toe als dat nodig is en serveer met de rijst."
       ]
     },
     {
@@ -213,6 +421,14 @@
         { "id": "rode_linzen", "hoeveelheid": 200 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "kokosmelk", "hoeveelheid": 200 },
         { "id": "spinazie", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 },
         { "id": "gember", "hoeveelheid": 10 }, { "id": "currypoeder", "hoeveelheid": 8 }, { "id": "rijst", "hoeveelheid": 150 }
+      ],
+      "beschrijving": "Vegetarische dal van rode linzen met tomaat, kokosmelk en spinazie. Zacht, romig en warm gekruid met currypoeder, met rijst erbij.", "tijd": 40,
+      "stappen": [
+        "Spoel de linzen af in een zeef. Snijd de ui fijn, hak de knoflook en rasp of snijd de gember zo fijn mogelijk.",
+        "Verhit een scheut olie in een pan en bak de ui 3 minuten. Voeg de knoflook, gember en het currypoeder toe en bak 1 minuut.",
+        "Voeg de linzen, de tomatenblokjes, de kokosmelk en 300 ml water toe. Laat 20 tot 25 minuten zachtjes koken, tot de linzen zacht zijn. Roer af en toe.",
+        "Kook ondertussen de rijst gaar volgens de verpakking.",
+        "Roer de spinazie door de dal en laat 2 minuten slinken. Breng op smaak met zout en peper en serveer met de rijst."
       ]
     },
     {
@@ -221,6 +437,14 @@
         { "id": "kikkererwten", "hoeveelheid": 1 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "kokosmelk", "hoeveelheid": 200 },
         { "id": "spinazie", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 },
         { "id": "currypoeder", "hoeveelheid": 8 }, { "id": "rijst", "hoeveelheid": 150 }
+      ],
+      "beschrijving": "Vegetarische curry met kikkererwten, tomaat, kokosmelk en spinazie. Romige saus met een warme kruidensmaak, met rijst.", "tijd": 30,
+      "stappen": [
+        "Kook de rijst gaar volgens de verpakking. Giet de kikkererwten af en spoel ze af. Snijd de ui fijn en hak de knoflook.",
+        "Verhit een scheut olie in een pan en bak de ui 3 minuten. Voeg de knoflook en het currypoeder toe en bak 1 minuut.",
+        "Doe de kikkererwten, de tomatenblokjes en de kokosmelk erbij. Laat 12 tot 15 minuten zachtjes pruttelen.",
+        "Roer de spinazie erdoor en laat 2 minuten slinken.",
+        "Proef en voeg zout en peper toe. Serveer de curry met de rijst."
       ]
     },
     {
@@ -229,6 +453,14 @@
         { "id": "aardappelen", "hoeveelheid": 500 }, { "id": "bloemkool", "hoeveelheid": 1 }, { "id": "ui", "hoeveelheid": 1 },
         { "id": "knoflook", "hoeveelheid": 2 }, { "id": "gember", "hoeveelheid": 10 }, { "id": "currypoeder", "hoeveelheid": 8 },
         { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "naan", "hoeveelheid": 2 }
+      ],
+      "beschrijving": "Vegetarisch gerecht van aardappel en bloemkool in een kruidige tomatensaus, met warm naanbrood om de saus mee op te scheppen.", "tijd": 45,
+      "stappen": [
+        "Schil de aardappelen en snijd ze in blokjes van ongeveer 2 cm. Snijd de bloemkool in kleine roosjes, de ui fijn en hak de knoflook. Rasp of snijd de gember zo fijn mogelijk.",
+        "Verhit een scheut olie in een brede pan en bak de ui 3 minuten. Voeg de knoflook, gember en het currypoeder toe en bak 1 minuut.",
+        "Doe de aardappel, de bloemkool, de tomatenblokjes en 100 ml water in de pan. Leg het deksel erop en laat 20 tot 25 minuten zachtjes garen. Roer af en toe.",
+        "Controleer of de aardappel zacht is met een vork. Voeg zout en peper toe en laat zonder deksel nog even indikken als de saus te dun is.",
+        "Warm de naanbroden kort in een droge koekenpan of in de oven op 200 graden en serveer ze bij het gerecht."
       ]
     },
     {
@@ -237,6 +469,14 @@
         { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "room", "hoeveelheid": 100 },
         { "id": "boter", "hoeveelheid": 20 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 },
         { "id": "gember", "hoeveelheid": 10 }, { "id": "currypoeder", "hoeveelheid": 10 }, { "id": "naan", "hoeveelheid": 2 }
+      ],
+      "beschrijving": "Zachte kip in een romige, milde tomatensaus met boter en kookroom, met warm naanbrood erbij.", "tijd": 40,
+      "stappen": [
+        "Snijd de kipfilet in blokjes, de ui fijn, hak de knoflook en rasp of snijd de gember zo fijn mogelijk.",
+        "Smelt de boter in een pan op middelhoog vuur en bak de ui 3 minuten. Voeg de knoflook, gember en het currypoeder toe en bak 1 minuut.",
+        "Voeg de kip toe en bak 4 minuten. Giet de tomatenblokjes erbij en laat 12 tot 15 minuten zachtjes pruttelen, tot de kip helemaal gaar is en er geen rauw of roze meer in zit.",
+        "Roer de kookroom erdoor en laat nog 3 minuten zachtjes warm worden. Proef en voeg zout en peper toe.",
+        "Warm de naanbroden kort in een droge koekenpan of in de oven op 200 graden en serveer ze bij de kip."
       ]
     },
     {
@@ -246,6 +486,14 @@
         { "id": "knoflook", "hoeveelheid": 1 }, { "id": "komijn", "hoeveelheid": 3 }, { "id": "paprikapoeder", "hoeveelheid": 3 },
         { "id": "griekse_yoghurt", "hoeveelheid": 100 }, { "id": "tomaten", "hoeveelheid": 200 }, { "id": "komkommer", "hoeveelheid": 0.5 },
         { "id": "ei", "hoeveelheid": 1 }
+      ],
+      "beschrijving": "Gekruide gehaktrolletjes met komijn en paprikapoeder, met bulgur, verse tomaat-komkommersalade en koele yoghurt.", "tijd": 40,
+      "stappen": [
+        "Snipper de ui en pers de knoflook. Meng het gehakt met de ui, de knoflook, het ei, de komijn, het paprikapoeder, peper en zout. Vorm er 6 langwerpige rolletjes van.",
+        "Kook de bulgur volgens de verpakking. Laat hem daarna afgedekt nog 5 minuten staan.",
+        "Verhit een scheut olie in een koekenpan op middelhoog vuur. Bak de koftes 8 tot 10 minuten en draai ze regelmatig, tot ze bruin zijn en helemaal gaar, zodat er geen rauw of roze meer in zit.",
+        "Snijd de tomaten en de komkommer in kleine stukjes en meng ze met een snufje zout en peper tot een frisse salade.",
+        "Serveer de koftes met de bulgur, de salade en de yoghurt."
       ]
     },
     {
@@ -255,6 +503,14 @@
         { "id": "tomaten", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "griekse_yoghurt", "hoeveelheid": 75 },
         { "id": "knoflook", "hoeveelheid": 2 }, { "id": "paprikapoeder", "hoeveelheid": 3 }, { "id": "komijn", "hoeveelheid": 2 },
         { "id": "olijfolie", "hoeveelheid": 15 }
+      ],
+      "beschrijving": "Gemarineerde kipblokjes met paprikapoeder en komijn, met bulgur, verse salade en een knoflookyoghurtsaus.", "tijd": 40,
+      "stappen": [
+        "Snijd de kipfilet in blokjes. Meng ze met 1 geperste teen knoflook, het paprikapoeder, de komijn, de olijfolie, peper en zout, en laat ze 10 minuten marineren.",
+        "Kook de bulgur volgens de verpakking. Laat hem daarna afgedekt nog 5 minuten staan.",
+        "Snijd de komkommer, de tomaten en de ui in kleine stukjes en meng ze met een snufje zout tot een salade.",
+        "Meng de yoghurt met de andere geperste teen knoflook en een snufje zout tot een saus.",
+        "Verhit een scheut olie in een koekenpan op middelhoog vuur en bak de kip 8 tot 10 minuten tot hij goudbruin is en helemaal gaar, zodat er geen rauw of roze meer in zit. Serveer met de bulgur, de salade en de saus."
       ]
     },
     {
@@ -263,6 +519,14 @@
         { "id": "ei", "hoeveelheid": 4 }, { "id": "paprika", "hoeveelheid": 2 }, { "id": "tomaten", "hoeveelheid": 300 },
         { "id": "ui", "hoeveelheid": 1 }, { "id": "pita", "hoeveelheid": 2 }, { "id": "paprikapoeder", "hoeveelheid": 2 },
         { "id": "olijfolie", "hoeveelheid": 20 }
+      ],
+      "beschrijving": "Zachte paprika en tomaat met eieren in één pan, op smaak met paprikapoeder. Met warme pita erbij. Vegetarisch.", "tijd": 25,
+      "stappen": [
+        "Snijd de ui in halve ringen, de paprika's in kleine stukjes en de tomaten in blokjes.",
+        "Verhit de olijfolie in een koekenpan op middelhoog vuur. Bak de ui en de paprika 5 tot 6 minuten tot ze zacht zijn.",
+        "Voeg de tomaten en het paprikapoeder toe en breng op smaak met peper en zout. Laat 8 minuten zachtjes pruttelen tot er een dikke saus ontstaat.",
+        "Breek de eieren boven de pan en roer ze voorzichtig door de saus. Laat ze 3 tot 4 minuten garen tot ze gestold zijn.",
+        "Warm de pitabroodjes op in de broodrooster en serveer ze bij de menemen."
       ]
     },
     {
@@ -271,6 +535,14 @@
         { "id": "kikkererwten", "hoeveelheid": 1 }, { "id": "bulgur", "hoeveelheid": 150 }, { "id": "tomatenblokjes", "hoeveelheid": 1 },
         { "id": "ui", "hoeveelheid": 1 }, { "id": "paprika", "hoeveelheid": 1 }, { "id": "komijn", "hoeveelheid": 3 },
         { "id": "olijfolie", "hoeveelheid": 20 }
+      ],
+      "beschrijving": "Kruidige pan met bulgur, kikkererwten, tomaat en paprika, in één pan gemaakt. Vegetarisch.", "tijd": 35,
+      "stappen": [
+        "Snijd de ui en de paprika in kleine stukjes. Laat de kikkererwten uitlekken en spoel ze af.",
+        "Verhit de olijfolie in een pan en bak de ui en de paprika 5 minuten. Voeg de komijn toe en bak 1 minuut mee.",
+        "Voeg de bulgur, de tomatenblokjes, de kikkererwten en ongeveer 200 ml water toe. Breng op smaak met peper en zout.",
+        "Breng alles aan de kook, doe het deksel op de pan en laat 12 tot 15 minuten zachtjes garen. Roer af en toe, tot de bulgur gaar is en het vocht is opgenomen.",
+        "Haal de pan van het vuur en laat hem 5 minuten afgedekt staan. Roer de pilav los met een vork voor je opschept."
       ]
     },
     {
@@ -279,132 +551,309 @@
         { "id": "aubergine", "hoeveelheid": 2 }, { "id": "gehakt", "hoeveelheid": 200 }, { "id": "tomaten", "hoeveelheid": 250 },
         { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 }, { "id": "paprika", "hoeveelheid": 1 },
         { "id": "olijfolie", "hoeveelheid": 30 }, { "id": "paprikapoeder", "hoeveelheid": 2 }
+      ],
+      "beschrijving": "Aubergine uit de oven, gevuld met een gehaktmengsel met tomaat, paprika en paprikapoeder.", "tijd": 60,
+      "stappen": [
+        "Verwarm de oven voor op 200 graden. Halveer de aubergines in de lengte en kerf het vruchtvlees diep in. Bestrijk ze met de helft van de olijfolie en strooi er zout over.",
+        "Leg de aubergines met de snijkant boven op een bakplaat en bak ze 25 minuten in de oven, tot ze zacht zijn.",
+        "Snijd ondertussen de ui, de paprika en de tomaten klein en pers de knoflook. Bak het gehakt in de rest van de olijfolie rul, tot er geen rauw of roze meer in zit.",
+        "Voeg de ui, de knoflook en de paprika toe en bak 5 minuten mee. Voeg de tomaten en het paprikapoeder toe, breng op smaak met peper en zout en laat 8 minuten zachtjes pruttelen.",
+        "Duw het vruchtvlees van de aubergines met een lepel een beetje opzij en verdeel het gehaktmengsel erover. Zet de aubergines nog 15 minuten in de oven."
       ]
     },
     {
       "id": "it-pasta-champignon-room", "naam": "Pasta met champignons en room", "keuken": "italiaans", "vegetarisch": true,
       "ingredienten": [
         { "id": "spaghetti", "hoeveelheid": 250 }, { "id": "champignons", "hoeveelheid": 250 }, { "id": "room", "hoeveelheid": 100 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 }, { "id": "parmezaan", "hoeveelheid": 30 }, { "id": "olijfolie", "hoeveelheid": 15 }
+      ],
+      "beschrijving": "Spaghetti met gebakken champignons in een romige saus met ui, knoflook en parmezaan. Vegetarisch.", "tijd": 25,
+      "stappen": [
+        "Zet een pan water met zout op en kook de spaghetti volgens de verpakking. Schep een kopje kookwater apart voor je afgiet.",
+        "Snijd de champignons in plakjes en de ui en de knoflook fijn.",
+        "Verhit de olijfolie in een koekenpan op hoog vuur en bak de champignons 6 minuten tot ze bruin zijn en het vocht verdampt is. Roer niet te vaak.",
+        "Voeg de ui en de knoflook toe en bak 3 minuten mee. Giet de kookroom erbij en laat 3 minuten zachtjes inkoken. Breng op smaak met zout en peper.",
+        "Meng de spaghetti en de parmezaan door de saus en maak hem zo nodig losser met een scheutje kookwater."
       ]
     },
     {
       "id": "it-zalm-pasta-citroen", "naam": "Pasta met zalm, room en citroen", "keuken": "italiaans", "vegetarisch": false,
       "ingredienten": [
         { "id": "spaghetti", "hoeveelheid": 250 }, { "id": "zalm", "hoeveelheid": 250 }, { "id": "room", "hoeveelheid": 100 }, { "id": "citroen", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 1 }, { "id": "olijfolie", "hoeveelheid": 10 }
+      ],
+      "beschrijving": "Spaghetti met stukjes zalm in een romige saus met citroen en knoflook. Frisse smaak en snel klaar.", "tijd": 25,
+      "stappen": [
+        "Zet een pan water met zout op en kook de spaghetti volgens de verpakking. Schep een kopje kookwater apart voor je afgiet.",
+        "Snijd de zalm in blokjes van ongeveer 2 cm en hak de knoflook fijn. Rasp de schil van de citroen fijn en pers de citroen uit.",
+        "Verhit de olijfolie in een koekenpan en bak de zalm 3 tot 4 minuten, tot er geen rauw of roze meer in zit en de vis makkelijk uit elkaar valt. Schep de zalm uit de pan.",
+        "Bak de knoflook 1 minuut in dezelfde pan. Voeg de kookroom, de citroenrasp en een beetje citroensap toe en laat 3 minuten zachtjes pruttelen.",
+        "Meng de spaghetti door de saus en leg de zalm er voorzichtig bij. Breng op smaak met zout, peper en naar wens meer citroensap."
       ]
     },
     {
       "id": "it-risotto-champignon", "naam": "Risotto met champignons", "keuken": "italiaans", "vegetarisch": true,
       "ingredienten": [
         { "id": "risottorijst", "hoeveelheid": 200 }, { "id": "champignons", "hoeveelheid": 250 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 1 }, { "id": "parmezaan", "hoeveelheid": 40 }, { "id": "boter", "hoeveelheid": 20 }, { "id": "bouillonblokjes", "hoeveelheid": 2 }
+      ],
+      "beschrijving": "Romige risotto met gebakken champignons, ui en knoflook, afgemaakt met boter en parmezaan. Vegetarisch.", "tijd": 40,
+      "stappen": [
+        "Los de bouillonblokjes op in 700 ml kokend water en houd de bouillon warm op laag vuur. Snijd de champignons in plakjes en de ui en de knoflook fijn.",
+        "Smelt de helft van de boter in een brede pan en bak de champignons 5 minuten op hoog vuur tot ze bruin zijn. Schep ze uit de pan.",
+        "Smelt de rest van de boter in dezelfde pan en bak de ui 3 minuten en de knoflook 1 minuut. Voeg de risottorijst toe en roer 1 minuut.",
+        "Schep steeds een soeplepel bouillon bij de rijst en roer tot die is opgenomen. Herhaal dit ongeveer 18 minuten tot de rijst beetgaar en romig is en roer halverwege de champignons erdoor.",
+        "Haal de pan van het vuur en roer de parmezaan erdoor. Proef voor je zout toevoegt, de bouillon is al zout, en breng op smaak met peper."
       ]
     },
     {
       "id": "az-kokos-groentecurry", "naam": "Thaise groentecurry met rijst", "keuken": "aziatisch", "vegetarisch": true,
       "ingredienten": [
         { "id": "kokosmelk", "hoeveelheid": 400 }, { "id": "rode_currypasta", "hoeveelheid": 40 }, { "id": "wokgroente", "hoeveelheid": 300 }, { "id": "paprika", "hoeveelheid": 1 }, { "id": "rijst", "hoeveelheid": 200 }, { "id": "zonnebloemolie", "hoeveelheid": 10 }
+      ],
+      "beschrijving": "Vegetarische curry met kokosmelk, rode currypasta, paprika en wokgroente, met rijst. Romig en pittig-aromatisch.", "tijd": 30,
+      "stappen": [
+        "Kook de rijst gaar volgens de verpakking. Snijd de paprika in reepjes.",
+        "Verhit de olie in een pan en bak de currypasta 1 minuut op middelhoog vuur, tot het gaat geuren.",
+        "Voeg de paprika en de wokgroente toe en roerbak 3 minuten. Giet de kokosmelk erbij en roer goed.",
+        "Laat de curry 8 tot 10 minuten zachtjes pruttelen, tot de groente net zacht is.",
+        "Proef en voeg eventueel een snufje zout toe. Serveer de curry met de rijst."
       ]
     },
     {
       "id": "az-zalm-teriyaki", "naam": "Zalm teriyaki met rijst en broccoli", "keuken": "aziatisch", "vegetarisch": false,
       "ingredienten": [
         { "id": "zalm", "hoeveelheid": 250 }, { "id": "rijst", "hoeveelheid": 200 }, { "id": "sojasaus", "hoeveelheid": 30 }, { "id": "ketjap", "hoeveelheid": 15 }, { "id": "broccoli", "hoeveelheid": 400 }, { "id": "gember", "hoeveelheid": 10 }, { "id": "knoflook", "hoeveelheid": 1 }, { "id": "zonnebloemolie", "hoeveelheid": 10 }
+      ],
+      "beschrijving": "Gebakken zalm in een glanzende zoetzoute saus met gember en knoflook, met rijst en broccoli.", "tijd": 30,
+      "stappen": [
+        "Kook de rijst gaar volgens de verpakking. Snijd de broccoli in roosjes, hak de knoflook fijn en rasp of snijd de gember zo fijn mogelijk.",
+        "Kook de broccoli 4 tot 5 minuten in een pan met water en wat zout, tot hij net zacht is. Giet af en houd warm.",
+        "Verhit de olie in een koekenpan en bak de zalm 3 tot 4 minuten per kant op middelhoog vuur. De zalm moet helemaal gaar zijn, zonder rauwe of glazige kern.",
+        "Voeg de knoflook, gember, sojasaus en ketjap manis toe en schep de zalm 1 minuut om in de saus, tot de saus iets indikt.",
+        "Serveer de zalm met de rijst en de broccoli en schep de saus uit de pan eroverheen."
       ]
     },
     {
       "id": "az-gehakt-roerbak", "naam": "Roerbakgehakt met rijst en wokgroente", "keuken": "aziatisch", "vegetarisch": false,
       "ingredienten": [
         { "id": "gehakt", "hoeveelheid": 300 }, { "id": "rijst", "hoeveelheid": 200 }, { "id": "wokgroente", "hoeveelheid": 300 }, { "id": "ketjap", "hoeveelheid": 30 }, { "id": "sojasaus", "hoeveelheid": 15 }, { "id": "knoflook", "hoeveelheid": 2 }, { "id": "gember", "hoeveelheid": 10 }, { "id": "zonnebloemolie", "hoeveelheid": 15 }
+      ],
+      "beschrijving": "Rul gebakken rundergehakt met wokgroente, knoflook en gember in een zoetzoute saus van ketjap en sojasaus, met rijst.", "tijd": 30,
+      "stappen": [
+        "Kook de rijst gaar volgens de verpakking. Hak de knoflook fijn en rasp of snijd de gember zo fijn mogelijk.",
+        "Verhit de olie in een wok of grote koekenpan en bak het gehakt 6 tot 8 minuten op hoog vuur. Roer het uit elkaar tot het rul is en er geen rauw of roze meer in zit.",
+        "Voeg de knoflook en gember toe en bak 1 minuut mee.",
+        "Doe de wokgroente erbij en roerbak 4 tot 5 minuten. Giet de ketjap manis en de sojasaus erbij en roer goed door.",
+        "Proef en voeg eventueel peper toe. Serveer met de rijst."
       ]
     },
     {
       "id": "mx-kip-enchiladas", "naam": "Kip-enchiladas uit de oven", "keuken": "mexicaans", "vegetarisch": false,
       "ingredienten": [
         { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "wraps", "hoeveelheid": 4 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "geraspte_kaas", "hoeveelheid": 100 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "paprika", "hoeveelheid": 1 }, { "id": "kruidenmix_mexicaans", "hoeveelheid": 1 }
+      ],
+      "beschrijving": "Wraps gevuld met kip, paprika en kruiden, in de oven afgebakken onder tomatensaus en gesmolten kaas.", "tijd": 50,
+      "stappen": [
+        "Verwarm de oven voor op 200 graden. Snijd de kipfilet in kleine blokjes en de ui en de paprika fijn.",
+        "Verhit wat olie in een pan en bak de kip 5 minuten. Voeg de ui en de paprika toe en bak 4 minuten mee. Roer de kruidenmix erdoor en bak door tot de kip helemaal gaar is, zonder roze of rauw.",
+        "Schep de helft van de tomatenblokjes in een ovenschaal. Verdeel de kipvulling over de wraps, rol ze op en leg ze met de naad naar beneden in de schaal.",
+        "Schenk de rest van de tomatenblokjes over de wraps en strooi de geraspte kaas erover.",
+        "Bak de enchiladas 15 tot 20 minuten in de oven tot de kaas gesmolten en goudbruin is."
       ]
     },
     {
       "id": "mx-gevulde-paprika-bonen", "naam": "Gevulde paprika met bonen en rijst", "keuken": "mexicaans", "vegetarisch": true,
       "ingredienten": [
         { "id": "paprika", "hoeveelheid": 2 }, { "id": "zwarte_bonen", "hoeveelheid": 0.5 }, { "id": "mais", "hoeveelheid": 0.5 }, { "id": "rijst", "hoeveelheid": 150 }, { "id": "geraspte_kaas", "hoeveelheid": 60 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "kruidenmix_mexicaans", "hoeveelheid": 1 }
+      ],
+      "beschrijving": "Paprikahelften gevuld met rijst, zwarte bonen, mais en kruiden, in de oven gegratineerd met kaas. Vegetarisch.", "tijd": 55,
+      "stappen": [
+        "Verwarm de oven voor op 200 graden. Kook de rijst in water met een snufje zout volgens de verpakking en giet af.",
+        "Halveer de paprika's in de lengte en haal de zaadlijsten eruit. Leg ze met de snijkant naar boven in een ovenschaal.",
+        "Meng de rijst met de afgespoelde zwarte bonen, de mais, de kruidenmix en de helft van de tomatenblokjes. Breng op smaak met zout en peper.",
+        "Schep de vulling in de paprikahelften en strooi de geraspte kaas erover. Schenk de rest van de tomatenblokjes in de schaal rondom de paprika's.",
+        "Bak de paprika's 25 tot 30 minuten in de oven tot ze zacht zijn en de kaas goudbruin is."
       ]
     },
     {
       "id": "mx-guacamole-wraps", "naam": "Wraps met guacamole en bonen", "keuken": "mexicaans", "vegetarisch": true,
       "ingredienten": [
         { "id": "wraps", "hoeveelheid": 4 }, { "id": "avocado", "hoeveelheid": 2 }, { "id": "tomaten", "hoeveelheid": 200 }, { "id": "limoen", "hoeveelheid": 1 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "zwarte_bonen", "hoeveelheid": 0.5 }, { "id": "zure_room", "hoeveelheid": 75 }
+      ],
+      "beschrijving": "Warme wraps met zelfgemaakte guacamole, zwarte bonen, verse tomaat en zure room. Snel klaar en vegetarisch.", "tijd": 20,
+      "stappen": [
+        "Halveer de avocado's, verwijder de pitten en prak het vruchtvlees met een vork in een kom. Pers de limoen uit en roer het sap erdoor.",
+        "Snijd de ui fijn en roer hem door de guacamole. Breng op smaak met zout en peper. Snijd de tomaten in blokjes.",
+        "Spoel de zwarte bonen af en verwarm ze 3 minuten in een pan met een klein beetje olie. Breng op smaak met zout.",
+        "Verwarm de wraps ongeveer 20 seconden per kant in een droge koekenpan.",
+        "Besmeer de wraps met guacamole en beleg ze met bonen, tomaat en zure room. Vouw ze op en serveer."
       ]
     },
     {
       "id": "nl-bloemkool-kaassaus", "naam": "Bloemkool in kaassaus met aardappelen", "keuken": "nederlands", "vegetarisch": true,
       "ingredienten": [
         { "id": "aardappelen", "hoeveelheid": 600 }, { "id": "bloemkool", "hoeveelheid": 1 }, { "id": "geraspte_kaas", "hoeveelheid": 100 }, { "id": "melk", "hoeveelheid": 200 }, { "id": "boter", "hoeveelheid": 30 }
+      ],
+      "beschrijving": "Vegetarisch: bloemkool met een romige kaassaus onder een goudbruin laagje kaas, met gekookte aardappelen ernaast.", "tijd": 50,
+      "stappen": [
+        "Verwarm de oven voor op 200 graden. Schil de aardappelen, snijd ze in stukken en kook ze 20 minuten in water met een snuf zout.",
+        "Snijd de bloemkool in roosjes en kook ze 5 minuten in een andere pan. Giet ze af en leg ze in een ovenschaal.",
+        "Verwarm de boter en de melk in een steelpan. Roer de helft van de kaas erdoor tot hij gesmolten is en breng op smaak met peper en zout.",
+        "Giet de kaassaus over de bloemkool en strooi de rest van de kaas erover. Bak de schaal 15 tot 20 minuten in de oven, tot de kaas goudbruin is.",
+        "Giet de aardappelen af en serveer ze met de bloemkool uit de oven."
       ]
     },
     {
       "id": "nl-sperziebonen-gehakt", "naam": "Sperziebonen met gehakt en aardappelen", "keuken": "nederlands", "vegetarisch": false,
       "ingredienten": [
         { "id": "aardappelen", "hoeveelheid": 600 }, { "id": "sperziebonen", "hoeveelheid": 400 }, { "id": "gehakt", "hoeveelheid": 300 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "boter", "hoeveelheid": 20 }, { "id": "melk", "hoeveelheid": 50 }
+      ],
+      "beschrijving": "Rul gebakken gehakt met sperziebonen en een zachte aardappelstamp. Een eenvoudig en vertrouwd gerecht voor doordeweeks.", "tijd": 40,
+      "stappen": [
+        "Schil de aardappelen, snijd ze in stukken en kook ze 20 minuten in water met een snuf zout, tot ze zacht zijn.",
+        "Maak de sperziebonen schoon en kook ze in een andere pan 8 tot 10 minuten. Giet ze af.",
+        "Snijd de ui fijn en bak hem 3 minuten in de helft van de boter. Voeg het gehakt toe en bak 8 minuten, tot het rul is en er geen rauw of roze meer in zit. Breng op smaak met peper en zout.",
+        "Giet de aardappelen af en stamp ze met de melk en de rest van de boter tot een zachte puree.",
+        "Roer de sperziebonen door het gehakt en serveer met de aardappelstamp."
       ]
     },
     {
       "id": "nl-champignon-kaas-oven", "naam": "Aardappel-champignonschotel uit de oven", "keuken": "nederlands", "vegetarisch": true,
       "ingredienten": [
         { "id": "aardappelen", "hoeveelheid": 600 }, { "id": "champignons", "hoeveelheid": 250 }, { "id": "geraspte_kaas", "hoeveelheid": 100 }, { "id": "room", "hoeveelheid": 100 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "boter", "hoeveelheid": 20 }, { "id": "melk", "hoeveelheid": 100 }
+      ],
+      "beschrijving": "Vegetarisch: een ovenschotel van aardappelplakjes en champignons in een room-melksaus, bedekt met gesmolten kaas.", "tijd": 55,
+      "stappen": [
+        "Verwarm de oven voor op 200 graden. Schil de aardappelen en snijd ze in dunne plakjes van ongeveer 3 mm.",
+        "Kook de aardappelplakjes 5 minuten in water met een snuf zout en giet ze goed af.",
+        "Snijd de ui fijn en de champignons in plakjes. Bak ze in de boter 5 minuten, tot ze zacht zijn.",
+        "Meng de kookroom met de melk en breng op smaak met peper en zout.",
+        "Leg de aardappelplakjes en het champignonmengsel in lagen in een ovenschaal. Giet het room-melkmengsel erover en strooi de kaas erop.",
+        "Bak de schotel 30 tot 35 minuten in de oven, tot de aardappelen zacht zijn en de kaas goudbruin is."
       ]
     },
     {
       "id": "gr-kip-feta-oven", "naam": "Kip uit de oven met feta en groente", "keuken": "grieks", "vegetarisch": false,
       "ingredienten": [
         { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "feta", "hoeveelheid": 100 }, { "id": "tomaten", "hoeveelheid": 250 }, { "id": "courgette", "hoeveelheid": 1 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "rijst", "hoeveelheid": 150 }, { "id": "oregano", "hoeveelheid": 2 }, { "id": "olijfolie", "hoeveelheid": 20 }
+      ],
+      "beschrijving": "Malse kip met courgette, tomaat en feta uit de oven, geserveerd met rijst.", "tijd": 50,
+      "stappen": [
+        "Verwarm de oven voor op 200 graden. Snijd de kipfilet in stukken, de courgette in halve plakken, de tomaten in partjes en de ui in stukken.",
+        "Leg alles in een ovenschaal en meng het met de olijfolie, de oregano, peper en zout.",
+        "Zet de schaal 15 minuten in de oven.",
+        "Verkruimel de feta over de schotel en zet hem nog 10 tot 15 minuten in de oven. De kip is klaar als hij helemaal gaar is en er geen rauw of roze meer in zit.",
+        "Kook ondertussen de rijst volgens de verpakking en serveer hem bij de kip."
       ]
     },
     {
       "id": "gr-spinazie-feta-pita", "naam": "Spinazie-fetaschotel met pita", "keuken": "grieks", "vegetarisch": true,
       "ingredienten": [
         { "id": "spinazie", "hoeveelheid": 200 }, { "id": "feta", "hoeveelheid": 100 }, { "id": "ei", "hoeveelheid": 2 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "pita", "hoeveelheid": 4 }, { "id": "olijfolie", "hoeveelheid": 20 }
+      ],
+      "beschrijving": "Stevige schotel van spinazie, ei en feta uit de oven, met warme pita erbij. Vegetarisch.", "tijd": 35,
+      "stappen": [
+        "Verwarm de oven voor op 200 graden. Snipper de ui en bak hem 3 minuten in de olijfolie tot hij zacht is.",
+        "Voeg de spinazie in twee keer toe en laat hem 2 tot 3 minuten slinken. Haal de pan van het vuur en laat het mengsel even afkoelen.",
+        "Klop de eieren los in een kom. Meng ze met het spinaziemengsel, de verkruimelde feta en wat peper. Zout is vaak niet nodig, want feta is al zout.",
+        "Schep het mengsel in een ingevette ovenschaal en bak het 20 minuten in de oven, tot het stevig en goudkleurig is.",
+        "Warm de pitabroodjes kort op en serveer ze bij de schotel."
       ]
     },
     {
       "id": "gr-zalm-citroen-rijst", "naam": "Zalm met citroen, courgette en rijst", "keuken": "grieks", "vegetarisch": false,
       "ingredienten": [
         { "id": "zalm", "hoeveelheid": 250 }, { "id": "rijst", "hoeveelheid": 150 }, { "id": "citroen", "hoeveelheid": 1 }, { "id": "courgette", "hoeveelheid": 1 }, { "id": "oregano", "hoeveelheid": 2 }, { "id": "olijfolie", "hoeveelheid": 15 }
+      ],
+      "beschrijving": "Zalm uit de oven met citroen en oregano, met zachte courgette en rijst.", "tijd": 35,
+      "stappen": [
+        "Verwarm de oven voor op 200 graden. Kook de rijst volgens de verpakking.",
+        "Snijd de courgette in halve plakken en leg ze op een bakplaat. Meng ze met de helft van de olijfolie, peper en zout en bak ze 10 minuten in de oven.",
+        "Snijd de helft van de citroen in dunne schijfjes. Leg de zalm bij de courgette, besprenkel hem met de rest van de olijfolie en strooi er oregano, peper en zout over. Leg de citroenschijfjes erbovenop.",
+        "Bak alles nog 12 tot 15 minuten, tot de zalm helemaal gaar is en er geen rauw of glazig roze meer in zit.",
+        "Knijp de andere helft van de citroen over de zalm en serveer met de rijst en de courgette."
       ]
     },
     {
       "id": "in-gehakt-keema", "naam": "Keema: gehakt met tomaat en rijst", "keuken": "indiaas", "vegetarisch": false,
       "ingredienten": [
         { "id": "gehakt", "hoeveelheid": 300 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 }, { "id": "gember", "hoeveelheid": 10 }, { "id": "currypoeder", "hoeveelheid": 10 }, { "id": "rijst", "hoeveelheid": 200 }
+      ],
+      "beschrijving": "Rul gekruid rundergehakt in tomatensaus met ui, knoflook, gember en currypoeder, geserveerd met rijst.", "tijd": 35,
+      "stappen": [
+        "Snijd de ui fijn, hak de knoflook en rasp of snijd de gember zo fijn mogelijk. Zet de rijst op en kook hem gaar volgens de verpakking.",
+        "Verhit een scheut olie in een pan en bak het gehakt 6 tot 8 minuten, tot het rul is en er geen rauw of roze meer in zit.",
+        "Voeg de ui toe en bak 3 minuten mee. Roer de knoflook, gember en het currypoeder erdoor en bak nog 1 minuut.",
+        "Giet de tomatenblokjes erbij en laat 12 tot 15 minuten zachtjes pruttelen, tot de saus dik is.",
+        "Proef en voeg zout en peper toe. Serveer de keema met de rijst."
       ]
     },
     {
       "id": "in-bloemkool-linzencurry", "naam": "Bloemkool-linzencurry met rijst", "keuken": "indiaas", "vegetarisch": true,
       "ingredienten": [
         { "id": "rode_linzen", "hoeveelheid": 150 }, { "id": "bloemkool", "hoeveelheid": 1 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "kokosmelk", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 }, { "id": "gember", "hoeveelheid": 10 }, { "id": "currypoeder", "hoeveelheid": 8 }, { "id": "rijst", "hoeveelheid": 150 }
+      ],
+      "beschrijving": "Vegetarische curry met bloemkool en rode linzen in een saus van tomaat en kokosmelk, met rijst. Zacht en romig, met een warme kruidensmaak.", "tijd": 40,
+      "stappen": [
+        "Spoel de linzen af in een zeef. Snijd de bloemkool in kleine roosjes, de ui fijn, hak de knoflook en rasp of snijd de gember zo fijn mogelijk.",
+        "Verhit een scheut olie in een pan en bak de ui 3 minuten. Voeg de knoflook, gember en het currypoeder toe en bak 1 minuut.",
+        "Voeg de linzen, de bloemkool, de tomatenblokjes, de kokosmelk en 200 ml water toe. Laat 20 tot 25 minuten zachtjes koken met het deksel half op de pan. Roer af en toe.",
+        "Kook ondertussen de rijst gaar volgens de verpakking.",
+        "Controleer of de linzen en de bloemkool zacht zijn. Proef, voeg zout en peper toe en serveer met de rijst."
       ]
     },
     {
       "id": "in-kip-spinazie-curry", "naam": "Kipcurry met spinazie", "keuken": "indiaas", "vegetarisch": false,
       "ingredienten": [
         { "id": "kipfilet", "hoeveelheid": 300 }, { "id": "spinazie", "hoeveelheid": 200 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "kokosmelk", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "knoflook", "hoeveelheid": 2 }, { "id": "gember", "hoeveelheid": 10 }, { "id": "currypoeder", "hoeveelheid": 10 }, { "id": "rijst", "hoeveelheid": 200 }
+      ],
+      "beschrijving": "Kipcurry met spinazie in een romige saus van tomaat en kokosmelk, warm gekruid met gember en currypoeder. Met rijst.", "tijd": 40,
+      "stappen": [
+        "Snijd de ui fijn, hak de knoflook en rasp of snijd de gember zo fijn mogelijk. Snijd de kipfilet in blokjes.",
+        "Verhit een scheut olie in een pan en bak de ui 3 minuten. Voeg de knoflook, gember en het currypoeder toe en bak 1 minuut.",
+        "Voeg de kip toe en bak 4 minuten. Giet de tomatenblokjes en de kokosmelk erbij en laat 15 minuten zachtjes pruttelen, tot de kip helemaal gaar is en er geen rauw of roze meer in zit.",
+        "Kook ondertussen de rijst gaar volgens de verpakking.",
+        "Roer de spinazie door de curry en laat 2 minuten slinken. Proef, voeg zout en peper toe en serveer met de rijst."
       ]
     },
     {
       "id": "tr-linzensoep-pita", "naam": "Turkse linzensoep met pita", "keuken": "turks", "vegetarisch": true,
       "ingredienten": [
         { "id": "rode_linzen", "hoeveelheid": 150 }, { "id": "wortelen", "hoeveelheid": 200 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "komijn", "hoeveelheid": 3 }, { "id": "paprikapoeder", "hoeveelheid": 2 }, { "id": "bouillonblokjes", "hoeveelheid": 2 }, { "id": "olijfolie", "hoeveelheid": 20 }, { "id": "citroen", "hoeveelheid": 1 }, { "id": "pita", "hoeveelheid": 2 }
+      ],
+      "beschrijving": "Romige soep van rode linzen, wortel en tomaat met komijn, met warme pita en een knijp citroen. Vegetarisch.", "tijd": 40,
+      "stappen": [
+        "Snipper de ui, snijd de wortelen in kleine stukjes en spoel de linzen af.",
+        "Verhit de olijfolie in een soeppan en bak de ui en de wortelen 5 minuten. Voeg de komijn en het paprikapoeder toe en bak 1 minuut mee.",
+        "Voeg de linzen, de tomatenblokjes, de bouillonblokjes en ongeveer 800 ml water toe. Breng aan de kook.",
+        "Laat de soep 20 minuten zachtjes koken, tot de linzen en de wortelen zacht zijn. Pureer de soep met een staafmixer, of laat hem grof als je dat lekkerder vindt.",
+        "Warm de pitabroodjes op. Breng de soep op smaak met peper en zout, snijd de citroen in partjes en serveer ze bij de soep."
       ]
     },
     {
       "id": "tr-gevulde-paprika-bulgur", "naam": "Gevulde paprika met bulgur en yoghurt", "keuken": "turks", "vegetarisch": true,
       "ingredienten": [
         { "id": "paprika", "hoeveelheid": 2 }, { "id": "bulgur", "hoeveelheid": 150 }, { "id": "tomatenblokjes", "hoeveelheid": 1 }, { "id": "ui", "hoeveelheid": 1 }, { "id": "komijn", "hoeveelheid": 3 }, { "id": "paprikapoeder", "hoeveelheid": 2 }, { "id": "griekse_yoghurt", "hoeveelheid": 100 }, { "id": "olijfolie", "hoeveelheid": 20 }
+      ],
+      "beschrijving": "Paprika's gevuld met kruidige bulgur en tomaat, uit de oven, met koele yoghurt erbij. Vegetarisch.", "tijd": 55,
+      "stappen": [
+        "Verwarm de oven voor op 200 graden. Snijd de bovenkant van de paprika's af en haal de zaadlijst eruit. Snipper de ui.",
+        "Bak de ui 3 minuten in de olijfolie. Voeg de komijn en het paprikapoeder toe en bak 1 minuut mee.",
+        "Voeg de bulgur en de tomatenblokjes toe, breng op smaak met peper en zout en laat 8 tot 10 minuten zachtjes garen. Voeg een scheutje water toe als het te droog wordt.",
+        "Vul de paprika's met het bulgurmengsel en zet ze rechtop in een ovenschaal. Bak ze 25 tot 30 minuten in de oven, tot ze zacht zijn.",
+        "Serveer de paprika's met de yoghurt."
       ]
     },
     {
       "id": "tr-zalm-bulgur", "naam": "Zalm met bulgur en yoghurtsaus", "keuken": "turks", "vegetarisch": false,
       "ingredienten": [
         { "id": "zalm", "hoeveelheid": 250 }, { "id": "bulgur", "hoeveelheid": 150 }, { "id": "komkommer", "hoeveelheid": 0.5 }, { "id": "tomaten", "hoeveelheid": 200 }, { "id": "citroen", "hoeveelheid": 1 }, { "id": "paprikapoeder", "hoeveelheid": 2 }, { "id": "griekse_yoghurt", "hoeveelheid": 75 }, { "id": "olijfolie", "hoeveelheid": 15 }
+      ],
+      "beschrijving": "Gebakken zalm met citroen en paprikapoeder, met bulgur, verse salade en een frisse yoghurtsaus.", "tijd": 35,
+      "stappen": [
+        "Kook de bulgur volgens de verpakking. Laat hem daarna afgedekt nog 5 minuten staan.",
+        "Snijd de komkommer en de tomaten in kleine stukjes. Meng ze met de olijfolie, het sap van de halve citroen, peper en zout tot een salade.",
+        "Meng de yoghurt met een scheutje citroensap, de helft van het paprikapoeder en een snufje zout tot een saus.",
+        "Wrijf de zalm in met de rest van het paprikapoeder, peper en zout. Bak hem in een koekenpan met een beetje olie 4 tot 5 minuten per kant, tot hij helemaal gaar is en er geen rauw of glazig roze meer in zit.",
+        "Serveer de zalm met de bulgur, de salade, de saus en een partje van de overgebleven citroen."
       ]
     }
   ]

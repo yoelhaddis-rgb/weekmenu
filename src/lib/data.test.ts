@@ -220,3 +220,61 @@ describe("referentieprijs", () => {
     expect(reference.portiesPerBox).toBe(6);
   });
 });
+
+describe("receptteksten", () => {
+  const recipes = loadRecipes();
+  const CLAIMS = /gezond|eiwitrijk|vetarm|glutenvrij|lactosevrij|allergeenvrij|suikervrij|koolhydraatarm|voedzaam|caloriearm|calorie|dieet|afvallen|verantwoord|superfood/i;
+  const BRANDS = /albert heijn|\bAH\b|hellofresh|knorr|honig|maggi|old el paso|ketjap manis van/i;
+  const MEAT = /\b(kip|kipfilet|gehakt|rundergehakt|zalm|rookworst|vlees|vis|spek|ham)\b/i;
+
+  it("geeft elk recept een beschrijving, een tijd en 4 tot 6 stappen", () => {
+    for (const r of recipes) {
+      expect(typeof r.beschrijving, r.id).toBe("string");
+      expect(r.beschrijving!.length, `${r.id} beschrijving`).toBeGreaterThanOrEqual(20);
+      expect(r.beschrijving!.length, `${r.id} beschrijving`).toBeLessThanOrEqual(160);
+      expect(Number.isInteger(r.tijd), `${r.id} tijd`).toBe(true);
+      expect(r.tijd!, `${r.id} tijd`).toBeGreaterThanOrEqual(10);
+      expect(r.tijd!, `${r.id} tijd`).toBeLessThanOrEqual(90);
+      expect(r.stappen, r.id).toBeDefined();
+      expect(r.stappen!.length, `${r.id} stappen`).toBeGreaterThanOrEqual(4);
+      expect(r.stappen!.length, `${r.id} stappen`).toBeLessThanOrEqual(6);
+    }
+  });
+
+  it("schrijft elke stap als nette zin van redelijke lengte", () => {
+    for (const r of recipes) {
+      for (const [i, stap] of r.stappen!.entries()) {
+        const where = `${r.id} stap ${i + 1}`;
+        expect(stap.trim(), where).toBe(stap);
+        expect(stap.length, where).toBeGreaterThanOrEqual(15);
+        expect(stap.length, where).toBeLessThanOrEqual(260);
+        expect(stap, where).toMatch(/[.!)]$/);
+        expect(stap, where).not.toMatch(/\.\.\.|…/);
+      }
+    }
+  });
+
+  it("bevat geen gezondheids-, dieet- of allergieclaims", () => {
+    for (const r of recipes) {
+      expect(`${r.beschrijving} ${r.stappen!.join(" ")}`, r.id).not.toMatch(CLAIMS);
+    }
+  });
+
+  it("noemt geen merknamen", () => {
+    for (const r of recipes) {
+      expect(`${r.beschrijving} ${r.stappen!.join(" ")}`, r.id).not.toMatch(BRANDS);
+    }
+  });
+
+  it("noemt in een vegetarisch recept geen vlees of vis", () => {
+    for (const r of recipes.filter((x) => x.vegetarisch)) {
+      expect(`${r.beschrijving} ${r.stappen!.join(" ")}`, r.id).not.toMatch(MEAT);
+    }
+  });
+
+  it("zegt bij vlees en vis dat het helemaal gaar moet zijn", () => {
+    for (const r of recipes.filter((x) => x.ingredienten.some((i) => ["kipfilet", "gehakt", "zalm"].includes(i.id)))) {
+      expect(r.stappen!.join(" "), r.id).toMatch(/gaar|doorgebakken|geen rauw|geen roze/i);
+    }
+  });
+});
