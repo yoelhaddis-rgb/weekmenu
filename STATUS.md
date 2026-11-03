@@ -1,4 +1,4 @@
-# STATUS — bijgewerkt 2026-11-02 (item 1 van de launchlijst af)
+# STATUS — bijgewerkt 2026-11-03 (item 1 af, item 2 af in code, alle 56 foto's)
 
 ## Waar staan we
 - Publieke demo (`/`, `/demo`) en pilotpagina's (`/menu/<token>`) werken lokaal. 524 tests, `tsc`, eslint en `next build` zijn groen.

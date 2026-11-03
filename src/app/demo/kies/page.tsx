@@ -144,11 +144,11 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
 function Photo({ id, name }: { id: string; name: string }) {
   const src = recipeImageUrl(id);
   return (
-    <span className="relative block size-16 shrink-0 overflow-hidden rounded-lg bg-current/10">
-      {src && <Image src={src} alt={name} width={64} height={64} className="size-16 object-cover" />}
-      {src && (
-        <span className="absolute inset-x-0 bottom-0 bg-black/60 px-1 text-center text-[9px]/3 text-white">AI-afbeelding</span>
-      )}
+    <span className="block w-[72px] shrink-0">
+      <span className="block size-[72px] overflow-hidden rounded-lg bg-current/10">
+        {src && <Image src={src} alt={`${name} (AI-afbeelding)`} width={72} height={72} className="size-[72px] object-cover" />}
+      </span>
+      {src && <span className="mt-0.5 block text-center text-[10px]/3 opacity-70">AI-afbeelding</span>}
     </span>
   );
 }
