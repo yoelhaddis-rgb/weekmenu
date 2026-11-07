@@ -1,13 +1,19 @@
 "use client";
 
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { Flip } from "gsap/Flip";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { MAX_RECIPES_PER_MENU, MIN_RECIPES_PER_MENU } from "@/lib/algorithm/select";
 import { filterRecipes, kitchenCounts, toggleSelection } from "@/lib/browse";
 import { formatEuro } from "@/lib/format";
+import { kitchenChipLabel, prefersReducedMotion } from "@/lib/motion";
 import { requestPrice } from "@/lib/price-client";
 import { pickHref } from "@/lib/recipe-detail";
 import { RecipePhoto } from "../../recipe-photo";
+
+gsap.registerPlugin(Flip, useGSAP);
 
 export interface PickerRecipe {
   id: string;
@@ -30,29 +36,72 @@ const chip = "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bo
 const chipOn = "border-terra bg-terra text-on-terra";
 const chipOff = "border-line bg-card text-ink";
 
-function Icon({ kind }: { kind: "plus" | "check" }) {
+function Icon({ kind }: { kind: "plus" | "check" | "chevron" }) {
   return (
     <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {kind === "plus" ? <path d="M8 3v10M3 8h10" /> : <path d="M3 8.5l3.2 3.2L13 4.8" />}
+      {kind === "plus" ? <path d="M8 3v10M3 8h10" /> : kind === "check" ? <path d="M3 8.5l3.2 3.2L13 4.8" /> : <path d="M4 6.5l4 4 4-4" />}
     </svg>
   );
 }
 
 /**
- * Het keuzescherm: filterchips, een raster met foto's, en een balk onderaan met wat je koos en wat het kost. De keuze
- * staat in de URL (replaceState), dus een herlaadbeurt of een link behoudt haar; het filter onthouden we in de sessie.
+ * Het keuzescherm: een keuken- en vegetarisch-filter, een raster met foto's, en een balk onderaan met wat je koos en wat het
+ * kost. De keuze staat in de URL (replaceState), het filter onthouden we in de sessie. Alle 56 kaarten blijven staan en
+ * worden bij het filteren verborgen, zodat GSAP Flip ze soepel kan laten verschuiven; de keuze zelf staat altijd direct
+ * vast, ook als een beweging nog loopt of wordt afgebroken.
  */
 export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; initialPicked: string[] }) {
   const [picked, setPicked] = useState(initialPicked);
   const [keuken, setKeuken] = useState<string | null>(null);
   const [vegetarisch, setVegetarisch] = useState(false);
+  const [kitchenOpen, setKitchenOpen] = useState(false);
   const [price, setPrice] = useState<Price>(initialPicked.length ? { state: "loading", last: null } : { state: "none" });
   const [fullNote, setFullNote] = useState(false);
+
+  const rootRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLUListElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const kitchenButtonRef = useRef<HTMLButtonElement>(null);
+  const filterRef = useRef<HTMLDivElement>(null);
+  const flipState = useRef<ReturnType<typeof Flip.getState> | null>(null);
   const noteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const visible = filterRecipes(recipes, { keuken, vegetarisch });
+  const visibleIndex = new Map(visible.map((r, i) => [r.id, i]));
   const counts = kitchenCounts(recipes, vegetarisch);
-  const hiddenPicked = picked.filter((id) => !visible.some((r) => r.id === id)).length;
+  const hiddenPicked = picked.filter((id) => !visibleIndex.has(id)).length;
+
+  // Na een filterwissel: laat de kaarten van hun oude plek naar de nieuwe schuiven (de oude stand is in changeFilter vastgelegd).
+  const { contextSafe } = useGSAP(
+    () => {
+      const state = flipState.current;
+      if (!state) return;
+      flipState.current = null;
+      const grid = gridRef.current;
+      Flip.from(state, {
+        duration: 0.35,
+        ease: "power2.out",
+        absolute: true,
+        onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out", clearProps: "opacity,transform" }),
+        onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.96, duration: 0.2, ease: "power2.in" }),
+        onComplete: () => {
+          if (grid) grid.style.minHeight = "";
+        },
+      });
+    },
+    { scope: rootRef, dependencies: [keuken, vegetarisch] },
+  );
+
+  // Het keuzepaneel zacht laten verschijnen.
+  useGSAP(
+    () => {
+      if (kitchenOpen && panelRef.current && !prefersReducedMotion(window)) {
+        gsap.fromTo(panelRef.current, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out", clearProps: "opacity,transform" });
+      }
+    },
+    { scope: rootRef, dependencies: [kitchenOpen] },
+  );
 
   // Het filter terugzetten na een bezoek aan een recept; pas na het laden, zodat server en client eerst gelijk renderen.
   useEffect(() => {
@@ -67,7 +116,36 @@ export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; in
     }
   }, [recipes]);
 
-  function changeFilter(next: { keuken: string | null; vegetarisch: boolean }) {
+  // Het keuzepaneel sluit met Escape of een tik ernaast.
+  useEffect(() => {
+    if (!kitchenOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (filterRef.current && !filterRef.current.contains(event.target as Node)) setKitchenOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setKitchenOpen(false);
+        kitchenButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [kitchenOpen]);
+
+  const changeFilter = contextSafe((next: { keuken: string | null; vegetarisch: boolean }) => {
+    const grid = gridRef.current;
+    if (grid && !prefersReducedMotion(window)) {
+      // Een nog lopende beweging eerst afmaken (de eindstand telt), dan de huidige stand vastleggen; de hoogte houden we
+      // vast zodat de pagina niet inzakt terwijl kaarten verdwijnen.
+      const cards = gsap.utils.toArray<HTMLElement>("[data-card]", grid);
+      Flip.killFlipsOf(cards, true);
+      grid.style.minHeight = `${grid.offsetHeight}px`;
+      flipState.current = Flip.getState(cards);
+    }
     setKeuken(next.keuken);
     setVegetarisch(next.vegetarisch);
     try {
@@ -75,7 +153,7 @@ export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; in
     } catch {
       // zie hierboven
     }
-  }
+  });
 
   useEffect(() => {
     window.history.replaceState(null, "", pickHref("/demo/kies", picked));
@@ -105,13 +183,22 @@ export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; in
 
   useEffect(() => () => void (noteTimer.current && clearTimeout(noteTimer.current)), []);
 
-  function toggle(id: string) {
+  const toggle = contextSafe((id: string) => {
     const next = toggleSelection(picked, id);
     setPicked(next.ids);
     if (noteTimer.current) clearTimeout(noteTimer.current);
     setFullNote(next.full);
     if (next.full) noteTimer.current = setTimeout(() => setFullNote(false), 3000);
-  }
+    if (prefersReducedMotion(window)) return;
+    if (next.full && barRef.current) {
+      // Eén kort schudden van de balk; een eerder schudden eerst stoppen.
+      gsap.killTweensOf(barRef.current);
+      gsap.fromTo(barRef.current, { x: 0 }, { keyframes: { x: [-6, 6, -4, 4, 0] }, duration: 0.3, ease: "power1.inOut", clearProps: "transform" });
+    } else if (next.ids.includes(id)) {
+      const badge = gridRef.current?.querySelector<HTMLElement>(`[data-pop="${CSS.escape(id)}"]`);
+      if (badge) gsap.fromTo(badge, { scale: 0.7 }, { scale: 1, duration: 0.25, ease: "back.out(2)", overwrite: true, clearProps: "transform" });
+    }
+  });
 
   const shownCost = price.state === "ready" ? price.cost : price.state === "loading" ? price.last : null;
   const priceText = fullNote
@@ -127,20 +214,25 @@ export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; in
   const announce = fullNote ? "Je keuze zit vol" : `${picked.length} van ${MAX_RECIPES_PER_MENU} gekozen`;
 
   return (
-    <div className="space-y-4">
+    <div ref={rootRef} className="space-y-4">
       <noscript>
         <p className="notice">Zet JavaScript aan om gerechten te kiezen. Je kunt de recepten zonder wel bekijken.</p>
       </noscript>
 
-      <div className="sticky top-0 z-10 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur">
-        <div role="group" aria-label="Filters" className="flex gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none]">
+      <div ref={filterRef} className="sticky top-0 z-10 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur">
+        <div role="group" aria-label="Filters" className="flex items-center gap-2">
           <button
+            ref={kitchenButtonRef}
             type="button"
-            aria-pressed={keuken === null}
-            onClick={() => changeFilter({ keuken: null, vegetarisch })}
-            className={`${chip} ${keuken === null ? chipOn : chipOff}`}
+            aria-expanded={kitchenOpen}
+            aria-controls="keuken-paneel"
+            onClick={() => setKitchenOpen(!kitchenOpen)}
+            className={`${chip} ${keuken === null ? chipOff : chipOn}`}
           >
-            Alle keukens
+            {kitchenChipLabel(keuken)}
+            <span className={`transition-transform duration-200 ${kitchenOpen ? "rotate-180" : ""}`}>
+              <Icon kind="chevron" />
+            </span>
           </button>
           <button
             type="button"
@@ -150,81 +242,121 @@ export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; in
           >
             Vegetarisch
           </button>
-          {counts.map(({ keuken: k, count }) => (
-            <button
-              key={k}
-              type="button"
-              aria-pressed={keuken === k}
-              disabled={count === 0 && keuken !== k}
-              onClick={() => changeFilter({ keuken: keuken === k ? null : k, vegetarisch })}
-              className={`${chip} ${keuken === k ? chipOn : chipOff} disabled:cursor-not-allowed disabled:text-soft`}
-            >
-              {ucfirst(k)} <span className="text-xs">{count}</span>
-            </button>
-          ))}
         </div>
+
+        {kitchenOpen && (
+          <div
+            ref={panelRef}
+            id="keuken-paneel"
+            role="group"
+            aria-label="Kies een keuken"
+            className="absolute inset-x-4 top-full z-20 mt-1 flex flex-wrap gap-2 rounded-2xl border border-line bg-card p-3 shadow-lg"
+          >
+            <button
+              type="button"
+              aria-pressed={keuken === null}
+              onClick={() => {
+                changeFilter({ keuken: null, vegetarisch });
+                setKitchenOpen(false);
+                kitchenButtonRef.current?.focus();
+              }}
+              className={`${chip} ${keuken === null ? chipOn : chipOff}`}
+            >
+              Alle keukens
+            </button>
+            {counts.map(({ keuken: k, count }) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={keuken === k}
+                disabled={count === 0 && keuken !== k}
+                onClick={() => {
+                  changeFilter({ keuken: k, vegetarisch });
+                  setKitchenOpen(false);
+                  kitchenButtonRef.current?.focus();
+                }}
+                className={`${chip} ${keuken === k ? chipOn : chipOff} disabled:cursor-not-allowed disabled:text-soft`}
+              >
+                {ucfirst(k)} <span className="text-xs">{count}</span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
-      {visible.length === 0 ? (
+      {visible.length === 0 && (
         <p className="rounded-2xl border border-line bg-card p-4 text-sm/6">
           Geen gerechten met dit filter.{" "}
           <button type="button" className="underline" onClick={() => changeFilter({ keuken: null, vegetarisch: false })}>
             Wis de filters
           </button>
         </p>
-      ) : (
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-          {visible.map((recipe, index) => {
-            const selected = picked.includes(recipe.id);
-            return (
-              <li
-                key={recipe.id}
-                className={`relative overflow-hidden rounded-2xl border bg-card transition-shadow duration-200 ${selected ? "border-terra ring-2 ring-terra" : "border-line"}`}
-              >
-                <Link href={pickHref(`/demo/recept/${recipe.id}`, picked)} prefetch={false} className="block">
-                  <RecipePhoto id={recipe.id} name={recipe.naam} size="card" priority={index < 4} decorative />
-                  <span className="block px-3 pb-3 pt-2">
-                    <span className="block font-display text-[15px] font-medium leading-snug">{recipe.naam}</span>
-                    <span className="mt-0.5 block text-xs text-soft">
-                      {recipe.tijd ? `ca. ${recipe.tijd} min` : ""}
-                      {recipe.tijd && recipe.vegetarisch ? " · " : ""}
-                      {recipe.vegetarisch && <span className="text-olive">vegetarisch</span>}
-                    </span>
-                  </span>
-                </Link>
-                <button
-                  type="button"
-                  aria-pressed={selected}
-                  aria-label={selected ? `Haal ${recipe.naam} uit je keuze` : `Kies ${recipe.naam}`}
-                  onClick={() => toggle(recipe.id)}
-                  className="absolute right-0 top-0 flex size-12 items-center justify-center"
-                >
-                  <span
-                    className={`flex size-8 items-center justify-center rounded-full shadow-md ring-1 ring-line transition-colors duration-200 ${
-                      selected ? "bg-terra text-on-terra" : "bg-card text-ink"
-                    }`}
-                  >
-                    <Icon kind={selected ? "check" : "plus"} />
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
       )}
+
+      <p className="text-xs tabular-nums text-soft">{visible.length} gerechten</p>
+
+      <ul ref={gridRef} className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+        {recipes.map((recipe) => {
+          const selected = picked.includes(recipe.id);
+          const shown = visibleIndex.has(recipe.id);
+          return (
+            <li
+              key={recipe.id}
+              data-card
+              className={`relative overflow-hidden rounded-2xl border bg-card transition-shadow duration-200 ${shown ? "" : "hidden"} ${
+                selected ? "border-terra ring-2 ring-terra" : "border-line"
+              }`}
+            >
+              <Link href={pickHref(`/demo/recept/${recipe.id}`, picked)} prefetch={false} className="block">
+                <RecipePhoto id={recipe.id} name={recipe.naam} size="card" priority={(visibleIndex.get(recipe.id) ?? 99) < 4} decorative />
+                <span className="block px-3 pb-3 pt-2">
+                  <span className="block font-display text-[15px] font-medium leading-snug">{recipe.naam}</span>
+                  <span className="mt-0.5 block text-xs text-soft">
+                    {recipe.tijd ? `ca. ${recipe.tijd} min` : ""}
+                    {recipe.tijd && recipe.vegetarisch ? " · " : ""}
+                    {recipe.vegetarisch && <span className="text-olive">vegetarisch</span>}
+                  </span>
+                </span>
+              </Link>
+              <button
+                type="button"
+                aria-pressed={selected}
+                aria-label={selected ? `Haal ${recipe.naam} uit je keuze` : `Kies ${recipe.naam}`}
+                onClick={() => toggle(recipe.id)}
+                className="absolute right-0 top-0 flex size-12 items-center justify-center"
+              >
+                <span
+                  data-pop={recipe.id}
+                  className={`flex size-8 items-center justify-center rounded-full shadow-md ring-1 ring-line transition-colors duration-200 ${
+                    selected ? "bg-terra text-on-terra" : "bg-card text-ink"
+                  }`}
+                >
+                  <Icon kind={selected ? "check" : "plus"} />
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
 
       <span className="sr-only" role="status" aria-live="polite">
         {announce}
       </span>
 
       <div className="on-bar fixed inset-x-0 bottom-0 z-20 px-3 pb-3">
-        <div className="mx-auto flex max-w-xl items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-on-ink shadow-lg md:max-w-3xl lg:max-w-5xl">
+        <div
+          ref={barRef}
+          className="mx-auto flex max-w-xl items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-on-ink shadow-lg md:max-w-3xl lg:max-w-5xl"
+        >
           <div className="min-w-0">
             <span className="block text-sm font-semibold">
               {picked.length} van {MAX_RECIPES_PER_MENU} gekozen
-              {hiddenPicked > 0 && <span className="ml-1 text-xs font-normal opacity-80">({hiddenPicked} buiten dit filter)</span>}
             </span>
-            <span className="block truncate text-xs tabular-nums opacity-80">{priceText}</span>
+            <span className="block truncate text-xs tabular-nums opacity-80">
+              {hiddenPicked > 0 && !fullNote && price.state !== "none" && shownCost !== null
+                ? `ca. ${formatEuro(shownCost)} · ${hiddenPicked} buiten filter`
+                : priceText}
+            </span>
           </div>
           {canContinue ? (
             <Link
