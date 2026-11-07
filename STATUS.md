@@ -1,6 +1,7 @@
 # STATUS — bijgewerkt 2026-11-07 (thema Keukenpapier, keuzescherm met beweging, alle 56 foto's en teksten)
 
 ## Waar staan we
+- **Aantal personen (7 nov):** de demo schaalt voor 1 tot 6 personen; stappen en tijden blijven voor 2 (de pagina zegt dat). **HelloFresh-vergelijking staat niet meer in de app** (eigenaar). De wekelijkse pilot blijft 2 personen.
 - **Nieuw (7 nov):** thema Keukenpapier (crème, inkt, tomaat, olijf, mosterd; serif-titels), keuzescherm `/demo/kies` met raster, chip Keuken, Vegetarisch-filter, plakkende balk met live prijs, mandje op `/demo/mandje`, receptpagina met snelkoppelingen. Beweging met GSAP (Flip, pop, schudden) en alles uit bij verminderde beweging. Contrast, focusring en 44 px-knoppen zijn met tests bewaakt. 610 tests.
 - **Beveiliging:** `next` stond op een versie met een kritieke kwetsbaarheid (beeldoptimalisatie), nu 15.5.29. Rest: PostCSS in Next (alleen bouwen), vraagt Next 16.
 - **Branches (lokaal, niet gepusht):** `night/2026-11-02/*`, `night/2026-11-03/*`, `night/2026-11-07/gsap-keuken` (bevat alles). `main` is leeg.

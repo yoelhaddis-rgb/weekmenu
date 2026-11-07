@@ -23,7 +23,9 @@ Een gratis mobiele webapp (Next.js 15, TypeScript, Tailwind, vitest). De klant k
 
 ## Harde regels
 - **Albert Heijn:** ah.nl blokkeert servercalls en geautomatiseerd verkeer. Bescherming wordt **nooit** omzeild. Pagina's alleen rustig, één voor één, met pauzes; bij `Access Denied`, captcha of 403/429 meteen stoppen en niet opnieuw proberen. Geen scrapers van derden gebruiken.
-- **Prijzen zijn eerlijk:** altijd "ongeveer" met datum. De HelloFresh-vergelijking alleen bij 3 recepten voor 2 personen (referentie in `data/referentie.json`, maximaal 30 dagen oud). Een snapshot ouder dan 7 dagen wordt voor pilotmenu's geweigerd en in de demo met een waarschuwing getoond.
+- **Prijzen zijn eerlijk:** altijd "ongeveer" met datum. Een snapshot ouder dan 7 dagen wordt voor pilotmenu's geweigerd en in de demo met een waarschuwing getoond.
+- **Geen HelloFresh-vergelijking in de app** (besluit eigenaar 2026-11-07: niet benadrukken). De berekening (`savings`, `data/referentie.json`) blijft in de code voor intern gebruik; toon hem niet zonder nieuw akkoord.
+- **Aantal personen:** recepten zijn voor 2 personen geschreven (stappen en tijden ook); de demo schaalt de hoeveelheden voor 1 tot 6 personen (`src/lib/persons.ts`, queryparameter `p`). De wekelijkse pilot blijft 2 personen.
 - **Bonussen** alleen met begin- én einddatum (`bonusGeldigVanaf`, `bonusGeldigTot`), alleen voor één stuk (geen "2 voor", "1+1"). Een korting die na de verversing begint missen we; dat is bewust de veilige kant.
 - **Geen allergie- of gezondheidsclaims** die we niet uit AH-etiketten kunnen onderbouwen. Nooit "allergeenvrij" of "glutenvrij"; nooit "eiwitrijk" (wettelijke claim), gebruik "eiwitfocus".
 - **Persoonsgegevens:** tokens zijn 256 bit en alleen de hash wordt bewaard; geen wachtwoorden of AH-accounttoegang.
