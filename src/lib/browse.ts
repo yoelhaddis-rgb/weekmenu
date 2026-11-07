@@ -32,3 +32,8 @@ export function toggleSelection(ids: string[], id: string, max: number = MAX_REC
   if (ids.length >= max) return { ids: [...ids], full: true };
   return { ids: [...ids, id], full: false };
 }
+
+/** Of een filterwissel andere kaarten (of een andere volgorde) toont; zo niet, dan hoeft er niets te bewegen. */
+export function visibleIdsChanged(before: string[], after: string[]): boolean {
+  return before.length !== after.length || before.some((id, i) => id !== after[i]);
+}

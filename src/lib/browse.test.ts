@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterRecipes, kitchenCounts, toggleSelection } from "./browse";
+import { filterRecipes, kitchenCounts, toggleSelection, visibleIdsChanged } from "./browse";
 
 const recipes = [
   { id: "a", keuken: "italiaans", vegetarisch: true },
@@ -71,5 +71,19 @@ describe("toggleSelection", () => {
     const input = ["a", "b"];
     expect(toggleSelection(input, "c", 2)).toEqual({ ids: ["a", "b"], full: true });
     expect(input).toEqual(["a", "b"]);
+  });
+});
+
+describe("visibleIdsChanged", () => {
+  it("is onwaar als dezelfde gerechten in dezelfde volgorde zichtbaar blijven", () => {
+    expect(visibleIdsChanged(["a", "b"], ["a", "b"])).toBe(false);
+    expect(visibleIdsChanged([], [])).toBe(false);
+  });
+
+  it("is waar bij een ander aantal, andere gerechten of een andere volgorde", () => {
+    expect(visibleIdsChanged(["a", "b"], ["a"])).toBe(true);
+    expect(visibleIdsChanged(["a"], ["a", "b"])).toBe(true);
+    expect(visibleIdsChanged(["a", "b"], ["a", "c"])).toBe(true);
+    expect(visibleIdsChanged(["a", "b"], ["b", "a"])).toBe(true);
   });
 });
