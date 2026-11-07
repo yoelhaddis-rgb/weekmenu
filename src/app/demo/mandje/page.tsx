@@ -176,7 +176,7 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
       </footer>
 
       {safeUrl && (
-        <div className="fixed inset-x-0 bottom-0 z-20 px-3 pb-3">
+        <div className="on-bar fixed inset-x-0 bottom-0 z-20 px-3 pb-3">
           <div className="mx-auto flex max-w-xl items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-on-ink shadow-lg">
             <div className="min-w-0">
               <span className="block text-sm font-semibold">Klaar?</span>
@@ -186,7 +186,7 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
               href={safeUrl}
               rel="noopener noreferrer"
               target="_blank"
-              className="shrink-0 rounded-xl bg-terra px-4 py-2.5 text-sm font-semibold text-on-terra active:bg-terra-dark"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-xl bg-terra px-4 text-sm font-semibold text-on-terra active:bg-terra-dark"
             >
               Vul mijn AH-mandje
             </a>

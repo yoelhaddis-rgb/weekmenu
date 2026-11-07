@@ -83,3 +83,31 @@ body {
     font-size: 0.875rem;
   }
 }
+
+/* Toegankelijkheid: ruimte voor de plakkende filterbalk (boven) en de balk onderaan, zodat een gefocust element er niet onder verdwijnt. */
+html {
+  scroll-padding-top: 4.5rem;
+  scroll-padding-bottom: 6.5rem;
+}
+
+/* Zichtbare focusring op papier; op de donkere balk onderaan een lichte ring. */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.on-bar :focus-visible {
+  outline-color: var(--on-ink);
+}
+
+/* Wie verminderde beweging vraagt, krijgt geen animaties of vloeiend scrollen. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

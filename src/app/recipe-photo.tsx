@@ -6,7 +6,18 @@ import { recipeImageUrl } from "@/lib/recipe-images";
  * label overal meekomt (op de kaart en de grote foto als pil op de foto, bij het miniatuur eronder). Zonder foto tonen we
  * een neutraal vlak en geen label.
  */
-export function RecipePhoto({ id, name, size }: { id: string; name: string; size: "thumb" | "card" | "large" }) {
+export function RecipePhoto({
+  id,
+  name,
+  size,
+  priority = false,
+}: {
+  id: string;
+  name: string;
+  size: "thumb" | "card" | "large";
+  /** Alleen voor foto's boven de vouw (LCP); niet voor alle foto's. */
+  priority?: boolean;
+}) {
   const src = recipeImageUrl(id);
   const alt = `${name} (AI-afbeelding)`;
 
@@ -30,7 +41,7 @@ export function RecipePhoto({ id, name, size }: { id: string; name: string; size
           alt={alt}
           fill
           sizes={large ? "(max-width: 640px) 100vw, 420px" : "(max-width: 640px) 50vw, 240px"}
-          priority={large}
+          priority={large || priority}
           className="object-cover"
         />
       )}

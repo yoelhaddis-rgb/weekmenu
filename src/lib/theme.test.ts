@@ -81,3 +81,20 @@ describe("thema: kleurcontrast", () => {
     });
   }
 });
+
+describe("thema: toegankelijkheid in de CSS", () => {
+  it("heeft een zichtbare focusring met een kleur die op papier en op de donkere balk afsteekt", () => {
+    expect(css).toMatch(/:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--ink\)/);
+    expect(css).toMatch(/\.on-bar[^{]*:focus-visible\s*\{[^}]*outline-color:\s*var\(--on-ink\)/);
+  });
+
+  it("laat gefocuste elementen niet onder de plakkende balken verdwijnen (scroll-padding)", () => {
+    expect(css).toMatch(/scroll-padding-top/);
+    expect(css).toMatch(/scroll-padding-bottom/);
+  });
+
+  it("respecteert verminderde beweging", () => {
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)/);
+    expect(css).toMatch(/transition-duration:\s*0\.01ms/);
+  });
+});

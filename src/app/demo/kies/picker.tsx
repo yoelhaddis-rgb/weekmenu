@@ -19,6 +19,14 @@ export interface PickerRecipe {
 type Price = { state: "none" } | { state: "loading" } | { state: "ready"; cost: number } | { state: "error" };
 
 const ucfirst = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+function Icon({ kind }: { kind: "plus" | "check" }) {
+  return (
+    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {kind === "plus" ? <path d="M8 3v10M3 8h10" /> : <path d="M3 8.5l3.2 3.2L13 4.8" />}
+    </svg>
+  );
+}
+
 const chip = "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium";
 
 /**
@@ -139,16 +147,16 @@ export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; in
           </button>
         </p>
       ) : (
-        <ul className="grid grid-cols-2 gap-3">
-          {visible.map((recipe) => {
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+          {visible.map((recipe, index) => {
             const selected = picked.includes(recipe.id);
             return (
               <li
                 key={recipe.id}
-                className={`relative overflow-hidden rounded-2xl border bg-card ${selected ? "border-terra ring-2 ring-terra" : "border-line"}`}
+                className={`relative overflow-hidden rounded-2xl border bg-card transition-shadow duration-200 ${selected ? "border-terra ring-2 ring-terra" : "border-line"}`}
               >
                 <Link href={pickHref(`/demo/recept/${recipe.id}`, picked)} className="block">
-                  <RecipePhoto id={recipe.id} name={recipe.naam} size="card" />
+                  <RecipePhoto id={recipe.id} name={recipe.naam} size="card" priority={index < 4} />
                   <span className="block px-3 pb-3 pt-2">
                     <span className="block font-display text-[15px] font-medium leading-snug">{recipe.naam}</span>
                     <span className="mt-0.5 block text-xs text-soft">
@@ -166,11 +174,11 @@ export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; in
                   className="absolute right-0 top-0 flex size-12 items-center justify-center"
                 >
                   <span
-                    className={`flex size-8 items-center justify-center rounded-full text-lg font-semibold leading-none shadow-md ${
+                    className={`flex size-8 items-center justify-center rounded-full shadow-md transition-colors duration-200 ${
                       selected ? "bg-terra text-on-terra" : "bg-card text-ink"
                     }`}
                   >
-                    {selected ? "✓" : "+"}
+                    <Icon kind={selected ? "check" : "plus"} />
                   </span>
                 </button>
               </li>
@@ -179,18 +187,18 @@ export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; in
         </ul>
       )}
 
-      <div className="fixed inset-x-0 bottom-0 z-20 px-3 pb-3">
-        <div className="mx-auto flex max-w-xl items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-on-ink shadow-lg">
+      <div className="on-bar fixed inset-x-0 bottom-0 z-20 px-3 pb-3">
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-on-ink shadow-lg md:max-w-3xl lg:max-w-5xl">
           <div aria-live="polite" className="min-w-0">
             <span className="block text-sm font-semibold">
               {picked.length} van {MAX_RECIPES_PER_MENU} gekozen
             </span>
-            <span className="block truncate text-xs opacity-80">{priceText}</span>
+            <span className="block truncate text-xs tabular-nums opacity-80">{priceText}</span>
           </div>
           {canContinue ? (
             <Link
               href={pickHref("/demo/mandje", picked)}
-              className="shrink-0 rounded-xl bg-terra px-4 py-2.5 text-sm font-semibold text-on-terra active:bg-terra-dark"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-xl bg-terra px-4 text-sm font-semibold text-on-terra active:bg-terra-dark"
             >
               Bekijk mandje
             </Link>

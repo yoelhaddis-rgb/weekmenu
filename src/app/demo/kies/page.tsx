@@ -42,7 +42,7 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
   const { feedbackUrl } = siteConfig();
 
   return (
-    <main className="mx-auto max-w-xl space-y-4 px-4 pb-32 pt-6">
+    <main className="mx-auto max-w-xl space-y-4 px-4 pb-32 pt-6 md:max-w-3xl lg:max-w-5xl">
       <header className="space-y-1">
         <p className="text-sm text-soft">
           <Link className="underline" href="/">Weekmenu</Link> · <Link className="underline" href="/demo">demo</Link> · kies zelf
