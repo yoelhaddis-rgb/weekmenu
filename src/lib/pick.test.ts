@@ -233,10 +233,18 @@ describe("aantal personen", () => {
     expect(priceSummary(ids, TODAY)!.cost).toBe(two.cost);
   });
 
-  it("toont de overblijfsels voor het geschaalde mandje", () => {
-    const ids = IDS.slice(0, 2);
-    const total = (persons: number) =>
-      leftovers(priceOwnPick(ids, TODAY, persons)!.pick.basket.lines, loadIngredients()).length;
-    expect(total(4)).toBeGreaterThanOrEqual(0);
+  it("is per portie duurder bij 1 persoon dan bij 4, omdat je hele verpakkingen koopt", () => {
+    for (const ids of [IDS.slice(0, 2), IDS.slice(10, 13)]) {
+      const one = priceOwnPick(ids, TODAY, 1)!.pick.perPortion;
+      const four = priceOwnPick(ids, TODAY, 4)!.pick.perPortion;
+      expect(one, ids.join()).toBeGreaterThan(four);
+    }
+  });
+
+  it("laat bij 1 persoon overblijfsels zien die in het geschaalde mandje horen", () => {
+    const pick = priceOwnPick(IDS.slice(0, 2), TODAY, 1)!.pick;
+    const left = leftovers(pick.basket.lines, loadIngredients());
+    expect(left.length).toBeGreaterThan(0);
+    for (const item of left) expect(item.tekst).toMatch(/\d/);
   });
 });

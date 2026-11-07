@@ -121,6 +121,7 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
           <>
             <p className="text-sm/6 text-soft">
               Je koopt hele verpakkingen. Dit blijft over en zit niet in een lagere prijs verwerkt:
+              {persons === 1 && " voor 1 persoon is dat relatief veel, want verpakkingen zijn gemaakt voor meer porties."}
             </p>
             <ul className="space-y-1 text-sm/6">
               {left.map((item) => (

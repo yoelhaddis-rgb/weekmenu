@@ -282,3 +282,22 @@ describe("reuseHighlights", () => {
     expect(ui).toMatchObject({ recipes: 3, packs: 2 });
   });
 });
+
+describe("aantal personen in de demo", () => {
+  it("schaalt de recepten in de demo-context en onthoudt het aantal personen", () => {
+    const base = demoContext("2026-10-06");
+    const four = demoContext("2026-10-06", 4);
+    expect(base.persons).toBe(2);
+    expect(four.persons).toBe(4);
+    const [a, b] = [base.recipes[0].ingredienten[0].hoeveelheid, four.recipes[0].ingredienten[0].hoeveelheid];
+    expect(b).toBe(a * 2);
+  });
+
+  it("houdt de menu's per aantal personen uit elkaar", () => {
+    const two = getDemoMenu(["mexicaans"], "2026-10-06", 3, 2)!;
+    const four = getDemoMenu(["mexicaans"], "2026-10-06", 3, 4)!;
+    expect(four).not.toBe(two);
+    expect(four.options[0].cost).toBeGreaterThan(two.options[0].cost);
+    expect(getDemoMenu(["mexicaans"], "2026-10-06", 3, 4)).toBe(four);
+  });
+});

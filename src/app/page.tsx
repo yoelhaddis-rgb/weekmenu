@@ -27,7 +27,7 @@ export default function Home() {
         </p>
         <div className="flex flex-col gap-2 sm:flex-row">
           <a href="/demo/kies" className={primary}>Kies je gerechten</a>
-          <a href="/demo" className={secondary}>Laat ons de voordeligste mix zoeken</a>
+          <a href="/demo" className={secondary}>Laat ons de voordeligste mix zoeken (2 personen)</a>
         </div>
         {contactHref && (
           <p className="text-sm text-soft">

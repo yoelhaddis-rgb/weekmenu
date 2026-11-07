@@ -129,8 +129,9 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           <h2 id="stappen" className="text-lg font-semibold">Aan de slag</h2>
           {persons !== DEFAULT_PERSONS && (
             <p className="rounded-xl bg-sage px-3 py-2 text-sm/6 text-ink">
-              De stappen en tijden zijn geschreven voor {DEFAULT_PERSONS} personen. Kook je voor {persons}, gebruik dan de
-              hoeveelheden uit de lijst hierboven en reken op iets {persons > DEFAULT_PERSONS ? "meer" : "minder"} tijd.
+              De stappen zijn geschreven voor {DEFAULT_PERSONS} personen. Hoeveelheden in de stappen zelf (zoals water,
+              bouillon of &quot;de helft van de olie&quot;) gelden dus voor {DEFAULT_PERSONS} personen: schaal ze mee met de lijst
+              hierboven. Kooktijden blijven ongeveer gelijk; een grotere pan doet er soms iets langer over.
             </p>
           )}
           <ol className="space-y-3">

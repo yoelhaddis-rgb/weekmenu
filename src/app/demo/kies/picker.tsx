@@ -68,6 +68,7 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
   const filterRef = useRef<HTMLDivElement>(null);
   const flipState = useRef<ReturnType<typeof Flip.getState> | null>(null);
   const noteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const previousPersons = useRef(initialPersons);
 
   const visible = filterRecipes(recipes, { keuken, vegetarisch });
   const visibleIndex = new Map(visible.map((r, i) => [r.id, i]));
@@ -183,7 +184,14 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
       setPrice({ state: "none" });
       return;
     }
-    setPrice((current) => ({ state: "loading", last: current.state === "ready" ? current.cost : current.state === "loading" ? current.last : null }));
+    // De vorige prijs blijft staan tijdens het laden, maar alleen als het aantal personen gelijk is gebleven: anders zou je
+    // het oude bedrag met het nieuwe aantal personen zien.
+    const samePersons = previousPersons.current === persons;
+    previousPersons.current = persons;
+    setPrice((current) => ({
+      state: "loading",
+      last: !samePersons ? null : current.state === "ready" ? current.cost : current.state === "loading" ? current.last : null,
+    }));
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
