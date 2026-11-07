@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   openGraph: {
     title: "Weekmenu",
-    description: "Recepten voor 2 personen, zo gekozen dat je hele AH-verpakkingen opgebruikt. Eén link vult je mandje.",
+    description: "Kies je gerechten voor 1 tot 6 personen, zo dat je hele AH-verpakkingen opgaan. Eén link vult je mandje.",
     locale: "nl_NL",
     type: "website",
   },

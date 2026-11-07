@@ -97,19 +97,20 @@ export function toMenuOption(
   extraCost = 0,
 ): MenuOption {
   const items = basketToItems(combo.basket);
+  const persons = ctx.persons ?? PERSONS;
   return {
     basket: combo.basket,
     coverage: combo.coverage,
     selfArranged,
     recipeIds: combo.recipeIds,
     cost: combo.basket.cost,
-    perPortion: round2(combo.basket.cost / (combo.recipeIds.length * PERSONS)),
+    perPortion: round2(combo.basket.cost / (combo.recipeIds.length * persons)),
     items,
     shoppingList: shoppingList(combo, ctx),
     review: buildReview(combo),
     // De HelloFresh-prijs geldt voor een box met precies zoveel porties; bij een ander aantal recepten vergelijken we niet.
     savings:
-      combo.recipeIds.length * PERSONS === ctx.reference.portiesPerBox
+      combo.recipeIds.length * persons === ctx.reference.portiesPerBox
         ? computeSavings({
             referencePerPortion: ctx.reference.prijsPerPortie,
             referenceDate: ctx.reference.datum,

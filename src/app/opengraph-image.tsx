@@ -25,7 +25,7 @@ export default function OpengraphImage() {
           Een weekmenu dat past bij je Albert Heijn-mandje
         </div>
         <div style={{ fontSize: 36, marginTop: 36, opacity: 0.9 }}>
-          recepten voor 2 · je kiest zelf · één link vult je mandje
+          voor 1 tot 6 personen · je kiest zelf · één link vult je mandje
         </div>
       </div>
     ),

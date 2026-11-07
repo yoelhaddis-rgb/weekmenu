@@ -200,3 +200,41 @@ describe("pickHref", () => {
     expect(pickHref("/demo/kies", ["a&b=c", "d e"])).toBe("/demo/kies?r=a%26b%3Dc&r=d%20e");
   });
 });
+
+describe("aantal personen in de recept-berekeningen", () => {
+  it("rekent de kosten alleen voor meer personen hoger uit", () => {
+    const id = IDS[0];
+    expect(recipeAloneCost(id, TODAY, 4)!).toBeGreaterThan(recipeAloneCost(id, TODAY, 2)!);
+    expect(recipeAloneCost(id, TODAY)!).toBe(recipeAloneCost(id, TODAY, 2)!);
+  });
+
+  it("houdt de uitkomsten per aantal personen uit elkaar (geen gedeelde cache)", () => {
+    const id = IDS[3];
+    const four = recipeAloneCost(id, TODAY, 4)!;
+    const two = recipeAloneCost(id, TODAY, 2)!;
+    expect(recipeAloneCost(id, TODAY, 4)).toBe(four);
+    expect(two).not.toBe(four);
+  });
+
+  it("neemt het aantal personen mee in de extra kosten en de passende gerechten", () => {
+    const id = IDS[0];
+    const marginal4 = marginalCost(id, [IDS[2]], TODAY, 4)!;
+    expect(marginal4).toBeGreaterThanOrEqual(0);
+    expect(marginal4).toBeLessThanOrEqual(recipeAloneCost(id, TODAY, 4)! + 0.005);
+    const pairs4 = pairSavings(id, TODAY, 3, [], 4);
+    expect(pairs4.length).toBeLessThanOrEqual(3);
+    for (const p of pairs4) expect(p.saving).toBeGreaterThanOrEqual(0.5);
+  });
+});
+
+describe("pickHref met aantal personen", () => {
+  it("laat de standaard van 2 personen weg uit de URL", () => {
+    expect(pickHref("/demo/kies", ["a"], 2)).toBe("/demo/kies?r=a");
+    expect(pickHref("/demo/kies", [], 2)).toBe("/demo/kies");
+  });
+
+  it("zet een ander aantal erachter, ook zonder gerechten", () => {
+    expect(pickHref("/demo/kies", ["a", "b"], 4)).toBe("/demo/kies?r=a&r=b&p=4");
+    expect(pickHref("/demo/kies", [], 3)).toBe("/demo/kies?p=3");
+  });
+});

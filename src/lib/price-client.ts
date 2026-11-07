@@ -1,3 +1,5 @@
+import { DEFAULT_PERSONS } from "./persons";
+
 export interface PriceDeps {
   fetch: typeof fetch;
   sleep: (ms: number) => Promise<void>;
@@ -17,8 +19,10 @@ function abortError(): Error {
  * hoogstens 5 seconden, en proberen we één keer opnieuw. Geeft null als de server geen prijs kent; gooit bij een fout of
  * als de aanvraag intussen is afgebroken.
  */
-export async function requestPrice(ids: string[], signal: AbortSignal | undefined, deps: PriceDeps): Promise<number | null> {
-  const url = `/api/demo/prijs?${ids.map((id) => `r=${encodeURIComponent(id)}`).join("&")}`;
+export async function requestPrice(ids: string[], signal: AbortSignal | undefined, deps: PriceDeps, persons: number = DEFAULT_PERSONS): Promise<number | null> {
+  const parts = ids.map((id) => `r=${encodeURIComponent(id)}`);
+  if (persons !== DEFAULT_PERSONS) parts.push(`p=${persons}`);
+  const url = `/api/demo/prijs?${parts.join("&")}`;
   for (let attempt = 0; attempt < 2; attempt++) {
     const response = await deps.fetch(url, { signal });
     if (response.status === 429 && attempt === 0) {

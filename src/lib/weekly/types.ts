@@ -53,6 +53,8 @@ export interface MenuContext {
   reference: Reference;
   /** ISO-datum (YYYY-MM-DD). */
   today: string;
+  /** Voor hoeveel personen de recepten in `recipes` zijn uitgeschreven; zonder waarde 2. */
+  persons?: number;
 }
 
 /** Wat de klant zelf over de keukens van zijn menu heeft gekozen. */

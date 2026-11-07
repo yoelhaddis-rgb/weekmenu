@@ -6,6 +6,7 @@ import { MAX_RECIPES_PER_MENU } from "@/lib/algorithm/select";
 import { loadIngredients, loadRecipes } from "@/lib/data";
 import { demoContext, recipeLines } from "@/lib/demo";
 import { formatDateNl, formatEuro } from "@/lib/format";
+import { DEFAULT_PERSONS, parsePersons, scaleRecipe } from "@/lib/persons";
 import { parsePickedIds } from "@/lib/pick";
 import {
   marginalCost,
@@ -24,7 +25,7 @@ import { RecipePhoto } from "../../../recipe-photo";
 export const dynamic = "force-dynamic";
 
 type Params = { id: string };
-type Search = { r?: string | string[] };
+type Search = { r?: string | string[]; p?: string | string[] };
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const recipes = loadRecipes();
@@ -58,17 +59,19 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   if (!recipeId) notFound();
   const recipe = recipes.find((r) => r.id === recipeId)!;
 
-  const selected = parsePickedIds((await searchParams).r, recipes.map((r) => r.id));
+  const query = await searchParams;
+  const persons = parsePersons(query.p);
+  const selected = parsePickedIds(query.r, recipes.map((r) => r.id));
   const inSelection = selected.includes(recipeId);
   const others = selected.filter((id) => id !== recipeId);
   const othersRecipes = recipes.filter((r) => others.includes(r.id));
 
-  const alone = recipeAloneCost(recipeId)!;
+  const alone = recipeAloneCost(recipeId, undefined, persons)!;
   // Zit de keuze vol en hoort dit gerecht er niet bij, dan kun je het niet toevoegen: dan tonen we geen "bovenop" vergelijking.
   const comparable = others.length > 0 && others.length < MAX_RECIPES_PER_MENU;
-  const extra = comparable ? marginalCost(recipeId, others)! : null;
+  const extra = comparable ? marginalCost(recipeId, others, undefined, persons)! : null;
   const shared = comparable ? sharedIngredients(recipe, othersRecipes, ingredients) : [];
-  const pairs = pairSavings(recipeId, undefined, 3, selected);
+  const pairs = pairSavings(recipeId, undefined, 3, selected, persons);
   const ctx = demoContext();
   const { feedbackUrl } = siteConfig();
   const nameOf = (id: string) => recipes.find((r) => r.id === id)?.naam ?? id;
@@ -76,7 +79,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   return (
     <main className="mx-auto max-w-xl space-y-4 px-4 pb-32 pt-6">
       <p className="text-sm">
-        <Link className="underline" href={pickHref("/demo/kies", selected)}>← Terug naar je keuze</Link>
+        <Link className="underline" href={pickHref("/demo/kies", selected, persons)}>← Terug naar je keuze</Link>
       </p>
 
       <PriceNotice snapshotDate={ctx.snapshotDate} />
@@ -87,7 +90,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         <p className="flex flex-wrap gap-2 text-xs">
           {recipe.tijd && <span className="rounded-lg bg-sage px-2.5 py-1 text-ink">ca. {recipe.tijd} min</span>}
           {recipe.vegetarisch && <span className="rounded-lg bg-sage px-2.5 py-1 text-olive">vegetarisch</span>}
-          <span className="rounded-lg bg-sage px-2.5 py-1 text-ink">voor 2 personen</span>
+          <span className="rounded-lg bg-sage px-2.5 py-1 text-ink">voor {persons} {persons === 1 ? "persoon" : "personen"}</span>
         </p>
         {recipe.beschrijving && <p className="text-base/7">{recipe.beschrijving}</p>}
       </header>
@@ -114,7 +117,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       <section className={`${card} space-y-1`} aria-labelledby="nodig">
         <h2 id="nodig" className="text-lg font-semibold">Dit heb je nodig</h2>
         <ul className="list-disc space-y-0.5 pl-5 text-sm/6">
-          {recipeLines(recipe, ingredients).map((line, i) => (
+          {recipeLines(scaleRecipe(recipe, persons), ingredients).map((line, i) => (
             <li key={`${i}:${line}`}>{line}</li>
           ))}
         </ul>
@@ -124,6 +127,12 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       {recipe.stappen && recipe.stappen.length > 0 && (
         <section className={`${card} space-y-2`} aria-labelledby="stappen">
           <h2 id="stappen" className="text-lg font-semibold">Aan de slag</h2>
+          {persons !== DEFAULT_PERSONS && (
+            <p className="rounded-xl bg-sage px-3 py-2 text-sm/6 text-ink">
+              De stappen en tijden zijn geschreven voor {DEFAULT_PERSONS} personen. Kook je voor {persons}, gebruik dan de
+              hoeveelheden uit de lijst hierboven en reken op iets {persons > DEFAULT_PERSONS ? "meer" : "minder"} tijd.
+            </p>
+          )}
           <ol className="space-y-3">
             {recipe.stappen.map((stap, i) => (
               <li key={i} className="flex gap-3 text-sm/6">
@@ -172,7 +181,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             {pairs.map((pair) => (
               <li key={pair.recipeId}>
                 <Link
-                  href={pickHref(`/demo/recept/${pair.recipeId}`, selected)}
+                  href={pickHref(`/demo/recept/${pair.recipeId}`, selected, persons)}
                   className="flex min-h-11 items-center justify-between gap-3 text-sm/6"
                 >
                   <span className="min-w-0">
@@ -199,7 +208,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               {inSelection ? "Zit in je keuze" : others.length >= MAX_RECIPES_PER_MENU ? "Je keuze zit vol" : `${others.length} van ${MAX_RECIPES_PER_MENU} gekozen`}
             </span>
             {inSelection ? (
-              <Link href={pickHref("/demo/kies", others)} className="block min-h-6 py-1 text-xs underline opacity-90">Haal uit mijn keuze</Link>
+              <Link href={pickHref("/demo/kies", others, persons)} className="block min-h-6 py-1 text-xs underline opacity-90">Haal uit mijn keuze</Link>
             ) : others.length >= MAX_RECIPES_PER_MENU ? (
               <span className="block text-xs opacity-80">Haal er eerst een gerecht weg</span>
             ) : (
@@ -208,14 +217,14 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           </div>
           {inSelection || others.length >= MAX_RECIPES_PER_MENU ? (
             <Link
-              href={pickHref("/demo/kies", inSelection ? selected : others)}
+              href={pickHref("/demo/kies", inSelection ? selected : others, persons)}
               className="inline-flex min-h-11 shrink-0 items-center rounded-xl bg-terra px-4 text-sm font-semibold text-on-terra active:bg-terra-dark"
             >
               Naar je keuze
             </Link>
           ) : (
             <Link
-              href={pickHref("/demo/kies", [...others, recipeId])}
+              href={pickHref("/demo/kies", [...others, recipeId], persons)}
               className="inline-flex min-h-11 shrink-0 items-center rounded-xl bg-terra px-4 text-sm font-semibold text-on-terra active:bg-terra-dark"
             >
               Voeg toe
@@ -236,7 +245,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         <p>
           Prijzen zijn een momentopname van {formatDateNl(ctx.snapshotDate)}. De foto is door AI gemaakt en laat niet precies
           zien hoe het gerecht wordt. Controleer bij het koken de verpakkingen en de houdbaarheid. Weekmenu is niet verbonden aan
-          Albert Heijn of HelloFresh.
+          Albert Heijn.
         </p>
         <p>
           <a className="underline" href="/privacy">Privacy</a> · <a className="underline" href="/voorwaarden">Voorwaarden</a>

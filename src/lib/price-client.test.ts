@@ -28,6 +28,15 @@ describe("requestPrice", () => {
     expect(d.calls).toEqual(["/api/demo/prijs?r=a&r=b%20c"]);
   });
 
+  it("geeft een ander aantal personen mee, en laat 2 personen weg", async () => {
+    const four = deps([json(200, { cost: 30 })]);
+    await requestPrice(["a"], undefined, four, 4);
+    expect(four.calls).toEqual(["/api/demo/prijs?r=a&p=4"]);
+    const two = deps([json(200, { cost: 15 })]);
+    await requestPrice(["a"], undefined, two, 2);
+    expect(two.calls).toEqual(["/api/demo/prijs?r=a"]);
+  });
+
   it("geeft null als de server geen prijs kent", async () => {
     const d = deps([json(200, { count: 0, cost: null, perPortion: null })]);
     expect(await requestPrice(["a"], undefined, d)).toBeNull();

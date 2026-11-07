@@ -3,6 +3,7 @@ import { daysBetween } from "./algorithm/dates";
 import type { Ingredient, Recipe } from "./algorithm/types";
 import { loadContext, todayInAmsterdam } from "./context";
 import { loadCatalog, snapshotInfo } from "./data";
+import { DEFAULT_PERSONS, scaleRecipe } from "./persons";
 import type { MenuContext, MenuOption, ShoppingLine } from "./weekly/types";
 import { buildWeeklyMenu } from "./weekly/menu";
 
@@ -50,8 +51,14 @@ export function priceAgeDays(today: string, snapshotDate: string): number {
  * bruikbaar blijft tussen twee prijsverversingen (de pagina zet de leeftijd van de prijzen er duidelijk bij).
  * Bonussen volgen wel de echte dag: een actie die gisteren afliep of morgen begint telt niet mee.
  */
-export function demoContext(today: string = todayInAmsterdam()): MenuContext & { snapshotDate: string } {
-  return { ...loadContext(snapshotInfo().datum), catalog: loadCatalog(today) };
+export function demoContext(today: string = todayInAmsterdam(), persons: number = DEFAULT_PERSONS): MenuContext & { snapshotDate: string } {
+  const base = loadContext(snapshotInfo().datum);
+  return {
+    ...base,
+    catalog: loadCatalog(today),
+    recipes: persons === DEFAULT_PERSONS ? base.recipes : base.recipes.map((r) => scaleRecipe(r, persons)),
+    persons,
+  };
 }
 
 const nl = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 2 });
@@ -133,16 +140,17 @@ export function getDemoMenu(
   cuisines: string[],
   today: string = todayInAmsterdam(),
   recipesPerMenu: number = DEFAULT_RECIPES_PER_MENU,
+  persons: number = DEFAULT_PERSONS,
 ): DemoMenu | null {
   // Bonussen wisselen per dag: een onthouden menu van gisteren kan een verlopen actieprijs bevatten.
   if (today !== cacheDay) {
     cache.clear();
     cacheDay = today;
   }
-  const key = `${recipesPerMenu}:${[...cuisines].sort().join("+")}`;
+  const key = `${persons}:${recipesPerMenu}:${[...cuisines].sort().join("+")}`;
   if (cache.has(key)) return cache.get(key)!;
 
-  const menu = buildWeeklyMenu(demoContext(today), {
+  const menu = buildWeeklyMenu(demoContext(today, persons), {
     history: [],
     stock: [],
     cuisinePreference: { cuisines: [...cuisines].sort() },

@@ -6,6 +6,7 @@ import { NoProductsError } from "./algorithm/basket";
 import type { BasketLine, Houdbaarheid, Ingredient } from "./algorithm/types";
 import { todayInAmsterdam } from "./context";
 import { demoContext, getDemoMenu, plainName, quantityText } from "./demo";
+import { DEFAULT_PERSONS } from "./persons";
 import { recomputeOption, UnknownRecipeError } from "./weekly/menu";
 import type { MenuOption } from "./weekly/types";
 
@@ -48,12 +49,12 @@ export function extraCost(pickCost: number, cheapestCost: number): number {
  * niet bewezen de allergoedkoopste; daarom noemt de pagina hem "onze voordeligste mix". Is de eigen keuze goedkoper,
  * dan rekenen we geen meerprijs. Geeft null bij een ongeldige keuze: te weinig, te veel, dubbele of onbekende recepten.
  */
-export function priceOwnPick(recipeIds: string[], today: string = todayInAmsterdam()): OwnPick | null {
+export function priceOwnPick(recipeIds: string[], today: string = todayInAmsterdam(), persons: number = DEFAULT_PERSONS): OwnPick | null {
   if (recipeIds.length < MIN_RECIPES_PER_MENU || recipeIds.length > MAX_RECIPES_PER_MENU) return null;
   if (new Set(recipeIds).size !== recipeIds.length) return null;
-  const cheapest = getDemoMenu([], today, recipeIds.length)?.options[0];
+  const cheapest = getDemoMenu([], today, recipeIds.length, persons)?.options[0];
   if (!cheapest) return null;
-  const ctx = demoContext(today);
+  const ctx = demoContext(today, persons);
   try {
     const pick = recomputeOption(ctx, [], recipeIds, []);
     const keukens = new Set(recipeIds.map((id) => ctx.recipes.find((r) => r.id === id)?.keuken)).size;
@@ -68,7 +69,7 @@ export interface PriceSummary {
   count: number;
   /** Kosten van het mandje in euro. */
   cost: number;
-  /** Per portie, voor 2 personen. */
+  /** Per portie. */
   perPortion: number;
 }
 
@@ -76,12 +77,12 @@ export interface PriceSummary {
  * De korte prijsopgave voor de balk onderaan het keuzescherm: werkt al bij één gerecht (dan zonder vergelijking).
  * Null bij geen keuze, meer dan zes, dubbele of onbekende gerechten.
  */
-export function priceSummary(recipeIds: string[], today: string = todayInAmsterdam()): PriceSummary | null {
+export function priceSummary(recipeIds: string[], today: string = todayInAmsterdam(), persons: number = DEFAULT_PERSONS): PriceSummary | null {
   if (recipeIds.length < 1 || recipeIds.length > MAX_RECIPES_PER_MENU) return null;
   if (new Set(recipeIds).size !== recipeIds.length) return null;
   try {
-    const { cost } = recomputeOption(demoContext(today), [], recipeIds, []);
-    return { count: recipeIds.length, cost, perPortion: round2(cost / (recipeIds.length * 2)) };
+    const { cost } = recomputeOption(demoContext(today, persons), [], recipeIds, []);
+    return { count: recipeIds.length, cost, perPortion: round2(cost / (recipeIds.length * persons)) };
   } catch (error) {
     if (error instanceof UnknownRecipeError || error instanceof NoProductsError) return null;
     throw error;

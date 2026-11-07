@@ -21,16 +21,16 @@ export default function Voorwaarden() {
       <ul className="list-disc space-y-2 pl-5">
         <li>Weekmenu is een gratis experiment en kan op elk moment worden aangepast of stopgezet.</li>
         <li>
-          Weekmenu is niet verbonden aan Albert Heijn of HelloFresh. Namen zijn van hun eigenaren en worden alleen
-          gebruikt om te beschrijven waar het om gaat.
+          Weekmenu is niet verbonden aan Albert Heijn. De naam is van de eigenaar en wordt alleen gebruikt om te
+          beschrijven waar het om gaat.
         </li>
         <li>
           Prijzen zijn een momentopname (de datum staat erbij) en kunnen in de winkel of de app afwijken. Controleer je
           mandje in de AH-app voordat je betaalt; bestelling en betaling lopen volledig via Albert Heijn.
         </li>
         <li>
-          Prijsvergelijkingen met HelloFresh zijn indicatief: per portie, zonder bezorging, op de datum die erbij staat,
-          en gaan uit van gelijke porties. Je koopt hele verpakkingen; wat overblijft zit niet in een lagere prijs verwerkt.
+          Je koopt hele verpakkingen; wat overblijft zit niet in een lagere prijs verwerkt. De stappen en tijden bij een recept
+          zijn geschreven voor 2 personen; bij een ander aantal personen schalen alleen de hoeveelheden mee.
         </li>
         <li>
           Recepten zijn richtlijnen en bevatten geen allergeneninformatie. Let zelf op allergieën, op het etiket van producten

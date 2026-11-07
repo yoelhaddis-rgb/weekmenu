@@ -17,6 +17,14 @@ describe("GET /api/demo/prijs", () => {
     expect(body.perPortion).toBeGreaterThan(0);
   });
 
+  it("rekent met het aantal personen uit p en valt bij onzin terug op 2", async () => {
+    const two = await (await call(`?r=${IDS[0]}&r=${IDS[1]}`, "203.0.113.8")).json();
+    const four = await (await call(`?r=${IDS[0]}&r=${IDS[1]}&p=4`, "203.0.113.8")).json();
+    const bad = await (await call(`?r=${IDS[0]}&r=${IDS[1]}&p=99`, "203.0.113.8")).json();
+    expect(four.cost).toBeGreaterThan(two.cost);
+    expect(bad.cost).toBe(two.cost);
+  });
+
   it("geeft count 0 en geen prijs zonder keuze of met onbekende ids", async () => {
     for (const query of ["", "?r=bestaat-niet", "?r=__proto__"]) {
       const body = await (await call(query, "203.0.113.2")).json();

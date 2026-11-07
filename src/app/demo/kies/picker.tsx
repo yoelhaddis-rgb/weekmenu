@@ -9,6 +9,7 @@ import { MAX_RECIPES_PER_MENU, MIN_RECIPES_PER_MENU } from "@/lib/algorithm/sele
 import { filterRecipes, kitchenCounts, toggleSelection, visibleIdsChanged } from "@/lib/browse";
 import { formatEuro } from "@/lib/format";
 import { kitchenChipLabel, prefersReducedMotion } from "@/lib/motion";
+import { MAX_PERSONS, MIN_PERSONS } from "@/lib/persons";
 import { requestPrice } from "@/lib/price-client";
 import { pickHref } from "@/lib/recipe-detail";
 import { RecipePhoto } from "../../recipe-photo";
@@ -50,8 +51,9 @@ function Icon({ kind }: { kind: "plus" | "check" | "chevron" }) {
  * worden bij het filteren verborgen, zodat GSAP Flip ze soepel kan laten verschuiven; de keuze zelf staat altijd direct
  * vast, ook als een beweging nog loopt of wordt afgebroken.
  */
-export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; initialPicked: string[] }) {
+export function Picker({ recipes, initialPicked, initialPersons }: { recipes: PickerRecipe[]; initialPicked: string[]; initialPersons: number }) {
   const [picked, setPicked] = useState(initialPicked);
+  const [persons, setPersons] = useState(initialPersons);
   const [keuken, setKeuken] = useState<string | null>(null);
   const [vegetarisch, setVegetarisch] = useState(false);
   const [kitchenOpen, setKitchenOpen] = useState(false);
@@ -176,7 +178,7 @@ export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; in
   });
 
   useEffect(() => {
-    window.history.replaceState(null, "", pickHref("/demo/kies", picked));
+    window.history.replaceState(null, "", pickHref("/demo/kies", picked, persons));
     if (picked.length === 0) {
       setPrice({ state: "none" });
       return;
@@ -185,10 +187,15 @@ export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; in
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const cost = await requestPrice(picked, controller.signal, {
-          fetch: (input, init) => fetch(input, init),
-          sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
-        });
+        const cost = await requestPrice(
+          picked,
+          controller.signal,
+          {
+            fetch: (input, init) => fetch(input, init),
+            sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+          },
+          persons,
+        );
         if (controller.signal.aborted) return;
         setPrice(cost === null ? { state: "error" } : { state: "ready", cost });
       } catch (error) {
@@ -199,7 +206,7 @@ export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; in
       clearTimeout(timer);
       controller.abort();
     };
-  }, [picked]);
+  }, [picked, persons]);
 
   useEffect(() => () => void (noteTimer.current && clearTimeout(noteTimer.current)), []);
 
@@ -229,7 +236,7 @@ export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; in
         ? "Prijs nu niet beschikbaar"
         : shownCost === null
           ? "Prijs berekenen…"
-          : `ca. ${formatEuro(shownCost)} voor 2 personen`;
+          : `ca. ${formatEuro(shownCost)} voor ${persons} ${persons === 1 ? "persoon" : "personen"}`;
   const canContinue = picked.length >= MIN_RECIPES_PER_MENU;
   const announce = fullNote ? "Je keuze zit vol" : `${picked.length} van ${MAX_RECIPES_PER_MENU} gekozen`;
 
@@ -238,6 +245,29 @@ export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; in
       <noscript>
         <p className="notice">Zet JavaScript aan om gerechten te kiezen. Je kunt de recepten zonder wel bekijken.</p>
       </noscript>
+
+      <div className="flex items-center gap-2 text-sm">
+        <label htmlFor="aantal-personen" className="text-soft">
+          Aantal personen
+        </label>
+        <span className="relative inline-flex">
+          <select
+            id="aantal-personen"
+            value={persons}
+            onChange={(event) => setPersons(Number(event.target.value))}
+            className="min-h-11 cursor-pointer appearance-none rounded-full border border-line bg-card py-0 pl-4 pr-9 text-sm font-medium text-ink"
+          >
+            {Array.from({ length: MAX_PERSONS - MIN_PERSONS + 1 }, (_, i) => MIN_PERSONS + i).map((n) => (
+              <option key={n} value={n}>
+                {n} {n === 1 ? "persoon" : "personen"}
+              </option>
+            ))}
+          </select>
+          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink">
+            <Icon kind="chevron" />
+          </span>
+        </span>
+      </div>
 
       <div ref={filterRef} className="sticky top-0 z-10 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur">
         <div role="group" aria-label="Filters" className="flex items-center gap-2">
@@ -345,7 +375,7 @@ export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; in
                 selected ? "border-terra ring-2 ring-terra" : "border-line"
               }`}
             >
-              <Link href={pickHref(`/demo/recept/${recipe.id}`, picked)} prefetch={false} className="block">
+              <Link href={pickHref(`/demo/recept/${recipe.id}`, picked, persons)} prefetch={false} className="block">
                 <RecipePhoto id={recipe.id} name={recipe.naam} size="card" priority={(visibleIndex.get(recipe.id) ?? 99) < 4} decorative />
                 <span className="block px-3 pb-3 pt-2">
                   <span className="block font-display text-[15px] font-medium leading-snug">{recipe.naam}</span>
@@ -398,7 +428,7 @@ export function Picker({ recipes, initialPicked }: { recipes: PickerRecipe[]; in
           </div>
           {canContinue ? (
             <Link
-              href={pickHref("/demo/mandje", picked)}
+              href={pickHref("/demo/mandje", picked, persons)}
               prefetch={false}
               className="inline-flex min-h-11 shrink-0 items-center rounded-xl bg-terra px-4 text-sm font-semibold text-on-terra active:bg-terra-dark"
             >

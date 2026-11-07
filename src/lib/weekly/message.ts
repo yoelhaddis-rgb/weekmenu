@@ -27,12 +27,8 @@ export function buildWeeklyMessage(input: MessageInput): string {
     lines.push(`Je mandje bij Albert Heijn kost ${formatEuro(input.cost)} voor 3 maaltijden voor 2 personen.`);
   }
 
-  const savings = input.savings;
-  if (!input.nothingToBuy && savings && savings.percentage > 0) {
-    const helloFresh = Math.round((savings.basketPerPortion + savings.perPortion) * 100) / 100;
-    lines.push(
-      `Dat is ${formatEuro(savings.basketPerPortion)} per portie, ongeveer ${savings.percentage}% goedkoper dan HelloFresh (${formatEuro(helloFresh)} per portie). Prijzen van ${formatDateNl(input.priceDate)}, zonder bezorging.`,
-    );
+  if (!input.nothingToBuy) {
+    lines.push(`Prijzen van ${formatDateNl(input.priceDate)}, zonder bezorging.`);
   }
 
   lines.push(

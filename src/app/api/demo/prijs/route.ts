@@ -1,4 +1,5 @@
 import { loadRecipes } from "../../../../lib/data";
+import { parsePersons } from "../../../../lib/persons";
 import { parsePickedIds, priceSummary } from "../../../../lib/pick";
 import { clientKeyFrom } from "../../../../lib/web/client";
 import { getPriceLimiter } from "../../../../lib/web/guard";
@@ -15,7 +16,8 @@ export async function GET(request: Request) {
       { status: 429, headers: { "Retry-After": String(admitted.retryAfterSeconds), "Cache-Control": "no-store" } },
     );
   }
-  const ids = parsePickedIds(new URL(request.url).searchParams.getAll("r"), loadRecipes().map((r) => r.id));
-  const summary = priceSummary(ids);
+  const params = new URL(request.url).searchParams;
+  const ids = parsePickedIds(params.getAll("r"), loadRecipes().map((r) => r.id));
+  const summary = priceSummary(ids, undefined, parsePersons(params.get("p") ?? undefined));
   return Response.json(summary ?? { count: 0, cost: null, perPortion: null }, { headers: { "Cache-Control": "no-store" } });
 }

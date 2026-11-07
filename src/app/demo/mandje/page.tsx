@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { loadIngredients, loadRecipes } from "@/lib/data";
 import { demoContext } from "@/lib/demo";
 import { formatDateNl, formatEuro } from "@/lib/format";
+import { parsePersons } from "@/lib/persons";
 import { leftovers, parsePickedIds, priceOwnPick, SHELF_NOTE } from "@/lib/pick";
 import { pickHref } from "@/lib/recipe-detail";
 import { siteConfig } from "@/lib/site";
@@ -26,7 +27,7 @@ const card = "rounded-2xl border border-line bg-card p-4";
 const ucfirst = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const SHELF_DOT = { vers: "bg-terra", koelkast: "bg-mustard", droog: "bg-olive" } as const;
 
-export default async function BasketPage({ searchParams }: { searchParams: Promise<{ r?: string | string[] }> }) {
+export default async function BasketPage({ searchParams }: { searchParams: Promise<{ r?: string | string[]; p?: string | string[] }> }) {
   const guard = getGuard();
   if (!guard.admit(clientKeyFrom(await headers())).allowed) {
     return (
@@ -39,15 +40,16 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
 
   const recipes = loadRecipes();
   const ingredients = loadIngredients();
-  const picked = parsePickedIds((await searchParams).r, recipes.map((x) => x.id));
-  const result = priceOwnPick(picked);
+  const params = await searchParams;
+  const persons = parsePersons(params.p);
+  const picked = parsePickedIds(params.r, recipes.map((x) => x.id));
+  const result = priceOwnPick(picked, undefined, persons);
   // Te weinig gerechten gekozen: terug naar het keuzescherm, met de keuze die er is.
-  if (!result) redirect(pickHref("/demo/kies", picked));
+  if (!result) redirect(pickHref("/demo/kies", picked, persons));
 
   const { pick, cheapest, extra, keukens } = result;
   const ctx = demoContext();
   const { feedbackUrl } = siteConfig();
-  const s = pick.savings;
   const left = leftovers(pick.basket.lines, ingredients);
   const safeUrl = pick.url !== null && pick.url.startsWith(AH_PREFIX) ? pick.url : null;
   const count = pick.recipeIds.length;
@@ -57,7 +59,7 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
   return (
     <main className="mx-auto max-w-xl space-y-4 px-4 pb-32 pt-6">
       <p className="text-sm">
-        <Link className="underline" href={pickHref("/demo/kies", picked)}>← Pas je keuze aan</Link>
+        <Link className="underline" href={pickHref("/demo/kies", picked, persons)}>← Pas je keuze aan</Link>
       </p>
 
       <PriceNotice snapshotDate={ctx.snapshotDate} />
@@ -66,7 +68,7 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
         <h1 className="text-3xl font-semibold leading-tight">Jouw mandje</h1>
         <p className="font-display text-5xl font-semibold leading-none">ca. {formatEuro(pick.cost)}</p>
         <p className="text-sm text-soft">
-          {formatEuro(pick.perPortion)} per portie · {count} gerechten voor 2 personen
+          {formatEuro(pick.perPortion)} per portie · {count} gerechten voor {persons} {persons === 1 ? "persoon" : "personen"}
         </p>
         {extra > 0 ? (
           <p className="inline-block -rotate-1 rounded-md bg-mustard px-3 py-1 text-sm font-semibold text-on-mustard">
@@ -82,7 +84,7 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
         <ul className="space-y-3">
           {pick.recipeIds.map((id) => (
             <li key={id}>
-              <Link href={pickHref(`/demo/recept/${id}`, picked)} className="flex items-center gap-3">
+              <Link href={pickHref(`/demo/recept/${id}`, picked, persons)} className="flex items-center gap-3">
                 <RecipePhoto id={id} name={nameOf(id)} size="thumb" decorative />
                 <span className="font-display text-base font-medium leading-snug underline">{nameOf(id)}</span>
               </Link>
@@ -109,12 +111,6 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
           {keukens > 2 ? `; jij koos uit ${keukens} keukens, en dat scheelt al snel in de prijs` : ""}. Prijzen van{" "}
           {formatDateNl(ctx.snapshotDate)}.
         </p>
-        {s && s.percentage > 0 && (
-          <p className="text-sm/6">
-            Ten opzichte van HelloFresh ({formatEuro(ctx.reference.prijsPerPortie)} per portie op {formatDateNl(ctx.reference.datum)},
-            zonder bezorging) ben je met deze keuze nog ongeveer {s.percentage}% goedkoper uit.
-          </p>
-        )}
       </section>
 
       <section className={`${card} space-y-2`} aria-labelledby="over">
@@ -168,7 +164,7 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
       <footer className="space-y-2 pt-4 text-xs/5 text-soft">
         <p>
           Prijzen zijn een momentopname van {formatDateNl(ctx.snapshotDate)} en kunnen in de winkel of de AH-app afwijken.
-          Weekmenu is niet verbonden aan Albert Heijn of HelloFresh.
+          Weekmenu is niet verbonden aan Albert Heijn.
         </p>
         <p>
           <a className="underline" href="/privacy">Privacy</a> · <a className="underline" href="/voorwaarden">Voorwaarden</a>

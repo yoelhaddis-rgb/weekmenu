@@ -132,7 +132,6 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
                 recipes={allRecipes}
                 ingredients={ingredients}
                 snapshotDate={ctx.snapshotDate}
-                referenceDate={ctx.reference.datum}
               />
             ))}
           </section>
@@ -158,9 +157,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
       <footer className="space-y-2 pt-4 text-xs/5 opacity-70">
         <p>
           Prijzen zijn een momentopname van {formatDateNl(ctx.snapshotDate)} en kunnen in de winkel of de AH-app
-          afwijken. De HelloFresh-prijs ({formatEuro(ctx.reference.prijsPerPortie)} per portie, zonder bezorging) is
-          gecontroleerd op {formatDateNl(ctx.reference.datum)}. Weekmenu is niet verbonden aan Albert Heijn of
-          HelloFresh.
+          afwijken. Weekmenu is niet verbonden aan Albert Heijn.
         </p>
         <p>
           <a className="underline" href="/privacy">Privacy</a> · <a className="underline" href="/voorwaarden">Voorwaarden</a>
@@ -176,18 +173,15 @@ function Option({
   recipes,
   ingredients,
   snapshotDate,
-  referenceDate,
 }: {
   option: MenuOption;
   index: number;
   recipes: ReturnType<typeof loadRecipes>;
   ingredients: ReturnType<typeof loadIngredients>;
   snapshotDate: string;
-  referenceDate: string;
 }) {
   const chosen = option.recipeIds.map((id) => recipes.find((r) => r.id === id)!);
   const reuse = reuseHighlights(option.recipeIds, option.shoppingList, recipes, ingredients);
-  const s = option.savings;
   const safeUrl = option.url !== null && option.url.startsWith(AH_PREFIX) ? option.url : null;
 
   return (
@@ -206,14 +200,11 @@ function Option({
       </summary>
 
       <div className="mt-3 space-y-4">
-        {s && s.percentage > 0 && (
-          <p className="text-sm/6">
-            <strong>{formatEuro(s.basketPerPortion)} per portie</strong>, ongeveer {s.percentage}% goedkoper dan HelloFresh
-            ({formatEuro(Math.round((s.basketPerPortion + s.perPortion) * 100) / 100)} per portie op {formatDateNl(referenceDate)}).
-            Beide zonder bezorging; AH-prijzen van {formatDateNl(snapshotDate)}. Je koopt hele verpakkingen: wat overblijft
-            is voor later en zit niet in een lagere prijs verwerkt. Bonussen komen in je AH-mandje nog van het bedrag af.
-          </p>
-        )}
+        <p className="text-sm/6">
+          <strong>{formatEuro(option.perPortion)} per portie</strong>, zonder bezorging; AH-prijzen van {formatDateNl(snapshotDate)}.
+          Je koopt hele verpakkingen: wat overblijft is voor later en zit niet in een lagere prijs verwerkt. Bonussen komen in
+          je AH-mandje nog van het bedrag af.
+        </p>
 
         {chosen.map((recipe) => (
           <div key={recipe.id}>

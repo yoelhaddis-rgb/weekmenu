@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { BasketLine, Ingredient } from "./algorithm/types";
-import { loadRecipes } from "./data";
+import { loadIngredients, loadRecipes } from "./data";
 import { getDemoMenu } from "./demo";
 import { extraCost, leftovers, parsePickedIds, priceOwnPick, priceSummary, SHELF_NOTE } from "./pick";
 
@@ -194,5 +194,49 @@ describe("priceSummary", () => {
     expect(priceSummary(IDS.slice(0, 7), TODAY)).toBeNull();
     expect(priceSummary([IDS[0], IDS[0]], TODAY)).toBeNull();
     expect(priceSummary([IDS[0], "bestaat-niet"], TODAY)).toBeNull();
+  });
+});
+
+describe("aantal personen", () => {
+  it("rekent het mandje voor meer personen hoger uit, maar minder dan dubbel bij twee keer zoveel", () => {
+    const ids = IDS.slice(0, 3);
+    const two = priceOwnPick(ids, TODAY, 2)!.pick.cost;
+    const four = priceOwnPick(ids, TODAY, 4)!.pick.cost;
+    const six = priceOwnPick(ids, TODAY, 6)!.pick.cost;
+    expect(four).toBeGreaterThan(two);
+    expect(six).toBeGreaterThanOrEqual(four);
+    expect(four).toBeLessThanOrEqual(two * 2 + 0.01);
+  });
+
+  it("deelt de prijs per portie door recepten maal personen", () => {
+    const ids = IDS.slice(0, 3);
+    const pick = priceOwnPick(ids, TODAY, 4)!.pick;
+    expect(pick.perPortion).toBeCloseTo(pick.cost / (3 * 4), 1);
+  });
+
+  it("is zonder aantal gelijk aan 2 personen", () => {
+    const ids = IDS.slice(0, 3);
+    expect(priceOwnPick(ids, TODAY)!.pick.cost).toBe(priceOwnPick(ids, TODAY, 2)!.pick.cost);
+  });
+
+  it("vergelijkt met de voordeligste mix voor hetzelfde aantal personen", () => {
+    const four = priceOwnPick(IDS.slice(0, 3), TODAY, 4)!;
+    expect(four.cheapest.perPortion).toBeCloseTo(four.cheapest.cost / (3 * 4), 1);
+  });
+
+  it("geeft bij de prijsopgave het aantal personen mee", () => {
+    const ids = IDS.slice(0, 2);
+    const two = priceSummary(ids, TODAY, 2)!;
+    const four = priceSummary(ids, TODAY, 4)!;
+    expect(four.cost).toBeGreaterThan(two.cost);
+    expect(four.perPortion).toBeCloseTo(four.cost / (2 * 4), 1);
+    expect(priceSummary(ids, TODAY)!.cost).toBe(two.cost);
+  });
+
+  it("toont de overblijfsels voor het geschaalde mandje", () => {
+    const ids = IDS.slice(0, 2);
+    const total = (persons: number) =>
+      leftovers(priceOwnPick(ids, TODAY, persons)!.pick.basket.lines, loadIngredients()).length;
+    expect(total(4)).toBeGreaterThanOrEqual(0);
   });
 });

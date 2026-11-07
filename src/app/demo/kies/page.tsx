@@ -5,6 +5,7 @@ import { MAX_RECIPES_PER_MENU, MIN_RECIPES_PER_MENU } from "@/lib/algorithm/sele
 import { loadRecipes } from "@/lib/data";
 import { demoContext } from "@/lib/demo";
 import { formatDateNl } from "@/lib/format";
+import { parsePersons } from "@/lib/persons";
 import { parsePickedIds } from "@/lib/pick";
 import { siteConfig } from "@/lib/site";
 import { clientKeyFrom } from "@/lib/web/client";
@@ -22,7 +23,7 @@ const button = "block w-full rounded-xl px-4 py-3.5 text-center text-base font-s
 const secondary = `${button} border border-soft/80 bg-card text-ink`;
 const card = "rounded-2xl border border-line bg-card p-4";
 
-export default async function PickPage({ searchParams }: { searchParams: Promise<{ r?: string | string[] }> }) {
+export default async function PickPage({ searchParams }: { searchParams: Promise<{ r?: string | string[]; p?: string | string[] }> }) {
   const guard = getGuard();
   if (!guard.admit(clientKeyFrom(await headers())).allowed) {
     return (
@@ -33,7 +34,8 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
     );
   }
 
-  const { r } = await searchParams;
+  const { r, p } = await searchParams;
+  const persons = parsePersons(p);
   const recipes = loadRecipes();
   const requested = r === undefined ? [] : Array.isArray(r) ? r : [r];
   const picked = parsePickedIds(r, recipes.map((x) => x.id));
@@ -49,7 +51,7 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
         </p>
         <h1 className="text-3xl font-semibold leading-tight">Kies je gerechten</h1>
         <p className="text-sm/6 text-soft">
-          Voor 2 personen: kies {MIN_RECIPES_PER_MENU} tot {MAX_RECIPES_PER_MENU} gerechten. Tik op een foto voor het recept, op de
+          Kies {MIN_RECIPES_PER_MENU} tot {MAX_RECIPES_PER_MENU} gerechten. Tik op een foto voor het recept, op de
           plus om te kiezen.
         </p>
       </header>
@@ -65,6 +67,7 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
       <Picker
         recipes={recipes.map((x) => ({ id: x.id, naam: x.naam, keuken: x.keuken, vegetarisch: x.vegetarisch, tijd: x.tijd }))}
         initialPicked={picked}
+        initialPersons={persons}
       />
 
       <section className={`${card} space-y-2`}>
@@ -84,7 +87,7 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
         <p>
           Prijzen zijn een momentopname van {formatDateNl(ctx.snapshotDate)} en kunnen in de winkel of de AH-app afwijken.
           We slaan niets van je op. Afbeeldingen zijn door AI gemaakt en laten niet precies zien hoe het gerecht wordt. Weekmenu is niet verbonden aan
-          Albert Heijn of HelloFresh.
+          Albert Heijn.
         </p>
         <p>
           <a className="underline" href="/privacy">Privacy</a> · <a className="underline" href="/voorwaarden">Voorwaarden</a>

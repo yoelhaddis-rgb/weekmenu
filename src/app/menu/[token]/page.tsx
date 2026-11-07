@@ -129,7 +129,7 @@ export default async function MenuPage({
         <Swap token={token} option={option} recipes={allRecipes} swapping={swapping?.ok ? swapping : null} wissel={wissel} />
       )}
 
-      <Savings option={option} snapshotDate={view.snapshotDate} reference={ctx.reference} />
+      <Savings option={option} snapshotDate={view.snapshotDate} />
 
       {!view.confirmed && <Review token={token} view={view} name={name} />}
 
@@ -318,23 +318,11 @@ function extraCostText(extra: number): string {
   return "zelfde prijs";
 }
 
-function Savings({
-  option,
-  snapshotDate,
-  reference,
-}: {
-  option: PublicMenuOption;
-  snapshotDate: string;
-  reference: { datum: string };
-}) {
-  const s = option.savings;
-  if (!s || s.percentage <= 0) return null;
-  const helloFresh = Math.round((s.basketPerPortion + s.perPortion) * 100) / 100;
+function Savings({ option, snapshotDate }: { option: PublicMenuOption; snapshotDate: string }) {
   return (
     <p className={`${card} text-sm/6`}>
-      <strong>{formatEuro(s.basketPerPortion)} per portie</strong>, ongeveer {s.percentage}% goedkoper dan HelloFresh
-      ({formatEuro(helloFresh)} per portie, gecontroleerd op {formatDateNl(reference.datum)}). Beide
-      prijzen zonder bezorging; AH-prijzen van {formatDateNl(snapshotDate)}. Bonussen komen in je AH-mandje nog van het bedrag af. Wat je al in huis hebt zit niet in het mandje en telt dus niet mee.
+      <strong>{formatEuro(option.perPortion)} per portie</strong>, zonder bezorging; AH-prijzen van {formatDateNl(snapshotDate)}.
+      Bonussen komen in je AH-mandje nog van het bedrag af. Wat je al in huis hebt zit niet in het mandje en telt dus niet mee.
     </p>
   );
 }

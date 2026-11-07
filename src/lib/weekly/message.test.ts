@@ -30,28 +30,21 @@ describe("buildWeeklyMessage", () => {
     expect(message).toContain("1. Pasta alla Norma\n2. Tomaat-mozzarellapasta\n3. Spaghetti arrabbiata");
   });
 
-  it("noemt de kosten en de besparing met de HelloFresh-referentie, de prijsdatum en dat bezorging niet is meegerekend", () => {
+  it("noemt de kosten, de prijsdatum en dat bezorging niet is meegerekend", () => {
     const message = buildWeeklyMessage(base);
 
     expect(message).toContain("€ 16,65");
-    expect(message).toContain("€ 2,77 per portie");
-    expect(message).toContain("63%");
-    expect(message).toContain("HelloFresh (€ 7,58 per portie)");
     expect(message).toContain("5 oktober");
     expect(message).toContain("zonder bezorging");
   });
 
-  it("laat HelloFresh weg als er geen besparing te tonen is", () => {
-    const message = buildWeeklyMessage({ ...base, savings: null });
-
-    expect(message).not.toContain("HelloFresh");
-    expect(message).toContain("€ 16,65");
-  });
-
-  it("laat HelloFresh weg als het mandje niet goedkoper is", () => {
-    const message = buildWeeklyMessage({ ...base, savings: { perPortion: -1, basketPerPortion: 8.58, percentage: -13 } });
-
-    expect(message).not.toContain("HelloFresh");
+  it("noemt HelloFresh en een percentage nooit, ook niet als er een besparing is berekend", () => {
+    for (const savings of [base.savings, null, { perPortion: -1, basketPerPortion: 8.58, percentage: -13 }]) {
+      const message = buildWeeklyMessage({ ...base, savings });
+      expect(message).not.toContain("HelloFresh");
+      expect(message).not.toContain("%");
+      expect(message).not.toContain("goedkoper");
+    }
   });
 
   it("sluit af met de link en de laatste geldige dag", () => {
