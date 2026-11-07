@@ -1,6 +1,9 @@
-# STATUS — bijgewerkt 2026-11-03 (item 1 af, item 2 af in code, alle 56 foto's)
+# STATUS — bijgewerkt 2026-11-07 (thema Keukenpapier, keuzescherm met beweging, alle 56 foto's en teksten)
 
 ## Waar staan we
+- **Nieuw (7 nov):** thema Keukenpapier (crème, inkt, tomaat, olijf, mosterd; serif-titels), keuzescherm `/demo/kies` met raster, chip Keuken, Vegetarisch-filter, plakkende balk met live prijs, mandje op `/demo/mandje`, receptpagina met snelkoppelingen. Beweging met GSAP (Flip, pop, schudden) en alles uit bij verminderde beweging. Contrast, focusring en 44 px-knoppen zijn met tests bewaakt. 610 tests.
+- **Beveiliging:** `next` stond op een versie met een kritieke kwetsbaarheid (beeldoptimalisatie), nu 15.5.29. Rest: PostCSS in Next (alleen bouwen), vraagt Next 16.
+- **Branches (lokaal, niet gepusht):** `night/2026-11-02/*`, `night/2026-11-03/*`, `night/2026-11-07/gsap-keuken` (bevat alles). `main` is leeg.
 - Publieke demo (`/`, `/demo`) en pilotpagina's (`/menu/<token>`) werken lokaal. 524 tests, `tsc`, eslint en `next build` zijn groen.
 - Gebouwd: slimme weekkeuze (max 2 keukens), 56 recepten in 7 keukens, wisselen/keuken kiezen, bonusregels met begin- en einddatum, prijscontrole-tool, vraag "klopte het bedrag?" na bevestigen, privacy/voorwaarden zonder placeholders.
 - **Nog niet online.** Repo is lokaal `git init` maar zonder commit (geen git-identiteit).
