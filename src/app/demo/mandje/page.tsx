@@ -83,7 +83,7 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
           {pick.recipeIds.map((id) => (
             <li key={id}>
               <Link href={pickHref(`/demo/recept/${id}`, picked)} className="flex items-center gap-3">
-                <RecipePhoto id={id} name={nameOf(id)} size="thumb" />
+                <RecipePhoto id={id} name={nameOf(id)} size="thumb" decorative />
                 <span className="font-display text-base font-medium leading-snug underline">{nameOf(id)}</span>
               </Link>
             </li>
@@ -174,6 +174,12 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
           <a className="underline" href="/privacy">Privacy</a> · <a className="underline" href="/voorwaarden">Voorwaarden</a>
         </p>
       </footer>
+
+      {!safeUrl && (
+        <p role="status" className="notice">
+          De link naar je AH-mandje is nu niet beschikbaar. Je kunt de boodschappenlijst hierboven zelf in de AH-app invoeren.
+        </p>
+      )}
 
       {safeUrl && (
         <div className="on-bar fixed inset-x-0 bottom-0 z-20 px-3 pb-3">

@@ -39,3 +39,11 @@ export function getGuard(): RequestGuard {
     new RateLimiter(FAILURE_MAX, FAILURE_WINDOW_MS),
   ));
 }
+
+/** De prijsaanvragen van het keuzescherm (één per tik, na een korte wachttijd) krijgen een eigen, ruimer budget. */
+const PRICE_MAX = 120;
+
+export function getPriceLimiter(): RateLimiter {
+  const holder = globalThis as { __weekmenuPriceLimiter?: RateLimiter };
+  return (holder.__weekmenuPriceLimiter ??= new RateLimiter(PRICE_MAX, GENERAL_WINDOW_MS));
+}

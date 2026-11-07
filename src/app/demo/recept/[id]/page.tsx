@@ -111,7 +111,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </div>
       </nav>
 
-      <section className={`${card} scroll-mt-16 space-y-1`} aria-labelledby="nodig">
+      <section className={`${card} space-y-1`} aria-labelledby="nodig">
         <h2 id="nodig" className="text-lg font-semibold">Dit heb je nodig</h2>
         <ul className="list-disc space-y-0.5 pl-5 text-sm/6">
           {recipeLines(recipe, ingredients).map((line, i) => (
@@ -122,7 +122,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       </section>
 
       {recipe.stappen && recipe.stappen.length > 0 && (
-        <section className={`${card} scroll-mt-16 space-y-2`} aria-labelledby="stappen">
+        <section className={`${card} space-y-2`} aria-labelledby="stappen">
           <h2 id="stappen" className="text-lg font-semibold">Aan de slag</h2>
           <ol className="space-y-3">
             {recipe.stappen.map((stap, i) => (
@@ -137,7 +137,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </section>
       )}
 
-      <section className={`${card} scroll-mt-16 space-y-2`} aria-labelledby="kosten">
+      <section className={`${card} space-y-2`} aria-labelledby="kosten">
         <h2 id="kosten" className="text-lg font-semibold">Wat kost dit gerecht je?</h2>
         <p className="flex justify-between gap-3 text-sm/6">
           <span>Alleen dit gerecht</span>
@@ -163,7 +163,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       </section>
 
       {pairs.length > 0 && (
-        <section className={`${card} scroll-mt-16 space-y-2`} aria-labelledby="past">
+        <section className={`${card} space-y-2`} aria-labelledby="past">
           <h2 id="past" className="text-lg font-semibold">Past goed erbij</h2>
           <p className="text-sm/6 text-soft">
             Deze gerechten delen verpakkingen met dit gerecht. Het voordeel geldt als je die producten nog niet in huis hebt.
@@ -199,7 +199,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               {inSelection ? "Zit in je keuze" : others.length >= MAX_RECIPES_PER_MENU ? "Je keuze zit vol" : `${others.length} van ${MAX_RECIPES_PER_MENU} gekozen`}
             </span>
             {inSelection ? (
-              <Link href={pickHref("/demo/kies", others)} className="block text-xs underline opacity-90">Haal uit mijn keuze</Link>
+              <Link href={pickHref("/demo/kies", others)} className="block min-h-6 py-1 text-xs underline opacity-90">Haal uit mijn keuze</Link>
             ) : others.length >= MAX_RECIPES_PER_MENU ? (
               <span className="block text-xs opacity-80">Haal er eerst een gerecht weg</span>
             ) : (

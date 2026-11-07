@@ -11,15 +11,18 @@ export function RecipePhoto({
   name,
   size,
   priority = false,
+  decorative = false,
 }: {
   id: string;
   name: string;
   size: "thumb" | "card" | "large";
   /** Alleen voor foto's boven de vouw (LCP); niet voor alle foto's. */
   priority?: boolean;
+  /** De foto staat in een link met dezelfde naam: lege alt, zodat de naam niet dubbel wordt voorgelezen. */
+  decorative?: boolean;
 }) {
   const src = recipeImageUrl(id);
-  const alt = `${name} (AI-afbeelding)`;
+  const alt = decorative ? "" : `${name} (AI-afbeelding)`;
 
   if (size === "thumb") {
     return (
@@ -46,7 +49,7 @@ export function RecipePhoto({
         />
       )}
       {src && (
-        <span className="absolute bottom-1.5 left-1.5 rounded-full bg-ink/75 px-2 py-0.5 text-[10px]/3 text-on-ink">
+        <span className="absolute bottom-1.5 left-1.5 rounded-full bg-ink/75 px-2 py-0.5 text-[11px]/4 text-on-ink">
           AI-afbeelding
         </span>
       )}

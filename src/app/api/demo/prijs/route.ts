@@ -1,14 +1,14 @@
 import { loadRecipes } from "../../../../lib/data";
 import { parsePickedIds, priceSummary } from "../../../../lib/pick";
 import { clientKeyFrom } from "../../../../lib/web/client";
-import { getGuard } from "../../../../lib/web/guard";
+import { getPriceLimiter } from "../../../../lib/web/guard";
 
 /**
  * De prijs van de gekozen gerechten voor de balk onderaan het keuzescherm. Alleen bekende recept-ids tellen mee, hoogstens
  * zes; wat we niet kennen laten we vallen. Zonder keuze komt er count 0 en geen prijs terug.
  */
 export async function GET(request: Request) {
-  const admitted = getGuard().admit(clientKeyFrom(request.headers));
+  const admitted = getPriceLimiter().check(clientKeyFrom(request.headers));
   if (!admitted.allowed) {
     return Response.json(
       { error: "te veel verzoeken" },
