@@ -11,13 +11,14 @@ import {
   getDemoMenu,
   parseDemoCount,
   parseDemoCuisines,
-  recipeLines,
   reuseHighlights,
 } from "@/lib/demo";
 import { formatCuisines, formatDateNl, formatEuro } from "@/lib/format";
 import { siteConfig } from "@/lib/site";
 import type { MenuOption } from "@/lib/weekly/types";
+import { pickHref } from "@/lib/recipe-detail";
 import { PriceNotice } from "../price-notice";
+import { RecipePhoto } from "../recipe-photo";
 import { clientKeyFrom } from "@/lib/web/client";
 import { getGuard } from "@/lib/web/guard";
 
@@ -206,19 +207,22 @@ function Option({
           je AH-mandje nog van het bedrag af.
         </p>
 
-        {chosen.map((recipe) => (
-          <div key={recipe.id}>
-            <h3 className="font-semibold">
-              {recipe.naam}
-              {recipe.vegetarisch && <span className="ml-2 text-xs font-normal opacity-70">vegetarisch</span>}
-            </h3>
-            <ul className="mt-1 list-disc pl-5 text-sm/6 opacity-80">
-              {recipeLines(recipe, ingredients).map((line, i) => (
-                <li key={`${i}:${line}`}>{line}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <ul className="space-y-3" aria-label="Gerechten in dit menu">
+          {chosen.map((recipe) => {
+            const href = pickHref(`/demo/recept/${recipe.id}`, option.recipeIds);
+            return (
+              <li key={recipe.id} className="flex items-center gap-3">
+                <Link href={href} prefetch={false} tabIndex={-1} aria-hidden="true" className="block w-28 shrink-0 overflow-hidden rounded-xl">
+                  <RecipePhoto id={recipe.id} name={recipe.naam} size="card" decorative />
+                </Link>
+                <Link href={href} prefetch={false} className="text-base/6 font-semibold underline underline-offset-2">
+                  {recipe.naam}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="text-xs/5 opacity-70">Tik op een gerecht voor de ingrediënten, stappen en kosten.</p>
 
         {reuse.length > 0 && (
           <div>
