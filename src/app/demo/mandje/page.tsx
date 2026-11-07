@@ -9,6 +9,7 @@ import { parsePersons } from "@/lib/persons";
 import { leftovers, parsePickedIds, priceOwnPick, SHELF_NOTE } from "@/lib/pick";
 import { pickHref } from "@/lib/recipe-detail";
 import { siteConfig } from "@/lib/site";
+import { swapHref } from "@/lib/swap";
 import { clientKeyFrom } from "@/lib/web/client";
 import { getGuard } from "@/lib/web/guard";
 import { PriceNotice } from "../../price-notice";
@@ -83,10 +84,18 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
         <h2 id="gekozen" className="text-lg font-semibold">Je gekozen gerechten</h2>
         <ul className="space-y-3">
           {pick.recipeIds.map((id) => (
-            <li key={id}>
-              <Link href={pickHref(`/demo/recept/${id}`, picked, persons)} className="flex items-center gap-3">
+            <li key={id} className="flex items-center justify-between gap-3">
+              <Link href={pickHref(`/demo/recept/${id}`, picked, persons)} className="flex min-w-0 items-center gap-3">
                 <RecipePhoto id={id} name={nameOf(id)} size="thumb" decorative />
                 <span className="font-display text-base font-medium leading-snug underline">{nameOf(id)}</span>
+              </Link>
+              <Link
+                href={swapHref(pick.recipeIds, id, persons)}
+                prefetch={false}
+                className="inline-flex min-h-11 shrink-0 items-center rounded-xl border border-soft/80 px-3 text-sm font-semibold"
+              >
+                <span aria-hidden="true">Wissel</span>
+                <span className="sr-only">Wissel {nameOf(id)}</span>
               </Link>
             </li>
           ))}

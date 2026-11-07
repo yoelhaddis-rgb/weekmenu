@@ -15,6 +15,7 @@ import {
 } from "@/lib/demo";
 import { formatCuisines, formatDateNl, formatEuro } from "@/lib/format";
 import { siteConfig } from "@/lib/site";
+import { swapHref } from "@/lib/swap";
 import type { MenuOption } from "@/lib/weekly/types";
 import { pickHref } from "@/lib/recipe-detail";
 import { PriceNotice } from "../price-notice";
@@ -215,9 +216,15 @@ function Option({
                 <Link href={href} prefetch={false} tabIndex={-1} aria-hidden="true" className="block w-28 shrink-0 overflow-hidden rounded-xl">
                   <RecipePhoto id={recipe.id} name={recipe.naam} size="card" decorative />
                 </Link>
-                <Link href={href} prefetch={false} className="text-base/6 font-semibold underline underline-offset-2">
-                  {recipe.naam}
-                </Link>
+                <div className="min-w-0 space-y-1">
+                  <Link href={href} prefetch={false} className="block text-base/6 font-semibold underline underline-offset-2">
+                    {recipe.naam}
+                  </Link>
+                  <Link href={swapHref(option.recipeIds, recipe.id)} prefetch={false} className="inline-flex min-h-11 items-center text-sm underline">
+                    Wissel dit gerecht
+                    <span className="sr-only">: {recipe.naam} voor een ander gerecht</span>
+                  </Link>
+                </div>
               </li>
             );
           })}

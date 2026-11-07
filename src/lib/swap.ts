@@ -1,0 +1,70 @@
+import { todayInAmsterdam } from "./context";
+import { loadRecipes } from "./data";
+import { priceSummary } from "./pick";
+import { DEFAULT_PERSONS, MAX_PERSONS, MIN_PERSONS } from "./persons";
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+export interface SwapOption {
+  recipeId: string;
+  /** Wat het hele mandje kost met dit gerecht in plaats van het oude, in euro. */
+  cost: number;
+  /** Het verschil met het huidige mandje: plus is duurder, min is goedkoper. */
+  delta: number;
+}
+
+export interface SwapResult {
+  /** Wat het huidige mandje kost, in euro. */
+  currentCost: number;
+  /** Alle gerechten die er nog niet in zitten, het goedkoopste (grootste besparing) eerst. */
+  options: SwapOption[];
+}
+
+/** De keuze met `oldId` vervangen door `newId`, op dezelfde plek. De invoer blijft ongewijzigd. */
+export function replaceAt(ids: string[], oldId: string, newId: string): string[] {
+  return ids.map((id) => (id === oldId ? newId : id));
+}
+
+/** De keuken uit de querystring: alleen een aangeboden keuken, anders undefined (alle keukens). De waarde komt van een bezoeker. */
+export function pickKitchen(raw: string | string[] | undefined, kitchens: string[]): string | undefined {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  return value !== undefined && kitchens.includes(value) ? value : undefined;
+}
+
+/**
+ * De alternatieven voor één gerecht uit de keuze. Elk alternatief krijgt de prijs van het hele mandje mét dat gerecht
+ * en het verschil met nu; dat verschil is niet de prijs van het gerecht alleen, want gedeelde verpakkingen tellen mee.
+ * Null bij een ongeldige keuze: dubbele of onbekende gerechten, te vervangen gerecht niet in de keuze, of een keuze
+ * van minder dan twee gerechten.
+ */
+export function swapOptions(
+  currentIds: string[],
+  replaceId: string,
+  today: string = todayInAmsterdam(),
+  persons: number = DEFAULT_PERSONS,
+): SwapResult | null {
+  if (!Number.isInteger(persons) || persons < MIN_PERSONS || persons > MAX_PERSONS) return null;
+  if (currentIds.length < 2 || !currentIds.includes(replaceId)) return null;
+  const current = priceSummary(currentIds, today, persons);
+  if (!current) return null;
+
+  const options: SwapOption[] = [];
+  for (const recipe of loadRecipes()) {
+    if (currentIds.includes(recipe.id)) continue;
+    const swapped = replaceAt(currentIds, replaceId, recipe.id);
+    const priced = priceSummary(swapped, today, persons);
+    if (!priced) continue;
+    options.push({ recipeId: recipe.id, cost: priced.cost, delta: round2(priced.cost - current.cost) });
+  }
+  options.sort((a, b) => a.delta - b.delta);
+  return { currentCost: current.cost, options };
+}
+
+/** De link naar het wisselscherm: de keuze, welk gerecht je wilt vervangen, en eventueel een keuken om te bekijken. */
+export function swapHref(currentIds: string[], replaceId: string, persons: number = DEFAULT_PERSONS, kitchen?: string): string {
+  const parts = currentIds.map((id) => `r=${encodeURIComponent(id)}`);
+  parts.push(`v=${encodeURIComponent(replaceId)}`);
+  if (kitchen) parts.push(`k=${encodeURIComponent(kitchen)}`);
+  if (persons !== DEFAULT_PERSONS) parts.push(`p=${persons}`);
+  return `/demo/wissel?${parts.join("&")}`;
+}
