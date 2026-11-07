@@ -36,7 +36,6 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 const button = "block w-full rounded-xl px-4 py-3.5 text-center text-base font-semibold";
-const primary = `${button} bg-terra text-on-terra active:bg-terra-dark`;
 const secondary = `${button} border border-soft/80 bg-card text-ink`;
 const card = "rounded-2xl border border-line bg-card p-4";
 const listAnd = (items: string[]) =>
@@ -75,7 +74,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const nameOf = (id: string) => recipes.find((r) => r.id === id)?.naam ?? id;
 
   return (
-    <main className="mx-auto max-w-xl space-y-4 px-4 pb-28 pt-6">
+    <main className="mx-auto max-w-xl space-y-4 px-4 pb-32 pt-6">
       <p className="text-sm">
         <Link className="underline" href={pickHref("/demo/kies", selected)}>← Terug naar je keuze</Link>
       </p>
@@ -84,26 +83,61 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
       <header className="space-y-3">
         <RecipePhoto id={recipe.id} name={recipe.naam} size="large" />
-        <h1 className="text-2xl font-semibold">{recipe.naam}</h1>
+        <h1 className="text-3xl font-semibold leading-tight">{recipe.naam}</h1>
         <p className="flex flex-wrap gap-2 text-xs">
-          {recipe.tijd && <span className="rounded-lg bg-current/10 px-2.5 py-1">ca. {recipe.tijd} min</span>}
-          {recipe.vegetarisch && <span className="rounded-lg bg-current/10 px-2.5 py-1">vegetarisch</span>}
-          <span className="rounded-lg bg-current/10 px-2.5 py-1">voor 2 personen</span>
+          {recipe.tijd && <span className="rounded-lg bg-sage px-2.5 py-1 text-ink">ca. {recipe.tijd} min</span>}
+          {recipe.vegetarisch && <span className="rounded-lg bg-sage px-2.5 py-1 text-olive">vegetarisch</span>}
+          <span className="rounded-lg bg-sage px-2.5 py-1 text-ink">voor 2 personen</span>
         </p>
         {recipe.beschrijving && <p className="text-base/7">{recipe.beschrijving}</p>}
       </header>
 
-      <section className={`${card} space-y-1`} aria-labelledby="nodig">
+      <nav aria-label="Op deze pagina" className="sticky top-0 z-10 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur">
+        <div className="flex gap-2 overflow-x-auto [scrollbar-width:none]">
+          {[
+            ["nodig", "Ingrediënten"],
+            ...(recipe.stappen && recipe.stappen.length > 0 ? [["stappen", "Stappen"]] : []),
+            ["kosten", "Kosten"],
+            ...(pairs.length > 0 ? [["past", "Past erbij"]] : []),
+          ].map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-line bg-card px-4 text-sm font-medium"
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      <section className={`${card} scroll-mt-16 space-y-1`} aria-labelledby="nodig">
         <h2 id="nodig" className="text-lg font-semibold">Dit heb je nodig</h2>
         <ul className="list-disc space-y-0.5 pl-5 text-sm/6">
           {recipeLines(recipe, ingredients).map((line, i) => (
             <li key={`${i}:${line}`}>{line}</li>
           ))}
         </ul>
-        <p className="text-xs/5 opacity-70">Zout, peper en water reken we als basis; die staan niet in de lijst.</p>
+        <p className="text-xs/5 text-soft">Zout, peper en water reken we als basis; die staan niet in de lijst.</p>
       </section>
 
-      <section className={`${card} space-y-2`} aria-labelledby="kosten">
+      {recipe.stappen && recipe.stappen.length > 0 && (
+        <section className={`${card} scroll-mt-16 space-y-2`} aria-labelledby="stappen">
+          <h2 id="stappen" className="text-lg font-semibold">Aan de slag</h2>
+          <ol className="space-y-3">
+            {recipe.stappen.map((stap, i) => (
+              <li key={i} className="flex gap-3 text-sm/6">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-terra text-xs font-semibold text-on-terra">
+                  {i + 1}
+                </span>
+                <span>{stap}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <section className={`${card} scroll-mt-16 space-y-2`} aria-labelledby="kosten">
         <h2 id="kosten" className="text-lg font-semibold">Wat kost dit gerecht je?</h2>
         <p className="flex justify-between gap-3 text-sm/6">
           <span>Alleen dit gerecht</span>
@@ -122,32 +156,16 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             )}
           </>
         )}
-        <p className="text-xs/5 opacity-70">
+        <p className="text-xs/5 text-soft">
           Je koopt hele verpakkingen, dus een deel blijft over. Prijzen van {formatDateNl(ctx.snapshotDate)}, ze kunnen in de
           winkel afwijken.
         </p>
       </section>
 
-      {recipe.stappen && recipe.stappen.length > 0 && (
-        <section className={`${card} space-y-2`} aria-labelledby="stappen">
-          <h2 id="stappen" className="text-lg font-semibold">Aan de slag</h2>
-          <ol className="space-y-3">
-            {recipe.stappen.map((stap, i) => (
-              <li key={i} className="flex gap-3 text-sm/6">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-terra text-xs font-semibold text-on-terra">
-                  {i + 1}
-                </span>
-                <span>{stap}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
       {pairs.length > 0 && (
-        <section className={`${card} space-y-2`} aria-labelledby="past">
+        <section className={`${card} scroll-mt-16 space-y-2`} aria-labelledby="past">
           <h2 id="past" className="text-lg font-semibold">Past goed erbij</h2>
-          <p className="text-sm/6 opacity-80">
+          <p className="text-sm/6 text-soft">
             Deze gerechten delen verpakkingen met dit gerecht. Het voordeel geldt als je die producten nog niet in huis hebt.
           </p>
           <ul className="space-y-1">
@@ -159,11 +177,11 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                 >
                   <span className="min-w-0">
                     <span className="block underline">{nameOf(pair.recipeId)}</span>
-                    <span className="block text-xs/5 opacity-70">
+                    <span className="block text-xs/5 text-soft">
                       {listAnd(sharedIngredients(recipe, recipes.filter((r) => r.id === pair.recipeId), ingredients)) || "gedeelde verpakkingen"}
                     </span>
                   </span>
-                  <span className="shrink-0 text-right text-xs/5 opacity-70">
+                  <span className="shrink-0 text-right text-xs/5 text-soft">
                     scheelt ca. {formatEuro(pair.saving)}
                     <span className="block">naast dit gerecht</span>
                   </span>
@@ -174,35 +192,47 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </section>
       )}
 
-      <div className="sticky bottom-3 space-y-2">
-        {inSelection ? (
-          <>
-            <Link href={pickHref("/demo/kies", selected)} className={primary}>Terug naar je keuze</Link>
-            <Link href={pickHref("/demo/kies", others)} className={`${secondary}`}>
-              Haal uit mijn keuze
+      <div className="fixed inset-x-0 bottom-0 z-20 px-3 pb-3">
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-on-ink shadow-lg">
+          <div className="min-w-0">
+            <span className="block text-sm font-semibold">
+              {inSelection ? "Zit in je keuze" : others.length >= MAX_RECIPES_PER_MENU ? "Je keuze zit vol" : `${others.length} van ${MAX_RECIPES_PER_MENU} gekozen`}
+            </span>
+            {inSelection ? (
+              <Link href={pickHref("/demo/kies", others)} className="block text-xs underline opacity-90">Haal uit mijn keuze</Link>
+            ) : others.length >= MAX_RECIPES_PER_MENU ? (
+              <span className="block text-xs opacity-80">Haal er eerst een gerecht weg</span>
+            ) : (
+              <span className="block text-xs opacity-80">ca. {formatEuro(extra ?? alone)} extra voor dit gerecht</span>
+            )}
+          </div>
+          {inSelection || others.length >= MAX_RECIPES_PER_MENU ? (
+            <Link
+              href={pickHref("/demo/kies", inSelection ? selected : others)}
+              className="shrink-0 rounded-xl bg-terra px-4 py-2.5 text-sm font-semibold text-on-terra active:bg-terra-dark"
+            >
+              Naar je keuze
             </Link>
-          </>
-        ) : others.length >= MAX_RECIPES_PER_MENU ? (
-          <>
-            <p className="notice">
-              Je keuze zit vol ({MAX_RECIPES_PER_MENU} gerechten). Haal er eerst een weg als je dit gerecht wilt.
-            </p>
-            <Link href={pickHref("/demo/kies", others)} className={primary}>Terug naar je keuze</Link>
-          </>
-        ) : (
-          <Link href={pickHref("/demo/kies", [...others, recipeId])} className={primary}>Voeg toe aan mijn keuze</Link>
-        )}
+          ) : (
+            <Link
+              href={pickHref("/demo/kies", [...others, recipeId])}
+              className="shrink-0 rounded-xl bg-terra px-4 py-2.5 text-sm font-semibold text-on-terra active:bg-terra-dark"
+            >
+              Voeg toe
+            </Link>
+          )}
+        </div>
       </div>
 
       {feedbackUrl && (
         <section className={`${card} space-y-2`}>
           <h2 className="text-lg font-semibold">Mis je iets op deze pagina?</h2>
-          <p className="text-sm/6 opacity-80">Dit is een experiment. Elke reactie helpt, ook als iets niet klopt.</p>
+          <p className="text-sm/6 text-soft">Dit is een experiment. Elke reactie helpt, ook als iets niet klopt.</p>
           <a href={feedbackUrl} className={secondary} rel="noopener noreferrer" target="_blank">Geef je reactie</a>
         </section>
       )}
 
-      <footer className="space-y-2 pt-4 text-xs/5 opacity-70">
+      <footer className="space-y-2 pt-4 text-xs/5 text-soft">
         <p>
           Prijzen zijn een momentopname van {formatDateNl(ctx.snapshotDate)}. De foto is door AI gemaakt en laat niet precies
           zien hoe het gerecht wordt. Controleer bij het koken de verpakkingen en de houdbaarheid. Weekmenu is niet verbonden aan
