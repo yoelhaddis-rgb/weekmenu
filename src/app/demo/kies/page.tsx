@@ -8,6 +8,7 @@ import { formatDateNl } from "@/lib/format";
 import { parsePersons } from "@/lib/persons";
 import { parsePickedIds } from "@/lib/pick";
 import { siteConfig } from "@/lib/site";
+import { AllergyNotice } from "@/app/allergy-notice";
 import { clientKeyFrom } from "@/lib/web/client";
 import { getGuard } from "@/lib/web/guard";
 import { PriceNotice } from "../../price-notice";
@@ -82,6 +83,8 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
           </a>
         )}
       </section>
+
+      <AllergyNotice feedbackUrl={feedbackUrl} />
 
       <footer className="space-y-2 pt-4 text-xs/5 text-soft">
         <p>

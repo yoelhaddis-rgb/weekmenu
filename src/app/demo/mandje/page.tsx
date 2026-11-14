@@ -9,6 +9,7 @@ import { parsePersons } from "@/lib/persons";
 import { leftovers, parsePickedIds, priceOwnPick, SHELF_NOTE } from "@/lib/pick";
 import { pickHref } from "@/lib/recipe-detail";
 import { siteConfig } from "@/lib/site";
+import { AllergyNotice } from "@/app/allergy-notice";
 import { swapHref } from "@/lib/swap";
 import { clientKeyFrom } from "@/lib/web/client";
 import { getGuard } from "@/lib/web/guard";
@@ -170,6 +171,8 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
           <a href={feedbackUrl} className={secondary} rel="noopener noreferrer" target="_blank">Geef je reactie</a>
         </section>
       )}
+
+      <AllergyNotice feedbackUrl={feedbackUrl} />
 
       <footer className="space-y-2 pt-4 text-xs/5 text-soft">
         <p>
