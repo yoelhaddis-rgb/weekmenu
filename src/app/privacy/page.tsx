@@ -30,7 +30,7 @@ export default function Privacy() {
 
       <h2 className="text-lg font-semibold">De demo</h2>
       <ul className="list-disc space-y-1 pl-5">
-        <li>De demo vraagt geen naam, e-mailadres of nummer en slaat niets over jou op. Er zijn geen cookies en geen tracking van derden.</li>
+        <li>De demo vraagt geen naam, e-mailadres of nummer en slaat zelf niets over jou op (alleen als je feedback achterlaat, zie hieronder). Er zijn geen cookies en geen tracking van derden.</li>
         <li>
           Je gekozen keukens staan alleen in het adres van de pagina. Je IP-adres gebruiken we kortstondig in het
           geheugen van de server om misbruik te beperken; het wordt niet bewaard.
@@ -43,10 +43,24 @@ export default function Privacy() {
           privacybeleid van Albert Heijn. Wij hebben geen toegang tot je AH-account en zien je bestelling niet.
         </li>
         <li>
-          Als je via het feedbackformulier reageert, verwerkt de aanbieder van dat formulier je antwoord. Vul daar niets in
-          wat je niet wilt delen.
+          Als je via een extern feedbackformulier reageert, verwerkt de aanbieder van dat formulier je antwoord. Vul daar
+          niets in wat je niet wilt delen.
         </li>
       </ul>
+
+      <h2 className="text-lg font-semibold">Feedback</h2>
+      <p>Als je op deze site feedback achterlaat (de pagina /feedback), bewaren we:</p>
+      <ul className="list-disc space-y-1 pl-5">
+        <li>Je antwoorden op de vragen die je invult, het tijdstip en de pagina waar je vandaan kwam (alleen een pad zoals /demo).</li>
+        <li>Je e-mailadres of telefoonnummer alleen als je dat zelf invult. Dat gebruiken we alleen om je over de pilot te benaderen. Laat het leeg als je dat niet wilt.</li>
+        <li>Geen IP-adres en geen informatie over je apparaat of browser in je antwoord.</li>
+      </ul>
+      <p>
+        Waarom: om te zien wat bezoekers van het experiment vinden en of het de moeite waard is om verder te bouwen.
+        Waar: bij Vercel, in een privé opslag in de EU (Frankfurt); alleen de maker kan de antwoorden lezen. Hoe lang: tot
+        het einde van het experiment, uiterlijk 12 maanden. Wil je dat jouw reactie verwijderd wordt, vraag het via {contact}
+        en vertel kort wat je hebt ingevuld en ongeveer wanneer.
+      </p>
 
       <h2 className="text-lg font-semibold">De pilot (alleen op uitnodiging)</h2>
       <p>Als je meedoet aan de pilot bewaren we, met jouw toestemming:</p>

@@ -7,7 +7,7 @@ import { demoContext } from "@/lib/demo";
 import { formatDateNl } from "@/lib/format";
 import { parsePersons } from "@/lib/persons";
 import { parsePickedIds } from "@/lib/pick";
-import { siteConfig } from "@/lib/site";
+import { linkAttrs, siteConfig } from "@/lib/site";
 import { AllergyNotice } from "@/app/allergy-notice";
 import { clientKeyFrom } from "@/lib/web/client";
 import { getGuard } from "@/lib/web/guard";
@@ -78,7 +78,7 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
           zou je hier willen kunnen invullen?
         </p>
         {feedbackUrl && (
-          <a href={feedbackUrl} className={secondary} rel="noopener noreferrer" target="_blank">
+          <a {...linkAttrs(feedbackUrl, "/demo/kies")} className={secondary}>
             Geef je reactie
           </a>
         )}
@@ -89,7 +89,7 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
       <footer className="space-y-2 pt-4 text-xs/5 text-soft">
         <p>
           Prijzen zijn een momentopname van {formatDateNl(ctx.snapshotDate)} en kunnen in de winkel of de AH-app afwijken.
-          We slaan niets van je op. Afbeeldingen zijn door AI gemaakt en laten niet precies zien hoe het gerecht wordt. Weekmenu is niet verbonden aan
+          We slaan niets van je op, behalve feedback die je zelf achterlaat. Afbeeldingen zijn door AI gemaakt en laten niet precies zien hoe het gerecht wordt. Weekmenu is niet verbonden aan
           Albert Heijn.
         </p>
         <p>

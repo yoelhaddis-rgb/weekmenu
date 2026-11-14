@@ -4,7 +4,7 @@ export interface SiteConfig {
   /** Naam van de verantwoordelijke voor de privacyverklaring. */
   owner: string | null;
   email: string | null;
-  /** Formulier (bijvoorbeeld Tally of Google Forms) waar bezoekers feedback achterlaten. */
+  /** Waar bezoekers feedback achterlaten: een extern formulier (https) of, met opslag-token, het interne pad `/feedback`. */
   feedbackUrl: string | null;
   /** Publiek adres, voor de voorbeeldkaart bij het delen van een link. */
   siteUrl: string | null;
@@ -32,9 +32,24 @@ export function siteConfig(env: Env = process.env): SiteConfig {
   return {
     owner: clean(env.WEEKMENU_OWNER_NAME),
     email: email && EMAIL.test(email) ? email : null,
-    feedbackUrl: httpsUrl(env.WEEKMENU_FEEDBACK_URL),
+    feedbackUrl: httpsUrl(env.WEEKMENU_FEEDBACK_URL) ?? (clean(env.BLOB_READ_WRITE_TOKEN) ? "/feedback" : null),
     siteUrl:
       httpsUrl(env.WEEKMENU_SITE_URL) ??
       (clean(env.VERCEL_PROJECT_PRODUCTION_URL) ? httpsUrl(`https://${clean(env.VERCEL_PROJECT_PRODUCTION_URL)}`) : null),
   };
+}
+
+export interface LinkAttrs {
+  href: string;
+  target?: "_blank";
+  rel?: string;
+}
+
+/**
+ * Attributen voor een link naar `feedbackUrl`: een extern formulier opent in een nieuw tabblad,
+ * een intern pad blijft in dezelfde tab. `source` (een demo-pad) gaat alleen mee naar interne paden.
+ */
+export function linkAttrs(href: string, source?: string): LinkAttrs {
+  if (href.startsWith("/")) return { href: source ? `${href}?bron=${encodeURIComponent(source)}` : href };
+  return { href, target: "_blank", rel: "noopener noreferrer" };
 }

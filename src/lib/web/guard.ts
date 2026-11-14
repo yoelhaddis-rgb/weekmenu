@@ -47,3 +47,12 @@ export function getPriceLimiter(): RateLimiter {
   const holder = globalThis as { __weekmenuPriceLimiter?: RateLimiter };
   return (holder.__weekmenuPriceLimiter ??= new RateLimiter(PRICE_MAX, GENERAL_WINDOW_MS));
 }
+
+/** Feedback versturen: 5 per 10 minuten per adres. */
+const FEEDBACK_MAX = 5;
+const FEEDBACK_WINDOW_MS = 10 * 60_000;
+
+export function getFeedbackLimiter(): RateLimiter {
+  const holder = globalThis as { __weekmenuFeedbackLimiter?: RateLimiter };
+  return (holder.__weekmenuFeedbackLimiter ??= new RateLimiter(FEEDBACK_MAX, FEEDBACK_WINDOW_MS));
+}

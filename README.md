@@ -18,6 +18,7 @@ De publieke demo (`/` en `/demo`) heeft geen database nodig: de data staat in de
    - `WEEKMENU_OWNER_NAME`: je naam, voor de privacyverklaring.
    - `WEEKMENU_CONTACT_EMAIL`: contactadres voor de privacyverklaring en de voorwaarden.
    - `WEEKMENU_FEEDBACK_URL`: link naar een feedbackformulier (bijvoorbeeld Tally of Google Forms, https). Dit is de knop "Geef je reactie" en "Doe mee aan de pilot".
+   - `BLOB_READ_WRITE_TOKEN`: privé Vercel Blob-store (regio Frankfurt) voor de eigen feedbackpagina `/feedback`. Zonder `WEEKMENU_FEEDBACK_URL` linken de knoppen "Geef je reactie" dan naar `/feedback`.
    - `WEEKMENU_SITE_URL`: optioneel, je eigen domein; zonder dit gebruikt de site het Vercel-adres voor de voorbeeldkaart bij het delen van een link.
 3. Controleer `/`, `/demo`, `/privacy` en deel de link op LinkedIn.
 4. De site staat op `noindex` (Google toont hem niet); delen via LinkedIn werkt gewoon, met de voorbeeldkaart uit `opengraph-image.tsx`.
@@ -34,6 +35,14 @@ npm run weekmenu -- optout --klant <id>   # WhatsApp-toestemming uitzetten
 npx tsc --noEmit      # typecontrole
 npx eslint src        # lint
 ```
+
+## Feedback lezen en verwijderen
+Antwoorden van `/feedback` staan als losse JSON-bestanden (`feedback/<datum>-<random>.json`) in de privé Blob-store. De CLI leest de token uit `.env.local` (of uit de omgeving):
+```bash
+npm run feedback                          # alle antwoorden, nieuwste eerst
+npm run feedback -- delete <pad>          # één antwoord verwijderen, bijvoorbeeld feedback/2026-11-14T10-20-30-456Z-abc123.json
+```
+Er wordt geen IP-adres of apparaatinfo bewaard. Wie om verwijdering vraagt, zoek je op tijdstip of contactgegeven. Bewaartermijn: uiterlijk 12 maanden.
 
 ## Indeling
 - `data/recepten.json`, `data/ingredienten.json`: de receptenpool en de generieke ingrediënten (type, houdbaarheid, eenheid).

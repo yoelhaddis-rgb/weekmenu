@@ -8,7 +8,7 @@ import { formatDateNl, formatEuro } from "@/lib/format";
 import { parsePersons } from "@/lib/persons";
 import { leftovers, parsePickedIds, priceOwnPick, SHELF_NOTE } from "@/lib/pick";
 import { pickHref } from "@/lib/recipe-detail";
-import { siteConfig } from "@/lib/site";
+import { linkAttrs, siteConfig } from "@/lib/site";
 import { AllergyNotice } from "@/app/allergy-notice";
 import { swapHref } from "@/lib/swap";
 import { clientKeyFrom } from "@/lib/web/client";
@@ -168,7 +168,7 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
         <section className={`${card} space-y-2`}>
           <h2 className="text-lg font-semibold">Wat vind je ervan?</h2>
           <p className="text-sm/6 text-soft">Dit is een experiment. Elke reactie helpt, ook als iets niet klopt.</p>
-          <a href={feedbackUrl} className={secondary} rel="noopener noreferrer" target="_blank">Geef je reactie</a>
+          <a {...linkAttrs(feedbackUrl, "/demo/mandje")} className={secondary}>Geef je reactie</a>
         </section>
       )}
 
