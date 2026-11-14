@@ -4,7 +4,7 @@ import { allergyNotice } from "@/lib/allergy";
 export function AllergyNotice({ feedbackUrl }: { feedbackUrl: string | null }) {
   const notice = allergyNotice(feedbackUrl);
   return (
-    <p role="note" className="text-sm/6 text-soft">
+    <p role="note" className="notice leading-6">
       {notice.text}{" "}
       {notice.href && (
         <a className="underline" href={notice.href} rel="noopener noreferrer" target="_blank">
