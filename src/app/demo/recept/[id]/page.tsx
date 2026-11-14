@@ -17,6 +17,7 @@ import {
   sharedIngredients,
 } from "@/lib/recipe-detail";
 import { siteConfig } from "@/lib/site";
+import { AllergyNotice } from "@/app/allergy-notice";
 import { clientKeyFrom } from "@/lib/web/client";
 import { getGuard } from "@/lib/web/guard";
 import { PriceNotice } from "../../../price-notice";
@@ -241,6 +242,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           <a href={feedbackUrl} className={secondary} rel="noopener noreferrer" target="_blank">Geef je reactie</a>
         </section>
       )}
+
+      <AllergyNotice feedbackUrl={feedbackUrl} />
 
       <footer className="space-y-2 pt-4 text-xs/5 text-soft">
         <p>

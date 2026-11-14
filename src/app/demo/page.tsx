@@ -15,6 +15,7 @@ import {
 } from "@/lib/demo";
 import { formatCuisines, formatDateNl, formatEuro } from "@/lib/format";
 import { siteConfig } from "@/lib/site";
+import { AllergyNotice } from "@/app/allergy-notice";
 import { swapHref } from "@/lib/swap";
 import type { MenuOption } from "@/lib/weekly/types";
 import { pickHref } from "@/lib/recipe-detail";
@@ -155,6 +156,8 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
           </a>
         )}
       </section>
+
+      <AllergyNotice feedbackUrl={feedbackUrl} />
 
       <footer className="space-y-2 pt-4 text-xs/5 opacity-70">
         <p>
