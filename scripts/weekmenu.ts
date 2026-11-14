@@ -13,10 +13,12 @@ import { loadContext } from "../src/lib/context";
 import { getStore } from "../src/lib/store/instance";
 import { runFridayJob } from "../src/lib/weekly/friday";
 import { buildReport } from "../src/lib/analytics";
+import { recipeCountOf } from "../src/lib/weekly/recipeCount";
 import { createCustomer, deleteCustomerData, optOut, whatsAppBlocker } from "../src/lib/weekly/service";
 
 const USAGE = `Gebruik:
   add --naam <naam> [--telefoon +31612345678] [--optin]   voeg een pilotklant toe
+      [--recepten <2-6>]                                   aantal recepten per menu (standaard 3)
   list                                                     toon alle klanten
   optout --klant <id>                                      zet WhatsApp-toestemming uit
   delete --klant <id>                                      verwijder een klant met al zijn gegevens
@@ -33,6 +35,7 @@ async function main() {
       optin: { type: "boolean", default: false },
       replace: { type: "boolean", default: false },
       klant: { type: "string" },
+      recepten: { type: "string" },
     },
   });
   const store = getStore();
@@ -44,13 +47,14 @@ async function main() {
       naam: values.naam,
       telefoon: values.telefoon,
       whatsappOptIn: values.optin,
+      ...(values.recepten !== undefined && { aantalRecepten: Number(values.recepten) }),
     });
     console.log(`Klant toegevoegd: ${customer.naam} (${customer.id})`);
   } else if (command === "list") {
     const customers = await store.listCustomers();
     if (customers.length === 0) console.log("Nog geen klanten.");
     for (const c of customers) {
-      console.log(`${c.naam}\t${c.telefoon ?? "-"}\t${whatsAppBlocker(c) ?? "mag berichten"}\t${c.id}`);
+      console.log(`${c.naam}\t${c.telefoon ?? "-"}\t${recipeCountOf(c)} recepten\t${whatsAppBlocker(c) ?? "mag berichten"}\t${c.id}`);
     }
   } else if (command === "delete") {
     if (!values.klant) throw new Error("--klant <id> is verplicht");

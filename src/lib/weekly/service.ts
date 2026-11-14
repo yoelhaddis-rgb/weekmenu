@@ -18,6 +18,7 @@ import type {
   PublicMenuOption,
   WeeklyMenu,
 } from "./types";
+import { parseRecipeCount } from "./recipeCount";
 
 /** Een menu en zijn tokenlink gelden 7 dagen: de vrijdag zelf plus 6 dagen. */
 const MENU_VALID_DAYS = 6;
@@ -60,7 +61,7 @@ const now = () => new Date().toISOString();
 
 export async function createCustomer(
   store: Store,
-  input: { naam: string; telefoon?: string; whatsappOptIn: boolean },
+  input: { naam: string; telefoon?: string; whatsappOptIn: boolean; aantalRecepten?: number },
 ): Promise<Customer> {
   const naam = input.naam.trim();
   if (!naam) throw new Error("naam is verplicht");
@@ -70,6 +71,7 @@ export async function createCustomer(
   if (input.whatsappOptIn && input.telefoon === undefined) {
     throw new Error("toestemming voor WhatsApp vraagt om een telefoonnummer");
   }
+  if (input.aantalRecepten !== undefined) parseRecipeCount(input.aantalRecepten);
 
   const customer: Customer = {
     id: randomUUID(),
@@ -78,6 +80,7 @@ export async function createCustomer(
     whatsappOptIn: input.whatsappOptIn,
     ...(input.whatsappOptIn && { whatsappOptInAt: now() }),
     onboardingDone: false,
+    ...(input.aantalRecepten !== undefined && { aantalRecepten: input.aantalRecepten }),
     stock: [],
     history: [],
     createdAt: now(),
@@ -171,11 +174,12 @@ export async function generateMenuFor(
       history,
       stock: customer.stock,
       cuisinePreference: customer.cuisinePreference,
+      aantalRecepten: customer.aantalRecepten,
     });
     const fallback: Problem[] = [];
     if (!built && customer.cuisinePreference) {
       // De keuze van de klant levert deze week geen menu op: liever een menu zonder voorkeur dan geen bericht.
-      built = buildWeeklyMenu(ctx, { history, stock: customer.stock });
+      built = buildWeeklyMenu(ctx, { history, stock: customer.stock, aantalRecepten: customer.aantalRecepten });
       if (built) {
         fallback.push({
           severity: "waarschuwing",

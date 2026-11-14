@@ -148,6 +148,39 @@ describe("setCuisinePreference: details", () => {
   });
 });
 
+describe("aantal recepten bij een keukenkeuze", () => {
+  const many: ServiceContext = {
+    ...ctx,
+    recipes: [
+      ...[1, 2, 3, 4, 5, 6, 7].map((n) => rec(`a${n}`, "a")),
+      ...[1, 2, 3, 4, 5, 6, 7].map((n) => rec(`b${n}`, "b")),
+      rec("d1", "d"),
+    ],
+  };
+
+  it("houdt het gekozen aantal van de klant aan na het kiezen van een keuken", async () => {
+    await store.saveCustomer({ ...customer, aantalRecepten: 6 });
+    const generated = await generateMenuFor(store, customer.id, many);
+    if (!generated.ok) throw new Error(generated.reason);
+
+    const result = await setCuisinePreference(store, generated.token, { cuisines: ["b"] }, many);
+
+    if (!result.ok) throw new Error(result.reason);
+    for (const option of result.menu.options) expect(option.recipeIds).toHaveLength(6);
+    expect((await store.getCustomer(customer.id))!.history.at(-1)!.recipeIds).toHaveLength(6);
+  });
+
+  it("houdt 6 recepten aan als de opgeslagen keuken niets oplevert en er teruggevallen wordt", async () => {
+    await store.saveCustomer({ ...customer, aantalRecepten: 6, cuisinePreference: { cuisines: ["d"] } });
+
+    const result = await generateMenuFor(store, customer.id, many);
+
+    if (!result.ok) throw new Error(result.reason);
+    expect(result.problems.some((p) => p.bericht.includes("keuze"))).toBe(true);
+    for (const option of result.menu.options) expect(option.recipeIds).toHaveLength(6);
+  });
+});
+
 describe("setCuisinePreference", () => {
   it("maakt met één gekozen keuken alle opties van die keuken, met hetzelfde token en menu", async () => {
     const { token, menu } = await generate();

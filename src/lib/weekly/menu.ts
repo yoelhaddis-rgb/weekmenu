@@ -11,6 +11,7 @@ import type {
   Problem,
   ShoppingLine,
 } from "./types";
+import { recipeCountOf } from "./recipeCount";
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -137,7 +138,7 @@ export function buildWeeklyMenu(
     stock: state.stock,
     today: ctx.today,
     historyDate: options.historyDate,
-    recipesPerMenu: options.recipesPerMenu,
+    recipesPerMenu: options.recipesPerMenu ?? recipeCountOf(state),
     cuisines: preference?.cuisines,
     ...(preference?.single && preference.cuisines.length === 0 && { maxCuisines: 1 }),
   });

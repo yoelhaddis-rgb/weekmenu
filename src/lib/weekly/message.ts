@@ -24,7 +24,7 @@ export function buildWeeklyMessage(input: MessageInput): string {
     recipes,
   ];
   if (!input.nothingToBuy) {
-    lines.push(`Je mandje bij Albert Heijn kost ${formatEuro(input.cost)} voor 3 maaltijden voor 2 personen.`);
+    lines.push(`Je mandje bij Albert Heijn kost ${formatEuro(input.cost)} voor ${input.recipeNames.length} maaltijden voor 2 personen.`);
   }
 
   if (!input.nothingToBuy) {
