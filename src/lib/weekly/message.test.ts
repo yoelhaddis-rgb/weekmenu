@@ -63,4 +63,12 @@ describe("buildWeeklyMessage", () => {
     expect(message).toContain("al in huis");
     expect(message).toContain(base.link);
   });
+
+  it.each([2, 3, 6])("noemt het echte aantal maaltijden: %i", (n) => {
+    const recipeNames = Array.from({ length: n }, (_, i) => `Recept ${i + 1}`);
+    const message = buildWeeklyMessage({ ...base, recipeNames });
+
+    expect(message).toContain(`voor ${n} maaltijden voor 2 personen`);
+    expect(message).toContain(`${n}. Recept ${n}`);
+  });
 });

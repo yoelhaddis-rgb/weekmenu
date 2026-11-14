@@ -100,6 +100,33 @@ describe("createCustomer", () => {
   });
 });
 
+describe("aantal recepten", () => {
+  const many: ServiceContext = { ...ctx, recipes: [1, 2, 3, 4, 5, 6, 7].map((n) => rec(`a${n}`)) };
+
+  it("bewaart de voorkeur van de klant en kiest dat aantal in het menu", async () => {
+    const six = await createCustomer(store, { naam: "Zes", whatsappOptIn: false, aantalRecepten: 6 });
+    expect((await store.getCustomer(six.id))!.aantalRecepten).toBe(6);
+
+    const result = await generateMenuFor(store, six.id, many);
+    if (!result.ok) throw new Error(result.reason);
+    expect(result.menu.options[0].recipeIds).toHaveLength(6);
+  });
+
+  it("laat het veld weg zonder voorkeur en gedraagt zich dan als 3 (oude klant)", async () => {
+    expect((await store.getCustomer(customer.id))!.aantalRecepten).toBeUndefined();
+
+    const result = await generateMenuFor(store, customer.id, many);
+    if (!result.ok) throw new Error(result.reason);
+    expect(result.menu.options[0].recipeIds).toHaveLength(3);
+  });
+
+  it("weigert 1 en 7", async () => {
+    for (const aantalRecepten of [1, 7]) {
+      await expect(createCustomer(store, { naam: "X", whatsappOptIn: false, aantalRecepten })).rejects.toThrow("2 tot 6");
+    }
+  });
+});
+
 describe("generateMenuFor", () => {
   it("bewaart het menu met een hash van het token, een geldigheid van 7 dagen en de geschiedenis van de klant", async () => {
     const result = await generate();

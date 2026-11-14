@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Catalog, Ingredient, Recipe } from "../algorithm/types";
 import { buildWeeklyMenu, preflight, recomputeOption } from "./menu";
+import { DEFAULT_RECIPE_COUNT, parseRecipeCount } from "./recipeCount";
 import type { MenuContext, Reference } from "./types";
 
 const TODAY = "2026-10-09";
@@ -267,5 +268,38 @@ describe("preflight: de link zelf", () => {
     expect(preflight(long, full)).toContainEqual(
       expect.objectContaining({ severity: "waarschuwing", bericht: expect.stringContaining("lang") }),
     );
+  });
+});
+
+describe("aantal recepten per klant", () => {
+  const many: MenuContext = { ...ctx, recipes: [1, 2, 3, 4, 5, 6, 7].map((n) => rec(`a${n}`, "a", [["rijst", 200], ["olie", 20]])) };
+
+  it.each([2, 3, 6])("kiest %i recepten als de klant dat wil", (aantalRecepten) => {
+    const menu = buildWeeklyMenu(many, { ...empty, aantalRecepten })!;
+
+    for (const option of menu.options) expect(option.recipeIds).toHaveLength(aantalRecepten);
+  });
+
+  it.each([7, "4", 1.5, 1, null])("valt bij een ongeldige opgeslagen waarde (%s) terug op 3", (waarde) => {
+    const menu = buildWeeklyMenu(many, { ...empty, aantalRecepten: waarde as unknown as number })!;
+
+    expect(menu.options[0].recipeIds).toHaveLength(3);
+  });
+
+  it("kiest 3 recepten voor een klant zonder voorkeur (oude klant)", () => {
+    const menu = buildWeeklyMenu(many, empty)!;
+
+    expect(menu.options[0].recipeIds).toHaveLength(3);
+  });
+});
+
+describe("parseRecipeCount", () => {
+  it("laat 2 tot 6 door en heeft 3 als standaard", () => {
+    expect(DEFAULT_RECIPE_COUNT).toBe(3);
+    for (const n of [2, 3, 4, 5, 6]) expect(parseRecipeCount(n)).toBe(n);
+  });
+
+  it.each([1, 7, 0, 2.5, Number.NaN])("weigert %s", (n) => {
+    expect(() => parseRecipeCount(n)).toThrow("2 tot 6");
   });
 });

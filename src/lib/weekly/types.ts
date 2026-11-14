@@ -70,6 +70,8 @@ export interface CustomerState {
   stock: StockEntry[];
   /** Blijft gelden voor de volgende weken, tot de klant het wijzigt. */
   cuisinePreference?: CuisinePreference;
+  /** Aantal recepten per weekmenu (2 tot 6). Zonder waarde (oudere klanten) telt 3. */
+  aantalRecepten?: number;
 }
 
 export interface Problem {

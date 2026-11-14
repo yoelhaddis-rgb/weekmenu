@@ -50,7 +50,7 @@ export async function setCuisinePreference(
     const stock = customer.stock.filter((e) => !menu.notInStock.includes(e.ingredientId));
     const built = buildWeeklyMenu(
       ctx,
-      { history, stock, cuisinePreference: chosen },
+      { history, stock, cuisinePreference: chosen, aantalRecepten: customer.aantalRecepten },
       { historyDate: menu.weekOf },
     );
     if (!built) return { ok: false, reason: "geen menu mogelijk met die keuze" };
