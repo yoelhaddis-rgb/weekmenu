@@ -44,7 +44,8 @@ export function CountUpEuro({ value }: { value: number }) {
   }, [value]);
 
   return (
-    <span ref={ref} className="tabular-nums" aria-label={formatEuro(value)}>
+    <span ref={ref} className="tabular-nums">
+      <span className="sr-only">{formatEuro(value)}</span>
       <span aria-hidden="true">{formatEuro(shown)}</span>
     </span>
   );

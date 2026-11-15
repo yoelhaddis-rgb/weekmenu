@@ -42,6 +42,8 @@ export const MOTION = {
   countMs: 700,
   /** Gedeelde overgang van kaartfoto naar receptfoto. */
   transitionMs: 500,
+  /** De nieuwe pagina faadt kort in tijdens de foto-overgang. */
+  transitionFadeMs: 150,
   /** GSAP op het keuzescherm (in seconden, want GSAP rekent zo): kaarten die bij filteren verschuiven. */
   flipSec: 0.4,
   /** Kaarten die bij filteren in- of uitfaden, en het keuzepaneel. */
@@ -75,6 +77,7 @@ export function motionCssVars(): Record<string, string> {
     "--m-sheet": `${MOTION.sheetMs}ms`,
     "--m-scrim": `${MOTION.scrimMs}ms`,
     "--m-transition": `${MOTION.transitionMs}ms`,
+    "--m-fade": `${MOTION.transitionFadeMs}ms`,
   };
 }
 

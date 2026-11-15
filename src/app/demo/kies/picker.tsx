@@ -11,6 +11,7 @@ import { filterRecipes, kitchenCounts, toggleSelection, visibleIdsChanged } from
 import { formatEuro } from "@/lib/format";
 import { GSAP_EASE, MOTION, kitchenChipLabel, prefersReducedMotion } from "@/lib/motion";
 import "@/lib/gsap-motion";
+import { sheetCloseFocusTarget } from "@/lib/route-waiter";
 import { MAX_PERSONS, MIN_PERSONS } from "@/lib/persons";
 import { requestPrice } from "@/lib/price-client";
 import { pickHref } from "@/lib/recipe-detail";
@@ -234,13 +235,17 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
 
   useEffect(() => () => void (closeTimer.current && clearTimeout(closeTimer.current)), []);
 
+  const pickedRef = useRef(picked.length);
+  pickedRef.current = picked.length;
+
   const closeSheet = () => {
     if (sheet !== "open") return;
     setSheet("closing");
     if (closeTimer.current) clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => {
       setSheet("closed");
-      barButtonRef.current?.focus();
+      if (sheetCloseFocusTarget(pickedRef.current) === "bar") barButtonRef.current?.focus();
+      else gridRef.current?.querySelector<HTMLElement>("button[aria-pressed]")?.focus();
     }, prefersReducedMotion(window) ? 0 : MOTION.scrimMs);
   };
 

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
 import { motionCssVars } from "@/lib/motion";
 import { siteConfig } from "@/lib/site";
+import { RouteChangeNotifier } from "./route-change-notifier";
 import "./globals.css";
 
 const { siteUrl } = siteConfig();
@@ -28,7 +29,10 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="nl" className={`${display.variable} ${sans.variable}`} style={motionCssVars()}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <RouteChangeNotifier />
+        {children}
+      </body>
     </html>
   );
 }

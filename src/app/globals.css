@@ -179,9 +179,12 @@ html {
   object-fit: cover;
   mix-blend-mode: normal;
 }
-::view-transition-old(root),
+/* Alleen de foto beweegt: de oude pagina blijft staan tot de nieuwe er is, die kort infaadt. */
+::view-transition-old(root) {
+  animation: none;
+}
 ::view-transition-new(root) {
-  animation-duration: calc(var(--m-transition) / 2);
+  animation: scrim-in var(--m-fade) ease both;
 }
 
 /* Wie verminderde beweging vraagt, krijgt geen animaties of vloeiend scrollen. */

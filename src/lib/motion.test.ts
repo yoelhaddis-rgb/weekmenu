@@ -54,6 +54,7 @@ describe("MOTION tokens", () => {
       scrimMs: 300,
       countMs: 700,
       transitionMs: 500,
+      transitionFadeMs: 150,
       flipSec: 0.4,
       fadeSec: 0.25,
       fadeScale: 0.96,
