@@ -8,6 +8,7 @@ import type { BasketLine, Houdbaarheid, Ingredient } from "./algorithm/types";
 import { todayInAmsterdam } from "./context";
 import { demoContext, getDemoMenu, plainName, quantityText } from "./demo";
 import { DEFAULT_PERSONS } from "./persons";
+import { oldestDate } from "./snapshot";
 import { recomputeOption, UnknownRecipeError } from "./weekly/menu";
 import type { MenuOption } from "./weekly/types";
 
@@ -132,4 +133,23 @@ export function leftovers(lines: BasketLine[], ingredients: Record<string, Ingre
     });
   }
   return result.sort((a, b) => SHELF_ORDER.indexOf(a.houdbaarheid) - SHELF_ORDER.indexOf(b.houdbaarheid));
+}
+
+/** De prijsdatum van wat het keuzescherm toont: het mandje van de huidige keuze; zonder (geldige) keuze die van de catalogus. */
+export function selectionPriceDate(recipeIds: string[], persons: number = DEFAULT_PERSONS): string {
+  return priceSummary(recipeIds, undefined, persons)?.priceDate ?? demoContext(undefined, persons).snapshotDate;
+}
+
+/**
+ * De prijsdatum van een receptpagina: de oudste van de mandjes die de pagina noemt (het recept alleen, bovenop de
+ * gekozen gerechten, en met elk van de getoonde partners).
+ */
+export function recipePriceDate(recipeId: string, selection: string[], pairIds: string[], persons: number = DEFAULT_PERSONS): string {
+  const others = [...new Set(selection)].filter((id) => id !== recipeId).slice(0, MAX_RECIPES_PER_MENU - 1);
+  const sets = [[recipeId], ...(others.length > 0 ? [[...others, recipeId]] : []), ...pairIds.map((id) => [recipeId, id])];
+  const dates = sets.flatMap((ids) => {
+    const date = priceSummary(ids, undefined, persons)?.priceDate;
+    return date === undefined ? [] : [date];
+  });
+  return oldestDate(dates, demoContext(undefined, persons).snapshotDate);
 }

@@ -59,10 +59,9 @@ export async function setCuisinePreference(
       if (error instanceof UnknownRecipeError) return { ok: false, reason: "recept niet meer beschikbaar" };
       throw error;
     }
-    // De 7-dagenregel geldt per mandje (oudste product erin); een verouderd mandje wordt niet aangeboden.
-    if (options.some((o) => !isPriceDateFresh(o.priceDate ?? ctx.snapshotDate, ctx.today))) {
-      return { ok: false, reason: "prijzen verouderd" };
-    }
+    // De 7-dagenregel geldt per mandje (oudste product erin): oude opties vallen weg, zonder verse optie weigeren we.
+    options = options.filter((o) => isPriceDateFresh(o.priceDate ?? ctx.snapshotDate, ctx.today));
+    if (options.length === 0) return { ok: false, reason: "prijzen verouderd" };
     if (preflight(options, ctx).some((p) => p.severity === "fout")) {
       return { ok: false, reason: "producten niet meer beschikbaar" };
     }

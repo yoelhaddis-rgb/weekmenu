@@ -1,5 +1,5 @@
 import { daysBetween } from "./algorithm/dates";
-import { MAX_SNAPSHOT_AGE_DAYS } from "./snapshot";
+import { MAX_SNAPSHOT_AGE_DAYS, UNKNOWN_SEEN } from "./snapshot";
 
 /** Een product uit data/producten.json, voor zover de prijscontrole het nodig heeft. */
 export interface SnapshotProduct {
@@ -168,9 +168,15 @@ export function applySeenDates(fileText: string, ids: string[], date: string): s
   let text = fileText;
   for (const id of ids) {
     if (!/^\d+$/.test(id)) throw new Error(`ongeldig product-id "${id}"`);
-    const pattern = new RegExp(`("id": "${id}",[^\\n]*?"gezien": ")\\d{4}-\\d{2}-\\d{2}(")`);
-    if (!pattern.test(text)) throw new Error(`product ${id} heeft geen gezien-datum in het bestand`);
-    text = text.replace(pattern, `$1${date}$2`);
+    const existing = new RegExp(`("id": "${id}",[^\\n]*?"gezien": ")\\d{4}-\\d{2}-\\d{2}(")`);
+    if (existing.test(text)) {
+      text = text.replace(existing, `$1${date}$2`);
+      continue;
+    }
+    // Een product zonder gezien (nog nooit uitgelezen): veld toevoegen aan het einde van dezelfde regel.
+    const line = new RegExp(`^(.*"id": "${id}",[^\\n]*?) \\}(,?)$`, "m");
+    if (!line.test(text)) throw new Error(`product ${id} staat niet in het bestand`);
+    text = text.replace(line, `$1, "gezien": "${date}" }$2`);
   }
   return text;
 }
@@ -209,7 +215,8 @@ export interface StatsProduct {
   id: string;
   ingredient: string;
   naam: string;
-  gezien: string;
+  /** Ontbreekt bij een product dat nog nooit is uitgelezen; dat telt als oud. */
+  gezien?: string;
 }
 
 export interface PriceStats {
@@ -227,7 +234,10 @@ export function priceStats(
   recipes: { ingredienten: { id: string }[] }[],
   today: string,
 ): PriceStats {
-  const rows = products.map((p) => ({ ...p, ageDays: Math.max(0, daysBetween(p.gezien, today)) }));
+  const rows = products.map((p) => {
+    const gezien = p.gezien ?? UNKNOWN_SEEN;
+    return { ...p, gezien, ageDays: Math.max(0, daysBetween(gezien, today)) };
+  });
   const uses = new Map<string, number>();
   for (const recipe of recipes) for (const line of recipe.ingredienten) uses.set(line.id, (uses.get(line.id) ?? 0) + 1);
 

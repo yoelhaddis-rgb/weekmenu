@@ -3,6 +3,9 @@ import type { Basket, Catalog, CandidateProduct } from "./algorithm/types";
 
 export const MAX_SNAPSHOT_AGE_DAYS = 7;
 
+/** Uitleesdatum voor een product zonder `gezien`: onbekend telt als verouderd, nooit als de datum van de rest. */
+export const UNKNOWN_SEEN = "1970-01-01";
+
 /** Weigert prijsdata die te oud is: AH-prijzen en bonussen wisselen wekelijks. */
 export function assertSnapshotFresh(
   snapshotDate: string,

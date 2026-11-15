@@ -5,10 +5,10 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { MAX_RECIPES_PER_MENU } from "@/lib/algorithm/select";
 import { loadIngredients, loadRecipes } from "@/lib/data";
-import { demoContext, recipeLines } from "@/lib/demo";
+import { recipeLines } from "@/lib/demo";
 import { formatDateNl, formatEuro } from "@/lib/format";
 import { DEFAULT_PERSONS, parsePersons, scaleRecipe } from "@/lib/persons";
-import { parsePickedIds } from "@/lib/pick";
+import { parsePickedIds, recipePriceDate } from "@/lib/pick";
 import {
   marginalCost,
   pairSavings,
@@ -75,7 +75,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const extra = comparable ? marginalCost(recipeId, others, undefined, persons)! : null;
   const shared = comparable ? sharedIngredients(recipe, othersRecipes, ingredients) : [];
   const pairs = pairSavings(recipeId, undefined, 3, selected, persons, diet);
-  const ctx = demoContext();
+  const priceDate = recipePriceDate(recipeId, selected, pairs.map((p) => p.recipeId), persons);
   const { feedbackUrl } = siteConfig();
   const nameOf = (id: string) => recipes.find((r) => r.id === id)?.naam ?? id;
 
@@ -85,7 +85,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         <Link className="underline" href={pickHref("/demo/kies", selected, persons, diet)}>← Terug naar je keuze</Link>
       </p>
 
-      <PriceNotice snapshotDate={ctx.snapshotDate} />
+      <PriceNotice snapshotDate={priceDate} />
 
       <header className="space-y-3">
         <RecipePhoto id={recipe.id} name={recipe.naam} size="large" />
@@ -170,7 +170,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           </>
         )}
         <p className="text-xs/5 text-soft">
-          Je koopt hele verpakkingen, dus een deel blijft over. Prijzen van {formatDateNl(ctx.snapshotDate)}, ze kunnen in de
+          Je koopt hele verpakkingen, dus een deel blijft over. Prijzen van {formatDateNl(priceDate)}, ze kunnen in de
           winkel afwijken.
         </p>
       </section>
@@ -249,7 +249,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
       <footer className="space-y-2 pt-4 text-xs/5 text-soft">
         <p>
-          Prijzen zijn een momentopname van {formatDateNl(ctx.snapshotDate)}. De foto is door AI gemaakt en laat niet precies
+          Prijzen zijn een momentopname van {formatDateNl(priceDate)}. De foto is door AI gemaakt en laat niet precies
           zien hoe het gerecht wordt. Controleer bij het koken de verpakkingen en de houdbaarheid. Weekmenu is niet verbonden aan
           Albert Heijn.
         </p>

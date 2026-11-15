@@ -328,8 +328,12 @@ export function reprice(
     throw error;
   }
   // De 7-dagenregel geldt per mandje: het gekozen mandje moet vers zijn, een ander mandje met een oud product niet.
-  const chosenDate = options[menu.chosen]?.priceDate ?? ctx.snapshotDate;
-  if (!isPriceDateFresh(chosenDate, ctx.today)) return { ok: false, reason: "prijzen verouderd" };
+  const isFresh = (o: MenuOption) => isPriceDateFresh(o.priceDate ?? ctx.snapshotDate, ctx.today);
+  const chosenOption = options[menu.chosen];
+  if (!chosenOption || !isFresh(chosenOption)) return { ok: false, reason: "prijzen verouderd" };
+  // Oude niet-gekozen opties vallen weg, zodat de klant geen optie ziet die bij bevestigen zou falen.
+  options = options.filter(isFresh);
+  menu.chosen = options.indexOf(chosenOption);
   menu.options = options;
   const snapshotDate = optionsPriceDate(options, ctx.snapshotDate);
   const repriced = menu.snapshotDate !== snapshotDate;

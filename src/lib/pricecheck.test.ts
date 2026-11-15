@@ -234,6 +234,12 @@ describe("applySeenDates", () => {
     expect(out).toContain('"id": "55", "naam": "Tomaat", "size": 1, "price": 1, "primary": false, "gezien": "2026-10-05"');
   });
 
+  it("voegt gezien toe aan een product dat het nog niet had, op dezelfde regel", () => {
+    const without = text.replace(', "gezien": "2026-10-05" }', " }");
+    const out = applySeenDates(without, ["4088"], "2026-11-14");
+    expect(out).toContain('"price": 1.79, "gezien": "2026-11-14" },');
+  });
+
   it("weigert een onbekend id, een ongeldig id of een ongeldige datum", () => {
     expect(() => applySeenDates(text, ["999"], "2026-11-14")).toThrow("999");
     expect(() => applySeenDates(text, ["4088"], "gisteren")).toThrow("datum");
@@ -304,6 +310,12 @@ describe("priceStats", () => {
     expect(six.weightedFreshShare).toBe(1);
     expect(six.mainProducts).toBe(1);
     expect(priceStats([{ ...products[2], gezien: "2026-11-08" }], recipe, "2026-11-15").weightedFreshShare).toBe(0);
+  });
+
+  it("crasht niet op een product zonder gezien en telt het als oud", () => {
+    const stats = priceStats([{ id: "x", ingredient: "ui", naam: "Ui" }], [{ ingredienten: [{ id: "ui" }] }], "2026-11-15");
+    expect(stats.rows[0].ageDays).toBeGreaterThan(365);
+    expect(stats.weightedFreshShare).toBe(0);
   });
 
   it("geeft 0 als geen enkel hoofdproduct in een recept voorkomt", () => {

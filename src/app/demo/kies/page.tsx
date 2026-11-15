@@ -6,10 +6,9 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { MAX_RECIPES_PER_MENU, MIN_RECIPES_PER_MENU } from "@/lib/algorithm/select";
 import { loadRecipes } from "@/lib/data";
-import { demoContext } from "@/lib/demo";
 import { formatDateNl } from "@/lib/format";
 import { parsePersons } from "@/lib/persons";
-import { parsePickedIds } from "@/lib/pick";
+import { parsePickedIds, selectionPriceDate } from "@/lib/pick";
 import { linkAttrs, siteConfig } from "@/lib/site";
 import { AllergyNotice } from "@/app/allergy-notice";
 import { clientKeyFrom } from "@/lib/web/client";
@@ -47,7 +46,7 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
   const picked = parsePickedIds(r, recipes.map((x) => x.id));
   const filteredOut = new Set(requested.filter((id) => allRecipes.some((x) => x.id === id) && !recipes.some((x) => x.id === id))).size;
   const tooMany = new Set(requested.filter((id) => recipes.some((x) => x.id === id))).size > MAX_RECIPES_PER_MENU;
-  const ctx = demoContext();
+  const priceDate = selectionPriceDate(picked, persons);
   const { feedbackUrl } = siteConfig();
 
   return (
@@ -63,7 +62,7 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
         </p>
       </header>
 
-      <PriceNotice snapshotDate={ctx.snapshotDate} />
+      <PriceNotice snapshotDate={priceDate} />
 
       {tooMany && (
         <p role="status" className="notice">
@@ -102,7 +101,7 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
 
       <footer className="space-y-2 pt-4 text-xs/5 text-soft">
         <p>
-          Prijzen zijn een momentopname van {formatDateNl(ctx.snapshotDate)} en kunnen in de winkel of de AH-app afwijken.
+          Prijzen zijn een momentopname van {formatDateNl(priceDate)} en kunnen in de winkel of de AH-app afwijken.
           We slaan niets van je op, behalve feedback die je zelf achterlaat. Afbeeldingen zijn door AI gemaakt en laten niet precies zien hoe het gerecht wordt. Weekmenu is niet verbonden aan
           Albert Heijn.
         </p>

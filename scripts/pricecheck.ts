@@ -36,7 +36,7 @@ if (!rawFile && !values.stats) {
 
 const fileText = readFileSync(PRODUCTS_FILE, "utf8");
 const snapshot = JSON.parse(fileText) as {
-  producten: Record<string, { id: string; naam: string; price: number; gezien: string }[]>;
+  producten: Record<string, { id: string; naam: string; price: number; gezien?: string }[]>;
 };
 const products = Object.entries(snapshot.producten).flatMap(([ingredient, list]) => list.map((p) => ({ ...p, ingredient })));
 

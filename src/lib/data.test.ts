@@ -4,7 +4,8 @@ import { selectWeek, type HistoryEntry } from "./algorithm/select";
 import type { Catalog } from "./algorithm/types";
 import productsFile from "../../data/producten.json";
 import { aggregateNeeds, planBasket } from "./algorithm/basket";
-import { loadCatalog, loadIngredients, loadRecipes, loadReference, snapshotInfo } from "./data";
+import { UNKNOWN_SEEN } from "./snapshot";
+import { toCandidate, loadCatalog, loadIngredients, loadRecipes, loadReference, snapshotInfo } from "./data";
 
 const MEAT_OR_FISH = ["kipfilet", "gehakt", "rookworst", "zalm"];
 
@@ -160,9 +161,19 @@ describe("productdata (AH-snapshot)", () => {
     expect(info.bron.length).toBeGreaterThan(0);
   });
 
+  it("behandelt een product zonder gezien als oud, niet als de oudste datum van de rest", () => {
+    const base = { id: "1", naam: "X", size: 1, price: 1 };
+    expect(toCandidate(base).seen).toBe(UNKNOWN_SEEN);
+    expect(toCandidate({ ...base, gezien: "2026-11-01" }).seen).toBe("2026-11-01");
+    expect(UNKNOWN_SEEN < "2000-01-01").toBe(true);
+  });
+
   it("geeft elk product een gezien-datum en snapshotInfo is de oudste daarvan", () => {
     const dates = Object.values(catalog.products).flat().map((p) => p.seen);
-    for (const date of dates) expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    for (const date of dates) {
+      expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(date).not.toBe(UNKNOWN_SEEN);
+    }
     expect(snapshotInfo().datum).toBe([...(dates as string[])].sort()[0]);
   });
 
