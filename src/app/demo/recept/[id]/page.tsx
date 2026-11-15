@@ -1,3 +1,4 @@
+import { parseDiet } from "@/lib/diet";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -26,7 +27,7 @@ import { RecipePhoto } from "../../../recipe-photo";
 export const dynamic = "force-dynamic";
 
 type Params = { id: string };
-type Search = { r?: string | string[]; p?: string | string[] };
+type Search = { r?: string | string[]; dieet?: string | string[]; p?: string | string[] };
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const recipes = loadRecipes();
@@ -61,6 +62,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const recipe = recipes.find((r) => r.id === recipeId)!;
 
   const query = await searchParams;
+  const diet = parseDiet(query.dieet);
   const persons = parsePersons(query.p);
   const selected = parsePickedIds(query.r, recipes.map((r) => r.id));
   const inSelection = selected.includes(recipeId);
@@ -72,7 +74,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const comparable = others.length > 0 && others.length < MAX_RECIPES_PER_MENU;
   const extra = comparable ? marginalCost(recipeId, others, undefined, persons)! : null;
   const shared = comparable ? sharedIngredients(recipe, othersRecipes, ingredients) : [];
-  const pairs = pairSavings(recipeId, undefined, 3, selected, persons);
+  const pairs = pairSavings(recipeId, undefined, 3, selected, persons, diet);
   const ctx = demoContext();
   const { feedbackUrl } = siteConfig();
   const nameOf = (id: string) => recipes.find((r) => r.id === id)?.naam ?? id;
@@ -80,7 +82,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   return (
     <main className="mx-auto max-w-xl space-y-4 px-4 pb-32 pt-6">
       <p className="text-sm">
-        <Link className="underline" href={pickHref("/demo/kies", selected, persons)}>← Terug naar je keuze</Link>
+        <Link className="underline" href={pickHref("/demo/kies", selected, persons, diet)}>← Terug naar je keuze</Link>
       </p>
 
       <PriceNotice snapshotDate={ctx.snapshotDate} />
@@ -183,7 +185,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
             {pairs.map((pair) => (
               <li key={pair.recipeId}>
                 <Link
-                  href={pickHref(`/demo/recept/${pair.recipeId}`, selected, persons)}
+                  href={pickHref(`/demo/recept/${pair.recipeId}`, selected, persons, diet)}
                   className="flex min-h-11 items-center justify-between gap-3 text-sm/6"
                 >
                   <span className="min-w-0">
@@ -210,7 +212,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
               {inSelection ? "Zit in je keuze" : others.length >= MAX_RECIPES_PER_MENU ? "Je keuze zit vol" : `${others.length} van ${MAX_RECIPES_PER_MENU} gekozen`}
             </span>
             {inSelection ? (
-              <Link href={pickHref("/demo/kies", others, persons)} className="block min-h-6 py-1 text-xs underline opacity-90">Haal uit mijn keuze</Link>
+              <Link href={pickHref("/demo/kies", others, persons, diet)} className="block min-h-6 py-1 text-xs underline opacity-90">Haal uit mijn keuze</Link>
             ) : others.length >= MAX_RECIPES_PER_MENU ? (
               <span className="block text-xs opacity-80">Haal er eerst een gerecht weg</span>
             ) : (
@@ -219,14 +221,14 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           </div>
           {inSelection || others.length >= MAX_RECIPES_PER_MENU ? (
             <Link
-              href={pickHref("/demo/kies", inSelection ? selected : others, persons)}
+              href={pickHref("/demo/kies", inSelection ? selected : others, persons, diet)}
               className="inline-flex min-h-11 shrink-0 items-center rounded-xl bg-terra px-4 text-sm font-semibold text-on-terra active:bg-terra-dark"
             >
               Naar je keuze
             </Link>
           ) : (
             <Link
-              href={pickHref("/demo/kies", [...others, recipeId], persons)}
+              href={pickHref("/demo/kies", [...others, recipeId], persons, diet)}
               className="inline-flex min-h-11 shrink-0 items-center rounded-xl bg-terra px-4 text-sm font-semibold text-on-terra active:bg-terra-dark"
             >
               Voeg toe

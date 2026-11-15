@@ -238,3 +238,17 @@ describe("pickHref met aantal personen", () => {
     expect(pickHref("/demo/kies", [], 3)).toBe("/demo/kies?p=3");
   });
 });
+
+describe("pairSavings met dieet", () => {
+  it("stelt bij pescotarisch geen vleesrecept voor", async () => {
+    const { loadIngredients } = await import("./data");
+    const { allowsRecipe } = await import("./diet");
+    const ingredients = loadIngredients();
+    const all = loadRecipes();
+    const ok = all.filter((r) => allowsRecipe(r, ingredients, "pescotarisch"));
+    const base = ok[0].id;
+    const list = pairSavings(base, TODAY, IDS.length, [], 2, "pescotarisch");
+    for (const p of list) expect(ok.map((r) => r.id), p.recipeId).toContain(p.recipeId);
+    expect(pairSavings(base, TODAY, IDS.length).length).toBeGreaterThan(list.length);
+  });
+});

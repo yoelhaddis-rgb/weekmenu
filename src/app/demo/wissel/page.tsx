@@ -3,6 +3,7 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { loadRecipes } from "@/lib/data";
+import { parseDiet } from "@/lib/diet";
 import { demoContext } from "@/lib/demo";
 import { formatEuro } from "@/lib/format";
 import { parsePersons } from "@/lib/persons";
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   description: "Wissel één gerecht uit je menu en zie meteen wat het scheelt in je mandje.",
 };
 
-type Search = { r?: string | string[]; v?: string | string[]; k?: string | string[]; p?: string | string[] };
+type Search = { r?: string | string[]; v?: string | string[]; k?: string | string[]; dieet?: string | string[]; p?: string | string[] };
 
 const card = "rounded-2xl border border-line bg-card p-4";
 const ucfirst = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
@@ -48,11 +49,12 @@ export default async function SwapPage({ searchParams }: { searchParams: Promise
   const recipeIds = recipes.map((r) => r.id);
   const query = await searchParams;
   const persons = parsePersons(query.p);
+  const diet = parseDiet(query.dieet);
   const picked = parsePickedIds(query.r, recipeIds);
   const replaceId = parseRecipeId(query.v, picked);
-  const result = replaceId ? swapOptions(picked, replaceId, undefined, persons) : null;
+  const result = replaceId ? swapOptions(picked, replaceId, undefined, persons, diet) : null;
   // Geen geldig gerecht om te wisselen: terug naar het mandje (of het keuzescherm bij te weinig gerechten).
-  if (!replaceId || !result) redirect(pickHref(picked.length >= 2 ? "/demo/mandje" : "/demo/kies", picked, persons));
+  if (!replaceId || !result) redirect(pickHref(picked.length >= 2 ? "/demo/mandje" : "/demo/kies", picked, persons, diet));
 
   const nameOf = (id: string) => recipes.find((r) => r.id === id)?.naam ?? id;
   const kitchenOf = (id: string) => recipes.find((r) => r.id === id)?.keuken ?? "";
@@ -64,7 +66,7 @@ export default async function SwapPage({ searchParams }: { searchParams: Promise
   return (
     <main className="mx-auto max-w-xl space-y-4 px-4 pb-16 pt-6">
       <p className="text-sm">
-        <Link className="underline" href={pickHref("/demo/mandje", picked, persons)}>← Terug naar je mandje</Link>
+        <Link className="underline" href={pickHref("/demo/mandje", picked, persons, diet)}>← Terug naar je mandje</Link>
       </p>
 
       <PriceNotice snapshotDate={demoContext().snapshotDate} />
@@ -89,7 +91,7 @@ export default async function SwapPage({ searchParams }: { searchParams: Promise
         <ul className="flex gap-2">
           <li>
             <Link
-              href={swapHref(picked, replaceId, persons)}
+              href={swapHref(picked, replaceId, persons, { diet })}
               aria-current={kitchen === undefined ? "true" : undefined}
               className={`${chip} ${kitchen === undefined ? "border-ink bg-ink text-on-ink" : "border-line bg-card text-ink"}`}
             >
@@ -99,7 +101,7 @@ export default async function SwapPage({ searchParams }: { searchParams: Promise
           {kitchens.map((k) => (
             <li key={k}>
               <Link
-                href={swapHref(picked, replaceId, persons, k)}
+                href={swapHref(picked, replaceId, persons, { kitchen: k, diet })}
                 aria-current={kitchen === k ? "true" : undefined}
                 className={`${chip} ${kitchen === k ? "border-ink bg-ink text-on-ink" : "border-line bg-card text-ink"}`}
               >
@@ -117,7 +119,7 @@ export default async function SwapPage({ searchParams }: { searchParams: Promise
       <ul className="space-y-3" aria-label="Alternatieven">
         {shown.map((option) => {
           const delta = deltaLabel(option.delta);
-          const detail = pickHref(`/demo/recept/${option.recipeId}`, swapped(option.recipeId), persons);
+          const detail = pickHref(`/demo/recept/${option.recipeId}`, swapped(option.recipeId), persons, diet);
           return (
             <li key={option.recipeId} className={`${card} flex items-center gap-3`}>
               <Link href={detail} prefetch={false} tabIndex={-1} aria-hidden="true" className="block w-24 shrink-0 overflow-hidden rounded-xl">
@@ -135,7 +137,7 @@ export default async function SwapPage({ searchParams }: { searchParams: Promise
                   <span className="text-soft">mandje ca. {formatEuro(option.cost)}</span>
                 </p>
                 <Link
-                  href={pickHref("/demo/mandje", swapped(option.recipeId), persons)}
+                  href={pickHref("/demo/mandje", swapped(option.recipeId), persons, diet)}
                   className="inline-flex min-h-11 items-center rounded-xl bg-terra px-4 text-sm font-semibold text-on-terra active:bg-terra-dark"
                 >
                   Kies dit gerecht

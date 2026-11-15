@@ -1,3 +1,4 @@
+import { allowsRecipe, type Diet } from "./diet";
 import {
   MAX_RECIPES_PER_MENU,
   MIN_RECIPES_PER_MENU,
@@ -49,12 +50,13 @@ export function extraCost(pickCost: number, cheapestCost: number): number {
  * niet bewezen de allergoedkoopste; daarom noemt de pagina hem "onze voordeligste mix". Is de eigen keuze goedkoper,
  * dan rekenen we geen meerprijs. Geeft null bij een ongeldige keuze: te weinig, te veel, dubbele of onbekende recepten.
  */
-export function priceOwnPick(recipeIds: string[], today: string = todayInAmsterdam(), persons: number = DEFAULT_PERSONS): OwnPick | null {
+export function priceOwnPick(recipeIds: string[], today: string = todayInAmsterdam(), persons: number = DEFAULT_PERSONS, diet: Diet = "alles"): OwnPick | null {
   if (recipeIds.length < MIN_RECIPES_PER_MENU || recipeIds.length > MAX_RECIPES_PER_MENU) return null;
   if (new Set(recipeIds).size !== recipeIds.length) return null;
-  const cheapest = getDemoMenu([], today, recipeIds.length, persons)?.options[0];
+  const cheapest = getDemoMenu([], today, recipeIds.length, persons, diet)?.options[0];
   if (!cheapest) return null;
   const ctx = demoContext(today, persons);
+  if (recipeIds.some(id => !ctx.recipes.some(r => r.id === id && allowsRecipe(r, ctx.catalog.ingredients, diet)))) return null;
   try {
     const pick = recomputeOption(ctx, [], recipeIds, []);
     const keukens = new Set(recipeIds.map((id) => ctx.recipes.find((r) => r.id === id)?.keuken)).size;

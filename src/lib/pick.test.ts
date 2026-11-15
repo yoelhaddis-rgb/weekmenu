@@ -248,3 +248,13 @@ describe("aantal personen", () => {
     for (const item of left) expect(item.tekst).toMatch(/\d/);
   });
 });
+
+describe("priceOwnPick met dieet", () => {
+  it("weigert een keuze met een vleesrecept bij pescotarisch", () => {
+    const ingredients = loadIngredients();
+    const meat = recipes.find((r) => r.ingredienten.some((l) => ingredients[l.id].categorie === "vlees"))!;
+    const other = recipes.find((r) => r.id !== meat.id && r.ingredienten.every((l) => ingredients[l.id].categorie === "overig"))!;
+    expect(priceOwnPick([meat.id, other.id], TODAY, 2, "pescotarisch")).toBeNull();
+    expect(priceOwnPick([meat.id, other.id], TODAY, 2)).not.toBeNull();
+  });
+});

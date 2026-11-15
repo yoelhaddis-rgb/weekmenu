@@ -1,10 +1,11 @@
 "use client";
 
+import type { Diet } from "@/lib/diet";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Flip } from "gsap/Flip";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { MAX_RECIPES_PER_MENU, MIN_RECIPES_PER_MENU } from "@/lib/algorithm/select";
 import { filterRecipes, kitchenCounts, toggleSelection, visibleIdsChanged } from "@/lib/browse";
 import { formatEuro } from "@/lib/format";
@@ -46,16 +47,15 @@ function Icon({ kind }: { kind: "plus" | "check" | "chevron" }) {
 }
 
 /**
- * Het keuzescherm: een keuken- en vegetarisch-filter, een raster met foto's, en een balk onderaan met wat je koos en wat het
+ * Het keuzescherm: een keuken-filter, een raster met foto's, en een balk onderaan met wat je koos en wat het
  * kost. De keuze staat in de URL (replaceState), het filter onthouden we in de sessie. Alle 56 kaarten blijven staan en
  * worden bij het filteren verborgen, zodat GSAP Flip ze soepel kan laten verschuiven; de keuze zelf staat altijd direct
  * vast, ook als een beweging nog loopt of wordt afgebroken.
  */
-export function Picker({ recipes, initialPicked, initialPersons }: { recipes: PickerRecipe[]; initialPicked: string[]; initialPersons: number }) {
+export function Picker({ recipes, initialPicked, initialPersons, filterFields, diet = "alles" }: { filterFields?: ReactNode; diet?: Diet; recipes: PickerRecipe[]; initialPicked: string[]; initialPersons: number }) {
   const [picked, setPicked] = useState(initialPicked);
   const [persons, setPersons] = useState(initialPersons);
   const [keuken, setKeuken] = useState<string | null>(null);
-  const [vegetarisch, setVegetarisch] = useState(false);
   const [kitchenOpen, setKitchenOpen] = useState(false);
   const [price, setPrice] = useState<Price>(initialPicked.length ? { state: "loading", last: null } : { state: "none" });
   const [fullNote, setFullNote] = useState(false);
@@ -70,9 +70,9 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
   const noteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const previousPersons = useRef(initialPersons);
 
-  const visible = filterRecipes(recipes, { keuken, vegetarisch });
+  const visible = filterRecipes(recipes, { keuken, vegetarisch: false });
   const visibleIndex = new Map(visible.map((r, i) => [r.id, i]));
-  const counts = kitchenCounts(recipes, vegetarisch);
+  const counts = kitchenCounts(recipes, false);
   const hiddenPicked = picked.filter((id) => !visibleIndex.has(id)).length;
 
   // Na een filterwissel: laat de kaarten van hun oude plek naar de nieuwe schuiven (de oude stand is in changeFilter vastgelegd).
@@ -101,7 +101,7 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
       // Vangnet: de vastgezette hoogte gaat er altijd af, ook als de beweging niets te doen had of is afgebroken.
       gsap.delayedCall(0.8, releaseHeight);
     },
-    { scope: rootRef, dependencies: [keuken, vegetarisch] },
+    { scope: rootRef, dependencies: [keuken] },
   );
 
   // Het keuzepaneel zacht laten verschijnen.
@@ -118,10 +118,9 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
   // alle kaarten tussendoor flitst.
   useLayoutEffect(() => {
     try {
-      const saved = JSON.parse(window.sessionStorage.getItem(FILTER_KEY) ?? "null") as { keuken: string | null; vegetarisch: boolean } | null;
+      const saved = JSON.parse(window.sessionStorage.getItem(FILTER_KEY) ?? "null") as { keuken: string | null } | null;
       if (saved && (saved.keuken === null || recipes.some((r) => r.keuken === saved.keuken))) {
         setKeuken(saved.keuken);
-        setVegetarisch(Boolean(saved.vegetarisch));
       }
     } catch {
       // sessionStorage kan geblokkeerd zijn; zonder werkt alles nog.
@@ -148,13 +147,13 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
     };
   }, [kitchenOpen]);
 
-  const changeFilter = contextSafe((next: { keuken: string | null; vegetarisch: boolean }) => {
-    if (next.keuken === keuken && next.vegetarisch === vegetarisch) return; // niets veranderd
+  const changeFilter = contextSafe((next: { keuken: string | null }) => {
+    if (next.keuken === keuken) return; // niets veranderd
     const grid = gridRef.current;
     flipState.current = null;
     const changes = visibleIdsChanged(
       visible.map((r) => r.id),
-      filterRecipes(recipes, next).map((r) => r.id),
+      filterRecipes(recipes, { ...next, vegetarisch: false }).map((r) => r.id),
     );
     if (grid && changes) {
       // Sta je lager op de pagina, ga dan eerst terug naar het begin van het raster (direct, vóór we de stand vastleggen).
@@ -170,7 +169,6 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
       }
     }
     setKeuken(next.keuken);
-    setVegetarisch(next.vegetarisch);
     try {
       window.sessionStorage.setItem(FILTER_KEY, JSON.stringify(next));
     } catch {
@@ -179,7 +177,7 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
   });
 
   useEffect(() => {
-    window.history.replaceState(null, "", pickHref("/demo/kies", picked, persons));
+    window.history.replaceState(null, "", pickHref("/demo/kies", picked, persons, diet));
     if (picked.length === 0) {
       setPrice({ state: "none" });
       return;
@@ -214,7 +212,7 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
       clearTimeout(timer);
       controller.abort();
     };
-  }, [picked, persons]);
+  }, [picked, persons, diet]);
 
   useEffect(() => () => void (noteTimer.current && clearTimeout(noteTimer.current)), []);
 
@@ -250,6 +248,12 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
 
   return (
     <div ref={rootRef} className="space-y-4">
+      <form method="get" className="space-y-3 rounded-2xl border border-line bg-card p-4">
+        <input type="hidden" name="p" value={persons} />
+        {picked.map(id => <input key={id} type="hidden" name="r" value={id} />)}
+        {filterFields}
+        <button type="submit" className="min-h-11 w-full rounded-xl border border-line px-4 py-3 font-semibold">Pas filters toe</button>
+      </form>
       <noscript>
         <p className="notice">Zet JavaScript aan om gerechten te kiezen. Je kunt de recepten zonder wel bekijken.</p>
       </noscript>
@@ -312,7 +316,7 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
                   type="button"
                   aria-pressed={keuken === null}
                   onClick={() => {
-                    changeFilter({ keuken: null, vegetarisch });
+                    changeFilter({ keuken: null });
                     setKitchenOpen(false);
                     kitchenButtonRef.current?.focus();
                   }}
@@ -327,7 +331,7 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
                     aria-pressed={keuken === k}
                     disabled={count === 0 && keuken !== k}
                     onClick={() => {
-                      changeFilter({ keuken: k, vegetarisch });
+                      changeFilter({ keuken: k });
                       setKitchenOpen(false);
                       kitchenButtonRef.current?.focus();
                     }}
@@ -339,15 +343,6 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
               </div>
             )}
           </div>
-
-          <button
-            type="button"
-            aria-pressed={vegetarisch}
-            onClick={() => changeFilter({ keuken, vegetarisch: !vegetarisch })}
-            className={`${chip} ${vegetarisch ? "border-olive bg-olive text-on-ink" : chipOff}`}
-          >
-            Vegetarisch
-          </button>
         </div>
       </div>
 
@@ -358,7 +353,7 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
             type="button"
             className="underline"
             onClick={() => {
-              changeFilter({ keuken: null, vegetarisch: false });
+              changeFilter({ keuken: null });
               kitchenButtonRef.current?.focus();
             }}
           >
@@ -383,7 +378,7 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
                 selected ? "border-terra ring-2 ring-terra" : "border-line"
               }`}
             >
-              <Link href={pickHref(`/demo/recept/${recipe.id}`, picked, persons)} prefetch={false} className="block">
+              <Link href={pickHref(`/demo/recept/${recipe.id}`, picked, persons, diet)} prefetch={false} className="block">
                 <RecipePhoto id={recipe.id} name={recipe.naam} size="card" priority={(visibleIndex.get(recipe.id) ?? 99) < 4} decorative />
                 <span className="block px-3 pb-3 pt-2">
                   <span className="block font-display text-[15px] font-medium leading-snug">{recipe.naam}</span>
@@ -436,7 +431,7 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
           </div>
           {canContinue ? (
             <Link
-              href={pickHref("/demo/mandje", picked, persons)}
+              href={pickHref("/demo/mandje", picked, persons, diet)}
               prefetch={false}
               className="inline-flex min-h-11 shrink-0 items-center rounded-xl bg-terra px-4 text-sm font-semibold text-on-terra active:bg-terra-dark"
             >
