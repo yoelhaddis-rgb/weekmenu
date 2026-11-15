@@ -17,6 +17,7 @@ describe("parseAvoided", () => {
   it("negeert onbekende en dubbele waarden, accepteert herhaald en komma-gescheiden", () => {
     expect(parseAvoided(["champignons", "nep", "champignons"], known)).toEqual(["champignons"]);
     expect(parseAvoided("champignons,ui", known)).toEqual(["champignons", "ui"]);
+    expect(parseAvoided(["Champignons", " ui "], known)).toEqual(["champignons", "ui"]);
     expect(parseAvoided(["__proto__", "constructor", ""], known)).toEqual([]);
     expect(parseAvoided(undefined, known)).toEqual([]);
   });
@@ -69,6 +70,8 @@ describe("uitgesloten ingrediënten", () => {
     const base = recipes.find((r) => !uses(r.id, "champignons"))!.id;
     const all = pairSavings(base, TODAY, 50, [], 2, "alles", []);
     const filtered = pairSavings(base, TODAY, 50, [], 2, "alles", ["champignons"]);
+    // Zonder filter zit er een champignonrecept tussen; anders bewijst deze test niets over de cache.
+    expect(all.some((p) => uses(p.recipeId, "champignons"))).toBe(true);
     for (const p of filtered) expect(uses(p.recipeId, "champignons")).toBe(false);
     expect(filtered.length).toBeLessThanOrEqual(all.length);
     // volgorde van aanroepen maakt niet uit

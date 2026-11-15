@@ -15,8 +15,9 @@ function valuesOf(raw: string | string[] | undefined): string[] {
 export function parseAvoided(raw: string | string[] | undefined, knownIds: string[]): string[] {
   const known = new Set(knownIds);
   const chosen: string[] = [];
-  for (const value of valuesOf(raw)) {
+  for (const rawValue of valuesOf(raw)) {
     if (chosen.length >= MAX_AVOIDED) break;
+    const value = rawValue.trim().toLowerCase();
     if (known.has(value) && !chosen.includes(value)) chosen.push(value);
   }
   return chosen;
