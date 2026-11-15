@@ -88,7 +88,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       <PriceNotice snapshotDate={priceDate} />
 
       <header className="space-y-3">
-        <RecipePhoto id={recipe.id} name={recipe.naam} size="large" />
+        <RecipePhoto id={recipe.id} name={recipe.naam} size="large" transitionName="recipe-photo" />
         <h1 className="text-3xl font-semibold leading-tight">{recipe.naam}</h1>
         <p className="flex flex-wrap gap-2 text-xs">
           {recipe.tijd && <span className="rounded-lg bg-sage px-2.5 py-1 text-ink">ca. {recipe.tijd} min</span>}

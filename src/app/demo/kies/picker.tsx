@@ -5,15 +5,17 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Flip } from "gsap/Flip";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { MAX_RECIPES_PER_MENU, MIN_RECIPES_PER_MENU } from "@/lib/algorithm/select";
 import { filterRecipes, kitchenCounts, toggleSelection, visibleIdsChanged } from "@/lib/browse";
 import { formatEuro } from "@/lib/format";
-import { kitchenChipLabel, prefersReducedMotion } from "@/lib/motion";
+import { MOTION, kitchenChipLabel, prefersReducedMotion } from "@/lib/motion";
 import { MAX_PERSONS, MIN_PERSONS } from "@/lib/persons";
 import { requestPrice } from "@/lib/price-client";
 import { pickHref } from "@/lib/recipe-detail";
 import { RecipePhoto } from "../../recipe-photo";
+import { useCountUp } from "../../use-count-up";
+import { usePhotoTransition } from "../../use-photo-transition";
 
 gsap.registerPlugin(Flip, useGSAP);
 
@@ -59,6 +61,12 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
   const [kitchenOpen, setKitchenOpen] = useState(false);
   const [price, setPrice] = useState<Price>(initialPicked.length ? { state: "loading", last: null } : { state: "none" });
   const [fullNote, setFullNote] = useState(false);
+  const [intro, setIntro] = useState(true);
+  const [sheet, setSheet] = useState<"closed" | "open" | "closing">("closed");
+  const photoTransition = usePhotoTransition();
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const barButtonRef = useRef<HTMLButtonElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLUListElement>(null);
@@ -216,6 +224,54 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
 
   useEffect(() => () => void (noteTimer.current && clearTimeout(noteTimer.current)), []);
 
+  // De intro (kaarten die na elkaar infaden) speelt één keer; daarna weer gewone kaarten, zodat filteren niets opnieuw afspeelt.
+  useEffect(() => {
+    const timer = setTimeout(() => setIntro(false), MOTION.cardMs + MOTION.cardStaggerMs * MOTION.cardStaggerMax + 200);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => () => void (closeTimer.current && clearTimeout(closeTimer.current)), []);
+
+  const closeSheet = () => {
+    if (sheet !== "open") return;
+    setSheet("closing");
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => {
+      setSheet("closed");
+      barButtonRef.current?.focus();
+    }, prefersReducedMotion(window) ? 0 : MOTION.scrimMs);
+  };
+
+  useEffect(() => {
+    if (sheet === "open") sheetRef.current?.focus();
+  }, [sheet]);
+
+  // Is er niets meer gekozen, dan is er ook niets meer om te tonen.
+  useEffect(() => {
+    if (picked.length === 0 && sheet === "open") closeSheet();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [picked.length]);
+
+  const onSheetKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape") {
+      event.stopPropagation();
+      closeSheet();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const focusable = [...(sheetRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? [])];
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === sheetRef.current)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
   const toggle = contextSafe((id: string) => {
     const next = toggleSelection(picked, id);
     setPicked(next.ids);
@@ -233,7 +289,8 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
     }
   });
 
-  const shownCost = price.state === "ready" ? price.cost : price.state === "loading" ? price.last : null;
+  const targetCost = price.state === "ready" ? price.cost : price.state === "loading" ? price.last : null;
+  const shownCost = useCountUp(targetCost);
   const priceText = fullNote
     ? "Vol: haal er eerst een gerecht weg"
     : price.state === "none"
@@ -248,38 +305,15 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
 
   return (
     <div ref={rootRef} className="space-y-4">
-      <form method="get" className="space-y-3 rounded-2xl border border-line bg-card p-4">
+      <form method="get" className="flex flex-wrap items-end gap-x-3 gap-y-2 rounded-2xl border border-line bg-card p-3">
         <input type="hidden" name="p" value={persons} />
         {picked.map(id => <input key={id} type="hidden" name="r" value={id} />)}
-        {filterFields}
-        <button type="submit" className="min-h-11 w-full rounded-xl border border-line px-4 py-3 font-semibold">Pas filters toe</button>
+        <div className="min-w-0 flex-1">{filterFields}</div>
+        <button type="submit" className="min-h-11 shrink-0 rounded-xl border border-line px-4 text-sm font-semibold">Pas toe</button>
       </form>
       <noscript>
         <p className="notice">Zet JavaScript aan om gerechten te kiezen. Je kunt de recepten zonder wel bekijken.</p>
       </noscript>
-
-      <div className="flex items-center gap-2 text-sm">
-        <label htmlFor="aantal-personen" className="text-soft">
-          Aantal personen
-        </label>
-        <span className="relative inline-flex">
-          <select
-            id="aantal-personen"
-            value={persons}
-            onChange={(event) => setPersons(Number(event.target.value))}
-            className="min-h-11 cursor-pointer appearance-none rounded-full border border-line bg-card py-0 pl-4 pr-9 text-sm font-medium text-ink"
-          >
-            {Array.from({ length: MAX_PERSONS - MIN_PERSONS + 1 }, (_, i) => MIN_PERSONS + i).map((n) => (
-              <option key={n} value={n}>
-                {n} {n === 1 ? "persoon" : "personen"}
-              </option>
-            ))}
-          </select>
-          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink">
-            <Icon kind="chevron" />
-          </span>
-        </span>
-      </div>
 
       <div ref={filterRef} className="sticky top-0 z-10 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur">
         <div role="group" aria-label="Filters" className="flex items-center gap-2">
@@ -343,6 +377,28 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
               </div>
             )}
           </div>
+          <span className="relative ml-auto inline-flex items-center gap-2 text-sm">
+            <label htmlFor="aantal-personen" className="text-soft">
+              Personen
+            </label>
+            <span className="relative inline-flex">
+              <select
+                id="aantal-personen"
+                value={persons}
+                onChange={(event) => setPersons(Number(event.target.value))}
+                className="min-h-11 cursor-pointer appearance-none rounded-full border border-line bg-card py-0 pl-4 pr-9 text-sm font-medium text-ink"
+              >
+                {Array.from({ length: MAX_PERSONS - MIN_PERSONS + 1 }, (_, i) => MIN_PERSONS + i).map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+              <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink">
+                <Icon kind="chevron" />
+              </span>
+            </span>
+          </span>
         </div>
       </div>
 
@@ -370,15 +426,18 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
         {recipes.map((recipe) => {
           const selected = picked.includes(recipe.id);
           const shown = visibleIndex.has(recipe.id);
+          const position = visibleIndex.get(recipe.id) ?? 99;
+          const staggerIndex = Math.min(position, MOTION.cardStaggerMax);
           return (
             <li
               key={recipe.id}
               data-card
-              className={`relative overflow-hidden rounded-2xl border bg-card transition-shadow duration-200 ${shown ? "" : "hidden"} ${
+              style={{ "--i": staggerIndex } as CSSProperties}
+              className={`relative overflow-hidden rounded-2xl border bg-card transition-shadow duration-200 ${shown ? "" : "hidden"} ${intro && position < 12 ? "card-in" : ""} ${
                 selected ? "border-terra ring-2 ring-terra" : "border-line"
               }`}
             >
-              <Link href={pickHref(`/demo/recept/${recipe.id}`, picked, persons, diet)} prefetch={false} className="block">
+              <Link href={pickHref(`/demo/recept/${recipe.id}`, picked, persons, diet)} prefetch={false} className="block" onClick={(event) => photoTransition(event, pickHref(`/demo/recept/${recipe.id}`, picked, persons, diet))}>
                 <RecipePhoto id={recipe.id} name={recipe.naam} size="card" priority={(visibleIndex.get(recipe.id) ?? 99) < 4} decorative />
                 <span className="block px-3 pb-3 pt-2">
                   <span className="block font-display text-[15px] font-medium leading-snug">{recipe.naam}</span>
@@ -414,21 +473,105 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
         {announce}
       </span>
 
+      {sheet !== "closed" && (
+        <div className="fixed inset-0 z-30">
+          <div aria-hidden="true" onClick={closeSheet} className={`absolute inset-0 bg-ink/50 ${sheet === "open" ? "scrim-open" : "scrim-close"}`} />
+          <div
+            ref={sheetRef}
+            id="mandje-sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mandje-sheet-titel"
+            tabIndex={-1}
+            onKeyDown={onSheetKeyDown}
+            className={`absolute inset-x-0 bottom-0 mx-auto max-h-[80vh] max-w-xl space-y-3 overflow-auto overscroll-contain rounded-t-3xl border border-b-0 border-line bg-card p-4 pb-6 text-ink shadow-xl outline-none ${
+              sheet === "open" ? "sheet-open" : "sheet-close"
+            }`}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <h2 id="mandje-sheet-titel" className="text-lg font-semibold">
+                {picked.length} van {MAX_RECIPES_PER_MENU} gekozen
+              </h2>
+              <button type="button" onClick={closeSheet} className="min-h-11 rounded-xl border border-line px-4 text-sm font-semibold">
+                Sluiten
+              </button>
+            </div>
+            <ul className="divide-y divide-line">
+              {picked.map((id) => {
+                const recipe = recipes.find((r) => r.id === id);
+                if (!recipe) return null;
+                return (
+                  <li key={id} className="flex items-center justify-between gap-3">
+                    <Link href={pickHref(`/demo/recept/${id}`, picked, persons, diet)} prefetch={false} className="flex min-h-11 min-w-0 flex-1 flex-col justify-center py-1">
+                      <span className="truncate font-display text-[15px] font-medium">{recipe.naam}</span>
+                      {recipe.tijd ? <span className="text-xs text-soft">ca. {recipe.tijd} min</span> : null}
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label={`Haal ${recipe.naam} uit je keuze`}
+                      onClick={() => toggle(id)}
+                      className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line"
+                    >
+                      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                        <path d="M4 4l8 8M12 4l-8 8" />
+                      </svg>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="flex items-baseline justify-between gap-3 border-t border-line pt-3">
+              <span className="text-sm text-soft">{persons} {persons === 1 ? "persoon" : "personen"}</span>
+              <span className="font-display text-2xl font-semibold tabular-nums">
+                {shownCost === null ? (price.state === "error" ? "Prijs niet beschikbaar" : "Prijs berekenen…") : `ca. ${formatEuro(shownCost)}`}
+              </span>
+            </p>
+            {canContinue ? (
+              <Link
+                href={pickHref("/demo/mandje", picked, persons, diet)}
+                prefetch={false}
+                className="flex min-h-12 items-center justify-center rounded-xl bg-terra px-4 text-base font-semibold text-on-terra active:bg-terra-dark"
+              >
+                Bekijk mandje
+              </Link>
+            ) : (
+              <p className="text-center text-sm text-soft">Kies er nog {MIN_RECIPES_PER_MENU - picked.length} voor je mandje.</p>
+            )}
+          </div>
+        </div>
+      )}
+
       <div className="on-bar fixed inset-x-0 bottom-0 z-20 px-3 pb-3">
         <div
           ref={barRef}
           className="mx-auto flex max-w-xl items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-on-ink shadow-lg md:max-w-3xl lg:max-w-5xl"
         >
-          <div className="min-w-0">
-            <span className="block text-sm font-semibold">
+          <button
+            ref={barButtonRef}
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded={sheet === "open"}
+            aria-controls={sheet !== "closed" ? "mandje-sheet" : undefined}
+            disabled={picked.length === 0}
+            onClick={() => setSheet("open")}
+            className="-m-1 min-h-11 min-w-0 flex-1 rounded-lg p-1 text-left disabled:cursor-default"
+          >
+            <span className="flex items-center gap-1.5 text-sm font-semibold">
               {picked.length} van {MAX_RECIPES_PER_MENU} gekozen
+              {picked.length > 0 && (
+                <span className="opacity-80">
+                  <span className="block -rotate-180">
+                    <Icon kind="chevron" />
+                  </span>
+                </span>
+              )}
             </span>
             <span className="block truncate text-xs tabular-nums opacity-80">
               {hiddenPicked > 0 && !fullNote && price.state !== "none" && shownCost !== null
                 ? `ca. ${formatEuro(shownCost)} · ${hiddenPicked} buiten filter`
                 : priceText}
             </span>
-          </div>
+          </button>
           {canContinue ? (
             <Link
               href={pickHref("/demo/mandje", picked, persons, diet)}

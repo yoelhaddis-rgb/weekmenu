@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
+import { motionCssVars } from "@/lib/motion";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -26,7 +27,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="nl" className={`${display.variable} ${sans.variable}`}>
+    <html lang="nl" className={`${display.variable} ${sans.variable}`} style={motionCssVars()}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   );
