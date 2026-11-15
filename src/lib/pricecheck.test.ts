@@ -12,6 +12,109 @@ import {
   type SnapshotProduct,
 } from "./pricecheck";
 
+describe("parseAhRaw, nieuw formaat van ah.nl", () => {
+  const NAV = "Bonus 10% op Bio & AH Terra assortiment Mijn Bonus Box Terug naar overzicht ";
+  const TAIL = " Voeg toe Na bezorging minimaal 5 dagen houdbaar Bonus Mijn Bonus Box korting";
+
+  it("leest een gewoon product en haalt het merk niet dubbel in de naam", () => {
+    const parsed = parseAhRaw(`${NAV}Alles van AH AH Tomaten 500 g Prijs per KG € 3,78 1 . 89${TAIL}`);
+
+    expect(parsed).toMatchObject({ price: 1.89, normalPrice: null, size: "500 g", name: "AH Tomaten", actie: null });
+  });
+
+  it("haalt het dubbele merk met twee woorden weg", () => {
+    const parsed = parseAhRaw("Alles van AH Biologisch AH Biologisch Spaghetti 500 g Prijs per KG € 1,38 0 . 69 Voeg toe");
+
+    expect(parsed).toMatchObject({ price: 0.69, size: "500 g", name: "AH Biologisch Spaghetti" });
+  });
+
+  it("leest een product per stuk", () => {
+    const parsed = parseAhRaw(`${NAV}Alles van AH AH Paprika rood per stuk 1 . 29${TAIL}`);
+
+    expect(parsed).toMatchObject({ price: 1.29, size: "per stuk", name: "AH Paprika rood", actie: null });
+  });
+
+  it("leest stuks zonder gewicht en stuks met gewicht", () => {
+    expect(parseAhRaw("Alles van AH AH Knoflook 2 stuks 1 . 29 Voeg toe")).toMatchObject({
+      price: 1.29,
+      name: "AH Knoflook",
+      size: "2 stuks",
+    });
+    expect(parseAhRaw("Alles van AH AH Tortilla naturel wraps medium 8 stuks 320 g Prijs per KG € 2,94 0 . 94 Voeg toe")).toMatchObject({
+      price: 0.94,
+      name: "AH Tortilla naturel wraps medium",
+      size: "320 g",
+    });
+  });
+
+  it("leest liters en een merk van een ander huis", () => {
+    expect(parseAhRaw("Alles van AH AH Ketjap manis 0,5 l Prijs per LT € 2,96 1 . 48 Voeg toe")).toMatchObject({
+      price: 1.48,
+      size: "0,5 l",
+      name: "AH Ketjap manis",
+    });
+    expect(parseAhRaw("Alles van De Zaanse Hoeve De Zaanse Hoeve Mild 45+ geraspt 200 g Prijs per KG € 10,25 2 . 05 Voeg toe")).toMatchObject({
+      price: 2.05,
+      name: "De Zaanse Hoeve Mild 45+ geraspt",
+    });
+  });
+
+  it("negeert het achtervoegsel los", () => {
+    const parsed = parseAhRaw("Alles van AH AH Olijfolie mild 250 ml Prijs per LT € 11,96 2 . 99 los Voeg toe");
+
+    expect(parsed).toMatchObject({ price: 2.99, size: "250 ml", name: "AH Olijfolie mild", actie: null });
+  });
+
+  it("vindt een meer-stuks-actie in het productblok", () => {
+    const parsed = parseAhRaw(
+      "Alles van AH 2 voor 2.49 AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 Vandaag 1 . 69 Voeg toe Na bezorging minimaal 2 dagen houdbaar",
+    );
+
+    expect(parsed).toMatchObject({ price: 1.69, name: "AH Spinazie kleinverpakking", actie: "2 voor 2.49", loopt: "Vandaag" });
+    expect(compareToSnapshot({ id: "1", naam: "AH Spinazie kleinverpakking 200 g", price: 1.69 }, parsed)).toMatchObject({
+      status: "actie",
+      betrouwbaar: true,
+    });
+  });
+
+  it("pakt bij twee prijzen de gewone prijs via de eenheidsprijs, in beide volgordes", () => {
+    const a = parseAhRaw("Alles van AH 2 voor 2.49 AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 t/m zondag 1 . 69 1 . 27 Voeg toe");
+    expect(a).toMatchObject({ price: 1.27, normalPrice: 1.69 });
+    const b = parseAhRaw("Alles van AH AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 t/m zondag 1 . 27 1 . 69 Voeg toe");
+    expect(b).toMatchObject({ price: 1.27, normalPrice: 1.69 });
+  });
+
+  it("neemt geen normale prijs aan als de eenheidsprijs er niet bij past", () => {
+    const parsed = parseAhRaw("Alles van AH AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 t/m zondag 1 . 27 0 . 99 Voeg toe");
+
+    expect(parsed?.normalPrice).toBeNull();
+  });
+
+  it("zoekt de prijs niet voorbij Voeg toe, Niet leverbaar of Anderen kochten ook", () => {
+    expect(parseAhRaw("Alles van AH AH Tomaten 500 g Niet leverbaar Anderen kochten ook AH Appels 1 kg 1 . 99")).toBeNull();
+    expect(parseAhRaw("Alles van AH AH Tomaten 500 g Prijs per KG € 3,78 Anderen kochten ook AH Appels 1 kg 1 . 99")).toBeNull();
+  });
+
+  it("valt met Alles van niet terug op het oude pad over de hele pagina", () => {
+    expect(parseAhRaw("Alles van AH AH Tomaten 500 g Niet leverbaar Elders op de pagina 3 . 45 en meer")).toBeNull();
+  });
+
+  it("herkent Vanaf maandag na de eenheidsprijs", () => {
+    const parsed = parseAhRaw("Alles van AH AH Tomaten 500 g Normale prijs per KG € 3,78 Vanaf maandag 1 . 89 Voeg toe");
+
+    expect(parsed).toMatchObject({ price: 1.89, beginntLater: true });
+    expect(parsed?.actie).not.toBeNull();
+  });
+
+  it("vindt geen actie in navigatietekst of in de rest van de pagina", () => {
+    const parsed = parseAhRaw(`${NAV}Alles van AH AH Tomaten 500 g Prijs per KG € 3,78 1 . 89${TAIL}`);
+
+    expect(parsed?.actie).toBeNull();
+    expect(parsed?.beginntLater).toBe(false);
+    expect(parsed?.loopt).toBeNull();
+  });
+});
+
 describe("parseAhRaw", () => {
   it("leest prijs, inhoud en naam van een gewone productpagina", () => {
     const parsed = parseAhRaw("Terug Alles van AH 1 . 79 500 g AH Tomaten 500 g · Prijs per KG € 3,58");
@@ -203,7 +306,6 @@ describe("isVerified", () => {
     expect(isVerified({ id: "1", status: "prijs", oud: 1, nieuw: 1.1 })).toBe(true);
     expect(isVerified(actie({}))).toBe(true);
     expect(isVerified(actie({ nieuw: 1.1 }))).toBe(true);
-    expect(isVerified(actie({ betrouwbaar: false, nieuw: 1, oud: 1 }))).toBe(true);
   });
 
   it("is onwaar als een mens moet kijken", () => {
@@ -211,6 +313,8 @@ describe("isVerified", () => {
     expect(isVerified(r("controle"))).toBe(false);
     expect(isVerified(r("naam"))).toBe(false);
     expect(isVerified(actie({ betrouwbaar: false, nieuw: 0.79, oud: 1.05 }))).toBe(false);
+    // Ook bij gelijke prijs: een onbetrouwbare actie (bv. twee prijzen op de pagina) zet de datum niet op vandaag.
+    expect(isVerified(actie({ betrouwbaar: false, nieuw: 1, oud: 1 }))).toBe(false);
     expect(isVerified(actie({ nieuw: 3, oud: 1 }))).toBe(false);
   });
 });
@@ -354,5 +458,59 @@ describe("updatablePrice", () => {
   it("neemt niets over bij een andere naam of onleesbare pagina", () => {
     expect(run(1.79, "Terug Alles van AH 1 . 99 500 g AH Biologisch Aubergine 500 g")).toBeNull();
     expect(run(1.79, "")).toBeNull();
+  });
+});
+
+describe("pricecheck, twee prijzen in het nieuwe formaat (FBB-69 review)", () => {
+  const snap = (price: number, naam: string) => ({ id: "1", naam, price });
+
+  it("neemt nooit automatisch een prijs over als er twee prijzen staan zonder actietekst", () => {
+    const parsed = parseAhRaw("Alles van AH AH Komkommer per stuk 0 . 64 0 . 85 Voeg toe");
+    expect(parsed?.tweePrijzen).toBe(true);
+    const result = compareToSnapshot(snap(0.85, "AH Komkommer"), parsed);
+    expect(updatablePrice(result)).toBeNull();
+  });
+
+  it("neemt nooit automatisch een prijs over bij twee prijzen naast een gewone (niet-normale) eenheidsprijs", () => {
+    const parsed = parseAhRaw("Alles van AH 25% korting AH Kokosmelk 200 g Prijs per KG € 6,35 1 . 27 1 . 69 Voeg toe");
+    const result = compareToSnapshot(snap(1.69, "AH Kokosmelk"), parsed);
+    expect(updatablePrice(result)).toBeNull();
+  });
+
+  it("ook niet als de eenheidsprijs de normale prijs aanwijst: twee prijzen gaan altijd langs een mens", () => {
+    const parsed = parseAhRaw("Alles van AH AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 t/m zondag 1 . 27 1 . 69 Voeg toe");
+    const result = compareToSnapshot(snap(1.59, "AH Spinazie kleinverpakking"), parsed);
+    expect(updatablePrice(result)).toBeNull();
+  });
+
+  it("geeft geen terugval op het oude pad als de inhoud niet vlak voor de prijs staat", () => {
+    expect(parseAhRaw("Bonus Alles van AH AH Tomaten 1 . 89 Voeg toe Anderen kochten ook")).toBeNull();
+  });
+
+  it("leest een product met het woord Kies in de naam", () => {
+    expect(parseAhRaw("Alles van AH AH Kies maar mix 200 g Prijs per KG € 9,95 1 . 99 Voeg toe")).toMatchObject({ price: 1.99 });
+  });
+});
+
+describe("pricecheck, tekst na de prijs en eenheidsprijscontrole (Fable-review)", () => {
+  const snap = (price: number) => ({ id: "1", naam: "AH Spinazie kleinverpakking", price });
+  const block = (after: string) => `Alles van AH AH Spinazie kleinverpakking 200 g Prijs per KG € 6,35 1 . 27 ${after} Voeg toe`;
+
+  it.each(["1.69", "was 1 . 69", "25% korting"])("neemt niets automatisch over als na de prijs nog %s staat", (after) => {
+    const result = compareToSnapshot(snap(1.69), parseAhRaw(block(after)));
+    expect(updatablePrice(result)).toBeNull();
+    expect(isVerified(result)).toBe(false);
+  });
+
+  it("vertrouwt een meer-stuks-actie niet als de eenheidsprijs de getoonde prijs tegenspreekt", () => {
+    const parsed = parseAhRaw("Alles van AH 2 voor 2.49 AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 Vandaag 1 . 49 Voeg toe");
+    const result = compareToSnapshot(snap(1.69), parsed);
+    expect(updatablePrice(result)).toBeNull();
+    expect(isVerified(result)).toBe(false);
+  });
+
+  it("vertrouwt een meer-stuks-actie wel als de eenheidsprijs klopt", () => {
+    const parsed = parseAhRaw("Alles van AH 2 voor 2.49 AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 Vandaag 1 . 69 Voeg toe");
+    expect(isVerified(compareToSnapshot(snap(1.69), parsed))).toBe(true);
   });
 });

@@ -16,106 +16,106 @@
   },
   "producten": {
     "spaghetti": [
-      { "id": "159760", "naam": "AH Spaghetti", "size": 500, "price": 0.69, "gezien": "2026-10-05" },
+      { "id": "159760", "naam": "AH Biologisch Spaghetti", "size": 500, "price": 0.69, "gezien": "2026-11-15" },
       { "id": "2090", "naam": "Grand' Italia Spaghetti tradizionali", "size": 500, "price": 1.49, "gezien": "2026-10-05" },
       { "id": "197037", "naam": "De Cecco Spaghetti Nr. 12", "size": 500, "price": 2.79, "gezien": "2026-10-05" }
     ],
     "aubergine": [
-      { "id": "4180", "naam": "AH Aubergine", "size": 1, "price": 1.05, "gezien": "2026-10-05" },
+      { "id": "4180", "naam": "AH Aubergine", "size": 1, "price": 1.09, "gezien": "2026-11-15" },
       { "id": "239244", "naam": "AH Biologisch Aubergine", "size": 1, "price": 1.69, "primary": false, "gezien": "2026-10-05" }
     ],
     "tomaten": [
-      { "id": "4088", "naam": "AH Tomaten", "size": 500, "price": 1.79, "gezien": "2026-10-05" },
+      { "id": "4088", "naam": "AH Tomaten", "size": 500, "price": 1.89, "gezien": "2026-11-15" },
       { "id": "4137", "naam": "AH Cherrytomaten", "size": 250, "price": 0.99, "gezien": "2026-10-05" },
       { "id": "455430", "naam": "AH Finest Red Nederlandse trostomaten", "size": 450, "price": 2.49, "gezien": "2026-10-05" }
     ],
     "knoflook": [
-      { "id": "4160", "naam": "AH Knoflook (2 stuks)", "size": 20, "price": 1.39, "gezien": "2026-10-05" }
+      { "id": "4160", "naam": "AH Knoflook (2 stuks)", "size": 20, "price": 1.29, "gezien": "2026-11-15" }
     ],
     "basilicum": [
-      { "id": "611642", "naam": "AH Basilicum", "size": 22, "price": 1.29, "gezien": "2026-10-05" }
+      { "id": "611642", "naam": "AH Basilicum", "size": 22, "price": 1.29, "gezien": "2026-11-15" }
     ],
     "parmezaan": [
-      { "id": "486713", "naam": "AH Italiaanse grana padano 32+ flakes", "size": 80, "price": 2.99, "gezien": "2026-10-05" },
+      { "id": "486713", "naam": "AH Italiaanse grana padano 32+ flakes", "size": 80, "price": 2.99, "gezien": "2026-11-15" },
       { "id": "560689", "naam": "AH Parmigiano reggiano 32+ flakes", "size": 125, "price": 3.49, "gezien": "2026-10-05" },
       { "id": "212481", "naam": "AH Parmigiano reggiano", "size": 90, "price": 3.39, "gezien": "2026-10-05" }
     ],
     "olijfolie": [
-      { "id": "63360", "naam": "AH Olijfolie mild", "size": 250, "price": 2.99, "gezien": "2026-10-05" },
+      { "id": "63360", "naam": "AH Olijfolie mild", "size": 250, "price": 2.99, "gezien": "2026-11-15" },
       { "id": "54443", "naam": "AH Olijfolie mild", "size": 500, "price": 4.79, "gezien": "2026-10-05" },
       { "id": "58043", "naam": "AH Olijfolie extra vierge", "size": 1000, "price": 9.69, "gezien": "2026-10-05" }
     ],
     "mozzarella": [
-      { "id": "506235", "naam": "AH Mozzarella", "size": 200, "price": 0.87, "gezien": "2026-10-05" },
+      { "id": "506235", "naam": "AH Mozzarella", "size": 200, "price": 0.86, "gezien": "2026-11-15" },
       { "id": "195370", "naam": "AH Italiaanse mozzarella", "size": 228, "price": 1.69, "gezien": "2026-10-05" },
       { "id": "123142", "naam": "Galbani Mozzarella", "size": 225, "price": 1.75, "gezien": "2026-10-05" }
     ],
     "risottorijst": [
-      { "id": "57680", "naam": "Lassie Risotto rijst", "size": 400, "price": 2.39, "gezien": "2026-10-05" },
+      { "id": "57680", "naam": "Lassie Risotto rijst", "size": 400, "price": 2.39, "gezien": "2026-11-15" },
       { "id": "124193", "naam": "AH Risotto rijst", "size": 500, "price": 1.99, "gezien": "2026-10-05" }
     ],
     "ui": [
-      { "id": "525847", "naam": "AH Gele uien (3 stuks)", "size": 3, "price": 0.89, "gezien": "2026-10-05" },
+      { "id": "525847", "naam": "AH Gele uien (3 stuks)", "size": 3, "price": 0.89, "gezien": "2026-11-15" },
       { "id": "4083", "naam": "AH Gele uien 1 kg", "size": 8, "price": 0.95, "gezien": "2026-10-05" }
     ],
     "kipfilet": [
-      { "id": "533083", "naam": "AH Scharrel kipfilet 300 g", "size": 300, "price": 4.49, "gezien": "2026-10-05" },
+      { "id": "533083", "naam": "AH Scharrel kipfilet 300 g", "size": 300, "price": 4.49, "gezien": "2026-11-15" },
       { "id": "531825", "naam": "AH Scharrel kipfilet 800 g", "size": 800, "price": 9.59, "gezien": "2026-10-05" },
       { "id": "132220", "naam": "AH Kipfilet grootverpakking", "size": 250, "price": 4.19, "gezien": "2026-10-05" }
     ],
     "rijst": [
-      { "id": "80148", "naam": "AH Basmatirijst 400 g", "size": 400, "price": 1.39, "gezien": "2026-10-05" },
+      { "id": "80148", "naam": "AH Basmatirijst 400 g", "size": 400, "price": 1.29, "gezien": "2026-11-15" },
       { "id": "197585", "naam": "AH Basmatirijst 1 kg", "size": 1000, "price": 1.79, "gezien": "2026-10-05" },
       { "id": "421641", "naam": "AH Witte rijst 1 kg", "size": 1000, "price": 1.99, "gezien": "2026-10-05" }
     ],
     "wokgroente": [
-      { "id": "41069", "naam": "AH Wokgroente Chinees", "size": 400, "price": 2.39, "gezien": "2026-10-05" },
+      { "id": "41069", "naam": "AH Wokgroente Chinees", "size": 400, "price": 2.39, "gezien": "2026-11-15" },
       { "id": "67690", "naam": "AH Wokgroente Chinees kleinverpakking", "size": 250, "price": 1.99, "gezien": "2026-10-05" },
       { "id": "187844", "naam": "AH Wokgroente Chinees grootverpakking", "size": 600, "price": 2.99, "gezien": "2026-10-05" }
     ],
     "ei": [
-      { "id": "442922", "naam": "AH Witte vrije uitloopeieren M (6 stuks)", "size": 6, "price": 1.99, "gezien": "2026-10-05" },
+      { "id": "442922", "naam": "AH Witte vrije uitloopeieren M (6 stuks)", "size": 6, "price": 1.99, "gezien": "2026-11-15" },
       { "id": "479760", "naam": "Natuurfarm de Boed scharreleieren (10 stuks)", "size": 10, "price": 3.79, "gezien": "2026-10-05" },
       { "id": "1530", "naam": "AH Verse scharreleieren M L (10 stuks)", "size": 10, "price": 4.09, "gezien": "2026-10-05" }
     ],
     "ketjap": [
-      { "id": "388293", "naam": "AH Ketjap manis 0,5 l", "size": 500, "price": 1.55, "gezien": "2026-10-05" },
+      { "id": "388293", "naam": "AH Ketjap manis 0,5 l", "size": 500, "price": 1.48, "gezien": "2026-11-15" },
       { "id": "199175", "naam": "Conimex Ketjap manis 250 ml", "size": 250, "price": 1.99, "gezien": "2026-10-05" }
     ],
     "sojasaus": [
-      { "id": "496227", "naam": "AH Sojasaus", "size": 250, "price": 1.99, "gezien": "2026-10-05" },
+      { "id": "496227", "naam": "AH Sojasaus", "size": 250, "price": 1.87, "gezien": "2026-11-15" },
       { "id": "62279", "naam": "Kikkoman Sojasaus", "size": 150, "price": 4.29, "gezien": "2026-10-05" }
     ],
     "gember": [
-      { "id": "104818", "naam": "AH Biologisch Gember", "size": 150, "price": 2.19, "gezien": "2026-10-05" }
+      { "id": "104818", "naam": "AH Biologisch Gember", "size": 150, "price": 2.19, "gezien": "2026-11-15" }
     ],
     "zonnebloemolie": [
-      { "id": "906", "naam": "AH Zonnebloemolie 1 l", "size": 1000, "price": 1.29, "gezien": "2026-10-05" },
+      { "id": "906", "naam": "AH Zonnebloemolie 1 l", "size": 1000, "price": 1.19, "gezien": "2026-11-15" },
       { "id": "575766", "naam": "AH Zonnebloemolie 2 l", "size": 2000, "price": 2.55, "gezien": "2026-10-05" }
     ],
     "mienoedels": [
-      { "id": "505269", "naam": "AH Woknoedels", "size": 248, "price": 1.29, "gezien": "2026-10-05" },
+      { "id": "505269", "naam": "AH Woknoedels", "size": 248, "price": 1.29, "gezien": "2026-11-15" },
       { "id": "126423", "naam": "Conimex Woknoodles", "size": 248, "price": 1.99, "gezien": "2026-10-05" }
     ],
     "kokosmelk": [
-      { "id": "161932", "naam": "AH Kokosmelk 200 ml", "size": 200, "price": 1.29, "gezien": "2026-10-05" },
+      { "id": "161932", "naam": "AH Kokosmelk 200 ml", "size": 200, "price": 1.27, "gezien": "2026-11-15" },
       { "id": "553395", "naam": "AH Kokosmelk 0,5 l", "size": 500, "price": 2.75, "gezien": "2026-10-05" },
       { "id": "164936", "naam": "Fairtrade Original Kokosmelk 400 ml", "size": 400, "price": 2.59, "gezien": "2026-10-05" }
     ],
     "rode_currypasta": [
-      { "id": "450078", "naam": "Koh Thai Rode currypasta 70 g", "size": 70, "price": 1.99, "gezien": "2026-10-05" },
+      { "id": "450078", "naam": "Koh Thai Rode currypasta 70 g", "size": 70, "price": 1.99, "gezien": "2026-11-15" },
       { "id": "188932", "naam": "Koh Thai Rode currypasta 225 g", "size": 225, "price": 3.49, "gezien": "2026-10-05" }
     ],
     "paprika": [
-      { "id": "4117", "naam": "AH Paprika rood (per stuk)", "size": 1, "price": 0.95, "gezien": "2026-10-05" },
+      { "id": "4117", "naam": "AH Paprika rood (per stuk)", "size": 1, "price": 1.29, "gezien": "2026-11-15" },
       { "id": "41194", "naam": "AH Paprika mix (3 stuks)", "size": 3, "price": 1.89, "gezien": "2026-10-05" }
     ],
     "zwarte_bonen": [
-      { "id": "188265", "naam": "AH Terra Zwarte bonen 400 g", "size": 1, "price": 1.05, "gezien": "2026-10-05" },
+      { "id": "188265", "naam": "AH Terra Zwarte bonen 400 g", "size": 1, "price": 0.9, "gezien": "2026-11-15" },
       { "id": "471758", "naam": "AH Terra Zwarte bonen 200 g", "size": 0.5, "price": 0.79, "gezien": "2026-10-05" }
     ],
     "kidneybonen": [
-      { "id": "30428", "naam": "AH Terra Kidneybonen 400 g", "size": 1, "price": 0.65, "gezien": "2026-10-05" },
+      { "id": "30428", "naam": "AH Terra Kidneybonen 400 g", "size": 1, "price": 0.65, "gezien": "2026-11-15" },
       { "id": "168814", "naam": "AH Terra Biologisch kidneybonen 360 g", "size": 1, "price": 0.99, "gezien": "2026-10-05" }
     ],
     "mais": [
@@ -123,7 +123,7 @@
       { "id": "101170", "naam": "AH Biologisch Maïskorrels 340 g", "size": 1, "price": 1.49, "gezien": "2026-10-05" }
     ],
     "tomatenblokjes": [
-      { "id": "30851", "naam": "AH Tomatenblokjes 400 g", "size": 1, "price": 0.37, "gezien": "2026-10-05" },
+      { "id": "30851", "naam": "AH Tomatenblokjes 400 g", "size": 1, "price": 0.35, "gezien": "2026-11-15" },
       { "id": "395307", "naam": "AH Biologisch Tomatenblokjes 400 g", "size": 1, "price": 0.59, "gezien": "2026-10-05" },
       { "id": "378626", "naam": "Heinz Tomaten blokjes naturel 390 g", "size": 1, "price": 1.35, "gezien": "2026-10-05" }
     ],
@@ -132,153 +132,153 @@
       { "id": "129400", "naam": "AH Avocado eetrijp (2 stuks)", "size": 2, "price": 3.19, "gezien": "2026-10-05" }
     ],
     "limoen": [
-      { "id": "231211", "naam": "AH Limoen (per stuk)", "size": 1, "price": 0.69, "gezien": "2026-10-05" },
+      { "id": "231211", "naam": "AH Limoen (per stuk)", "size": 1, "price": 0.69, "gezien": "2026-11-15" },
       { "id": "519646", "naam": "AH Limoenen (4 stuks)", "size": 4, "price": 1.29, "gezien": "2026-10-05" }
     ],
     "kruidenmix_mexicaans": [
-      { "id": "140615", "naam": "AH Taco seasoning mix 35 g", "size": 1, "price": 0.75, "gezien": "2026-10-05" },
+      { "id": "140615", "naam": "AH Taco seasoning mix 35 g", "size": 1, "price": 0.83, "gezien": "2026-11-15" },
       { "id": "417551", "naam": "Santa Maria Kruidenmix taco 28 g", "size": 1, "price": 0.99, "gezien": "2026-10-05" },
       { "id": "591876", "naam": "La Morena Taco kruidenmix 25 g", "size": 1, "price": 1.19, "gezien": "2026-10-05" }
     ],
     "wraps": [
-      { "id": "136836", "naam": "AH Tortilla naturel wraps medium (8 stuks)", "size": 8, "price": 0.95, "gezien": "2026-10-05" },
+      { "id": "136836", "naam": "AH Tortilla naturel wraps medium (8 stuks)", "size": 8, "price": 0.94, "gezien": "2026-11-15" },
       { "id": "140637", "naam": "AH Tortilla naturel wraps large (6 stuks)", "size": 6, "price": 0.95, "gezien": "2026-10-05" },
       { "id": "173410", "naam": "AH Tortilla naturel wraps large (12 stuks)", "size": 12, "price": 1.79, "gezien": "2026-10-05" }
     ],
     "zure_room": [
-      { "id": "3869", "naam": "AH Sour cream", "size": 125, "price": 1.19, "gezien": "2026-10-05" }
+      { "id": "3869", "naam": "AH Sour cream", "size": 125, "price": 1.19, "gezien": "2026-11-15" }
     ],
     "geraspte_kaas": [
-      { "id": "140101", "naam": "De Zaanse Hoeve Mild 45+ geraspt 200 g", "size": 200, "price": 2.1, "gezien": "2026-10-05" },
+      { "id": "140101", "naam": "De Zaanse Hoeve Mild 45+ geraspt 200 g", "size": 200, "price": 2.05, "gezien": "2026-11-15" },
       { "id": "197172", "naam": "De Zaanse Hoeve Mild 30+ geraspt 200 g", "size": 200, "price": 2.19, "gezien": "2026-10-05" },
       { "id": "560688", "naam": "De Zaanse Hoeve Mild 45+ geraspt voordeel 400 g", "size": 400, "price": 3.99, "gezien": "2026-10-05" }
     ],
     "aardappelen": [
-      { "id": "111388", "naam": "AH Iets kruimige aardappelen 1 kg", "size": 1000, "price": 1.29, "gezien": "2026-10-05" },
+      { "id": "111388", "naam": "AH Iets kruimige aardappelen 1 kg", "size": 1000, "price": 1.29, "gezien": "2026-11-15" },
       { "id": "96049", "naam": "AH Iets kruimige aardappel 3 kg", "size": 3000, "price": 3.85, "gezien": "2026-10-05" },
       { "id": "123866", "naam": "AH Vastkokende aardappelen 1 kg", "size": 1000, "price": 1.29, "gezien": "2026-10-05" }
     ],
     "boerenkool": [
-      { "id": "395939", "naam": "AH Boerenkool kleinverpakking", "size": 150, "price": 1.69, "gezien": "2026-10-05" },
+      { "id": "395939", "naam": "AH Boerenkool kleinverpakking", "size": 150, "price": 1.69, "gezien": "2026-11-15" },
       { "id": "135521", "naam": "AH Biologisch Boerenkool", "size": 150, "price": 1.89, "gezien": "2026-10-05" },
       { "id": "409996", "naam": "AH Biologisch Boerenkool deelblokjes (waarschijnlijk diepvries)", "size": 450, "price": 1.29, "primary": false, "gezien": "2026-10-05" }
     ],
     "rookworst": [
-      { "id": "229797", "naam": "AH Gelderse rookworst", "size": 1, "price": 1.99, "gezien": "2026-10-05" },
+      { "id": "229797", "naam": "AH Gelderse rookworst", "size": 1, "price": 1.89, "gezien": "2026-11-15" },
       { "id": "367557", "naam": "Unox Gelderse rookworst", "size": 1, "price": 3.99, "gezien": "2026-10-05" }
     ],
     "wortelen": [
-      { "id": "221495", "naam": "AH Wortelen", "size": 500, "price": 1.29, "gezien": "2026-10-05" },
+      { "id": "221495", "naam": "AH Wortelen", "size": 500, "price": 1.29, "gezien": "2026-11-15" },
       { "id": "128148", "naam": "AH Geschrapte worteltjes grootverpakking", "size": 500, "price": 1.79, "gezien": "2026-10-05" }
     ],
     "gehakt": [
-      { "id": "4004", "naam": "AH Rundergehakt 300 g", "size": 300, "price": 4.25, "gezien": "2026-10-05" },
+      { "id": "4004", "naam": "AH Rundergehakt 300 g", "size": 300, "price": 4.15, "gezien": "2026-11-15" },
       { "id": "4011", "naam": "AH Rundergehakt 500 g", "size": 500, "price": 5.4, "gezien": "2026-10-05" },
       { "id": "3954", "naam": "AH Rundergehakt 1 kg", "size": 1000, "price": 10.69, "gezien": "2026-10-05" }
     ],
     "spinazie": [
-      { "id": "395948", "naam": "AH Spinazie kleinverpakking", "size": 200, "price": 1.69, "gezien": "2026-10-05" },
+      { "id": "395948", "naam": "AH Spinazie kleinverpakking", "size": 200, "price": 1.69, "gezien": "2026-11-15" },
       { "id": "160707", "naam": "AH Spinazie grootverpakking", "size": 600, "price": 2.89, "gezien": "2026-10-05" },
       { "id": "235203", "naam": "AH Biologisch Spinazie", "size": 200, "price": 2.69, "gezien": "2026-10-05" }
     ],
     "boter": [
-      { "id": "429615", "naam": "De Zaanse Hoeve Roomboter ongezouten 250 g", "size": 250, "price": 1.25, "gezien": "2026-10-05" },
+      { "id": "429615", "naam": "De Zaanse Hoeve Roomboter ongezouten 250 g", "size": 250, "price": 0.99, "gezien": "2026-11-15" },
       { "id": "514748", "naam": "De Zaanse Hoeve Ongezouten roomboter 500 g", "size": 500, "price": 2.29, "gezien": "2026-10-05" },
       { "id": "127487", "naam": "AH Roomboter ongezouten 250 g", "size": 250, "price": 2.19, "gezien": "2026-10-05" }
     ],
     "melk": [
-      { "id": "450534", "naam": "AH Houdbare halfvolle melk 1 l", "size": 1000, "price": 0.82, "gezien": "2026-10-05" },
+      { "id": "450534", "naam": "AH Houdbare halfvolle melk 1 l", "size": 1000, "price": 0.8, "gezien": "2026-11-15" },
       { "id": "1525", "naam": "AH Halfvolle melk 1 l", "size": 1000, "price": 1.29, "gezien": "2026-10-05" },
       { "id": "382907", "naam": "AH Biologisch Halfvolle melk 1,5 l", "size": 1500, "price": 1.95, "gezien": "2026-10-05" }
     ],
     "champignons": [
-      { "id": "4169", "naam": "AH Witte champignons 250 g", "size": 250, "price": 1.09, "gezien": "2026-10-05" },
+      { "id": "4169", "naam": "AH Witte champignons 250 g", "size": 250, "price": 1.09, "gezien": "2026-11-15" },
       { "id": "67842", "naam": "AH Witte champignons 400 g", "size": 400, "price": 1.69, "gezien": "2026-10-05" },
       { "id": "41203", "naam": "AH Kastanjechampignons 250 g", "size": 250, "price": 1.89, "gezien": "2026-10-05" }
     ],
     "room": [
-      { "id": "509631", "naam": "AH Kookroom 250 ml", "size": 250, "price": 0.99, "gezien": "2026-10-05" },
+      { "id": "509631", "naam": "AH Kookroom 250 ml", "size": 250, "price": 0.98, "gezien": "2026-11-15" },
       { "id": "475117", "naam": "AH Kookroom 20% 200 ml", "size": 200, "price": 0.99, "gezien": "2026-10-05" }
     ],
     "sperziebonen": [
-      { "id": "395946", "naam": "AH Sperziebonen 400 g", "size": 400, "price": 2.49, "gezien": "2026-10-05" },
+      { "id": "395946", "naam": "AH Sperziebonen 400 g", "size": 400, "price": 2.59, "gezien": "2026-11-15" },
       { "id": "230848", "naam": "AH Sperziebonen kleinverpakking 200 g", "size": 200, "price": 1.99, "gezien": "2026-10-05" },
       { "id": "4102", "naam": "AH Sperziebonen 500 g", "size": 500, "price": 1.99, "gezien": "2026-10-05" }
     ],
     "rode_peper": [
-      { "id": "387770", "naam": "AH Rode peper (per stuk)", "size": 1, "price": 0.49, "gezien": "2026-10-05" }
+      { "id": "387770", "naam": "AH Rode peper (per stuk)", "size": 1, "price": 0.55, "gezien": "2026-11-15" }
     ],
     "zalm": [
-      { "id": "135757", "naam": "AH Zalmfilet 250 g", "size": 250, "price": 4.79, "gezien": "2026-10-05" },
+      { "id": "135757", "naam": "AH Zalmfilet 250 g", "size": 250, "price": 4.75, "gezien": "2026-11-15" },
       { "id": "51335", "naam": "AH Zalmfilet ca. 310 g", "size": 310, "price": 9.99, "gezien": "2026-10-05" },
       { "id": "121453", "naam": "AH Zalmfilet ca. 170 g", "size": 170, "price": 5.59, "gezien": "2026-10-05" }
     ],
     "broccoli": [
-      { "id": "395954", "naam": "AH Broccoli 400 g", "size": 400, "price": 2.49, "gezien": "2026-10-05" },
+      { "id": "395954", "naam": "AH Broccoli 400 g", "size": 400, "price": 2.59, "gezien": "2026-11-15" },
       { "id": "226367", "naam": "AH Broccoliroosjes (voorgesneden)", "size": 450, "price": 1.49, "primary": false, "gezien": "2026-10-05" }
     ],
     "feta": [
-      { "id": "462469", "naam": "AH Griekse feta 200 g", "size": 200, "price": 1.89, "gezien": "2026-10-05" },
+      { "id": "462469", "naam": "AH Griekse feta 200 g", "size": 200, "price": 1.75, "gezien": "2026-11-15" },
       { "id": "462468", "naam": "AH Griekse feta 2-pack 2 x 75 g", "size": 150, "price": 2.25, "gezien": "2026-10-05" }
     ],
     "komkommer": [
-      { "id": "54074", "naam": "AH Komkommer (per stuk)", "size": 1, "price": 0.75, "gezien": "2026-10-05" }
+      { "id": "54074", "naam": "AH Komkommer (per stuk)", "size": 1, "price": 0.85, "gezien": "2026-11-15" }
     ],
     "olijven": [
-      { "id": "199922", "naam": "AH Excellent Biologische kalamata olijf zonder pit", "size": 240, "price": 2.19, "gezien": "2026-10-05" },
+      { "id": "199922", "naam": "AH Excellent Biologische kalamata olijf zonder pit", "size": 240, "price": 2.19, "gezien": "2026-11-15" },
       { "id": "217336", "naam": "AH Groene olijven met knoflook", "size": 260, "price": 3.39, "primary": false, "gezien": "2026-10-05" }
     ],
     "pita": [
-      { "id": "221857", "naam": "AH Witte pita's (5 stuks)", "size": 5, "price": 0.89, "gezien": "2026-10-05" },
+      { "id": "221857", "naam": "AH Witte pita's (5 stuks)", "size": 5, "price": 0.85, "gezien": "2026-11-15" },
       { "id": "459008", "naam": "AH Volkoren pita's (5 stuks)", "size": 5, "price": 0.89, "gezien": "2026-10-05" }
     ],
     "griekse_yoghurt": [
-      { "id": "216237", "naam": "De Zaanse Hoeve Yoghurt Griekse stijl 10% 1 kg", "size": 1000, "price": 1.69, "gezien": "2026-10-05" },
+      { "id": "216237", "naam": "De Zaanse Hoeve Yoghurt Griekse stijl 10% vet", "size": 1000, "price": 1.55, "gezien": "2026-11-15" },
       { "id": "407959", "naam": "De Zaanse Hoeve Yoghurt Griekse stijl 2% 1 kg", "size": 1000, "price": 1.85, "gezien": "2026-10-05" },
       { "id": "575462", "naam": "Dodoni Griekse yoghurt 5% 500 g", "size": 500, "price": 2.79, "gezien": "2026-10-05" }
     ],
     "citroen": [
-      { "id": "230708", "naam": "AH Citroen (per stuk)", "size": 1, "price": 0.69, "gezien": "2026-10-05" }
+      { "id": "230708", "naam": "AH Citroen (per stuk)", "size": 1, "price": 0.69, "gezien": "2026-11-15" }
     ],
     "oregano": [
-      { "id": "404122", "naam": "AH Oregano", "size": 15, "price": 1.29, "gezien": "2026-10-05" },
+      { "id": "404122", "naam": "AH Oregano", "size": 15, "price": 1.29, "gezien": "2026-11-15" },
       { "id": "607542", "naam": "Euroma Oregano vriesdroog", "size": 12, "price": 2.69, "gezien": "2026-10-05" }
     ],
     "courgette": [
-      { "id": "4164", "naam": "AH Courgette (per stuk)", "size": 1, "price": 0.79, "gezien": "2026-10-05" },
+      { "id": "4164", "naam": "AH Courgette (per stuk)", "size": 1, "price": 0.85, "gezien": "2026-11-15" },
       { "id": "225857", "naam": "AH Courgette geel (per stuk)", "size": 1, "price": 1.19, "gezien": "2026-10-05" }
     ],
     "kikkererwten": [
-      { "id": "167873", "naam": "AH Terra Kikkererwten 400 g", "size": 1, "price": 0.99, "gezien": "2026-10-05" },
+      { "id": "167873", "naam": "AH Terra Kikkererwten 400 g", "size": 1, "price": 0.89, "gezien": "2026-11-15" },
       { "id": "167874", "naam": "AH Terra Kikkererwten 200 g", "size": 0.5, "price": 0.85, "gezien": "2026-10-05" }
     ],
     "rode_linzen": [
-      { "id": "469879", "naam": "AH Terra Biologisch rode linzen 500 g", "size": 500, "price": 1.99, "gezien": "2026-10-05" },
+      { "id": "469879", "naam": "AH Terra Biologisch rode linzen 500 g", "size": 500, "price": 1.99, "gezien": "2026-11-15" },
       { "id": "198410", "naam": "Valle del sole Rode splitlinzen 900 g", "size": 900, "price": 3.49, "gezien": "2026-10-05" }
     ],
     "currypoeder": [
-      { "id": "575489", "naam": "Euroma Curry Madras", "size": 59, "price": 3.29, "gezien": "2026-10-05" }
+      { "id": "575489", "naam": "Euroma Curry Madras by Jonnie Boer", "size": 59, "price": 3.29, "gezien": "2026-11-15" }
     ],
     "bloemkool": [
-      { "id": "186629", "naam": "AH Biologisch Bloemkool (per stuk)", "size": 1, "price": 2.89, "gezien": "2026-10-05" },
+      { "id": "186629", "naam": "AH Biologisch Bloemkool (per stuk)", "size": 1, "price": 2.99, "gezien": "2026-11-15" },
       { "id": "226366", "naam": "AH Bloemkoolroosjes 450 g", "size": 0.75, "price": 1.49, "primary": false, "gezien": "2026-10-05" }
     ],
     "naan": [
-      { "id": "498341", "naam": "AH Naanbrood 240 g", "size": 2, "price": 1.79, "gezien": "2026-10-05" },
+      { "id": "498341", "naam": "AH Naanbrood 240 g", "size": 2, "price": 1.79, "gezien": "2026-11-15" },
       { "id": "553583", "naam": "AH Naanbrood knoflook koriander 250 g", "size": 2, "price": 1.79, "gezien": "2026-10-05" }
     ],
     "bulgur": [
-      { "id": "525390", "naam": "AH Biologisch Volkoren bulgur 400 g", "size": 400, "price": 1.59, "gezien": "2026-10-05" },
+      { "id": "525390", "naam": "AH Biologisch Volkoren bulgur 400 g", "size": 400, "price": 1.59, "gezien": "2026-11-15" },
       { "id": "202222", "naam": "Duru Bulgur grof 1 kg", "size": 1000, "price": 2.99, "gezien": "2026-10-05" }
     ],
     "komijn": [
-      { "id": "570443", "naam": "AH Komijn gemalen", "size": 45, "price": 0.75, "gezien": "2026-10-05" }
+      { "id": "570443", "naam": "AH Komijn gemalen", "size": 45, "price": 0.79, "gezien": "2026-11-15" }
     ],
     "paprikapoeder": [
-      { "id": "197977", "naam": "AH Paprika mild gemalen", "size": 48, "price": 0.79, "gezien": "2026-10-05" }
+      { "id": "197977", "naam": "AH Paprika mild gemalen", "size": 48, "price": 0.85, "gezien": "2026-11-15" }
     ],
     "bouillonblokjes": [
-      { "id": "492034", "naam": "AH Bouillon groente 120 g", "size": 12, "price": 0.55, "gezien": "2026-10-05" }
+      { "id": "492034", "naam": "AH Bouillon groente 120 g", "size": 12, "price": 0.54, "gezien": "2026-11-15" }
     ]
   }
 }
