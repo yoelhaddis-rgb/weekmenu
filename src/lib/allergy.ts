@@ -1,12 +1,12 @@
 /**
  * Allergiemelding (launchlijst item 5). We hebben geen allergeneninformatie per product, dus we filteren er niet op en
- * zeggen dat eerlijk. De vraag "welke allergie heb jij?" laat zien of een allergiefilter later de moeite waard is.
+ * zeggen dat eerlijk. De vraag naar welke allergie of eis een filter zou helpen laat zien of een allergiefilter later de moeite waard is.
  * Geen vrij-van-claims: zie CLAUDE.md (nooit "allergeenvrij" of "glutenvrij").
  */
 export const ALLERGY_NOTICE =
   "Let op bij allergieën: we filteren niet op allergenen. Controleer altijd het etiket in de AH-app of op de verpakking.";
 
-export const ALLERGY_QUESTION = "Welke allergie heb jij? Laat het ons weten";
+export const ALLERGY_QUESTION = "Voor welke allergie of eis zou een filter je helpen? Laat het ons weten";
 
 export interface AllergyNoticeContent {
   text: string;

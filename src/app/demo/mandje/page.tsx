@@ -172,7 +172,7 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
         </section>
       )}
 
-      <AllergyNotice feedbackUrl={feedbackUrl} />
+      <AllergyNotice feedbackUrl={feedbackUrl} source="/demo/mandje" />
 
       <footer className="space-y-2 pt-4 text-xs/5 text-soft">
         <p>

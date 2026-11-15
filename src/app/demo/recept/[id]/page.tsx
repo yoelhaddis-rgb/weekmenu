@@ -243,7 +243,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </section>
       )}
 
-      <AllergyNotice feedbackUrl={feedbackUrl} />
+      <AllergyNotice feedbackUrl={feedbackUrl} source="/demo/recept" />
 
       <footer className="space-y-2 pt-4 text-xs/5 text-soft">
         <p>

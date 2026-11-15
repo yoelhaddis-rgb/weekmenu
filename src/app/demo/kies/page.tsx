@@ -84,7 +84,7 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
         )}
       </section>
 
-      <AllergyNotice feedbackUrl={feedbackUrl} />
+      <AllergyNotice feedbackUrl={feedbackUrl} source="/demo/kies" />
 
       <footer className="space-y-2 pt-4 text-xs/5 text-soft">
         <p>

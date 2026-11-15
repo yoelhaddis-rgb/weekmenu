@@ -15,7 +15,9 @@ describe("allergiemelding", () => {
 
   it("toont de vraag als link naar het feedbackformulier als dat er is", () => {
     const notice = allergyNotice("https://tally.so/r/abc");
-    expect(notice.question).toMatch(/welke allergie heb jij/i);
+    expect(notice.question).toMatch(/welke allergie of eis zou een filter je helpen/i);
+    // Geen vraag naar je eigen gezondheid (AVG art. 9): zie FBB-61-review.
+    expect(notice.question).not.toMatch(/heb jij/i);
     expect(notice.href).toBe("https://tally.so/r/abc");
   });
 
