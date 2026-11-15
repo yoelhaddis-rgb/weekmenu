@@ -50,6 +50,7 @@ export interface LinkAttrs {
  * een intern pad blijft in dezelfde tab. `source` (een demo-pad) gaat alleen mee naar interne paden.
  */
 export function linkAttrs(href: string, source?: string): LinkAttrs {
-  if (href.startsWith("/")) return { href: source ? `${href}?bron=${encodeURIComponent(source)}` : href };
+  // `//host` en `/\\host` lijken intern maar sturen de browser naar een andere site.
+  if (/^\/(?![\/\\])/.test(href)) return { href: source ? `${href}?bron=${encodeURIComponent(source)}` : href };
   return { href, target: "_blank", rel: "noopener noreferrer" };
 }

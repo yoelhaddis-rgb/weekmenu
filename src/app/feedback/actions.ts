@@ -5,18 +5,16 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { submitFeedback } from "@/lib/feedback";
 import { blobFeedbackStore } from "@/lib/feedback-store";
-import { clientKeyFrom, UNKNOWN_CLIENT } from "@/lib/web/client";
-import { getFeedbackLimiter } from "@/lib/web/guard";
+import { clientKeyFrom } from "@/lib/web/client";
+import { getFeedbackLimits } from "@/lib/web/guard";
 
-const FIELDS = ["keuze", "wekelijks", "mist", "allergie", "contact", "bron", "website"] as const;
+const FIELDS = ["keuze", "wekelijks", "mist", "allergie", "contact", "bron", "hp_x"] as const;
 
 export async function sendFeedback(formData: FormData) {
   const token = process.env.BLOB_READ_WRITE_TOKEN?.trim();
   if (!token) redirect("/feedback?fout=niet-beschikbaar");
 
-  // Zonder bekend adres delen alle bezoekers één sleutel; dan zou één aanvaller iedereen blokkeren.
   const key = clientKeyFrom(await headers());
-  if (key !== UNKNOWN_CLIENT && !getFeedbackLimiter().check(key).allowed) redirect("/feedback?fout=te-vaak");
 
   const raw: Record<string, string> = {};
   for (const name of FIELDS) {
@@ -28,6 +26,8 @@ export async function sendFeedback(formData: FormData) {
     store: blobFeedbackStore(token),
     now: () => new Date(),
     random: () => randomBytes(6).toString("hex"),
+    // Pas na validatie: lege of ongeldige formulieren kosten geen ruimte in de limiet.
+    admit: () => getFeedbackLimits().admit(key),
   });
 
   // Een bot (honeypot) krijgt hetzelfde "bedankt" te zien, zodat hij niet weet dat hij is herkend.

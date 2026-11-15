@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { RateLimiter } from "../ratelimit";
 import { UNKNOWN_CLIENT } from "./client";
-import { RequestGuard } from "./guard";
+import { FeedbackLimits, RequestGuard } from "./guard";
 
 function setup(general = 3, failures = 2) {
   let t = 0;
@@ -58,5 +58,43 @@ describe("RequestGuard", () => {
     guard.recordFailure(UNKNOWN_CLIENT);
 
     expect(guard.admit(UNKNOWN_CLIENT).allowed).toBe(true);
+  });
+});
+
+describe("FeedbackLimits", () => {
+  function limits(perClient = 2, global = 3) {
+    let t = 0;
+    const now = () => t;
+    return {
+      limits: new FeedbackLimits(new RateLimiter(perClient, 600_000, now), new RateLimiter(global, 3_600_000, now)),
+      advance: (ms: number) => (t += ms),
+    };
+  }
+
+  it("blokkeert één adres na de limiet, maar niet een ander", () => {
+    const { limits: l } = limits();
+    expect(l.admit("a")).toBe(true);
+    expect(l.admit("a")).toBe(true);
+    expect(l.admit("a")).toBe(false);
+    expect(l.admit("b")).toBe(true);
+  });
+
+  it("heeft een globale limiet over alle bezoekers, ook met steeds een ander adres", () => {
+    const { limits: l } = limits(5, 3);
+    expect([l.admit("a"), l.admit("b"), l.admit("c"), l.admit("d")]).toEqual([true, true, true, false]);
+  });
+
+  it("telt een afgewezen aanvraag niet mee voor de globale limiet", () => {
+    const { limits: l, advance } = limits(1, 2);
+    expect(l.admit("a")).toBe(true);
+    expect(l.admit("a")).toBe(false);
+    expect(l.admit("b")).toBe(true);
+    advance(600_001);
+    expect(l.admit("c")).toBe(false);
+  });
+
+  it("past bij een onbekend adres alleen de globale limiet toe", () => {
+    const { limits: l } = limits(1, 3);
+    expect([l.admit(UNKNOWN_CLIENT), l.admit(UNKNOWN_CLIENT), l.admit(UNKNOWN_CLIENT), l.admit(UNKNOWN_CLIENT)]).toEqual([true, true, true, false]);
   });
 });

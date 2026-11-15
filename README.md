@@ -41,6 +41,8 @@ Antwoorden van `/feedback` staan als losse JSON-bestanden (`feedback/<datum>-<ra
 ```bash
 npm run feedback                          # alle antwoorden, nieuwste eerst
 npm run feedback -- delete <pad>          # één antwoord verwijderen, bijvoorbeeld feedback/2026-11-14T10-20-30-456Z-abc123.json
+npm run feedback -- purge --older-than 365        # droge run: toont wat ouder is dan 365 dagen
+npm run feedback -- purge --older-than 365 --yes  # verwijdert dat echt (alleen onder feedback/)
 ```
 Er wordt geen IP-adres of apparaatinfo bewaard. Wie om verwijdering vraagt, zoek je op tijdstip of contactgegeven. Bewaartermijn: uiterlijk 12 maanden.
 

@@ -56,6 +56,11 @@ export default function Privacy() {
         <li>Geen IP-adres en geen informatie over je apparaat of browser in je antwoord.</li>
       </ul>
       <p>
+        Vul alsjeblieft geen gezondheidsinformatie over jezelf in. Bij de vraag over allergieën of eisen hoef je niets over je
+        eigen gezondheid te vertellen; noem hooguit voor welk soort filter je interesse hebt. Vercel houdt als verwerker
+        eigen serverlogs bij, met onder meer je IP-adres; die staan los van je antwoord.
+      </p>
+      <p>
         Waarom: om te zien wat bezoekers van het experiment vinden en of het de moeite waard is om verder te bouwen.
         Waar: bij Vercel, in een privé opslag in de EU (Frankfurt); alleen de maker kan de antwoorden lezen. Hoe lang: tot
         het einde van het experiment, uiterlijk 12 maanden. Wil je dat jouw reactie verwijderd wordt, vraag het via {contact}

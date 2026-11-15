@@ -1,5 +1,5 @@
 import { del, get, list, put } from "@vercel/blob";
-import type { FeedbackStore } from "./feedback";
+import { olderThan, type FeedbackStore } from "./feedback";
 
 const PREFIX = "feedback/";
 
@@ -25,8 +25,7 @@ export interface StoredFeedback {
   content: unknown;
 }
 
-/** Alle antwoorden, nieuwste eerst (voor de CLI). */
-export async function listFeedback(token: string): Promise<StoredFeedback[]> {
+async function listBlobs(token: string): Promise<{ pathname: string; uploadedAt: Date }[]> {
   const blobs: { pathname: string; uploadedAt: Date }[] = [];
   let cursor: string | undefined;
   do {
@@ -34,6 +33,19 @@ export async function listFeedback(token: string): Promise<StoredFeedback[]> {
     blobs.push(...page.blobs);
     cursor = page.hasMore ? page.cursor : undefined;
   } while (cursor);
+  return blobs;
+}
+
+/** Antwoorden ouder dan `days` dagen; met `apply` ook echt verwijderen, anders alleen tonen (droge run). */
+export async function purgeFeedback(token: string, days: number, apply: boolean, now = new Date()): Promise<string[]> {
+  const old = olderThan(await listBlobs(token), now, days).map((b) => b.pathname);
+  if (apply) for (const pathname of old) await deleteFeedback(token, pathname);
+  return old;
+}
+
+/** Alle antwoorden, nieuwste eerst (voor de CLI). */
+export async function listFeedback(token: string): Promise<StoredFeedback[]> {
+  const blobs = await listBlobs(token);
 
   const items = await Promise.all(
     blobs.map(async ({ pathname, uploadedAt }): Promise<StoredFeedback> => {

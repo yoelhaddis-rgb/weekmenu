@@ -83,3 +83,11 @@ describe("linkAttrs", () => {
     expect(linkAttrs("https://tally.so/r/abc", "/demo").href).toBe("https://tally.so/r/abc");
   });
 });
+
+describe("linkAttrs met misleidende paden", () => {
+  it("behandelt //host en /\\host als extern", () => {
+    for (const href of ["//evil.com", "/\\evil.com"]) {
+      expect(linkAttrs(href)).toEqual({ href, target: "_blank", rel: "noopener noreferrer" });
+    }
+  });
+});

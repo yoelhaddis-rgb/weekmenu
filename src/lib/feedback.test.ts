@@ -4,6 +4,7 @@ import {
   MAX_TEXT,
   buildFeedback,
   feedbackPathname,
+  olderThan,
   parseSource,
   submitFeedback,
   type FeedbackStore,
@@ -73,7 +74,7 @@ describe("buildFeedback", () => {
   });
 
   it("herkent de honeypot", () => {
-    expect(buildFeedback({ mist: "koop pillen", website: "http://spam.example" }, NOW)).toEqual({ ok: false, reason: "honeypot" });
+    expect(buildFeedback({ mist: "koop pillen", hp_x: "http://spam.example" }, NOW)).toEqual({ ok: false, reason: "honeypot" });
   });
 
   it("slaat geen extra velden op, zoals een IP-adres of user agent", () => {
@@ -121,7 +122,7 @@ describe("submitFeedback", () => {
 
   it("slaat bij de honeypot niets op", async () => {
     const store = memoryStore();
-    const result = await submitFeedback({ mist: "hoi", website: "spam" }, deps(store));
+    const result = await submitFeedback({ mist: "hoi", hp_x: "spam" }, deps(store));
     expect(result).toEqual({ status: "genegeerd" });
     expect(store.saved).toHaveLength(0);
   });
@@ -143,5 +144,53 @@ describe("submitFeedback", () => {
     await submitFeedback({ mist: "hoi", ip: "203.0.113.9", "x-forwarded-for": "203.0.113.9" }, deps(store));
     expect(store.saved[0].body).not.toContain("203.0.113.9");
     expect(Object.keys(JSON.parse(store.saved[0].body)).sort()).toEqual(["bron", "mist", "tijdstip"]);
+  });
+});
+
+describe("opschonen van tekst", () => {
+  it("haalt stuurtekens en bidi-tekens weg maar houdt nieuwe regels", () => {
+    const dirty = "a\u0000b\u0007c\u007Fd\u0085e\u009Ff\u202Eg\u2066h\u2069i\nj\rk";
+    const result = buildFeedback({ mist: dirty }, NOW);
+    expect(result.ok && result.record.mist).toBe("abcdefghi\njk");
+  });
+
+  it("past dat ook toe op allergie en contact", () => {
+    const result = buildFeedback({ allergie: "no\u202Ete", contact: "a\u0000@b.nl", mist: "x" }, NOW);
+    expect(result.ok && [result.record.allergie, result.record.contact]).toEqual(["note", "a@b.nl"]);
+  });
+});
+
+describe("submitFeedback met limiet", () => {
+  it("slaat niets op en meldt te-vaak als de limiet vol is", async () => {
+    const store = memoryStore();
+    expect(await submitFeedback({ mist: "hoi" }, { ...deps(store), admit: () => false })).toEqual({ status: "te-vaak" });
+    expect(store.saved).toHaveLength(0);
+  });
+
+  it("telt lege, ongeldige en honeypot-formulieren niet mee", async () => {
+    let calls = 0;
+    const d = { ...deps(memoryStore()), admit: () => (calls++, true) };
+    await submitFeedback({}, d);
+    await submitFeedback({ keuze: "raar" }, d);
+    await submitFeedback({ mist: "x", hp_x: "bot" }, d);
+    expect(calls).toBe(0);
+    await submitFeedback({ mist: "echt" }, d);
+    expect(calls).toBe(1);
+  });
+});
+
+describe("olderThan", () => {
+  const blobs = [
+    { pathname: "feedback/oud.json", uploadedAt: new Date("2026-01-01T00:00:00Z") },
+    { pathname: "feedback/nieuw.json", uploadedAt: new Date("2026-11-10T00:00:00Z") },
+    { pathname: "elders/oud.json", uploadedAt: new Date("2025-01-01T00:00:00Z") },
+  ];
+
+  it("kiest alleen oudere bestanden onder feedback/", () => {
+    expect(olderThan(blobs, NOW, 30).map((b) => b.pathname)).toEqual(["feedback/oud.json"]);
+  });
+
+  it("neemt bij 0 dagen alles onder feedback/ voorbij nu", () => {
+    expect(olderThan(blobs, NOW, 0).map((b) => b.pathname)).toEqual(["feedback/oud.json", "feedback/nieuw.json"]);
   });
 });

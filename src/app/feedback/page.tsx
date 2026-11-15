@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { parseSource } from "@/lib/feedback";
+import { feedbackErrorMessage } from "@/lib/feedback-messages";
 import { sendFeedback } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -13,13 +14,6 @@ const secondary = `${button} border border-soft/80 bg-card text-ink focus-visibl
 const field =
   "w-full min-h-11 rounded-xl border border-soft/80 bg-card px-3 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra";
 const option = "flex min-h-11 items-center gap-3 rounded-xl border border-soft/80 px-3 py-2 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-terra";
-
-const ERRORS: Record<string, string> = {
-  leeg: "Je hebt nog niets ingevuld. Beantwoord minstens één vraag en verstuur dan opnieuw.",
-  ongeldig: "Een van je keuzes snappen we niet. Probeer het opnieuw.",
-  "te-vaak": "Je hebt net al een paar keer verstuurd. Probeer het over een kwartiertje opnieuw.",
-  fout: "Het opslaan is niet gelukt, dus je reactie is niet aangekomen. Probeer het zo nog eens.",
-};
 
 const KEUZES = [
   ["zelf kiezen", "Zelf gerechten kiezen"],
@@ -59,7 +53,7 @@ export default async function FeedbackPage({ searchParams }: { searchParams: Pro
     );
   }
 
-  const message = fout ? (ERRORS[fout] ?? ERRORS.fout) : null;
+  const message = fout ? feedbackErrorMessage(fout) : null;
 
   return (
     <main className="mx-auto max-w-xl space-y-4 px-4 py-6">
@@ -108,9 +102,9 @@ export default async function FeedbackPage({ searchParams }: { searchParams: Pro
         </div>
 
         <div className={`${card} space-y-2`}>
-          <label htmlFor="allergie" className="block text-base font-semibold">Welke allergie of eis heb je?</label>
+          <label htmlFor="allergie" className="block text-base font-semibold">Voor welke allergie of eis zou een filter je helpen?</label>
           <p id="allergie-uitleg" className="text-sm/6 opacity-80">
-            We filteren nog niet op allergieën; we vragen dit om te kijken of dat de moeite waard is.
+            Je hoeft niets over je eigen gezondheid te vertellen; we vragen dit om te kijken of een filter de moeite waard is.
           </p>
           <textarea id="allergie" name="allergie" rows={2} maxLength={2000} aria-describedby="allergie-uitleg" className={field} />
         </div>
@@ -127,8 +121,8 @@ export default async function FeedbackPage({ searchParams }: { searchParams: Pro
 
         {/* Honeypot: voor mensen en schermlezers verborgen; bots vullen het wel in. */}
         <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
-          <label htmlFor="website">Laat dit veld leeg</label>
-          <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+          <label htmlFor="hp_x">Laat dit veld leeg</label>
+          <input id="hp_x" name="hp_x" type="text" tabIndex={-1} autoComplete="off" />
         </div>
 
         <button type="submit" className={primary}>Verstuur</button>
