@@ -1,3 +1,4 @@
+import { parseDiet } from "@/lib/diet";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -29,7 +30,7 @@ const card = "rounded-2xl border border-line bg-card p-4";
 const ucfirst = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const SHELF_DOT = { vers: "bg-terra", koelkast: "bg-mustard", droog: "bg-olive" } as const;
 
-export default async function BasketPage({ searchParams }: { searchParams: Promise<{ r?: string | string[]; p?: string | string[] }> }) {
+export default async function BasketPage({ searchParams }: { searchParams: Promise<{ r?: string | string[]; dieet?: string | string[]; p?: string | string[] }> }) {
   const guard = getGuard();
   if (!guard.admit(clientKeyFrom(await headers())).allowed) {
     return (
@@ -43,11 +44,12 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
   const recipes = loadRecipes();
   const ingredients = loadIngredients();
   const params = await searchParams;
+  const diet = parseDiet(params.dieet);
   const persons = parsePersons(params.p);
   const picked = parsePickedIds(params.r, recipes.map((x) => x.id));
-  const result = priceOwnPick(picked, undefined, persons);
+  const result = priceOwnPick(picked, undefined, persons, diet);
   // Te weinig gerechten gekozen: terug naar het keuzescherm, met de keuze die er is.
-  if (!result) redirect(pickHref("/demo/kies", picked, persons));
+  if (!result) redirect(pickHref("/demo/kies", picked, persons, diet));
 
   const { pick, cheapest, extra, keukens } = result;
   const ctx = demoContext();
@@ -61,7 +63,7 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
   return (
     <main className="mx-auto max-w-xl space-y-4 px-4 pb-32 pt-6">
       <p className="text-sm">
-        <Link className="underline" href={pickHref("/demo/kies", picked, persons)}>← Pas je keuze aan</Link>
+        <Link className="underline" href={pickHref("/demo/kies", picked, persons, diet)}>← Pas je keuze aan</Link>
       </p>
 
       <PriceNotice snapshotDate={ctx.snapshotDate} />
@@ -86,12 +88,12 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
         <ul className="space-y-3">
           {pick.recipeIds.map((id) => (
             <li key={id} className="flex items-center justify-between gap-3">
-              <Link href={pickHref(`/demo/recept/${id}`, picked, persons)} className="flex min-w-0 items-center gap-3">
+              <Link href={pickHref(`/demo/recept/${id}`, picked, persons, diet)} className="flex min-w-0 items-center gap-3">
                 <RecipePhoto id={id} name={nameOf(id)} size="thumb" decorative />
                 <span className="font-display text-base font-medium leading-snug underline">{nameOf(id)}</span>
               </Link>
               <Link
-                href={swapHref(pick.recipeIds, id, persons)}
+                href={swapHref(pick.recipeIds, id, persons, diet)}
                 prefetch={false}
                 className="inline-flex min-h-11 shrink-0 items-center rounded-xl border border-soft/80 px-3 text-sm font-semibold"
               >

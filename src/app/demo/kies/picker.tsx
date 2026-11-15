@@ -1,10 +1,11 @@
 "use client";
 
+import type { Diet } from "@/lib/diet";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Flip } from "gsap/Flip";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { MAX_RECIPES_PER_MENU, MIN_RECIPES_PER_MENU } from "@/lib/algorithm/select";
 import { filterRecipes, kitchenCounts, toggleSelection, visibleIdsChanged } from "@/lib/browse";
 import { formatEuro } from "@/lib/format";
@@ -51,7 +52,7 @@ function Icon({ kind }: { kind: "plus" | "check" | "chevron" }) {
  * worden bij het filteren verborgen, zodat GSAP Flip ze soepel kan laten verschuiven; de keuze zelf staat altijd direct
  * vast, ook als een beweging nog loopt of wordt afgebroken.
  */
-export function Picker({ recipes, initialPicked, initialPersons }: { recipes: PickerRecipe[]; initialPicked: string[]; initialPersons: number }) {
+export function Picker({ recipes, initialPicked, initialPersons, filterFields, diet = "alles" }: { filterFields?: ReactNode; diet?: Diet; recipes: PickerRecipe[]; initialPicked: string[]; initialPersons: number }) {
   const [picked, setPicked] = useState(initialPicked);
   const [persons, setPersons] = useState(initialPersons);
   const [keuken, setKeuken] = useState<string | null>(null);
@@ -179,7 +180,7 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
   });
 
   useEffect(() => {
-    window.history.replaceState(null, "", pickHref("/demo/kies", picked, persons));
+    window.history.replaceState(null, "", pickHref("/demo/kies", picked, persons, diet));
     if (picked.length === 0) {
       setPrice({ state: "none" });
       return;
@@ -214,7 +215,7 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
       clearTimeout(timer);
       controller.abort();
     };
-  }, [picked, persons]);
+  }, [picked, persons, diet]);
 
   useEffect(() => () => void (noteTimer.current && clearTimeout(noteTimer.current)), []);
 
@@ -250,6 +251,12 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
 
   return (
     <div ref={rootRef} className="space-y-4">
+      <form method="get" className="space-y-3 rounded-2xl border border-line bg-card p-4">
+        <input type="hidden" name="p" value={persons} />
+        {picked.map(id => <input key={id} type="hidden" name="r" value={id} />)}
+        {filterFields}
+        <button type="submit" className="min-h-11 w-full rounded-xl border border-line px-4 py-3 font-semibold">Pas filters toe</button>
+      </form>
       <noscript>
         <p className="notice">Zet JavaScript aan om gerechten te kiezen. Je kunt de recepten zonder wel bekijken.</p>
       </noscript>
@@ -383,7 +390,7 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
                 selected ? "border-terra ring-2 ring-terra" : "border-line"
               }`}
             >
-              <Link href={pickHref(`/demo/recept/${recipe.id}`, picked, persons)} prefetch={false} className="block">
+              <Link href={pickHref(`/demo/recept/${recipe.id}`, picked, persons, diet)} prefetch={false} className="block">
                 <RecipePhoto id={recipe.id} name={recipe.naam} size="card" priority={(visibleIndex.get(recipe.id) ?? 99) < 4} decorative />
                 <span className="block px-3 pb-3 pt-2">
                   <span className="block font-display text-[15px] font-medium leading-snug">{recipe.naam}</span>
@@ -436,7 +443,7 @@ export function Picker({ recipes, initialPicked, initialPersons }: { recipes: Pi
           </div>
           {canContinue ? (
             <Link
-              href={pickHref("/demo/mandje", picked, persons)}
+              href={pickHref("/demo/mandje", picked, persons, diet)}
               prefetch={false}
               className="inline-flex min-h-11 shrink-0 items-center rounded-xl bg-terra px-4 text-sm font-semibold text-on-terra active:bg-terra-dark"
             >

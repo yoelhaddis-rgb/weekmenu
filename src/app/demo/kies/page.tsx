@@ -1,3 +1,6 @@
+import { allowsRecipe, parseDiet } from "@/lib/diet";
+import { loadIngredients } from "@/lib/data";
+import { DietFields } from "../diet-fields";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -24,7 +27,7 @@ const button = "block w-full rounded-xl px-4 py-3.5 text-center text-base font-s
 const secondary = `${button} border border-soft/80 bg-card text-ink`;
 const card = "rounded-2xl border border-line bg-card p-4";
 
-export default async function PickPage({ searchParams }: { searchParams: Promise<{ r?: string | string[]; p?: string | string[] }> }) {
+export default async function PickPage({ searchParams }: { searchParams: Promise<{ r?: string | string[]; dieet?: string | string[]; p?: string | string[] }> }) {
   const guard = getGuard();
   if (!guard.admit(clientKeyFrom(await headers())).allowed) {
     return (
@@ -35,9 +38,10 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
     );
   }
 
-  const { r, p } = await searchParams;
+  const { r, p, dieet } = await searchParams;
   const persons = parsePersons(p);
-  const recipes = loadRecipes();
+  const diet = parseDiet(dieet);
+  const recipes = loadRecipes().filter(x => allowsRecipe(x, loadIngredients(), diet));
   const requested = r === undefined ? [] : Array.isArray(r) ? r : [r];
   const picked = parsePickedIds(r, recipes.map((x) => x.id));
   const tooMany = new Set(requested.filter((id) => recipes.some((x) => x.id === id))).size > MAX_RECIPES_PER_MENU;
@@ -65,7 +69,10 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
         </p>
       )}
 
+      {recipes.length < MIN_RECIPES_PER_MENU && <p role="status" className="notice">Te weinig gerechten voor een menu. Kies een ander filter.</p>}
       <Picker
+        diet={diet}
+        filterFields={<DietFields diet={diet} />}
         recipes={recipes.map((x) => ({ id: x.id, naam: x.naam, keuken: x.keuken, vegetarisch: x.vegetarisch, tijd: x.tijd }))}
         initialPicked={picked}
         initialPersons={persons}

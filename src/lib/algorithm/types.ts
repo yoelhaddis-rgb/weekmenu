@@ -2,6 +2,8 @@ export type Houdbaarheid = "vers" | "koelkast" | "droog";
 export type IngredientType = "staple" | "bepalend";
 
 export interface Ingredient {
+  /** Generieke receptcategorie, geen gecontroleerde allergeneninformatie. */
+  categorie?: "vlees" | "vis" | "overig";
   naam: string;
   type: IngredientType;
   houdbaarheid: Houdbaarheid;

@@ -1,3 +1,5 @@
+import { parseDiet } from "@/lib/diet";
+import { DietFields } from "./diet-fields";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -37,7 +39,7 @@ const secondary = `${button} border border-soft/80 bg-card text-ink`;
 const card = "rounded-2xl border border-line bg-card p-4";
 const ucfirst = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-export default async function DemoPage({ searchParams }: { searchParams: Promise<{ k?: string | string[]; n?: string | string[] }> }) {
+export default async function DemoPage({ searchParams }: { searchParams: Promise<{ k?: string | string[]; dieet?: string | string[]; n?: string | string[] }> }) {
   const guard = getGuard();
   if (!guard.admit(clientKeyFrom(await headers())).allowed) {
     return (
@@ -48,8 +50,9 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
     );
   }
 
-  const { k, n } = await searchParams;
+  const { k, n, dieet } = await searchParams;
   const count = parseDemoCount(n);
+  const diet = parseDiet(dieet);
   const allRecipes = loadRecipes();
   const ingredients = loadIngredients();
   const kitchens = [...new Set(allRecipes.map((r) => r.keuken))].sort();
@@ -57,7 +60,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
   const tooMany = exceedsDemoCuisines(k, kitchens);
 
   const ctx = demoContext();
-  const menu = getDemoMenu(cuisines, undefined, count);
+  const menu = getDemoMenu(cuisines, undefined, count, undefined, diet);
   const { feedbackUrl } = siteConfig();
 
   return (
@@ -80,6 +83,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
       </Link>
 
       <form method="get" className={`${card} space-y-3`}>
+        <DietFields diet={diet} />
         <h2 className="text-lg font-semibold">Welke keuken(s) wil je?</h2>
         <p className="text-sm/6 opacity-80">
           Kies er hoogstens {MAX_DEMO_CUISINES}, of kies niets en laat ons de voordeligste mix zoeken.

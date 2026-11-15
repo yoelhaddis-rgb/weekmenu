@@ -1,3 +1,4 @@
+import type { Diet } from "./diet";
 import { MAX_RECIPES_PER_MENU } from "./algorithm/select";
 import type { Ingredient, Recipe } from "./algorithm/types";
 import { todayInAmsterdam } from "./context";
@@ -13,9 +14,10 @@ export const MIN_PAIR_SAVING = 0.5;
 const MAX_PAIRS = 3;
 
 /** Een pad met de gekozen recepten als `r`-parameters erachter, zodat de keuze bewaard blijft tussen pagina's. */
-export function pickHref(path: string, recipeIds: string[], persons: number = DEFAULT_PERSONS): string {
+export function pickHref(path: string, recipeIds: string[], persons: number = DEFAULT_PERSONS, diet: Diet = "alles"): string {
   const parts = recipeIds.map((id) => `r=${encodeURIComponent(id)}`);
   if (persons !== DEFAULT_PERSONS) parts.push(`p=${persons}`);
+  if (diet !== "alles") parts.push(`dieet=${diet}`);
   return parts.length === 0 ? path : `${path}?${parts.join("&")}`;
 }
 
