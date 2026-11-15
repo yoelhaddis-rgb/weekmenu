@@ -1,5 +1,6 @@
 import { todayInAmsterdam } from "./context";
-import { loadRecipes } from "./data";
+import { loadIngredients, loadRecipes } from "./data";
+import { allowsRecipe, type Diet } from "./diet";
 import { priceSummary } from "./pick";
 import { DEFAULT_PERSONS, MAX_PERSONS, MIN_PERSONS } from "./persons";
 
@@ -42,6 +43,7 @@ export function swapOptions(
   replaceId: string,
   today: string = todayInAmsterdam(),
   persons: number = DEFAULT_PERSONS,
+  diet: Diet = "alles",
 ): SwapResult | null {
   if (!Number.isInteger(persons) || persons < MIN_PERSONS || persons > MAX_PERSONS) return null;
   if (currentIds.length < 2 || !currentIds.includes(replaceId)) return null;
@@ -49,8 +51,10 @@ export function swapOptions(
   if (!current) return null;
 
   const options: SwapOption[] = [];
+  const ingredients = loadIngredients();
   for (const recipe of loadRecipes()) {
     if (currentIds.includes(recipe.id)) continue;
+    if (!allowsRecipe(recipe, ingredients, diet)) continue;
     const swapped = replaceAt(currentIds, replaceId, recipe.id);
     const priced = priceSummary(swapped, today, persons);
     if (!priced) continue;
@@ -61,10 +65,17 @@ export function swapOptions(
 }
 
 /** De link naar het wisselscherm: de keuze, welk gerecht je wilt vervangen, en eventueel een keuken om te bekijken. */
-export function swapHref(currentIds: string[], replaceId: string, persons: number = DEFAULT_PERSONS, kitchen?: string): string {
+export function swapHref(
+  currentIds: string[],
+  replaceId: string,
+  persons: number = DEFAULT_PERSONS,
+  options: { kitchen?: string; diet?: Diet } = {},
+): string {
+  const { kitchen, diet = "alles" } = options;
   const parts = currentIds.map((id) => `r=${encodeURIComponent(id)}`);
   parts.push(`v=${encodeURIComponent(replaceId)}`);
   if (kitchen) parts.push(`k=${encodeURIComponent(kitchen)}`);
   if (persons !== DEFAULT_PERSONS) parts.push(`p=${persons}`);
+  if (diet !== "alles") parts.push(`dieet=${diet}`);
   return `/demo/wissel?${parts.join("&")}`;
 }

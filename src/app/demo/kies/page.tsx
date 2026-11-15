@@ -41,9 +41,11 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
   const { r, p, dieet } = await searchParams;
   const persons = parsePersons(p);
   const diet = parseDiet(dieet);
-  const recipes = loadRecipes().filter(x => allowsRecipe(x, loadIngredients(), diet));
+  const allRecipes = loadRecipes();
+  const recipes = allRecipes.filter(x => allowsRecipe(x, loadIngredients(), diet));
   const requested = r === undefined ? [] : Array.isArray(r) ? r : [r];
   const picked = parsePickedIds(r, recipes.map((x) => x.id));
+  const filteredOut = new Set(requested.filter((id) => allRecipes.some((x) => x.id === id) && !recipes.some((x) => x.id === id))).size;
   const tooMany = new Set(requested.filter((id) => recipes.some((x) => x.id === id))).size > MAX_RECIPES_PER_MENU;
   const ctx = demoContext();
   const { feedbackUrl } = siteConfig();
@@ -69,6 +71,11 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
         </p>
       )}
 
+      {filteredOut > 0 && (
+        <p role="status" className="notice">
+          {filteredOut} {filteredOut === 1 ? "gerecht past" : "gerechten passen"} niet bij dit filter en {filteredOut === 1 ? "is" : "zijn"} uit je keuze gehaald.
+        </p>
+      )}
       {recipes.length < MIN_RECIPES_PER_MENU && <p role="status" className="notice">Te weinig gerechten voor een menu. Kies een ander filter.</p>}
       <Picker
         diet={diet}

@@ -74,7 +74,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const comparable = others.length > 0 && others.length < MAX_RECIPES_PER_MENU;
   const extra = comparable ? marginalCost(recipeId, others, undefined, persons)! : null;
   const shared = comparable ? sharedIngredients(recipe, othersRecipes, ingredients) : [];
-  const pairs = pairSavings(recipeId, undefined, 3, selected, persons);
+  const pairs = pairSavings(recipeId, undefined, 3, selected, persons, diet);
   const ctx = demoContext();
   const { feedbackUrl } = siteConfig();
   const nameOf = (id: string) => recipes.find((r) => r.id === id)?.naam ?? id;

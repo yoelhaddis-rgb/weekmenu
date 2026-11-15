@@ -1,4 +1,4 @@
-import { parseDiet } from "@/lib/diet";
+import { parseDiet, type Diet } from "@/lib/diet";
 import { DietFields } from "./diet-fields";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -78,7 +78,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
 
       <PriceNotice snapshotDate={ctx.snapshotDate} />
 
-      <Link href="/demo/kies" className={secondary}>
+      <Link href={pickHref("/demo/kies", [], undefined, diet)} className={secondary}>
         Liever zelf je gerechten kiezen?
       </Link>
 
@@ -124,7 +124,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
       </form>
 
       {menu === null ? (
-        <p className={card}>Met deze keuze is er geen menu van {count} recepten mogelijk. Kies minder recepten of een andere combinatie.</p>
+        <p className={card}>Met deze keuze is er geen menu van {count} recepten mogelijk. Kies minder recepten of een andere combinatie{diet !== "alles" ? ", of kies een ander filter" : ""}.</p>
       ) : (
         <>
           <section className="space-y-3" aria-label="Menu&apos;s">
@@ -139,6 +139,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
                 recipes={allRecipes}
                 ingredients={ingredients}
                 snapshotDate={ctx.snapshotDate}
+                diet={diet}
               />
             ))}
           </section>
@@ -182,12 +183,14 @@ function Option({
   recipes,
   ingredients,
   snapshotDate,
+  diet,
 }: {
   option: MenuOption;
   index: number;
   recipes: ReturnType<typeof loadRecipes>;
   ingredients: ReturnType<typeof loadIngredients>;
   snapshotDate: string;
+  diet: Diet;
 }) {
   const chosen = option.recipeIds.map((id) => recipes.find((r) => r.id === id)!);
   const reuse = reuseHighlights(option.recipeIds, option.shoppingList, recipes, ingredients);
@@ -217,7 +220,7 @@ function Option({
 
         <ul className="space-y-3" aria-label="Gerechten in dit menu">
           {chosen.map((recipe) => {
-            const href = pickHref(`/demo/recept/${recipe.id}`, option.recipeIds);
+            const href = pickHref(`/demo/recept/${recipe.id}`, option.recipeIds, undefined, diet);
             return (
               <li key={recipe.id} className="flex items-center gap-3">
                 <Link href={href} prefetch={false} tabIndex={-1} aria-hidden="true" className="block w-28 shrink-0 overflow-hidden rounded-xl">
@@ -227,7 +230,7 @@ function Option({
                   <Link href={href} prefetch={false} className="block text-base/6 font-semibold underline underline-offset-2">
                     {recipe.naam}
                   </Link>
-                  <Link href={swapHref(option.recipeIds, recipe.id)} prefetch={false} className="inline-flex min-h-11 items-center text-sm underline">
+                  <Link href={swapHref(option.recipeIds, recipe.id, undefined, { diet })} prefetch={false} className="inline-flex min-h-11 items-center text-sm underline">
                     Wissel dit gerecht
                     <span className="sr-only">: {recipe.naam} voor een ander gerecht</span>
                   </Link>

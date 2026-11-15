@@ -93,7 +93,7 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
                 <span className="font-display text-base font-medium leading-snug underline">{nameOf(id)}</span>
               </Link>
               <Link
-                href={swapHref(pick.recipeIds, id, persons, diet)}
+                href={swapHref(pick.recipeIds, id, persons, { diet })}
                 prefetch={false}
                 className="inline-flex min-h-11 shrink-0 items-center rounded-xl border border-soft/80 px-3 text-sm font-semibold"
               >

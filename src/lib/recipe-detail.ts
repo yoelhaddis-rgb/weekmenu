@@ -1,8 +1,8 @@
-import type { Diet } from "./diet";
+import { allowsRecipe, type Diet } from "./diet";
 import { MAX_RECIPES_PER_MENU } from "./algorithm/select";
 import type { Ingredient, Recipe } from "./algorithm/types";
 import { todayInAmsterdam } from "./context";
-import { loadRecipes } from "./data";
+import { loadIngredients, loadRecipes } from "./data";
 import { demoContext, plainName } from "./demo";
 import { DEFAULT_PERSONS } from "./persons";
 import { recomputeOption } from "./weekly/menu";
@@ -88,14 +88,16 @@ export function pairSavings(
   limit: number = MAX_PAIRS,
   exclude: string[] = [],
   persons: number = DEFAULT_PERSONS,
+  diet: Diet = "alles",
 ): PairSaving[] {
   if (recipeAloneCost(recipeId, today, persons) === null) return [];
   freshCaches(today);
-  const cacheKey = `${persons}:${recipeId}`;
+  const cacheKey = `${diet}:${persons}:${recipeId}`;
   let all = pairCache.get(cacheKey);
   if (!all) {
+    const ingredients = loadIngredients();
     all = loadRecipes()
-      .filter((r) => r.id !== recipeId)
+      .filter((r) => r.id !== recipeId && allowsRecipe(r, ingredients, diet))
       .map((r) => ({ recipeId: r.id, saving: round2(recipeAloneCost(r.id, today, persons)! - marginalCost(r.id, [recipeId], today, persons)!) }))
       .filter((p) => p.saving >= MIN_PAIR_SAVING)
       .sort((a, b) => b.saving - a.saving || a.recipeId.localeCompare(b.recipeId));

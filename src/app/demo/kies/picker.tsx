@@ -47,7 +47,7 @@ function Icon({ kind }: { kind: "plus" | "check" | "chevron" }) {
 }
 
 /**
- * Het keuzescherm: een keuken- en vegetarisch-filter, een raster met foto's, en een balk onderaan met wat je koos en wat het
+ * Het keuzescherm: een keuken-filter, een raster met foto's, en een balk onderaan met wat je koos en wat het
  * kost. De keuze staat in de URL (replaceState), het filter onthouden we in de sessie. Alle 56 kaarten blijven staan en
  * worden bij het filteren verborgen, zodat GSAP Flip ze soepel kan laten verschuiven; de keuze zelf staat altijd direct
  * vast, ook als een beweging nog loopt of wordt afgebroken.
@@ -56,7 +56,6 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
   const [picked, setPicked] = useState(initialPicked);
   const [persons, setPersons] = useState(initialPersons);
   const [keuken, setKeuken] = useState<string | null>(null);
-  const [vegetarisch, setVegetarisch] = useState(false);
   const [kitchenOpen, setKitchenOpen] = useState(false);
   const [price, setPrice] = useState<Price>(initialPicked.length ? { state: "loading", last: null } : { state: "none" });
   const [fullNote, setFullNote] = useState(false);
@@ -71,9 +70,9 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
   const noteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const previousPersons = useRef(initialPersons);
 
-  const visible = filterRecipes(recipes, { keuken, vegetarisch });
+  const visible = filterRecipes(recipes, { keuken, vegetarisch: false });
   const visibleIndex = new Map(visible.map((r, i) => [r.id, i]));
-  const counts = kitchenCounts(recipes, vegetarisch);
+  const counts = kitchenCounts(recipes, false);
   const hiddenPicked = picked.filter((id) => !visibleIndex.has(id)).length;
 
   // Na een filterwissel: laat de kaarten van hun oude plek naar de nieuwe schuiven (de oude stand is in changeFilter vastgelegd).
@@ -102,7 +101,7 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
       // Vangnet: de vastgezette hoogte gaat er altijd af, ook als de beweging niets te doen had of is afgebroken.
       gsap.delayedCall(0.8, releaseHeight);
     },
-    { scope: rootRef, dependencies: [keuken, vegetarisch] },
+    { scope: rootRef, dependencies: [keuken] },
   );
 
   // Het keuzepaneel zacht laten verschijnen.
@@ -119,10 +118,9 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
   // alle kaarten tussendoor flitst.
   useLayoutEffect(() => {
     try {
-      const saved = JSON.parse(window.sessionStorage.getItem(FILTER_KEY) ?? "null") as { keuken: string | null; vegetarisch: boolean } | null;
+      const saved = JSON.parse(window.sessionStorage.getItem(FILTER_KEY) ?? "null") as { keuken: string | null } | null;
       if (saved && (saved.keuken === null || recipes.some((r) => r.keuken === saved.keuken))) {
         setKeuken(saved.keuken);
-        setVegetarisch(Boolean(saved.vegetarisch));
       }
     } catch {
       // sessionStorage kan geblokkeerd zijn; zonder werkt alles nog.
@@ -149,13 +147,13 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
     };
   }, [kitchenOpen]);
 
-  const changeFilter = contextSafe((next: { keuken: string | null; vegetarisch: boolean }) => {
-    if (next.keuken === keuken && next.vegetarisch === vegetarisch) return; // niets veranderd
+  const changeFilter = contextSafe((next: { keuken: string | null }) => {
+    if (next.keuken === keuken) return; // niets veranderd
     const grid = gridRef.current;
     flipState.current = null;
     const changes = visibleIdsChanged(
       visible.map((r) => r.id),
-      filterRecipes(recipes, next).map((r) => r.id),
+      filterRecipes(recipes, { ...next, vegetarisch: false }).map((r) => r.id),
     );
     if (grid && changes) {
       // Sta je lager op de pagina, ga dan eerst terug naar het begin van het raster (direct, vóór we de stand vastleggen).
@@ -171,7 +169,6 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
       }
     }
     setKeuken(next.keuken);
-    setVegetarisch(next.vegetarisch);
     try {
       window.sessionStorage.setItem(FILTER_KEY, JSON.stringify(next));
     } catch {
@@ -319,7 +316,7 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
                   type="button"
                   aria-pressed={keuken === null}
                   onClick={() => {
-                    changeFilter({ keuken: null, vegetarisch });
+                    changeFilter({ keuken: null });
                     setKitchenOpen(false);
                     kitchenButtonRef.current?.focus();
                   }}
@@ -334,7 +331,7 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
                     aria-pressed={keuken === k}
                     disabled={count === 0 && keuken !== k}
                     onClick={() => {
-                      changeFilter({ keuken: k, vegetarisch });
+                      changeFilter({ keuken: k });
                       setKitchenOpen(false);
                       kitchenButtonRef.current?.focus();
                     }}
@@ -346,15 +343,6 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
               </div>
             )}
           </div>
-
-          <button
-            type="button"
-            aria-pressed={vegetarisch}
-            onClick={() => changeFilter({ keuken, vegetarisch: !vegetarisch })}
-            className={`${chip} ${vegetarisch ? "border-olive bg-olive text-on-ink" : chipOff}`}
-          >
-            Vegetarisch
-          </button>
         </div>
       </div>
 
@@ -365,7 +353,7 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
             type="button"
             className="underline"
             onClick={() => {
-              changeFilter({ keuken: null, vegetarisch: false });
+              changeFilter({ keuken: null });
               kitchenButtonRef.current?.focus();
             }}
           >

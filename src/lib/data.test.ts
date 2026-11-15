@@ -24,6 +24,12 @@ describe("receptendata", () => {
     expect(unknown).toEqual([]);
   });
 
+  it("geeft elk ingrediënt een geldige categorie", () => {
+    const valid = ["vlees", "vis", "overig"];
+    const bad = Object.entries(ingredients).filter(([, i]) => !valid.includes(i.categorie as string)).map(([id]) => id);
+    expect(bad).toEqual([]);
+  });
+
   it("heeft geen ingrediënten in de catalogus die nergens gebruikt worden", () => {
     const used = new Set(recipes.flatMap((r) => r.ingredienten.map((i) => i.id)));
     expect(Object.keys(ingredients).filter((id) => !used.has(id))).toEqual([]);

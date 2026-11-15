@@ -6,15 +6,16 @@ import { getDemoMenu } from './demo';
 describe('dieet uit ingrediënten', () => {
   const ingredients = loadIngredients();
   const recipes = loadRecipes();
+  const cat = (id: string) => ingredients[id].categorie;
   it('sluit elk vleesrecept uit, ook bij een onjuiste vegetarische vlag', () => {
-    const meat = recipes.filter(r => r.ingredienten.some(l => ['kipfilet', 'gehakt', 'rookworst'].includes(l.id)));
+    const meat = recipes.filter(r => r.ingredienten.some(l => cat(l.id) === 'vlees'));
     expect(meat.length).toBeGreaterThan(0);
     for (const r of meat) expect(allowsRecipe({...r, vegetarisch:true}, ingredients, 'pescotarisch'), r.id).toBe(false);
   });
   it('laat vis en gerechten zonder vlees of vis toe; vegetarisch sluit vis uit', () => {
     for (const r of recipes) {
-      const meat = r.ingredienten.some(l => ['kipfilet','gehakt','rookworst'].includes(l.id));
-      const fish = r.ingredienten.some(l => l.id === 'zalm');
+      const meat = r.ingredienten.some(l => cat(l.id) === 'vlees');
+      const fish = r.ingredienten.some(l => cat(l.id) === 'vis');
       expect(allowsRecipe(r, ingredients, 'pescotarisch')).toBe(!meat);
       expect(allowsRecipe(r, ingredients, 'vegetarisch')).toBe(!meat && !fish);
     }

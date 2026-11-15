@@ -52,7 +52,7 @@ describe("swapOptions", () => {
 
 describe("swapHref", () => {
   it("zet de keuze, het te vervangen gerecht en de keuken in de link", () => {
-    expect(swapHref(current, IDS[10], 2, "turks")).toBe(
+    expect(swapHref(current, IDS[10], 2, { kitchen: "turks" })).toBe(
       `/demo/wissel?r=${IDS[0]}&r=${IDS[10]}&r=${IDS[20]}&v=${IDS[10]}&k=turks`,
     );
   });
@@ -104,6 +104,25 @@ describe("swapOptions: richting en volgorde", () => {
 
 describe("swapHref: alle onderdelen", () => {
   it("zet r, v, k en p in die volgorde en codeert speciale tekens", () => {
-    expect(swapHref(["a b", "c&d"], "a b", 3, "tu rks")).toBe("/demo/wissel?r=a%20b&r=c%26d&v=a%20b&k=tu%20rks&p=3");
+    expect(swapHref(["a b", "c&d"], "a b", 3, { kitchen: "tu rks" })).toBe("/demo/wissel?r=a%20b&r=c%26d&v=a%20b&k=tu%20rks&p=3");
+  });
+});
+
+describe("dieet in wisselen", () => {
+  it("zet dieet (en niet de keuken) in de link, exact", () => {
+    expect(swapHref(["a", "b"], "a", 2, { diet: "pescotarisch" })).toBe("/demo/wissel?r=a&r=b&v=a&dieet=pescotarisch");
+    expect(swapHref(["a", "b"], "a", 3, { kitchen: "turks", diet: "vegetarisch" })).toBe("/demo/wissel?r=a&r=b&v=a&k=turks&p=3&dieet=vegetarisch");
+    expect(swapHref(["a", "b"], "a", 2, { diet: "alles" })).not.toContain("dieet");
+  });
+
+  it("biedt bij pescotarisch geen vleesrecept aan", async () => {
+    const { loadIngredients } = await import("./data");
+    const { allowsRecipe } = await import("./diet");
+    const ingredients = loadIngredients();
+    const ok = recipes.filter((r) => allowsRecipe(r, ingredients, "pescotarisch")).map((r) => r.id);
+    const result = swapOptions([ok[0], ok[1]], ok[0], TODAY, 2, "pescotarisch")!;
+    expect(result.options.length).toBeGreaterThan(0);
+    for (const o of result.options) expect(ok, o.recipeId).toContain(o.recipeId);
+    expect(swapOptions([ok[0], ok[1]], ok[0], TODAY, 2)!.options.length).toBeGreaterThan(result.options.length);
   });
 });
