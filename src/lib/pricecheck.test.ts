@@ -459,3 +459,34 @@ describe("updatablePrice", () => {
     expect(run(1.79, "")).toBeNull();
   });
 });
+
+describe("pricecheck, twee prijzen in het nieuwe formaat (FBB-69 review)", () => {
+  const snap = (price: number, naam: string) => ({ id: "1", naam, price });
+
+  it("neemt nooit automatisch een prijs over als er twee prijzen staan zonder actietekst", () => {
+    const parsed = parseAhRaw("Alles van AH AH Komkommer per stuk 0 . 64 0 . 85 Voeg toe");
+    expect(parsed?.tweePrijzen).toBe(true);
+    const result = compareToSnapshot(snap(0.85, "AH Komkommer"), parsed);
+    expect(updatablePrice(result)).toBeNull();
+  });
+
+  it("neemt nooit automatisch een prijs over bij twee prijzen naast een gewone (niet-normale) eenheidsprijs", () => {
+    const parsed = parseAhRaw("Alles van AH 25% korting AH Kokosmelk 200 g Prijs per KG € 6,35 1 . 27 1 . 69 Voeg toe");
+    const result = compareToSnapshot(snap(1.69, "AH Kokosmelk"), parsed);
+    expect(updatablePrice(result)).toBeNull();
+  });
+
+  it("ook niet als de eenheidsprijs de normale prijs aanwijst: twee prijzen gaan altijd langs een mens", () => {
+    const parsed = parseAhRaw("Alles van AH AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 t/m zondag 1 . 27 1 . 59 Voeg toe");
+    const result = compareToSnapshot(snap(1.69, "AH Spinazie kleinverpakking"), parsed);
+    expect(updatablePrice(result)).toBeNull();
+  });
+
+  it("geeft geen terugval op het oude pad als de inhoud niet vlak voor de prijs staat", () => {
+    expect(parseAhRaw("Bonus Alles van AH AH Tomaten 1 . 89 Voeg toe Anderen kochten ook")).toBeNull();
+  });
+
+  it("leest een product met het woord Kies in de naam", () => {
+    expect(parseAhRaw("Alles van AH AH Kies maar mix 200 g Prijs per KG € 9,95 1 . 99 Voeg toe")).toMatchObject({ price: 1.99 });
+  });
+});
