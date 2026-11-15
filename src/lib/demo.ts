@@ -4,6 +4,7 @@ import type { Ingredient, Recipe } from "./algorithm/types";
 import { loadContext, todayInAmsterdam } from "./context";
 import { loadCatalog, snapshotInfo } from "./data";
 import { optionsPriceDate } from "./snapshot";
+import { avoidKey } from "./avoid";
 import { allowsRecipe, type Diet } from "./diet";
 import { DEFAULT_PERSONS, scaleRecipe } from "./persons";
 import type { MenuContext, MenuOption, ShoppingLine } from "./weekly/types";
@@ -152,17 +153,18 @@ export function getDemoMenu(
   recipesPerMenu: number = DEFAULT_RECIPES_PER_MENU,
   persons: number = DEFAULT_PERSONS,
   diet: Diet = "alles",
+  avoid: string[] = [],
 ): DemoMenu | null {
   // Bonussen wisselen per dag: een onthouden menu van gisteren kan een verlopen actieprijs bevatten.
   if (today !== cacheDay) {
     cache.clear();
     cacheDay = today;
   }
-  const key = `${diet}:${persons}:${recipesPerMenu}:${[...cuisines].sort().join("+")}`;
+  const key = `${diet}:${avoidKey(avoid)}:${persons}:${recipesPerMenu}:${[...cuisines].sort().join("+")}`;
   if (cache.has(key)) return cache.get(key)!;
 
   const ctx = demoContext(today, persons);
-  ctx.recipes = ctx.recipes.filter(r => allowsRecipe(r, ctx.catalog.ingredients, diet));
+  ctx.recipes = ctx.recipes.filter(r => allowsRecipe(r, ctx.catalog.ingredients, diet, avoid));
   const menu = buildWeeklyMenu(ctx, {
     history: [],
     stock: [],

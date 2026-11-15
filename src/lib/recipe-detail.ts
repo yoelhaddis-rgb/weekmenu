@@ -1,3 +1,4 @@
+import { avoidKey, avoidParts } from "./avoid";
 import { allowsRecipe, type Diet } from "./diet";
 import { MAX_RECIPES_PER_MENU } from "./algorithm/select";
 import type { Ingredient, Recipe } from "./algorithm/types";
@@ -14,10 +15,11 @@ export const MIN_PAIR_SAVING = 0.5;
 const MAX_PAIRS = 3;
 
 /** Een pad met de gekozen recepten als `r`-parameters erachter, zodat de keuze bewaard blijft tussen pagina's. */
-export function pickHref(path: string, recipeIds: string[], persons: number = DEFAULT_PERSONS, diet: Diet = "alles"): string {
+export function pickHref(path: string, recipeIds: string[], persons: number = DEFAULT_PERSONS, diet: Diet = "alles", avoid: string[] = []): string {
   const parts = recipeIds.map((id) => `r=${encodeURIComponent(id)}`);
   if (persons !== DEFAULT_PERSONS) parts.push(`p=${persons}`);
   if (diet !== "alles") parts.push(`dieet=${diet}`);
+  parts.push(...avoidParts(avoid));
   return parts.length === 0 ? path : `${path}?${parts.join("&")}`;
 }
 
@@ -89,15 +91,16 @@ export function pairSavings(
   exclude: string[] = [],
   persons: number = DEFAULT_PERSONS,
   diet: Diet = "alles",
+  avoid: string[] = [],
 ): PairSaving[] {
   if (recipeAloneCost(recipeId, today, persons) === null) return [];
   freshCaches(today);
-  const cacheKey = `${diet}:${persons}:${recipeId}`;
+  const cacheKey = `${diet}:${avoidKey(avoid)}:${persons}:${recipeId}`;
   let all = pairCache.get(cacheKey);
   if (!all) {
     const ingredients = loadIngredients();
     all = loadRecipes()
-      .filter((r) => r.id !== recipeId && allowsRecipe(r, ingredients, diet))
+      .filter((r) => r.id !== recipeId && allowsRecipe(r, ingredients, diet, avoid))
       .map((r) => ({ recipeId: r.id, saving: round2(recipeAloneCost(r.id, today, persons)! - marginalCost(r.id, [recipeId], today, persons)!) }))
       .filter((p) => p.saving >= MIN_PAIR_SAVING)
       .sort((a, b) => b.saving - a.saving || a.recipeId.localeCompare(b.recipeId));

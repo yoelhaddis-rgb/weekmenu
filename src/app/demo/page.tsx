@@ -1,5 +1,7 @@
+import { exceedsAvoided, parseAvoided } from "@/lib/avoid";
 import { parseDiet, type Diet } from "@/lib/diet";
 import { DietFields } from "./diet-fields";
+import { AvoidFields, avoidOptions } from "./avoid-fields";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -40,7 +42,7 @@ const secondary = `${button} border border-soft/80 bg-card text-ink`;
 const card = "rounded-2xl border border-line bg-card p-4";
 const ucfirst = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-export default async function DemoPage({ searchParams }: { searchParams: Promise<{ k?: string | string[]; dieet?: string | string[]; n?: string | string[] }> }) {
+export default async function DemoPage({ searchParams }: { searchParams: Promise<{ k?: string | string[]; dieet?: string | string[]; niet?: string | string[]; n?: string | string[] }> }) {
   const guard = getGuard();
   if (!guard.admit(clientKeyFrom(await headers())).allowed) {
     return (
@@ -51,17 +53,18 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
     );
   }
 
-  const { k, n, dieet } = await searchParams;
+  const { k, n, dieet, niet } = await searchParams;
   const count = parseDemoCount(n);
   const diet = parseDiet(dieet);
   const allRecipes = loadRecipes();
   const ingredients = loadIngredients();
+  const avoid = parseAvoided(niet, Object.keys(ingredients));
   const kitchens = [...new Set(allRecipes.map((r) => r.keuken))].sort();
   const cuisines = parseDemoCuisines(k, kitchens);
   const tooMany = exceedsDemoCuisines(k, kitchens);
 
   const ctx = demoContext();
-  const menu = getDemoMenu(cuisines, undefined, count, undefined, diet);
+  const menu = getDemoMenu(cuisines, undefined, count, undefined, diet, avoid);
   const priceDate = demoPriceDate(menu?.options ?? [], ctx);
   const { feedbackUrl } = siteConfig();
 
@@ -80,12 +83,16 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
 
       <PriceNotice snapshotDate={priceDate} />
 
-      <Link href={pickHref("/demo/kies", [], undefined, diet)} className={secondary}>
+      <Link href={pickHref("/demo/kies", [], undefined, diet, avoid)} className={secondary}>
         Liever zelf je gerechten kiezen?
       </Link>
 
       <form method="get" className={`${card} space-y-3`}>
         <DietFields diet={diet} />
+        <AvoidFields avoid={avoid} options={avoidOptions(ingredients)} />
+        {exceedsAvoided(niet, Object.keys(ingredients)) && (
+          <p role="status" className="notice">Je gaf meer dan 3 ingrediënten op die je niet lust; we gebruikten de eerste 3.</p>
+        )}
         <h2 className="text-lg font-semibold">Welke keuken(s) wil je?</h2>
         <p className="text-sm/6 opacity-80">
           Kies er hoogstens {MAX_DEMO_CUISINES}, of kies niets en laat ons de voordeligste mix zoeken.
@@ -126,7 +133,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
       </form>
 
       {menu === null ? (
-        <p className={card}>Met deze keuze is er geen menu van {count} recepten mogelijk. Kies minder recepten of een andere combinatie{diet !== "alles" ? ", of kies een ander filter" : ""}.</p>
+        <p className={card}>Met deze keuze is er geen menu van {count} recepten mogelijk. Kies minder recepten of een andere combinatie{diet !== "alles" ? ", of kies een ander filter" : ""}{avoid.length > 0 ? ", of haal een ingrediënt uit je lijst met wat je niet lust" : ""}.</p>
       ) : (
         <>
           <section className="space-y-3" aria-label="Menu&apos;s">
@@ -142,6 +149,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
                 ingredients={ingredients}
                 snapshotDate={option.priceDate ?? priceDate}
                 diet={diet}
+                avoid={avoid}
               />
             ))}
           </section>
@@ -186,6 +194,7 @@ function Option({
   ingredients,
   snapshotDate,
   diet,
+  avoid,
 }: {
   option: MenuOption;
   index: number;
@@ -193,6 +202,7 @@ function Option({
   ingredients: ReturnType<typeof loadIngredients>;
   snapshotDate: string;
   diet: Diet;
+  avoid: string[];
 }) {
   const chosen = option.recipeIds.map((id) => recipes.find((r) => r.id === id)!);
   const reuse = reuseHighlights(option.recipeIds, option.shoppingList, recipes, ingredients);
@@ -222,7 +232,7 @@ function Option({
 
         <ul className="space-y-3" aria-label="Gerechten in dit menu">
           {chosen.map((recipe) => {
-            const href = pickHref(`/demo/recept/${recipe.id}`, option.recipeIds, undefined, diet);
+            const href = pickHref(`/demo/recept/${recipe.id}`, option.recipeIds, undefined, diet, avoid);
             return (
               <li key={recipe.id} className="flex items-center gap-3">
                 <Link href={href} prefetch={false} tabIndex={-1} aria-hidden="true" className="block w-28 shrink-0 overflow-hidden rounded-xl">
@@ -232,7 +242,7 @@ function Option({
                   <Link href={href} prefetch={false} className="block text-base/6 font-semibold underline underline-offset-2">
                     {recipe.naam}
                   </Link>
-                  <Link href={swapHref(option.recipeIds, recipe.id, undefined, { diet })} prefetch={false} className="inline-flex min-h-11 items-center text-sm underline">
+                  <Link href={swapHref(option.recipeIds, recipe.id, undefined, { diet, avoid })} prefetch={false} className="inline-flex min-h-11 items-center text-sm underline">
                     Wissel dit gerecht
                     <span className="sr-only">: {recipe.naam} voor een ander gerecht</span>
                   </Link>
