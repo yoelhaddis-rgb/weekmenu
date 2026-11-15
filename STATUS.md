@@ -1,6 +1,9 @@
-# STATUS — bijgewerkt 2026-11-07 (thema Keukenpapier, keuzescherm met beweging, alle 56 foto's en teksten)
+# STATUS — bijgewerkt 2026-11-15 (online, feedbackpagina, pescotarisch, ticket-werkwijze)
 
 ## Waar staan we
+- **Online (15 nov):** https://weekmenu-sigma.vercel.app (Vercel-project `weekmenu`, privé-repo `yoelhaddis-rgb/weekmenu`). Elke merge naar `main` gaat automatisch live. Werkwijze in `docs/sdlc.md`, tickets in Orbit (project Weekmenu), modellogboek in `docs/model-log.md`.
+- **Nieuw live:** eigen feedbackpagina `/feedback` (privé Vercel Blob, Frankfurt; lezen met `npm run feedback`), allergiemelding op de demopagina's, filter vegetarisch/pescotarisch (afgeleid uit `categorie` per ingrediënt), 2–6 recepten in de wekelijkse pilot.
+- **Let op:** de prijssnapshot (5 okt) is ouder dan 7 dagen; de demo toont een waarschuwing tot de handmatige verversing.
 - **Aantal personen (7 nov):** de demo schaalt voor 1 tot 6 personen; stappen en tijden blijven voor 2 (de pagina zegt dat). **HelloFresh-vergelijking staat niet meer in de app** (eigenaar). De wekelijkse pilot blijft 2 personen.
 - **Nieuw (7 nov):** thema Keukenpapier (crème, inkt, tomaat, olijf, mosterd; serif-titels), keuzescherm `/demo/kies` met raster, chip Keuken, Vegetarisch-filter, plakkende balk met live prijs, mandje op `/demo/mandje`, receptpagina met snelkoppelingen. Beweging met GSAP (Flip, pop, schudden) en alles uit bij verminderde beweging. Contrast, focusring en 44 px-knoppen zijn met tests bewaakt. 610 tests.
 - **Beveiliging:** `next` stond op een versie met een kritieke kwetsbaarheid (beeldoptimalisatie), nu 15.5.29. Rest: PostCSS in Next (alleen bouwen), vraagt Next 16.
