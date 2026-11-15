@@ -24,6 +24,8 @@ export interface ParsedPage {
   loopt: string | null;
   /** Er staan twee prijzen in het productblok (actie + doorgestreept): welke de gewone is, bepaalt een mens. */
   tweePrijzen?: boolean;
+  /** Het productblok is niet eenduidig (tekst na de prijs, eenheidsprijs past niet): niets automatisch overnemen. */
+  onzeker?: boolean;
 }
 
 const PRICE = /(?<![\d.,])(\d{1,3}) \. (\d{2})(?!\d)/;
@@ -103,6 +105,9 @@ function parseNewFormat(raw: string): ParsedPage | null | "oud" {
   const first = Number(`${match[1]}.${match[2]}`);
   const secondMatch = NEXT_PRICE.exec(block.slice(match.index + match[0].length));
   const second = secondMatch ? Number(`${secondMatch[1]}.${secondMatch[2]}`) : null;
+  // Na de prijs(zen) hoort in het blok niets meer te staan behalve "los"; anders weten we niet wat de prijs is.
+  const tail = block.slice(match.index + match[0].length + (secondMatch ? secondMatch[0].length : 0)).trim();
+  const trailingText = tail !== "" && tail !== "los";
 
   const later = LATER.test(head);
   const unit = UNIT_PRICE.exec(head);
@@ -115,16 +120,20 @@ function parseNewFormat(raw: string): ParsedPage | null | "oud" {
   let price = first;
   let normalPrice: number | null = null;
   if (second !== null) {
-    const expected = unit ? unitPriceTimesSize(unit[3], size) : null;
+    const expected = unit?.[1] === "Normale prijs" ? unitPriceTimesSize(unit[3], size) : null;
     if (expected !== null && Math.abs(expected - second) <= PRICE_TOLERANCE) normalPrice = second;
     else if (expected !== null && Math.abs(expected - first) <= PRICE_TOLERANCE) [price, normalPrice] = [second, first];
   }
 
   const laterText = /Vanaf \p{L}+/u.exec(head + " " + (unit?.[4] ?? ""))?.[0];
   const twoPrices = second !== null;
-  const actie = brandActie ?? (unit?.[1] === "Normale prijs" ? "Normale prijs" : null) ?? (later ? (laterText ?? "Vanaf") : null) ?? (twoPrices ? "twee prijzen op de pagina" : null);
+  // Eén prijs naast "Normale prijs per": die prijs moet bij de eenheidsprijs passen, anders is het een actieprijs.
+  const normalUnit = unit?.[1] === "Normale prijs" && !twoPrices ? unitPriceTimesSize(unit[3], size) : null;
+  const unitMismatch = normalUnit !== null && Math.abs(normalUnit - first) > PRICE_TOLERANCE;
+  const unsure = twoPrices || trailingText || unitMismatch;
+  const actie = brandActie ?? (unit?.[1] === "Normale prijs" ? "Normale prijs" : null) ?? (later ? (laterText ?? "Vanaf") : null) ?? (twoPrices ? "twee prijzen op de pagina" : null) ?? (unsure ? "onduidelijk productblok" : null);
   const loopt = unit?.[4] && !LATER.test(unit[4]) ? unit[4] : null;
-  return { price, normalPrice, size, name, actie, beginntLater: later, loopt, ...(twoPrices && { tweePrijzen: true }) };
+  return { price, normalPrice, size, name, actie, beginntLater: later, loopt, ...(twoPrices && { tweePrijzen: true }), ...(unsure && { onzeker: true }) };
 }
 
 /** Leest de ruwe tekst bovenaan een AH-productpagina. Null als er geen prijs in staat. */
@@ -209,7 +218,7 @@ export function compareToSnapshot(snapshot: SnapshotProduct, parsed: ParsedPage 
       oud: snapshot.price,
       nieuw: normal,
       actie: parsed.actie,
-      betrouwbaar: !parsed.tweePrijzen && (parsed.normalPrice !== null || MEERVOUD_ACTIE.test(parsed.actie)),
+      betrouwbaar: !parsed.tweePrijzen && !parsed.onzeker && (parsed.normalPrice !== null || MEERVOUD_ACTIE.test(parsed.actie)),
       ...(parsed.normalPrice !== null && { actiePrijs: parsed.price }),
       ...(parsed.loopt && { loopt: parsed.loopt }),
     };
@@ -275,7 +284,7 @@ export function applySeenDates(fileText: string, ids: string[], date: string): s
  */
 export function isVerified(result: CheckResult): boolean {
   if (result.status === "ok" || result.status === "prijs") return true;
-  return result.status === "actie" && (updatablePrice(result) !== null || (result.betrouwbaar && result.nieuw === result.oud));
+  return result.status === "actie" && (updatablePrice(result) !== null || (result.betrouwbaar === true && result.nieuw === result.oud));
 }
 
 /**

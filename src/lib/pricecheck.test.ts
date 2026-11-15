@@ -478,8 +478,8 @@ describe("pricecheck, twee prijzen in het nieuwe formaat (FBB-69 review)", () =>
   });
 
   it("ook niet als de eenheidsprijs de normale prijs aanwijst: twee prijzen gaan altijd langs een mens", () => {
-    const parsed = parseAhRaw("Alles van AH AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 t/m zondag 1 . 27 1 . 59 Voeg toe");
-    const result = compareToSnapshot(snap(1.69, "AH Spinazie kleinverpakking"), parsed);
+    const parsed = parseAhRaw("Alles van AH AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 t/m zondag 1 . 27 1 . 69 Voeg toe");
+    const result = compareToSnapshot(snap(1.59, "AH Spinazie kleinverpakking"), parsed);
     expect(updatablePrice(result)).toBeNull();
   });
 
@@ -489,5 +489,28 @@ describe("pricecheck, twee prijzen in het nieuwe formaat (FBB-69 review)", () =>
 
   it("leest een product met het woord Kies in de naam", () => {
     expect(parseAhRaw("Alles van AH AH Kies maar mix 200 g Prijs per KG € 9,95 1 . 99 Voeg toe")).toMatchObject({ price: 1.99 });
+  });
+});
+
+describe("pricecheck, tekst na de prijs en eenheidsprijscontrole (Fable-review)", () => {
+  const snap = (price: number) => ({ id: "1", naam: "AH Spinazie kleinverpakking", price });
+  const block = (after: string) => `Alles van AH AH Spinazie kleinverpakking 200 g Prijs per KG € 6,35 1 . 27 ${after} Voeg toe`;
+
+  it.each(["1.69", "was 1 . 69", "25% korting"])("neemt niets automatisch over als na de prijs nog %s staat", (after) => {
+    const result = compareToSnapshot(snap(1.69), parseAhRaw(block(after)));
+    expect(updatablePrice(result)).toBeNull();
+    expect(isVerified(result)).toBe(false);
+  });
+
+  it("vertrouwt een meer-stuks-actie niet als de eenheidsprijs de getoonde prijs tegenspreekt", () => {
+    const parsed = parseAhRaw("Alles van AH 2 voor 2.49 AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 Vandaag 1 . 49 Voeg toe");
+    const result = compareToSnapshot(snap(1.69), parsed);
+    expect(updatablePrice(result)).toBeNull();
+    expect(isVerified(result)).toBe(false);
+  });
+
+  it("vertrouwt een meer-stuks-actie wel als de eenheidsprijs klopt", () => {
+    const parsed = parseAhRaw("Alles van AH 2 voor 2.49 AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 Vandaag 1 . 69 Voeg toe");
+    expect(isVerified(compareToSnapshot(snap(1.69), parsed))).toBe(true);
   });
 });
