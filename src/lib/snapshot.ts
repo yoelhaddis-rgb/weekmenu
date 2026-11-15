@@ -1,5 +1,5 @@
 import { daysBetween } from "./algorithm/dates";
-import type { CandidateProduct } from "./algorithm/types";
+import type { Basket, Catalog, CandidateProduct } from "./algorithm/types";
 
 export const MAX_SNAPSHOT_AGE_DAYS = 7;
 
@@ -17,6 +17,39 @@ export function assertSnapshotFresh(
     throw new Error(
       `prijssnapshot van ${snapshotDate} is verouderd (${age} dagen, maximaal ${maxAgeDays}); leg de AH-prijzen opnieuw vast`,
     );
+  }
+}
+
+/** De oudste van een rij ISO-datums; `fallback` als de rij leeg is. */
+export function oldestDate(dates: string[], fallback: string): string {
+  return dates.length === 0 ? fallback : dates.reduce((a, b) => (b < a ? b : a));
+}
+
+/**
+ * De prijsdatum van een mandje: de OUDSTE `gezien` van de producten die erin zitten, want een mandje is zo vers
+ * als zijn oudste prijs. Producten zonder `gezien` krijgen `fallback`; ook bij een leeg mandje (niets te kopen).
+ */
+export function basketPriceDate(basket: Basket, catalog: Catalog, fallback: string): string {
+  const dates = basket.lines.flatMap((line) =>
+    line.plan.packs.map(
+      (pack) => catalog.products[line.ingredientId]?.find((p) => p.id === pack.productId)?.seen ?? fallback,
+    ),
+  );
+  return oldestDate(dates, fallback);
+}
+
+/** De prijsdatum van een menu: de oudste van zijn opties (een optie zonder datum telt als `fallback`). */
+export function optionsPriceDate(options: { priceDate?: string }[], fallback: string): string {
+  return oldestDate(options.map((o) => o.priceDate ?? fallback), fallback);
+}
+
+/** Of de prijzen van deze datum op `today` nog binnen de maximale leeftijd vallen. */
+export function isPriceDateFresh(date: string, today: string): boolean {
+  try {
+    assertSnapshotFresh(date, today);
+    return true;
+  } catch {
+    return false;
   }
 }
 

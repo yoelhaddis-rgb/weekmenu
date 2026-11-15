@@ -2,6 +2,7 @@ import { todayInAmsterdam } from "./context";
 import { loadIngredients, loadRecipes } from "./data";
 import { allowsRecipe, type Diet } from "./diet";
 import { priceSummary } from "./pick";
+import { oldestDate } from "./snapshot";
 import { DEFAULT_PERSONS, MAX_PERSONS, MIN_PERSONS } from "./persons";
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -17,6 +18,8 @@ export interface SwapOption {
 export interface SwapResult {
   /** Wat het huidige mandje kost, in euro. */
   currentCost: number;
+  /** Prijsdatum van de getoonde mandjes: de oudste van het huidige mandje en alle alternatieven. */
+  priceDate: string;
   /** Alle gerechten die er nog niet in zitten, het goedkoopste (grootste besparing) eerst. */
   options: SwapOption[];
 }
@@ -51,6 +54,7 @@ export function swapOptions(
   if (!current) return null;
 
   const options: SwapOption[] = [];
+  const dates = [current.priceDate];
   const ingredients = loadIngredients();
   for (const recipe of loadRecipes()) {
     if (currentIds.includes(recipe.id)) continue;
@@ -58,10 +62,11 @@ export function swapOptions(
     const swapped = replaceAt(currentIds, replaceId, recipe.id);
     const priced = priceSummary(swapped, today, persons);
     if (!priced) continue;
+    dates.push(priced.priceDate);
     options.push({ recipeId: recipe.id, cost: priced.cost, delta: round2(priced.cost - current.cost) });
   }
   options.sort((a, b) => a.delta - b.delta);
-  return { currentCost: current.cost, options };
+  return { currentCost: current.cost, priceDate: oldestDate(dates, current.priceDate), options };
 }
 
 /** De link naar het wisselscherm: de keuze, welk gerecht je wilt vervangen, en eventueel een keuken om te bekijken. */

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { CandidateProduct } from "./algorithm/types";
-import { assertSnapshotFresh, withValidBonuses } from "./snapshot";
+import type { Basket, Catalog, CandidateProduct } from "./algorithm/types";
+import { assertSnapshotFresh, basketPriceDate, withValidBonuses } from "./snapshot";
 
 describe("assertSnapshotFresh", () => {
   it("accepteert een snapshot van vandaag en van precies 7 dagen oud", () => {
@@ -86,5 +86,43 @@ describe("withValidBonuses", () => {
     const input = product({ primary: false });
 
     expect(withValidBonuses([input], "2026-10-05")).toEqual([input]);
+  });
+});
+
+describe("basketPriceDate", () => {
+  const catalog: Catalog = {
+    ingredients: {},
+    products: {
+      rijst: [{ id: "1", size: 500, price: 1, seen: "2026-11-10" }],
+      olie: [{ id: "2", size: 250, price: 2, seen: "2026-10-01" }],
+      zout: [{ id: "3", size: 100, price: 1 }],
+    },
+  };
+  const basketOf = (...productIds: string[]): Basket => ({
+    lines: productIds.map((productId) => ({
+      ingredientId: { "1": "rijst", "2": "olie", "3": "zout" }[productId] ?? productId,
+      need: 1,
+      substituted: false,
+      plan: { packs: [{ productId, count: 1, size: 1, unitPrice: 1 }], cost: 1, waste: 0 },
+    })),
+    cost: productIds.length,
+    verseWasteValue: 0,
+    score: productIds.length,
+  });
+
+  it("neemt de oudste gezien-datum van de producten in het mandje", () => {
+    expect(basketPriceDate(basketOf("1", "2"), catalog, "2026-11-12")).toBe("2026-10-01");
+  });
+
+  it("negeert oude producten die niet in het mandje zitten", () => {
+    expect(basketPriceDate(basketOf("1"), catalog, "2026-11-12")).toBe("2026-11-10");
+  });
+
+  it("valt voor een product zonder gezien terug op de opgegeven datum", () => {
+    expect(basketPriceDate(basketOf("1", "3"), catalog, "2026-11-01")).toBe("2026-11-01");
+  });
+
+  it("geeft de terugvaldatum als er niets te kopen is", () => {
+    expect(basketPriceDate(basketOf(), catalog, "2026-11-01")).toBe("2026-11-01");
   });
 });

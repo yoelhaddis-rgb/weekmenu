@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addDays } from "../algorithm/dates";
+import type { Catalog } from "../algorithm/types";
 import { loadCatalog, loadIngredients, loadRecipes, loadReference } from "../data";
 import { MemoryStore } from "../store/memory";
 import { coldStartChecklist } from "./coldstart";
@@ -13,6 +14,13 @@ import {
 
 const FIRST_FRIDAY = "2026-10-09";
 
+const seenOn = (catalog: Catalog, date: string): Catalog => ({
+  ...catalog,
+  products: Object.fromEntries(
+    Object.entries(catalog.products).map(([id, list]) => [id, list.map((p) => ({ ...p, seen: date }))]),
+  ),
+});
+
 /** Draait een aantal weken achter elkaar op de echte data; de prijssnapshot wordt elke week 'ververst'. */
 async function simulate(weeks: number, options: { confirm: boolean; onboarding: boolean }) {
   const store = new MemoryStore();
@@ -25,7 +33,8 @@ async function simulate(weeks: number, options: { confirm: boolean; onboarding: 
     const today = addDays(FIRST_FRIDAY, week * 7);
     const ctx: ServiceContext = {
       recipes,
-      catalog: loadCatalog(today),
+      // De prijzen worden elke week 'ververst': alle producten zijn gisteren gezien.
+      catalog: seenOn(loadCatalog(today), addDays(today, -1)),
       reference: loadReference(),
       today,
       snapshotDate: addDays(today, -1),

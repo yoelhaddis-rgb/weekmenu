@@ -1,3 +1,6 @@
+import { daysBetween } from "./algorithm/dates";
+import { MAX_SNAPSHOT_AGE_DAYS } from "./snapshot";
+
 /** Een product uit data/producten.json, voor zover de prijscontrole het nodig heeft. */
 export interface SnapshotProduct {
   id: string;
@@ -159,23 +162,88 @@ export function applyPriceUpdates(fileText: string, updates: Record<string, numb
   return text;
 }
 
-/** Zet de snapshotdatum in _meta van producten.json om. */
-export function setSnapshotDate(fileText: string, date: string): string {
+/** Zet `gezien` (de uitleesdatum) van de genoemde producten op `date`; andere producten blijven ongemoeid. */
+export function applySeenDates(fileText: string, ids: string[], date: string): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`ongeldige datum "${date}"`);
-  const pattern = /("datum": ")\d{4}-\d{2}-\d{2}(")/;
-  if (!pattern.test(fileText)) throw new Error("geen datum gevonden in _meta");
-  return fileText.replace(pattern, `$1${date}$2`);
+  let text = fileText;
+  for (const id of ids) {
+    if (!/^\d+$/.test(id)) throw new Error(`ongeldig product-id "${id}"`);
+    const pattern = new RegExp(`("id": "${id}",[^\\n]*?"gezien": ")\\d{4}-\\d{2}-\\d{2}(")`);
+    if (!pattern.test(text)) throw new Error(`product ${id} heeft geen gezien-datum in het bestand`);
+    text = text.replace(pattern, `$1${date}$2`);
+  }
+  return text;
 }
 
 /**
- * De snapshotdatum mag pas naar vandaag als elk product is gelezen en niets nog op een mens wacht:
- * die datum belooft dat alle prijzen op die dag zijn gecontroleerd.
+ * Of de prijs van dit product in het bestand na deze controle klopt: onveranderd, automatisch bijgewerkt, of een actie
+ * waarvan de gewone prijs zeker is. Alleen dan mag `gezien` naar vandaag; bij een andere naam, een grote sprong,
+ * een onleesbare pagina of een onzekere actie moet een mens kijken en blijft de oude datum staan.
  */
-export function canBumpDate(results: CheckResult[], expectedCount: number): boolean {
-  if (results.length !== expectedCount) return false;
-  return results.every((r) => {
-    if (r.status === "ok" || r.status === "prijs") return true;
-    // Een actie is pas gecontroleerd als de gewone prijs zeker is en is overgenomen, of onveranderd bleek.
-    return r.status === "actie" && (updatablePrice(r) !== null || r.nieuw === r.oud);
-  });
+export function isVerified(result: CheckResult): boolean {
+  if (result.status === "ok" || result.status === "prijs") return true;
+  return result.status === "actie" && (updatablePrice(result) !== null || result.nieuw === result.oud);
+}
+
+/**
+ * Wat `--apply` met producten.json doet: nieuwe gewone prijzen overnemen en `gezien` op `today` zetten voor elk
+ * geverifieerd product dat in de invoer stond (ook als de prijs gelijk bleef). Producten die niet in de invoer
+ * stonden, houden hun datum.
+ */
+export function applyCheck(
+  fileText: string,
+  results: CheckResult[],
+  today: string,
+): { text: string; prices: Record<string, number>; seen: string[] } {
+  const prices = Object.fromEntries(
+    results.flatMap((r) => {
+      const price = updatablePrice(r);
+      return price === null ? [] : [[r.id, price] as const];
+    }),
+  );
+  const seen = results.filter(isVerified).map((r) => r.id);
+  return { text: applySeenDates(applyPriceUpdates(fileText, prices), seen, today), prices, seen };
+}
+
+export interface StatsProduct {
+  id: string;
+  ingredient: string;
+  naam: string;
+  gezien: string;
+}
+
+export interface PriceStats {
+  rows: { id: string; ingredient: string; naam: string; gezien: string; ageDays: number }[];
+  /** Aantal hoofdproducten (eerste product per ingrediënt) en hoeveel daarvan jonger dan 7 dagen zijn. */
+  mainProducts: number;
+  mainFresh: number;
+  /** Aandeel verse hoofdproducten, gewogen naar hoe vaak het ingrediënt in de recepten voorkomt (0 tot 1). */
+  weightedFreshShare: number;
+}
+
+/** Per product de leeftijd in dagen, en hoe vers de hoofdproducten zijn naar gewicht van gebruik in de recepten. */
+export function priceStats(
+  products: StatsProduct[],
+  recipes: { ingredienten: { id: string }[] }[],
+  today: string,
+): PriceStats {
+  const rows = products.map((p) => ({ ...p, ageDays: Math.max(0, daysBetween(p.gezien, today)) }));
+  const uses = new Map<string, number>();
+  for (const recipe of recipes) for (const line of recipe.ingredienten) uses.set(line.id, (uses.get(line.id) ?? 0) + 1);
+
+  const main = new Map<string, (typeof rows)[number]>();
+  for (const row of rows) if (!main.has(row.ingredient)) main.set(row.ingredient, row);
+
+  let total = 0;
+  let fresh = 0;
+  let mainFresh = 0;
+  for (const [ingredient, row] of main) {
+    const weight = uses.get(ingredient) ?? 0;
+    total += weight;
+    if (row.ageDays < MAX_SNAPSHOT_AGE_DAYS) {
+      fresh += weight;
+      mainFresh += 1;
+    }
+  }
+  return { rows, mainProducts: main.size, mainFresh, weightedFreshShare: total === 0 ? 0 : fresh / total };
 }

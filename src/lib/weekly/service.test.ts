@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import type { Catalog, Ingredient, Recipe } from "../algorithm/types";
+import { buildWeeklyMenu } from "./menu";
 import { MemoryStore } from "../store/memory";
 import type { Customer as StoredCustomer, WeeklyMenu as StoredMenu } from "./types";
 import {
@@ -97,6 +98,48 @@ describe("createCustomer", () => {
     await expect(createCustomer(store, { naam: "X", telefoon: "abc", whatsappOptIn: false })).rejects.toThrow("telefoon");
     await expect(createCustomer(store, { naam: "X", telefoon: "0612345678", whatsappOptIn: false })).rejects.toThrow("telefoon");
     await expect(createCustomer(store, { naam: "   ", whatsappOptIn: false })).rejects.toThrow("naam");
+  });
+});
+
+describe("verouderde opties", () => {
+  const mixedCatalog: Catalog = {
+    ingredients: { rijst: ing("Rijst"), olie: ing("Olie"), pasta: ing("Pasta") },
+    products: {
+      rijst: [{ id: "101", name: "AH Rijst", size: 400, price: 1.0, seen: daysAgo(1) }],
+      olie: [{ id: "102", name: "AH Olie", size: 250, price: 2.0, seen: daysAgo(1) }],
+      pasta: [{ id: "103", name: "AH Pasta", size: 500, price: 1.0, seen: daysAgo(30) }],
+    },
+  };
+  const mixed: ServiceContext = {
+    ...ctx,
+    catalog: mixedCatalog,
+    recipes: [rec("a1"), rec("a2"), rec("a3"), rec("a4"), rec("s1", [["pasta", 100]]), rec("s2", [["pasta", 100], ["rijst", 50]])],
+  };
+
+  it("laat opties met een product ouder dan 7 dagen stil vallen en houdt de verse over", async () => {
+    const all = buildWeeklyMenu(mixed, { history: [], stock: [] })!.options;
+    expect(all.some((o) => o.priceDate === daysAgo(30))).toBe(true);
+    expect(all.some((o) => o.priceDate !== daysAgo(30))).toBe(true);
+
+    const { menu, problems } = await generate(mixed);
+
+    expect(menu.options.length).toBe(all.filter((o) => o.priceDate !== daysAgo(30)).length);
+    expect(menu.options.every((o) => o.priceDate !== daysAgo(30))).toBe(true);
+    expect(menu.snapshotDate).toBe(daysAgo(1));
+    expect(problems.filter((p) => p.severity === "fout")).toEqual([]);
+  });
+
+  it("weigert het menu als er geen enkele verse optie overblijft", async () => {
+    const old = (date: string): Catalog => ({
+      ...catalog,
+      products: Object.fromEntries(
+        Object.entries(catalog.products).map(([id, list]) => [id, list.map((p) => ({ ...p, seen: date }))]),
+      ),
+    });
+    const result = await generateMenuFor(store, customer.id, { ...ctx, catalog: old(daysAgo(30)) });
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.reason).toContain("verouderd");
   });
 });
 

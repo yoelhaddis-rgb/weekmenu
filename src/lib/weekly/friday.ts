@@ -86,7 +86,7 @@ export async function runFridayJob(
           savings: best.savings,
           link,
           validUntil: menu.validUntil,
-          priceDate: menu.snapshotDate,
+          priceDate: best.priceDate ?? menu.snapshotDate,
           nothingToBuy: best.url === null,
         }),
       });

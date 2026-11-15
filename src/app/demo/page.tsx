@@ -9,6 +9,7 @@ import { MAX_RECIPES_PER_MENU, MIN_RECIPES_PER_MENU } from "@/lib/algorithm/sele
 import {
   MAX_DEMO_CUISINES,
   demoContext,
+  demoPriceDate,
   exceedsDemoCuisines,
   getDemoMenu,
   parseDemoCount,
@@ -61,6 +62,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
 
   const ctx = demoContext();
   const menu = getDemoMenu(cuisines, undefined, count, undefined, diet);
+  const priceDate = demoPriceDate(menu?.options ?? [], ctx);
   const { feedbackUrl } = siteConfig();
 
   return (
@@ -71,12 +73,12 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
         </p>
         <h1 className="text-2xl font-semibold">Jouw weekmenu, zo ziet het eruit</h1>
         <p className="text-sm/6 opacity-80">
-          Een voorbeeldweek voor 2 personen, berekend op echte AH-prijzen van {formatDateNl(ctx.snapshotDate)}. Je hoeft
+          Een voorbeeldweek voor 2 personen, berekend op echte AH-prijzen van {formatDateNl(priceDate)}. Je hoeft
           niets in te vullen; alleen als je zelf feedback achterlaat, bewaren we die.
         </p>
       </header>
 
-      <PriceNotice snapshotDate={ctx.snapshotDate} />
+      <PriceNotice snapshotDate={priceDate} />
 
       <Link href={pickHref("/demo/kies", [], undefined, diet)} className={secondary}>
         Liever zelf je gerechten kiezen?
@@ -138,7 +140,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
                 index={index}
                 recipes={allRecipes}
                 ingredients={ingredients}
-                snapshotDate={ctx.snapshotDate}
+                snapshotDate={option.priceDate ?? priceDate}
                 diet={diet}
               />
             ))}
@@ -166,7 +168,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
 
       <footer className="space-y-2 pt-4 text-xs/5 opacity-70">
         <p>
-          Prijzen zijn een momentopname van {formatDateNl(ctx.snapshotDate)} en kunnen in de winkel of de AH-app
+          Prijzen zijn een momentopname van {formatDateNl(priceDate)} en kunnen in de winkel of de AH-app
           afwijken. Weekmenu is niet verbonden aan Albert Heijn.
         </p>
         <p>

@@ -15,6 +15,7 @@ interface ProductRecord {
   bonusGeldigVanaf?: string;
   bonusGeldigTot?: string;
   primary?: boolean;
+  gezien?: string;
 }
 
 export function loadIngredients(): Record<string, Ingredient> {
@@ -25,9 +26,16 @@ export function loadRecipes(): Recipe[] {
   return recipesFile.recepten as Recipe[];
 }
 
-/** Datum en bron van de prijssnapshot in data/producten.json. */
+/**
+ * Bron en datum van de prijssnapshot in data/producten.json. De datum is de oudste `gezien` van alle producten:
+ * er is geen datum voor het hele bestand, want prijzen worden in delen ververst.
+ */
 export function snapshotInfo(): { datum: string; bron: string } {
-  return { datum: productsFile._meta.datum, bron: productsFile._meta.bron };
+  const dates = Object.values(productsFile.producten as Record<string, ProductRecord[]>)
+    .flat()
+    .flatMap((p) => (p.gezien === undefined ? [] : [p.gezien]));
+  if (dates.length === 0) throw new Error("geen enkel product in producten.json heeft een gezien-datum");
+  return { datum: dates.reduce((a, b) => (b < a ? b : a)), bron: productsFile._meta.bron };
 }
 
 /**
@@ -48,6 +56,7 @@ export function loadCatalog(today: string = new Date().toISOString().slice(0, 10
         ...(p.bonusPrice !== undefined && { bonusPrice: p.bonusPrice }),
         ...(p.bonusGeldigVanaf !== undefined && { bonusValidFrom: p.bonusGeldigVanaf }),
         ...(p.bonusGeldigTot !== undefined && { bonusValidUntil: p.bonusGeldigTot }),
+        ...(p.gezien !== undefined && { seen: p.gezien }),
         ...(p.primary !== undefined && { primary: p.primary }),
       })),
       today,

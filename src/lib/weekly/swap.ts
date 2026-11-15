@@ -1,5 +1,5 @@
 import { NoProductsError } from "../algorithm/basket";
-import { assertSnapshotFresh } from "../snapshot";
+import { isPriceDateFresh, optionsPriceDate } from "../snapshot";
 import type { Store } from "../store/types";
 import { track } from "./events";
 import { recomputeOption, UnknownRecipeError } from "./menu";
@@ -36,12 +36,6 @@ export async function getSwapSuggestions(
   const { menu, customer } = state;
   const stored = menu.options[menu.chosen];
   if (!stored.recipeIds.includes(replaceId)) return { ok: false, reason: "recept zit niet in het menu" };
-  try {
-    assertSnapshotFresh(ctx.snapshotDate, ctx.today);
-  } catch {
-    return { ok: false, reason: "prijzen verouderd" };
-  }
-
   // De basislijn met dezelfde (huidige) prijzen als de voorstellen, anders klopt de meerprijs niet na een nieuwe snapshot.
   let current;
   try {
@@ -51,6 +45,8 @@ export async function getSwapSuggestions(
     if (error instanceof UnknownRecipeError) return { ok: false, reason: "recept niet meer beschikbaar" };
     throw error;
   }
+
+  if (!isPriceDateFresh(current.priceDate ?? ctx.snapshotDate, ctx.today)) return { ok: false, reason: "prijzen verouderd" };
 
   const suggestions: SwapSuggestion[] = [];
   for (const recipe of ctx.recipes) {
@@ -63,6 +59,8 @@ export async function getSwapSuggestions(
         menu.notInStock,
         menu.rejected,
       );
+      // Een wissel met een product ouder dan 7 dagen kan niet worden doorgevoerd, dus bieden we hem niet aan.
+      if (!isPriceDateFresh(option.priceDate ?? ctx.snapshotDate, ctx.today)) continue;
       suggestions.push({
         recipeId: recipe.id,
         cost: option.cost,
@@ -98,11 +96,13 @@ export async function swapRecipe(
     const recipeIds = replaced(current.recipeIds, input.replaceId, input.withId);
     try {
       const option = recomputeOption(ctx, customer.stock, recipeIds, draft.notInStock, draft.rejected);
+      if (!isPriceDateFresh(option.priceDate ?? ctx.snapshotDate, ctx.today)) return { ok: false, reason: "prijzen verouderd" };
       // Een andere optie met precies dezelfde recepten vervalt: twee gelijke kaarten zijn verwarrend.
       const key = (ids: string[]) => [...ids].sort().join(",");
       const options = draft.options.map((o, i) => (i === draft.chosen ? option : o));
       draft.options = options.filter((o, i) => i === draft.chosen || key(o.recipeIds) !== key(option.recipeIds));
       draft.chosen = draft.options.indexOf(option);
+      draft.snapshotDate = optionsPriceDate(draft.options, ctx.snapshotDate);
     } catch (error) {
       if (error instanceof NoProductsError) return { ok: false, reason: "producten niet meer beschikbaar" };
       if (error instanceof UnknownRecipeError) return { ok: false, reason: "recept niet meer beschikbaar" };

@@ -73,6 +73,8 @@ export interface PriceSummary {
   cost: number;
   /** Per portie. */
   perPortion: number;
+  /** Prijsdatum van dit mandje: de oudste uitleesdatum van de producten erin. */
+  priceDate: string;
 }
 
 /**
@@ -83,8 +85,9 @@ export function priceSummary(recipeIds: string[], today: string = todayInAmsterd
   if (recipeIds.length < 1 || recipeIds.length > MAX_RECIPES_PER_MENU) return null;
   if (new Set(recipeIds).size !== recipeIds.length) return null;
   try {
-    const { cost } = recomputeOption(demoContext(today, persons), [], recipeIds, []);
-    return { count: recipeIds.length, cost, perPortion: round2(cost / (recipeIds.length * persons)) };
+    const ctx = demoContext(today, persons);
+    const { cost, priceDate } = recomputeOption(ctx, [], recipeIds, []);
+    return { count: recipeIds.length, cost, perPortion: round2(cost / (recipeIds.length * persons)), priceDate: priceDate ?? ctx.snapshotDate };
   } catch (error) {
     if (error instanceof UnknownRecipeError || error instanceof NoProductsError) return null;
     throw error;

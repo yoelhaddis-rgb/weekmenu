@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { Catalog } from "../algorithm/types";
 import { loadCatalog, loadRecipes, loadReference } from "../data";
 import { MemoryStore } from "../store/memory";
 import { runFridayJob } from "./friday";
@@ -12,6 +13,13 @@ const ctx = (overrides: Partial<ServiceContext> = {}): ServiceContext => ({
   today: TODAY,
   snapshotDate: "2026-10-08",
   ...overrides,
+});
+/** Dezelfde catalogus, maar alle producten voor het laatst gezien op `date`. */
+const seenOn = (catalog: Catalog, date: string): Catalog => ({
+  ...catalog,
+  products: Object.fromEntries(
+    Object.entries(catalog.products).map(([id, list]) => [id, list.map((p) => ({ ...p, seen: date }))]),
+  ),
 });
 const BASE = "https://weekmenu.example";
 const phone = (n: number) => `+3161234567${n}`;
@@ -73,7 +81,7 @@ describe("runFridayJob", () => {
     const store = new MemoryStore();
     await createCustomer(store, { naam: "Sanne", telefoon: phone(1), whatsappOptIn: true });
 
-    const [entry] = await runFridayJob(store, ctx({ snapshotDate: "2026-09-01" }), BASE);
+    const [entry] = await runFridayJob(store, ctx({ catalog: seenOn(loadCatalog(TODAY), "2026-09-01"), snapshotDate: "2026-09-01" }), BASE);
 
     expect(entry.status).toBe("fout");
     expect(entry.reden).toBeTruthy();

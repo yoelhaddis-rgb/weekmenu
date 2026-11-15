@@ -1,4 +1,4 @@
-import { demoContext, getDemoMenu } from "@/lib/demo";
+import { demoContext, demoPriceDate, getDemoMenu } from "@/lib/demo";
 import { formatDateNl, formatEuro } from "@/lib/format";
 import { siteConfig } from "@/lib/site";
 import { PriceNotice } from "./price-notice";
@@ -13,6 +13,7 @@ const card = "rounded-2xl border border-line bg-card p-4";
 export default function Home() {
   const ctx = demoContext();
   const example = getDemoMenu([])?.options[0];
+  const priceDate = demoPriceDate(example ? [example] : [], ctx);
   const { feedbackUrl, email } = siteConfig();
   const contactHref = feedbackUrl ?? (email ? `mailto:${email}` : null);
 
@@ -36,11 +37,11 @@ export default function Home() {
         )}
       </header>
 
-      <PriceNotice snapshotDate={ctx.snapshotDate} />
+      <PriceNotice snapshotDate={priceDate} />
 
       {example && (
         <section className={`${card} space-y-1`} aria-label="Voorbeeld">
-          <p className="text-sm text-soft">Voorbeeld, AH-prijzen van {formatDateNl(ctx.snapshotDate)}</p>
+          <p className="text-sm text-soft">Voorbeeld, AH-prijzen van {formatDateNl(priceDate)}</p>
           <p className="font-display text-3xl font-semibold">
             {formatEuro(example.cost)} <span className="font-sans text-base font-normal">voor 3 recepten, 2 personen</span>
           </p>

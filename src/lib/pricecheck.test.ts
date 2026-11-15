@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   applyPriceUpdates,
-  canBumpDate,
+  applyCheck,
+  applySeenDates,
+  isVerified,
+  priceStats,
   compareToSnapshot,
   parseAhRaw,
   updatablePrice,
-  setSnapshotDate,
   type CheckResult,
   type SnapshotProduct,
 } from "./pricecheck";
@@ -192,48 +194,120 @@ describe("applyPriceUpdates", () => {
   });
 });
 
-describe("setSnapshotDate", () => {
-  it("zet alleen de datum in _meta om", () => {
-    const text = '{\n  "_meta": {\n    "datum": "2026-10-05",\n    "bron": "x"\n  },\n  "producten": {}\n}\n';
-    expect(setSnapshotDate(text, "2026-11-01")).toBe(text.replace("2026-10-05", "2026-11-01"));
+describe("isVerified", () => {
+  const r = (status: CheckResult["status"]): CheckResult => ({ id: "1", status });
+  const actie = (over: Partial<CheckResult>): CheckResult => ({ id: "1", status: "actie", oud: 1, nieuw: 1, betrouwbaar: true, ...over });
+
+  it("is waar als de prijs in het bestand nu klopt: onveranderd, bijgewerkt of een betrouwbare actie", () => {
+    expect(isVerified(r("ok"))).toBe(true);
+    expect(isVerified({ id: "1", status: "prijs", oud: 1, nieuw: 1.1 })).toBe(true);
+    expect(isVerified(actie({}))).toBe(true);
+    expect(isVerified(actie({ nieuw: 1.1 }))).toBe(true);
+    expect(isVerified(actie({ betrouwbaar: false, nieuw: 1, oud: 1 }))).toBe(true);
   });
 
-  it("weigert een ongeldige datum of een bestand zonder datum", () => {
-    expect(() => setSnapshotDate('{ "_meta": { "datum": "2026-10-05" } }', "1 november")).toThrow("datum");
-    expect(() => setSnapshotDate("{}", "2026-11-01")).toThrow("datum");
+  it("is onwaar als een mens moet kijken", () => {
+    expect(isVerified(r("leeg"))).toBe(false);
+    expect(isVerified(r("controle"))).toBe(false);
+    expect(isVerified(r("naam"))).toBe(false);
+    expect(isVerified(actie({ betrouwbaar: false, nieuw: 0.79, oud: 1.05 }))).toBe(false);
+    expect(isVerified(actie({ nieuw: 3, oud: 1 }))).toBe(false);
   });
 });
 
-describe("canBumpDate", () => {
-  const r = (status: CheckResult["status"]): CheckResult => ({ id: "1", status });
+describe("applySeenDates", () => {
+  const text = [
+    "{",
+    '  "producten": {',
+    '    "tomaat": [',
+    '      { "id": "4088", "naam": "AH Tomaten", "size": 500, "price": 1.79, "gezien": "2026-10-05" },',
+    '      { "id": "55", "naam": "Tomaat", "size": 1, "price": 1, "primary": false, "gezien": "2026-10-05" }',
+    "    ]",
+    "  }",
+    "}",
+    "",
+  ].join("\n");
 
-  const actie = (over: Partial<CheckResult>): CheckResult => ({ id: "1", status: "actie", oud: 1, nieuw: 1, betrouwbaar: true, ...over });
-
-  it("mag als alles ok is, ook als er een prijs is bijgewerkt of een betrouwbare actie is gemeld", () => {
-    expect(canBumpDate([r("ok"), r("prijs"), actie({})], 3)).toBe(true);
-    expect(canBumpDate([actie({ nieuw: 1.1 })], 1)).toBe(true);
+  it("zet alleen de genoemde producten op de datum", () => {
+    const out = applySeenDates(text, ["4088"], "2026-11-14");
+    expect(out).toContain('"id": "4088", "naam": "AH Tomaten", "size": 500, "price": 1.79, "gezien": "2026-11-14"');
+    expect(out).toContain('"id": "55", "naam": "Tomaat", "size": 1, "price": 1, "primary": false, "gezien": "2026-10-05"');
   });
 
-  it("mag niet als een actie de gewone prijs niet zeker laat zien en de prijs afwijkt", () => {
-    expect(canBumpDate([actie({ betrouwbaar: false, nieuw: 0.79, oud: 1.05 })], 1)).toBe(false);
+  it("weigert een onbekend id, een ongeldig id of een ongeldige datum", () => {
+    expect(() => applySeenDates(text, ["999"], "2026-11-14")).toThrow("999");
+    expect(() => applySeenDates(text, ["4088"], "gisteren")).toThrow("datum");
+    expect(() => applySeenDates(text, ["4\\d"], "2026-11-14")).toThrow("id");
+  });
+});
+
+describe("applyCheck (--apply)", () => {
+  const text = [
+    '      { "id": "1", "naam": "A", "size": 1, "price": 1, "gezien": "2026-10-05" },',
+    '      { "id": "2", "naam": "B", "size": 1, "price": 2, "gezien": "2026-10-05" },',
+    '      { "id": "3", "naam": "C", "size": 1, "price": 3, "gezien": "2026-10-05" },',
+    '      { "id": "4", "naam": "D", "size": 1, "price": 4, "gezien": "2026-10-05" },',
+    '      { "id": "5", "naam": "E", "size": 1, "price": 5, "gezien": "2026-10-05" },',
+    "",
+  ].join("\n");
+  const results: CheckResult[] = [
+    { id: "1", status: "ok" },
+    { id: "2", status: "prijs", oud: 2, nieuw: 2.2 },
+    { id: "3", status: "leeg" },
+    { id: "4", status: "controle", oud: 4, nieuw: 9 },
+    // product 5 stond niet in de invoer
+  ];
+
+  it("zet gezien op vandaag voor gelezen producten, ook als de prijs gelijk bleef, en voor niemand anders", () => {
+    const { text: out, seen, prices } = applyCheck(text, results, "2026-11-14");
+    expect(seen.sort()).toEqual(["1", "2"]);
+    expect(prices).toEqual({ "2": 2.2 });
+    expect(out).toContain('"id": "1", "naam": "A", "size": 1, "price": 1, "gezien": "2026-11-14"');
+    expect(out).toContain('"price": 2.2, "gezien": "2026-11-14"');
+    for (const id of ["3", "4", "5"]) {
+      expect(out).toContain(`"id": "${id}"`);
+      expect(out.split("\n").find((l) => l.includes(`"id": "${id}"`))).toContain('"gezien": "2026-10-05"');
+    }
+  });
+});
+
+describe("priceStats", () => {
+  const products = [
+    { id: "a1", ingredient: "tomaat", naam: "Tomaat hoofd", gezien: "2026-11-14" },
+    { id: "a2", ingredient: "tomaat", naam: "Tomaat terugval", gezien: "2026-10-01" },
+    { id: "b1", ingredient: "ui", naam: "Ui", gezien: "2026-10-01" },
+    { id: "c1", ingredient: "rijst", naam: "Rijst", gezien: "2026-11-10" },
+  ];
+  const recipes = [
+    { ingredienten: [{ id: "tomaat" }, { id: "ui" }] },
+    { ingredienten: [{ id: "tomaat" }, { id: "rijst" }] },
+    { ingredienten: [{ id: "tomaat" }] },
+  ];
+
+  it("geeft per product de leeftijd in dagen", () => {
+    const { rows } = priceStats(products, recipes, "2026-11-15");
+    expect(rows.map((r) => [r.id, r.ageDays])).toEqual([["a1", 1], ["a2", 45], ["b1", 45], ["c1", 5]]);
   });
 
-  it("mag niet als een actie met een te grote prijssprong niet automatisch wordt overgenomen", () => {
-    expect(canBumpDate([actie({ nieuw: 3, oud: 1 })], 1)).toBe(false);
+  it("weegt het aandeel verse hoofdproducten naar het aantal recepten met het ingrediënt", () => {
+    // hoofdproducten: tomaat (3 recepten, vers), ui (1, oud), rijst (1, vers, 5 dagen) -> 4 van 5
+    const stats = priceStats(products, recipes, "2026-11-15");
+    expect(stats.mainProducts).toBe(3);
+    expect(stats.mainFresh).toBe(2);
+    expect(stats.weightedFreshShare).toBeCloseTo(4 / 5);
   });
 
-  it("mag wel als een onzekere actie de snapshotprijs bevestigt", () => {
-    expect(canBumpDate([actie({ betrouwbaar: false, nieuw: 1, oud: 1 })], 1)).toBe(true);
+  it("telt het terugvalproduct niet mee en alleen producten jonger dan 7 dagen als vers", () => {
+    const recipe = [{ ingredienten: [{ id: "ui" }] }];
+    const old = { ...products[2], id: "b2", gezien: "2026-10-01" };
+    const six = priceStats([{ ...products[2], gezien: "2026-11-09" }, old], recipe, "2026-11-15");
+    expect(six.weightedFreshShare).toBe(1);
+    expect(six.mainProducts).toBe(1);
+    expect(priceStats([{ ...products[2], gezien: "2026-11-08" }], recipe, "2026-11-15").weightedFreshShare).toBe(0);
   });
 
-  it("mag niet als een pagina onleesbaar was, een prijs verdacht is of een naam afwijkt", () => {
-    expect(canBumpDate([r("ok"), r("leeg")], 2)).toBe(false);
-    expect(canBumpDate([r("ok"), r("controle")], 2)).toBe(false);
-    expect(canBumpDate([r("ok"), r("naam")], 2)).toBe(false);
-  });
-
-  it("mag niet als er producten ontbreken in de uitlezing", () => {
-    expect(canBumpDate([r("ok")], 2)).toBe(false);
+  it("geeft 0 als geen enkel hoofdproduct in een recept voorkomt", () => {
+    expect(priceStats(products, [], "2026-11-15").weightedFreshShare).toBe(0);
   });
 });
 

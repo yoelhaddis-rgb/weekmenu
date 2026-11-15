@@ -160,6 +160,12 @@ describe("productdata (AH-snapshot)", () => {
     expect(info.bron.length).toBeGreaterThan(0);
   });
 
+  it("geeft elk product een gezien-datum en snapshotInfo is de oudste daarvan", () => {
+    const dates = Object.values(catalog.products).flat().map((p) => p.seen);
+    for (const date of dates) expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(snapshotInfo().datum).toBe([...(dates as string[])].sort()[0]);
+  });
+
   it("heeft per bepalend ingrediënt minstens één primair product", () => {
     for (const [id, ingredient] of Object.entries(catalog.ingredients)) {
       if (ingredient.type !== "bepalend") continue;

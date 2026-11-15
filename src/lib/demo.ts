@@ -3,6 +3,7 @@ import { daysBetween } from "./algorithm/dates";
 import type { Ingredient, Recipe } from "./algorithm/types";
 import { loadContext, todayInAmsterdam } from "./context";
 import { loadCatalog, snapshotInfo } from "./data";
+import { optionsPriceDate } from "./snapshot";
 import { allowsRecipe, type Diet } from "./diet";
 import { DEFAULT_PERSONS, scaleRecipe } from "./persons";
 import type { MenuContext, MenuOption, ShoppingLine } from "./weekly/types";
@@ -60,6 +61,11 @@ export function demoContext(today: string = todayInAmsterdam(), persons: number 
     recipes: persons === DEFAULT_PERSONS ? base.recipes : base.recipes.map((r) => scaleRecipe(r, persons)),
     persons,
   };
+}
+
+/** De prijsdatum van wat een demopagina toont: de oudste van de getoonde mandjes; zonder mandje die van de hele catalogus. */
+export function demoPriceDate(options: { priceDate?: string }[], ctx: { snapshotDate: string }): string {
+  return optionsPriceDate(options, ctx.snapshotDate);
 }
 
 const nl = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 2 });
