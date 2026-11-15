@@ -15,7 +15,7 @@ Elke wijziging loopt via een ticket in Orbit (project **Weekmenu**, team `FBB`).
 5. **PR** met het sjabloon; ticket naar *In Review*.
 6. **Review** door een ander model dan de bouwer (zie tabel). Blokkerende punten eerst; grotere nits worden een nieuw ticket.
 7. **CI groen** op de laatste commit; nooit rood mergen.
-8. **Merge naar `main`**. Ticket naar *Done* met een opmerking (PR, wat, review, model). Eén regel in `docs/model-log.md`.
+. **Live zetten alleen na "ja" van de eigenaar.** Een merge naar `main` deployt niet vanzelf (`vercel.json`: `git.deploymentEnabled.main = false`); elke PR heeft wel een preview-URL. Na akkoord: `vercel deploy --prod` vanaf een schone checkout van `main`, daarna de productie-URL controleren.
 
 Zolang er geen GitHub-remote is (FBB-53), stopt de flow na stap 6 met een lokale commit op de ticketbranch; PR, CI en merge volgen na de eerste push.
 
