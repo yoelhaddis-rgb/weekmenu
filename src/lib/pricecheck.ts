@@ -275,7 +275,7 @@ export function applySeenDates(fileText: string, ids: string[], date: string): s
  */
 export function isVerified(result: CheckResult): boolean {
   if (result.status === "ok" || result.status === "prijs") return true;
-  return result.status === "actie" && (updatablePrice(result) !== null || result.nieuw === result.oud);
+  return result.status === "actie" && (updatablePrice(result) !== null || (result.betrouwbaar && result.nieuw === result.oud));
 }
 
 /**
