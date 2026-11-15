@@ -12,6 +12,7 @@ export function RecipePhoto({
   size,
   priority = false,
   decorative = false,
+  transitionName,
 }: {
   id: string;
   name: string;
@@ -20,6 +21,8 @@ export function RecipePhoto({
   priority?: boolean;
   /** De foto staat in een link met dezelfde naam: lege alt, zodat de naam niet dubbel wordt voorgelezen. */
   decorative?: boolean;
+  /** Naam voor de gedeelde View Transition (kaartfoto naar receptfoto). */
+  transitionName?: string;
 }) {
   const src = recipeImageUrl(id);
   const alt = decorative ? "" : `${name} (AI-afbeelding)`;
@@ -37,7 +40,11 @@ export function RecipePhoto({
 
   const large = size === "large";
   return (
-    <span className={`relative block overflow-hidden bg-sage ${large ? "aspect-square w-full max-w-[420px] rounded-2xl" : "aspect-[4/3] w-full"}`}>
+    <span
+      data-recipe-photo=""
+      style={transitionName ? { viewTransitionName: transitionName } : undefined}
+      className={`relative block overflow-hidden bg-sage ${large ? "aspect-square w-full max-w-[420px] rounded-2xl" : "aspect-[4/3] w-full"}`}
+    >
       {src && (
         <Image
           src={src}

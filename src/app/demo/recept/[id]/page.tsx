@@ -88,7 +88,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       <PriceNotice snapshotDate={priceDate} />
 
       <header className="space-y-3">
-        <RecipePhoto id={recipe.id} name={recipe.naam} size="large" />
+        <RecipePhoto id={recipe.id} name={recipe.naam} size="large" transitionName="recipe-photo" />
         <h1 className="text-3xl font-semibold leading-tight">{recipe.naam}</h1>
         <p className="flex flex-wrap gap-2 text-xs">
           {recipe.tijd && <span className="rounded-lg bg-sage px-2.5 py-1 text-ink">ca. {recipe.tijd} min</span>}
@@ -130,13 +130,10 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
       {recipe.stappen && recipe.stappen.length > 0 && (
         <section className={`${card} space-y-2`} aria-labelledby="stappen">
           <h2 id="stappen" className="text-lg font-semibold">Aan de slag</h2>
-          {persons !== DEFAULT_PERSONS && (
-            <p className="rounded-xl bg-sage px-3 py-2 text-sm/6 text-ink">
-              De stappen zijn geschreven voor {DEFAULT_PERSONS} personen. Hoeveelheden in de stappen zelf (zoals water,
-              bouillon of &quot;de helft van de olie&quot;) gelden dus voor {DEFAULT_PERSONS} personen: schaal ze mee met de lijst
-              hierboven. Kooktijden blijven ongeveer gelijk; een grotere pan doet er soms iets langer over.
-            </p>
-          )}
+          <p className="rounded-xl bg-sage px-3 py-2 text-sm/6 text-ink">
+            De stappen en tijden zijn geschreven voor {DEFAULT_PERSONS} personen. Voor meer of minder personen schalen alleen de
+            hoeveelheden mee.
+          </p>
           <ol className="space-y-3">
             {recipe.stappen.map((stap, i) => (
               <li key={i} className="flex gap-3 text-sm/6">
@@ -170,8 +167,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           </>
         )}
         <p className="text-xs/5 text-soft">
-          Je koopt hele verpakkingen, dus een deel blijft over. Prijzen van {formatDateNl(priceDate)}, ze kunnen in de
-          winkel afwijken.
+          Je koopt hele verpakkingen. Wat overblijft is voor later en zit niet in een lagere prijs verwerkt. Prijzen van{" "}
+          {formatDateNl(priceDate)}; ze kunnen in de winkel afwijken.
         </p>
       </section>
 

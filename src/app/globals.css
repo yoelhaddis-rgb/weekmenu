@@ -100,6 +100,93 @@ html {
   outline-color: var(--on-ink);
 }
 
+/*
+ * Beweging (richting "mix": rustige basis met drie signatuurmomenten). Waarden komen uit de tokens in src/lib/motion.ts
+ * (custom properties --m-* op <html>). Alleen transform en opacity. Zonder JavaScript is alles meteen zichtbaar: de
+ * hero-animaties zijn CSS en eindigen in de eindstand; de scroll-opkomst wordt pas door JavaScript voorbereid.
+ */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(var(--m-rise-y)); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise var(--m-rise) var(--m-ease) backwards;
+  animation-delay: calc(var(--i, 0) * var(--m-stagger));
+}
+.card-in {
+  animation: rise var(--m-card) var(--m-ease) backwards;
+  animation-delay: calc(var(--i, 0) * var(--m-card-stagger));
+}
+.reveal {
+  transition:
+    opacity var(--m-rise) var(--m-ease),
+    transform var(--m-rise) var(--m-ease);
+  transition-delay: calc(var(--i, 0) * var(--m-stagger));
+}
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(var(--m-rise-y));
+}
+
+/* Let op: de opkomst gebruikt fill-mode backwards (niet both). Een animatie die na afloop de eindstand blijft vasthouden zorgt dat
+   Chrome een foto pas laat meetellen voor LCP als de animatie weg is (kies-pagina: LCP 4,9 s i.p.v. 1,8 s). De eindstand staat
+   al in de gewone stijl, dus vasthouden is niet nodig. */
+/* Signatuur 1: de stapel receptkaarten waaiert één keer open. */
+@keyframes fan-open {
+  from { opacity: 0; transform: translate(-50%, var(--m-fan-y)) scale(var(--m-fan-scale)) rotate(0deg); }
+  to { opacity: 1; transform: translate(calc(-50% + var(--x, 0%)), 0) scale(1) rotate(var(--r, 0deg)); }
+}
+.fan-card {
+  position: absolute;
+  left: 50%;
+  top: 0.5rem;
+  width: 48%;
+  transform: translate(calc(-50% + var(--x, 0%)), 0) rotate(var(--r, 0deg));
+  animation: fan-open var(--m-fan) var(--m-ease) backwards;
+  animation-delay: calc(var(--i, 0) * var(--m-fan-stagger) + 200ms);
+}
+
+@media (min-width: 768px) {
+  .fan-card {
+    top: 0.75rem;
+    width: 56%;
+  }
+}
+
+/* Signatuur 3: bottom sheet met scrim. */
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes sheet-down { from { transform: none; } to { transform: translateY(100%); } }
+@keyframes scrim-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scrim-out { from { opacity: 1; } to { opacity: 0; } }
+.sheet-open { animation: sheet-up var(--m-sheet) var(--m-ease) both; }
+.sheet-close { animation: sheet-down var(--m-scrim) var(--m-ease) both; }
+.scrim-open { animation: scrim-in var(--m-scrim) ease both; }
+.scrim-close { animation: scrim-out var(--m-scrim) ease both; }
+
+/* Signatuur 2: kaartfoto groeit uit tot receptfoto (View Transitions API; zonder ondersteuning gewone navigatie). */
+::view-transition-group(recipe-photo) {
+  animation-duration: var(--m-transition);
+  animation-timing-function: var(--m-ease);
+  overflow: clip;
+  border-radius: 1rem;
+}
+/* De kaartfoto is 4:3 en de receptfoto vierkant. Zonder dit rekt de browser de momentopnamen uit; met object-fit: cover
+   vullen ze het kader steeds met behoud van verhouding (de foto wordt bijgesneden, nooit vervormd). */
+::view-transition-old(recipe-photo),
+::view-transition-new(recipe-photo) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+/* Alleen de foto beweegt: de oude pagina blijft staan tot de nieuwe er is, die kort infaadt. */
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: scrim-in var(--m-fade) ease both;
+}
+
 /* Wie verminderde beweging vraagt, krijgt geen animaties of vloeiend scrollen. */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -109,5 +196,26 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .rise,
+  .card-in,
+  .fan-card,
+  .sheet-open,
+  .sheet-close,
+  .scrim-open,
+  .scrim-close {
+    animation: none !important;
+  }
+  .fan-card {
+    opacity: 1;
+  }
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
