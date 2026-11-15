@@ -306,7 +306,6 @@ describe("isVerified", () => {
     expect(isVerified({ id: "1", status: "prijs", oud: 1, nieuw: 1.1 })).toBe(true);
     expect(isVerified(actie({}))).toBe(true);
     expect(isVerified(actie({ nieuw: 1.1 }))).toBe(true);
-    expect(isVerified(actie({ betrouwbaar: false, nieuw: 1, oud: 1 }))).toBe(true);
   });
 
   it("is onwaar als een mens moet kijken", () => {
@@ -314,6 +313,8 @@ describe("isVerified", () => {
     expect(isVerified(r("controle"))).toBe(false);
     expect(isVerified(r("naam"))).toBe(false);
     expect(isVerified(actie({ betrouwbaar: false, nieuw: 0.79, oud: 1.05 }))).toBe(false);
+    // Ook bij gelijke prijs: een onbetrouwbare actie (bv. twee prijzen op de pagina) zet de datum niet op vandaag.
+    expect(isVerified(actie({ betrouwbaar: false, nieuw: 1, oud: 1 }))).toBe(false);
     expect(isVerified(actie({ nieuw: 3, oud: 1 }))).toBe(false);
   });
 });
