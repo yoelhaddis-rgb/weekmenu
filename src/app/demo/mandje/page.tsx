@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { loadIngredients, loadRecipes } from "@/lib/data";
-import { demoContext } from "@/lib/demo";
+import { loadIngredients, loadRecipes, snapshotInfo } from "@/lib/data";
+import { demoPriceDate } from "@/lib/demo";
 import { formatDateNl, formatEuro } from "@/lib/format";
 import { parsePersons } from "@/lib/persons";
 import { leftovers, parsePickedIds, priceOwnPick, SHELF_NOTE } from "@/lib/pick";
@@ -52,7 +52,7 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
   if (!result) redirect(pickHref("/demo/kies", picked, persons, diet));
 
   const { pick, cheapest, extra, keukens } = result;
-  const ctx = demoContext();
+  const priceDate = demoPriceDate([pick, cheapest], { snapshotDate: snapshotInfo().datum });
   const { feedbackUrl } = siteConfig();
   const left = leftovers(pick.basket.lines, ingredients);
   const safeUrl = pick.url !== null && pick.url.startsWith(AH_PREFIX) ? pick.url : null;
@@ -66,7 +66,7 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
         <Link className="underline" href={pickHref("/demo/kies", picked, persons, diet)}>← Pas je keuze aan</Link>
       </p>
 
-      <PriceNotice snapshotDate={ctx.snapshotDate} />
+      <PriceNotice snapshotDate={priceDate} />
 
       <header className="space-y-2">
         <h1 className="text-3xl font-semibold leading-tight">Jouw mandje</h1>
@@ -121,7 +121,7 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
         <p className="text-xs/5 text-soft">
           Onze mix combineert hoogstens 2 keukens
           {keukens > 2 ? `; jij koos uit ${keukens} keukens, en dat scheelt al snel in de prijs` : ""}. Prijzen van{" "}
-          {formatDateNl(ctx.snapshotDate)}.
+          {formatDateNl(priceDate)}.
         </p>
       </section>
 
@@ -178,7 +178,7 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
 
       <footer className="space-y-2 pt-4 text-xs/5 text-soft">
         <p>
-          Prijzen zijn een momentopname van {formatDateNl(ctx.snapshotDate)} en kunnen in de winkel of de AH-app afwijken.
+          Prijzen zijn een momentopname van {formatDateNl(priceDate)} en kunnen in de winkel of de AH-app afwijken.
           Weekmenu is niet verbonden aan Albert Heijn.
         </p>
         <p>

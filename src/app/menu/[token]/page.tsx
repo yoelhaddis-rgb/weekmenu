@@ -129,7 +129,7 @@ export default async function MenuPage({
         <Swap token={token} option={option} recipes={allRecipes} swapping={swapping?.ok ? swapping : null} wissel={wissel} />
       )}
 
-      <Savings option={option} snapshotDate={view.snapshotDate} />
+      <Savings option={option} snapshotDate={option.priceDate ?? view.snapshotDate} />
 
       {!view.confirmed && <Review token={token} view={view} name={name} />}
 
@@ -142,7 +142,7 @@ export default async function MenuPage({
       {view.confirmed && <Poll token={token} />}
 
       <footer className="pt-4 text-xs opacity-70">
-        Prijzen zijn een momentopname van {formatDateNl(view.snapshotDate)} en kunnen afwijken in de winkel.
+        Prijzen zijn een momentopname van {formatDateNl(option.priceDate ?? view.snapshotDate)} en kunnen afwijken in de winkel.
         Je betaalt zelf in de AH-app. <a className="underline" href="/privacy">Privacy</a> ·{" "}
         <a className="underline" href="/voorwaarden">Voorwaarden</a>
       </footer>

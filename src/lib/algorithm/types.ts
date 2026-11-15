@@ -41,6 +41,8 @@ export interface CandidateProduct {
   bonusValidFrom?: string;
   /** Laatste dag (ISO) waarop bonusPrice geldt; zonder einddatum telt de bonus niet. */
   bonusValidUntil?: string;
+  /** ISO-datum waarop dit product voor het laatst op ah.nl is uitgelezen (prijsdatum per product). */
+  seen?: string;
   /** false = alleen als terugval gebruiken (substitutie, vraagt review). Standaard true. */
   primary?: boolean;
   /** false = momenteel niet leverbaar. Standaard true. */

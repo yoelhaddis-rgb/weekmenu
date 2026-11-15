@@ -3,6 +3,7 @@ import { daysBetween } from "./algorithm/dates";
 import type { Ingredient, Recipe } from "./algorithm/types";
 import { loadContext, todayInAmsterdam } from "./context";
 import { loadCatalog, snapshotInfo } from "./data";
+import { optionsPriceDate } from "./snapshot";
 import { allowsRecipe, type Diet } from "./diet";
 import { DEFAULT_PERSONS, scaleRecipe } from "./persons";
 import type { MenuContext, MenuOption, ShoppingLine } from "./weekly/types";
@@ -51,6 +52,9 @@ export function priceAgeDays(today: string, snapshotDate: string): number {
  * De vergelijking met HelloFresh gebruikt de datum van de prijssnapshot in plaats van vandaag, zodat de pagina
  * bruikbaar blijft tussen twee prijsverversingen (de pagina zet de leeftijd van de prijzen er duidelijk bij).
  * Bonussen volgen wel de echte dag: een actie die gisteren afliep of morgen begint telt niet mee.
+ * `today` (en dus de leeftijd van de HelloFresh-referentie) volgt de oudste prijsdatum van de catalogus, zodat de
+ * vergelijking bij een gedeeltelijke verversing niet strenger wordt dan de prijzen zelf; het mandje toont zijn eigen
+ * datum (`priceDate`), de 7-dagenwaarschuwing rekent tegen de echte dag.
  */
 export function demoContext(today: string = todayInAmsterdam(), persons: number = DEFAULT_PERSONS): MenuContext & { snapshotDate: string } {
   const base = loadContext(snapshotInfo().datum);
@@ -60,6 +64,11 @@ export function demoContext(today: string = todayInAmsterdam(), persons: number 
     recipes: persons === DEFAULT_PERSONS ? base.recipes : base.recipes.map((r) => scaleRecipe(r, persons)),
     persons,
   };
+}
+
+/** De prijsdatum van wat een demopagina toont: de oudste van de getoonde mandjes; zonder mandje die van de hele catalogus. */
+export function demoPriceDate(options: { priceDate?: string }[], ctx: { snapshotDate: string }): string {
+  return optionsPriceDate(options, ctx.snapshotDate);
 }
 
 const nl = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 2 });

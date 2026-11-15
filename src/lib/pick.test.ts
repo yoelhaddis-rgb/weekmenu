@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { BasketLine, Ingredient } from "./algorithm/types";
-import { loadIngredients, loadRecipes } from "./data";
+import { loadIngredients, loadRecipes, snapshotInfo } from "./data";
 import { getDemoMenu } from "./demo";
-import { extraCost, leftovers, parsePickedIds, priceOwnPick, priceSummary, SHELF_NOTE } from "./pick";
+import { extraCost, leftovers, parsePickedIds, priceOwnPick, priceSummary, recipePriceDate, selectionPriceDate, SHELF_NOTE } from "./pick";
 
 const TODAY = "2026-10-06";
 const recipes = loadRecipes();
@@ -256,5 +256,19 @@ describe("priceOwnPick met dieet", () => {
     const other = recipes.find((r) => r.id !== meat.id && r.ingredienten.every((l) => ingredients[l.id].categorie === "overig"))!;
     expect(priceOwnPick([meat.id, other.id], TODAY, 2, "pescotarisch")).toBeNull();
     expect(priceOwnPick([meat.id, other.id], TODAY, 2)).not.toBeNull();
+  });
+});
+
+describe("prijsdatum van een keuze", () => {
+  const [a, b, c] = loadRecipes().map((r) => r.id);
+
+  it("is de datum van het mandje van de huidige keuze, en zonder keuze die van de catalogus", () => {
+    expect(priceSummary([a, b])!.priceDate).toBe(snapshotInfo().datum);
+    expect(selectionPriceDate([a, b], 2)).toBe(priceSummary([a, b])!.priceDate);
+    expect(selectionPriceDate([], 2)).toBe(snapshotInfo().datum);
+  });
+
+  it("geldt voor een recept als de oudste datum van de mandjes die de receptpagina toont", () => {
+    expect(recipePriceDate(a, [b], [c], 2)).toBe(snapshotInfo().datum);
   });
 });

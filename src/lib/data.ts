@@ -3,10 +3,10 @@ import productsFile from "../../data/producten.json";
 import referenceFile from "../../data/referentie.json";
 import recipesFile from "../../data/recepten.json";
 import type { Catalog, CandidateProduct, Ingredient, Recipe } from "./algorithm/types";
-import { withValidBonuses } from "./snapshot";
+import { UNKNOWN_SEEN, withValidBonuses } from "./snapshot";
 import type { Reference } from "./weekly/types";
 
-interface ProductRecord {
+export interface ProductRecord {
   id: string;
   naam: string;
   size: number;
@@ -15,6 +15,7 @@ interface ProductRecord {
   bonusGeldigVanaf?: string;
   bonusGeldigTot?: string;
   primary?: boolean;
+  gezien?: string;
 }
 
 export function loadIngredients(): Record<string, Ingredient> {
@@ -25,9 +26,30 @@ export function loadRecipes(): Recipe[] {
   return recipesFile.recepten as Recipe[];
 }
 
-/** Datum en bron van de prijssnapshot in data/producten.json. */
+/**
+ * Bron en datum van de prijssnapshot in data/producten.json. De datum is de oudste `gezien` van alle producten:
+ * er is geen datum voor het hele bestand, want prijzen worden in delen ververst.
+ */
 export function snapshotInfo(): { datum: string; bron: string } {
-  return { datum: productsFile._meta.datum, bron: productsFile._meta.bron };
+  const dates = Object.values(productsFile.producten as Record<string, ProductRecord[]>)
+    .flat()
+    .map((p) => p.gezien ?? UNKNOWN_SEEN);
+  return { datum: dates.reduce((a, b) => (b < a ? b : a)), bron: productsFile._meta.bron };
+}
+
+/** Een product uit producten.json als kandidaat; zonder `gezien` geldt het als verouderd (`UNKNOWN_SEEN`). */
+export function toCandidate(p: ProductRecord): CandidateProduct {
+  return {
+    id: p.id,
+    name: p.naam,
+    size: p.size,
+    price: p.price,
+    ...(p.bonusPrice !== undefined && { bonusPrice: p.bonusPrice }),
+    ...(p.bonusGeldigVanaf !== undefined && { bonusValidFrom: p.bonusGeldigVanaf }),
+    ...(p.bonusGeldigTot !== undefined && { bonusValidUntil: p.bonusGeldigTot }),
+    seen: p.gezien ?? UNKNOWN_SEEN,
+    ...(p.primary !== undefined && { primary: p.primary }),
+  };
 }
 
 /**
@@ -40,16 +62,7 @@ export function loadCatalog(today: string = new Date().toISOString().slice(0, 10
     productsFile.producten as Record<string, ProductRecord[]>,
   )) {
     products[ingredientId] = withValidBonuses(
-      list.map((p) => ({
-        id: p.id,
-        name: p.naam,
-        size: p.size,
-        price: p.price,
-        ...(p.bonusPrice !== undefined && { bonusPrice: p.bonusPrice }),
-        ...(p.bonusGeldigVanaf !== undefined && { bonusValidFrom: p.bonusGeldigVanaf }),
-        ...(p.bonusGeldigTot !== undefined && { bonusValidUntil: p.bonusGeldigTot }),
-        ...(p.primary !== undefined && { primary: p.primary }),
-      })),
+      list.map(toCandidate),
       today,
     );
   }

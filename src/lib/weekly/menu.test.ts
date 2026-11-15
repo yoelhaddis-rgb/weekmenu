@@ -147,9 +147,11 @@ describe("preflight", () => {
 
   it("meldt een verouderde prijssnapshot als fout", () => {
     const { options } = buildWeeklyMenu(ctx, empty)!;
-    const problems = preflight(options, { ...full, snapshotDate: "2026-09-01" });
+    const stale = options.map((o) => ({ ...o, priceDate: "2026-09-01" }));
+    const problems = preflight(stale, full).filter((p) => p.severity === "fout");
 
-    expect(problems).toEqual([
+    expect(problems.length).toBe(options.length);
+    expect(problems.slice(0, 1)).toEqual([
       expect.objectContaining({ severity: "fout", bericht: expect.stringContaining("verouderd") }),
     ]);
   });
@@ -301,5 +303,44 @@ describe("parseRecipeCount", () => {
 
   it.each([1, 7, 0, 2.5, Number.NaN])("weigert %s", (n) => {
     expect(() => parseRecipeCount(n)).toThrow("2 tot 6");
+  });
+});
+
+describe("prijsdatum per mandje", () => {
+  const seenCatalog: Catalog = {
+    ingredients: { rijst: ing({ naam: "Rijst" }), olie: ing({ naam: "Olie" }), pasta: ing({ naam: "Pasta" }) },
+    products: {
+      rijst: [{ id: "101", name: "AH Rijst", size: 400, price: 1.0, seen: daysAgo(1) }],
+      olie: [{ id: "102", name: "AH Olie", size: 250, price: 2.0, seen: daysAgo(2) }],
+      pasta: [{ id: "103", name: "AH Pasta", size: 500, price: 1.5, seen: daysAgo(30) }],
+    },
+  };
+  const mixed = [
+    rec("v1", "a", [["rijst", 200], ["olie", 20]]),
+    rec("v2", "a", [["rijst", 200], ["olie", 20]]),
+    rec("o1", "a", [["rijst", 200], ["pasta", 100]]),
+  ];
+  const seenCtx: MenuContext & { snapshotDate: string } = {
+    recipes: mixed,
+    catalog: seenCatalog,
+    reference,
+    today: TODAY,
+    snapshotDate: daysAgo(30),
+  };
+
+  it("geeft een mandje de oudste gezien van zijn producten", () => {
+    expect(recomputeOption(seenCtx, [], ["v1", "v2"], []).priceDate).toBe(daysAgo(2));
+    expect(recomputeOption(seenCtx, [], ["v1", "o1"], []).priceDate).toBe(daysAgo(30));
+  });
+
+  it("laat een mandje met alleen verse producten door preflight, ook al zijn andere producten oud", () => {
+    const fresh = recomputeOption(seenCtx, [], ["v1", "v2"], []);
+    expect(preflight([fresh], seenCtx).filter((p) => p.severity === "fout")).toEqual([]);
+  });
+
+  it("weigert een mandje met een product ouder dan 7 dagen", () => {
+    const stale = recomputeOption(seenCtx, [], ["v1", "o1"], []);
+    const errors = preflight([stale], seenCtx).filter((p) => p.severity === "fout");
+    expect(errors.map((e) => e.bericht).join(" ")).toContain("verouderd");
   });
 });

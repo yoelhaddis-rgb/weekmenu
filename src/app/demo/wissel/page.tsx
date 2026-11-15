@@ -4,7 +4,6 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { loadRecipes } from "@/lib/data";
 import { parseDiet } from "@/lib/diet";
-import { demoContext } from "@/lib/demo";
 import { formatEuro } from "@/lib/format";
 import { parsePersons } from "@/lib/persons";
 import { parsePickedIds } from "@/lib/pick";
@@ -69,7 +68,7 @@ export default async function SwapPage({ searchParams }: { searchParams: Promise
         <Link className="underline" href={pickHref("/demo/mandje", picked, persons, diet)}>← Terug naar je mandje</Link>
       </p>
 
-      <PriceNotice snapshotDate={demoContext().snapshotDate} />
+      <PriceNotice snapshotDate={result.priceDate} />
 
       <header className="space-y-3">
         <h1 className="text-3xl font-semibold leading-tight">Wissel een gerecht</h1>

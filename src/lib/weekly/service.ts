@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { NoProductsError } from "../algorithm/basket";
 import { addDays, daysBetween } from "../algorithm/dates";
 import { settleStock } from "../algorithm/pantry";
-import { assertSnapshotFresh } from "../snapshot";
+import { isPriceDateFresh, optionsPriceDate } from "../snapshot";
 import type { Store } from "../store/types";
 import { stockFromChecklist } from "./coldstart";
 import { KeyedMutex } from "./lock";
@@ -189,6 +189,11 @@ export async function generateMenuFor(
     }
     if (!built) return { ok: false, reason: "geen menu mogelijk met de huidige recepten en producten" };
 
+    // De 7-dagenregel geldt per mandje: opties met een te oud product vallen stil weg; alleen als er geen enkele
+    // verse optie overblijft, weigeren we het menu (preflight geeft dan de foutregel per optie).
+    const freshOptions = built.options.filter((o) => isPriceDateFresh(o.priceDate ?? ctx.snapshotDate, ctx.today));
+    if (freshOptions.length > 0) built = { ...built, options: freshOptions };
+
     const problems = [...preflight(built.options, ctx), ...fallback];
     const errors = problems.filter((p) => p.severity === "fout");
     if (errors.length > 0) return { ok: false, reason: errors.map((e) => e.bericht).join("; ") };
@@ -201,7 +206,7 @@ export async function generateMenuFor(
       validUntil: addDays(ctx.today, MENU_VALID_DAYS),
       tokenHash: hash,
       keuken: built.keuken,
-      snapshotDate: ctx.snapshotDate,
+      snapshotDate: optionsPriceDate(built.options, ctx.snapshotDate),
       options: built.options,
       chosen: 0,
       notInStock: [],
@@ -247,6 +252,7 @@ const publicOption = (o: MenuOption): PublicMenuOption => ({
   items: o.items,
   shoppingList: o.shoppingList,
   review: o.review,
+  ...(o.priceDate !== undefined && { priceDate: o.priceDate }),
   savings: o.savings,
   url: o.url,
   selfArranged: o.selfArranged,
@@ -293,13 +299,9 @@ export async function mutate(
   });
 }
 
-function isFresh(snapshotDate: string, today: string): boolean {
-  try {
-    assertSnapshotFresh(snapshotDate, today);
-    return true;
-  } catch {
-    return false;
-  }
+/** De prijsdatum van het gekozen mandje van een menu (bij oudere menu's zonder datum per optie: die van het menu). */
+export function chosenPriceDate(menu: WeeklyMenu): string {
+  return menu.options[menu.chosen]?.priceDate ?? menu.snapshotDate;
 }
 
 const knownIngredients = (ctx: ServiceContext, ids: string[]) =>
@@ -315,13 +317,9 @@ export function reprice(
   customer: Customer,
   ctx: ServiceContext,
 ): { ok: true; repriced: boolean } | { ok: false; reason: string } {
+  let options: MenuOption[];
   try {
-    assertSnapshotFresh(ctx.snapshotDate, ctx.today);
-  } catch {
-    return { ok: false, reason: "prijzen verouderd" };
-  }
-  try {
-    menu.options = menu.options.map((o) =>
+    options = menu.options.map((o) =>
       recomputeOption(ctx, customer.stock, o.recipeIds, menu.notInStock, menu.rejected),
     );
   } catch (error) {
@@ -329,8 +327,17 @@ export function reprice(
     if (error instanceof UnknownRecipeError) return { ok: false, reason: "recept niet meer beschikbaar" };
     throw error;
   }
-  const repriced = menu.snapshotDate !== ctx.snapshotDate;
-  menu.snapshotDate = ctx.snapshotDate;
+  // De 7-dagenregel geldt per mandje: het gekozen mandje moet vers zijn, een ander mandje met een oud product niet.
+  const isFresh = (o: MenuOption) => isPriceDateFresh(o.priceDate ?? ctx.snapshotDate, ctx.today);
+  const chosenOption = options[menu.chosen];
+  if (!chosenOption || !isFresh(chosenOption)) return { ok: false, reason: "prijzen verouderd" };
+  // Oude niet-gekozen opties vallen weg, zodat de klant geen optie ziet die bij bevestigen zou falen.
+  options = options.filter(isFresh);
+  menu.chosen = options.indexOf(chosenOption);
+  menu.options = options;
+  const snapshotDate = optionsPriceDate(options, ctx.snapshotDate);
+  const repriced = menu.snapshotDate !== snapshotDate;
+  menu.snapshotDate = snapshotDate;
   return { ok: true, repriced };
 }
 
@@ -437,7 +444,7 @@ export async function confirmMenu(store: Store, token: string, ctx: ServiceConte
     if (menu.confirmedAt !== undefined) return { ok: true, menu, repriced: false };
 
     // Een menu is 7 dagen geldig en kan met oude prijzen zijn gemaakt: dan eerst opnieuw prijzen en laten zien.
-    if (!isFresh(menu.snapshotDate, ctx.today)) {
+    if (!isPriceDateFresh(chosenPriceDate(menu), ctx.today)) {
       const result = reprice(menu, customer, ctx);
       if (!result.ok) return result;
       await store.saveMenu(menu);

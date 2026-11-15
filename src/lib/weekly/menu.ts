@@ -3,7 +3,7 @@ import { evaluateCombo, selectWeek, type Combo } from "../algorithm/select";
 import type { StockEntry } from "../algorithm/pantry";
 import { basketToItems, buildAddMultipleUrl } from "../ah";
 import { computeSavings } from "../savings";
-import { assertSnapshotFresh } from "../snapshot";
+import { assertSnapshotFresh, basketPriceDate } from "../snapshot";
 import type {
   CustomerState,
   MenuContext,
@@ -109,6 +109,7 @@ export function toMenuOption(
     items,
     shoppingList: shoppingList(combo, ctx),
     review: buildReview(combo),
+    priceDate: basketPriceDate(combo.basket, ctx.catalog, ctx.snapshotDate ?? ctx.today),
     // De HelloFresh-prijs geldt voor een box met precies zoveel porties; bij een ander aantal recepten vergelijken we niet.
     savings:
       combo.recipeIds.length * persons === ctx.reference.portiesPerBox
@@ -177,17 +178,17 @@ export function preflight(
 ): Problem[] {
   const problems: Problem[] = [];
 
-  try {
-    assertSnapshotFresh(ctx.snapshotDate, ctx.today);
-  } catch (error) {
-    problems.push({ severity: "fout", bericht: (error as Error).message });
-  }
-
   const knownProductIds = new Set(
     Object.values(ctx.catalog.products).flatMap((list) => list.map((p) => p.id)),
   );
 
   options.forEach((option, index) => {
+    // De 7-dagenregel geldt per mandje, op de oudste prijsdatum van de producten die erin zitten.
+    try {
+      assertSnapshotFresh(option.priceDate ?? ctx.snapshotDate, ctx.today);
+    } catch (error) {
+      problems.push({ severity: "fout", bericht: `optie ${index + 1}: ${(error as Error).message}` });
+    }
     for (const { productId } of option.items) {
       if (!knownProductIds.has(productId)) {
         problems.push({

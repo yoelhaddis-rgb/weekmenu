@@ -1,5 +1,5 @@
 import { NoProductsError } from "../algorithm/basket";
-import { assertSnapshotFresh } from "../snapshot";
+import { isPriceDateFresh, optionsPriceDate } from "../snapshot";
 import type { Store } from "../store/types";
 import { track } from "./events";
 import { buildWeeklyMenu, preflight, recomputeOption, UnknownRecipeError } from "./menu";
@@ -35,12 +35,6 @@ export async function setCuisinePreference(
     if (new Set(preference.cuisines).size !== preference.cuisines.length) {
       return { ok: false, reason: "kies twee verschillende keukens" };
     }
-    try {
-      assertSnapshotFresh(ctx.snapshotDate, ctx.today);
-    } catch {
-      return { ok: false, reason: "prijzen verouderd" };
-    }
-
     const chosen = normalise(preference);
     // Dezelfde keuze nog eens opslaan verandert niets: een eerder gekozen optie of wissel blijft staan.
     if (sameChoice(chosen, customer.cuisinePreference)) return { ok: true, menu, repriced: false };
@@ -65,12 +59,16 @@ export async function setCuisinePreference(
       if (error instanceof UnknownRecipeError) return { ok: false, reason: "recept niet meer beschikbaar" };
       throw error;
     }
+    // De 7-dagenregel geldt per mandje (oudste product erin): oude opties vallen weg, zonder verse optie weigeren we.
+    options = options.filter((o) => isPriceDateFresh(o.priceDate ?? ctx.snapshotDate, ctx.today));
+    if (options.length === 0) return { ok: false, reason: "prijzen verouderd" };
     if (preflight(options, ctx).some((p) => p.severity === "fout")) {
       return { ok: false, reason: "producten niet meer beschikbaar" };
     }
 
-    const repriced = menu.snapshotDate !== ctx.snapshotDate;
-    const draft = { ...menu, options, chosen: 0, keuken: built.keuken, snapshotDate: ctx.snapshotDate };
+    const snapshotDate = optionsPriceDate(options, ctx.snapshotDate);
+    const repriced = menu.snapshotDate !== snapshotDate;
+    const draft = { ...menu, options, chosen: 0, keuken: built.keuken, snapshotDate };
     customer.history = [...history, { weekOf: menu.weekOf, keuken: built.keuken, recipeIds: options[0].recipeIds }];
     if (chosen) customer.cuisinePreference = chosen;
     else delete customer.cuisinePreference;

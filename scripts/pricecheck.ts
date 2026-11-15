@@ -2,8 +2,10 @@
  * Vergelijkt de ruwe tekst van AH-productpagina's met data/producten.json.
  *
  *   npm run pricecheck -- <ah-raw.jsonl>            toon wat afwijkt
- *   npm run pricecheck -- <ah-raw.jsonl> --apply    neem gewone prijswijzigingen over (en zet de datum op vandaag
- *                                                   als alle producten zijn gelezen en niets op een mens wacht)
+ *   npm run pricecheck -- <ah-raw.jsonl> --apply    neem gewone prijswijzigingen over en zet `gezien` op vandaag
+ *                                                   voor elk product dat in de invoer stond en klopt (ook als de prijs
+ *                                                   gelijk bleef); producten die niet in de invoer stonden houden hun datum
+ *   npm run pricecheck -- --stats                   leeftijd per product en het gewogen aandeel verse hoofdproducten
  *
  * De invoer heeft per regel {"id": "4088", "raw": "Terug Alles van AH 1 . 79 500 g AH Tomaten ..."}.
  * Het uitlezen zelf gebeurt via de browser; zie "Wekelijks de AH-prijzen verversen" in de README.
@@ -11,28 +13,44 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { todayInAmsterdam } from "../src/lib/context";
+import { loadRecipes } from "../src/lib/data";
 import {
-  applyPriceUpdates,
-  canBumpDate,
+  applyCheck,
   compareToSnapshot,
   parseAhRaw,
-  setSnapshotDate,
-  updatablePrice,
+  priceStats,
   type CheckResult,
 } from "../src/lib/pricecheck";
 
 const PRODUCTS_FILE = new URL("../data/producten.json", import.meta.url);
 
-const { values, positionals } = parseArgs({ allowPositionals: true, options: { apply: { type: "boolean" } } });
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: { apply: { type: "boolean" }, stats: { type: "boolean" } },
+});
 const [rawFile] = positionals;
-if (!rawFile) {
-  console.error("Gebruik: npm run pricecheck -- <ah-raw.jsonl> [--apply]");
+if (!rawFile && !values.stats) {
+  console.error("Gebruik: npm run pricecheck -- <ah-raw.jsonl> [--apply]   of   npm run pricecheck -- --stats");
   process.exit(1);
 }
 
 const fileText = readFileSync(PRODUCTS_FILE, "utf8");
-const snapshot = JSON.parse(fileText) as { producten: Record<string, { id: string; naam: string; price: number }[]> };
+const snapshot = JSON.parse(fileText) as {
+  producten: Record<string, { id: string; naam: string; price: number; gezien?: string }[]>;
+};
 const products = Object.entries(snapshot.producten).flatMap(([ingredient, list]) => list.map((p) => ({ ...p, ingredient })));
+
+if (!rawFile) {
+  const today = todayInAmsterdam();
+  const stats = priceStats(products, loadRecipes(), today);
+  for (const row of stats.rows) console.log(`${String(row.ageDays).padStart(4)} d  ${row.gezien}  ${row.id} (${row.ingredient}, "${row.naam}")`);
+  const pct = Math.round(stats.weightedFreshShare * 100);
+  console.log(
+    `\nVandaag ${today}: ${stats.mainFresh} van ${stats.mainProducts} hoofdproducten jonger dan 7 dagen; ` +
+      `gewogen naar gebruik in de recepten is ${pct}% vers.`,
+  );
+  process.exit(0);
+}
 
 const raws = new Map<string, string>();
 for (const line of readFileSync(rawFile, "utf8").split("\n").filter(Boolean)) {
@@ -69,18 +87,11 @@ show("leeg", "Pagina onleesbaar", () => "geen prijs gevonden");
 if (missing.length > 0) console.log(`\nNiet uitgelezen: ${missing.join(", ")}`);
 
 if (values.apply) {
-  const updates = Object.fromEntries(
-    results.flatMap((r) => {
-      const price = updatablePrice(r);
-      return price === null ? [] : [[r.id, price] as const];
-    }),
-  );
-  let text = applyPriceUpdates(fileText, updates);
-  const bump = canBumpDate(results, products.length);
-  if (bump) text = setSnapshotDate(text, todayInAmsterdam());
+  const today = todayInAmsterdam();
+  const { text, prices, seen } = applyCheck(fileText, results, today);
   writeFileSync(PRODUCTS_FILE, text);
   console.log(
-    `\nToegepast: ${Object.keys(updates).length} prijzen. ` +
-      (bump ? `Snapshotdatum gezet op ${todayInAmsterdam()}.` : "Snapshotdatum NIET aangepast: er wacht nog iets op controle of er ontbreken producten."),
+    `\nToegepast: ${Object.keys(prices).length} prijzen overgenomen; gezien gezet op ${today} voor ${seen.length} van ${products.length} producten ` +
+      `(niet voor ${results.length - seen.length} uitgelezen producten die een mens moet bekijken, en niet voor ${missing.length} die niet in de invoer stonden).`,
   );
 }

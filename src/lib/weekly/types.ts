@@ -35,6 +35,8 @@ export interface PublicMenuOption {
   shoppingList: ShoppingLine[];
   review: ReviewItem[];
   savings: Savings | null;
+  /** Oudste uitleesdatum (`gezien`) van de producten in dit mandje: de datum van de prijzen. Ontbreekt bij menu's van vóór deze wijziging. */
+  priceDate?: string;
   /** AH-link die het mandje vult; null als alles al in huis is. */
   url: string | null;
   /** Ingrediënten waarvan de klant de vervanging afwees; die koopt hij zelf en staan niet in het mandje. */
@@ -55,6 +57,8 @@ export interface MenuContext {
   today: string;
   /** Voor hoeveel personen de recepten in `recipes` zijn uitgeschreven; zonder waarde 2. */
   persons?: number;
+  /** Terugvaldatum voor producten zonder `gezien` (prijsdatum van de hele catalogus). */
+  snapshotDate?: string;
 }
 
 /** Wat de klant zelf over de keukens van zijn menu heeft gekozen. */
