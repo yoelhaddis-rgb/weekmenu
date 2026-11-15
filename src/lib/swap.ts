@@ -1,6 +1,7 @@
 import { todayInAmsterdam } from "./context";
 import { loadIngredients, loadRecipes } from "./data";
 import { allowsRecipe, type Diet } from "./diet";
+import { avoidParts } from "./avoid";
 import { priceSummary } from "./pick";
 import { oldestDate } from "./snapshot";
 import { DEFAULT_PERSONS, MAX_PERSONS, MIN_PERSONS } from "./persons";
@@ -47,6 +48,7 @@ export function swapOptions(
   today: string = todayInAmsterdam(),
   persons: number = DEFAULT_PERSONS,
   diet: Diet = "alles",
+  avoid: string[] = [],
 ): SwapResult | null {
   if (!Number.isInteger(persons) || persons < MIN_PERSONS || persons > MAX_PERSONS) return null;
   if (currentIds.length < 2 || !currentIds.includes(replaceId)) return null;
@@ -58,7 +60,7 @@ export function swapOptions(
   const ingredients = loadIngredients();
   for (const recipe of loadRecipes()) {
     if (currentIds.includes(recipe.id)) continue;
-    if (!allowsRecipe(recipe, ingredients, diet)) continue;
+    if (!allowsRecipe(recipe, ingredients, diet, avoid)) continue;
     const swapped = replaceAt(currentIds, replaceId, recipe.id);
     const priced = priceSummary(swapped, today, persons);
     if (!priced) continue;
@@ -74,13 +76,14 @@ export function swapHref(
   currentIds: string[],
   replaceId: string,
   persons: number = DEFAULT_PERSONS,
-  options: { kitchen?: string; diet?: Diet } = {},
+  options: { kitchen?: string; diet?: Diet; avoid?: string[] } = {},
 ): string {
-  const { kitchen, diet = "alles" } = options;
+  const { kitchen, diet = "alles", avoid = [] } = options;
   const parts = currentIds.map((id) => `r=${encodeURIComponent(id)}`);
   parts.push(`v=${encodeURIComponent(replaceId)}`);
   if (kitchen) parts.push(`k=${encodeURIComponent(kitchen)}`);
   if (persons !== DEFAULT_PERSONS) parts.push(`p=${persons}`);
   if (diet !== "alles") parts.push(`dieet=${diet}`);
+  parts.push(...avoidParts(avoid));
   return `/demo/wissel?${parts.join("&")}`;
 }

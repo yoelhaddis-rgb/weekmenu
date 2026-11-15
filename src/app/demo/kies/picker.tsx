@@ -56,7 +56,7 @@ function Icon({ kind }: { kind: "plus" | "check" | "chevron" }) {
  * worden bij het filteren verborgen, zodat GSAP Flip ze soepel kan laten verschuiven; de keuze zelf staat altijd direct
  * vast, ook als een beweging nog loopt of wordt afgebroken.
  */
-export function Picker({ recipes, initialPicked, initialPersons, filterFields, diet = "alles" }: { filterFields?: ReactNode; diet?: Diet; recipes: PickerRecipe[]; initialPicked: string[]; initialPersons: number }) {
+export function Picker({ recipes, initialPicked, initialPersons, filterFields, diet = "alles", avoid = [] }: { filterFields?: ReactNode; diet?: Diet; avoid?: string[]; recipes: PickerRecipe[]; initialPicked: string[]; initialPersons: number }) {
   const [picked, setPicked] = useState(initialPicked);
   const [persons, setPersons] = useState(initialPersons);
   const [keuken, setKeuken] = useState<string | null>(null);
@@ -188,7 +188,7 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
   });
 
   useEffect(() => {
-    window.history.replaceState(null, "", pickHref("/demo/kies", picked, persons, diet));
+    window.history.replaceState(null, "", pickHref("/demo/kies", picked, persons, diet, avoid));
     if (picked.length === 0) {
       setPrice({ state: "none" });
       return;
@@ -223,7 +223,7 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
       clearTimeout(timer);
       controller.abort();
     };
-  }, [picked, persons, diet]);
+  }, [picked, persons, diet, avoid]);
 
   useEffect(() => () => void (noteTimer.current && clearTimeout(noteTimer.current)), []);
 
@@ -444,7 +444,7 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
                 selected ? "border-terra ring-2 ring-terra" : "border-line"
               }`}
             >
-              <Link href={pickHref(`/demo/recept/${recipe.id}`, picked, persons, diet)} prefetch={false} className="block" onClick={(event) => photoTransition(event, pickHref(`/demo/recept/${recipe.id}`, picked, persons, diet))}>
+              <Link href={pickHref(`/demo/recept/${recipe.id}`, picked, persons, diet, avoid)} prefetch={false} className="block" onClick={(event) => photoTransition(event, pickHref(`/demo/recept/${recipe.id}`, picked, persons, diet, avoid))}>
                 <RecipePhoto id={recipe.id} name={recipe.naam} size="card" priority={(visibleIndex.get(recipe.id) ?? 99) < 4} decorative />
                 <span className="block px-3 pb-3 pt-2">
                   <span className="block font-display text-[15px] font-medium leading-snug">{recipe.naam}</span>
@@ -509,7 +509,7 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
                 if (!recipe) return null;
                 return (
                   <li key={id} className="flex items-center justify-between gap-3">
-                    <Link href={pickHref(`/demo/recept/${id}`, picked, persons, diet)} prefetch={false} className="flex min-h-11 min-w-0 flex-1 flex-col justify-center py-1">
+                    <Link href={pickHref(`/demo/recept/${id}`, picked, persons, diet, avoid)} prefetch={false} className="flex min-h-11 min-w-0 flex-1 flex-col justify-center py-1">
                       <span className="truncate font-display text-[15px] font-medium">{recipe.naam}</span>
                       {recipe.tijd ? <span className="text-xs text-soft">ca. {recipe.tijd} min</span> : null}
                     </Link>
@@ -535,7 +535,7 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
             </p>
             {canContinue ? (
               <Link
-                href={pickHref("/demo/mandje", picked, persons, diet)}
+                href={pickHref("/demo/mandje", picked, persons, diet, avoid)}
                 prefetch={false}
                 className="flex min-h-12 items-center justify-center rounded-xl bg-terra px-4 text-base font-semibold text-on-terra active:bg-terra-dark"
               >
@@ -581,7 +581,7 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
           </button>
           {canContinue ? (
             <Link
-              href={pickHref("/demo/mandje", picked, persons, diet)}
+              href={pickHref("/demo/mandje", picked, persons, diet, avoid)}
               prefetch={false}
               className="inline-flex min-h-11 shrink-0 items-center rounded-xl bg-terra px-4 text-sm font-semibold text-on-terra active:bg-terra-dark"
             >

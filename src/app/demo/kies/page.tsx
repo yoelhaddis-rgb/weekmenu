@@ -1,6 +1,8 @@
+import { exceedsAvoided, parseAvoided } from "@/lib/avoid";
 import { allowsRecipe, parseDiet } from "@/lib/diet";
 import { loadIngredients } from "@/lib/data";
 import { DietFields } from "../diet-fields";
+import { AvoidFields, avoidOptions } from "../avoid-fields";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -26,7 +28,7 @@ const button = "block w-full rounded-xl px-4 py-3.5 text-center text-base font-s
 const secondary = `${button} border border-soft/80 bg-card text-ink`;
 const card = "rounded-2xl border border-line bg-card p-4";
 
-export default async function PickPage({ searchParams }: { searchParams: Promise<{ r?: string | string[]; dieet?: string | string[]; p?: string | string[] }> }) {
+export default async function PickPage({ searchParams }: { searchParams: Promise<{ r?: string | string[]; dieet?: string | string[]; niet?: string | string[]; p?: string | string[] }> }) {
   const guard = getGuard();
   if (!guard.admit(clientKeyFrom(await headers())).allowed) {
     return (
@@ -37,11 +39,13 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
     );
   }
 
-  const { r, p, dieet } = await searchParams;
+  const { r, p, dieet, niet } = await searchParams;
   const persons = parsePersons(p);
   const diet = parseDiet(dieet);
+  const ingredients = loadIngredients();
+  const avoid = parseAvoided(niet, Object.keys(ingredients));
   const allRecipes = loadRecipes();
-  const recipes = allRecipes.filter(x => allowsRecipe(x, loadIngredients(), diet));
+  const recipes = allRecipes.filter(x => allowsRecipe(x, ingredients, diet, avoid));
   const requested = r === undefined ? [] : Array.isArray(r) ? r : [r];
   const picked = parsePickedIds(r, recipes.map((x) => x.id));
   const filteredOut = new Set(requested.filter((id) => allRecipes.some((x) => x.id === id) && !recipes.some((x) => x.id === id))).size;
@@ -75,10 +79,12 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
           {filteredOut} {filteredOut === 1 ? "gerecht past" : "gerechten passen"} niet bij dit filter en {filteredOut === 1 ? "is" : "zijn"} uit je keuze gehaald.
         </p>
       )}
-      {recipes.length < MIN_RECIPES_PER_MENU && <p role="status" className="notice">Te weinig gerechten voor een menu. Kies een ander filter.</p>}
+      {exceedsAvoided(niet, Object.keys(ingredients)) && <p role="status" className="notice">Je gaf meer dan 3 ingrediënten op die je niet lust; we gebruikten de eerste 3.</p>}
+      {recipes.length < MIN_RECIPES_PER_MENU && <p role="status" className="notice">Te weinig gerechten voor een menu met dit filter{avoid.length > 0 ? " en je lijst met ingrediënten die je niet lust" : ""}. Kies een ander filter of haal een ingrediënt uit je lijst.</p>}
       <Picker
         diet={diet}
-        filterFields={<DietFields diet={diet} />}
+        avoid={avoid}
+        filterFields={<><DietFields diet={diet} /><AvoidFields avoid={avoid} options={avoidOptions(ingredients)} /></>}
         recipes={recipes.map((x) => ({ id: x.id, naam: x.naam, keuken: x.keuken, vegetarisch: x.vegetarisch, tijd: x.tijd }))}
         initialPicked={picked}
         initialPersons={persons}
