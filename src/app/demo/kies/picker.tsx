@@ -245,7 +245,7 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
     closeTimer.current = setTimeout(() => {
       setSheet("closed");
       if (sheetCloseFocusTarget(pickedRef.current) === "bar") barButtonRef.current?.focus();
-      else gridRef.current?.querySelector<HTMLElement>("button[aria-pressed]")?.focus();
+      else gridRef.current?.querySelector<HTMLElement>("li:not(.hidden) button[aria-pressed]")?.focus();
     }, prefersReducedMotion(window) ? 0 : MOTION.scrimMs);
   };
 
