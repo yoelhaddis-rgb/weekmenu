@@ -42,8 +42,70 @@ const ACTIE_PATTERNS = [
 ];
 const LATER = /\bVanaf (?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)\b/i;
 
+const BLOCK_START = "Alles van ";
+const SIZE_TOKEN = String.raw`(?:per stuk|\d+(?:,\d+)? ?(?:kg|g|ml|cl|l|stuks|stuk))`;
+/** Inhoud (of stuks) vlak voor de prijs: alleen in het nieuwe formaat staat de naam met inhoud vóór de prijs. */
+const SIZE_BEFORE_PRICE = new RegExp(String.raw`(?:^| )${SIZE_TOKEN}(?: Prijs per | Normale prijs per |$)`, "i");
+const TRAILING_SIZES = new RegExp(String.raw`(?: ${SIZE_TOKEN})+$`, "i");
+const SIZE_LAST = new RegExp(String.raw`(${SIZE_TOKEN})$`, "i");
+const UNIT_PRICE = /\s*(Normale prijs|Prijs) per (?:KG|LT) € [\d.,]+(?: (Vandaag|Morgen|t\/m \p{L}+|Nog \d+ dagen?))?$/u;
+const NEXT_PRICE = /^(?: los)?\s+(\d{1,3}) \. (\d{2})(?!\d)/;
+
+const isActie = (text: string) => ACTIE_PATTERNS.some((pattern) => pattern.test(text));
+
+/** Haalt het dubbele merk weg ("AH Biologisch AH Biologisch Spaghetti") en vindt een actietekst tussen de twee. */
+function splitBrand(head: string): { name: string; actie: string | null } {
+  const words = head.split(" ");
+  for (let k = 1; k < words.length; k++) {
+    const brand = words.slice(0, k).join(" ");
+    const rest = words.slice(k).join(" ");
+    if (rest.startsWith(`${brand} `)) return { name: rest, actie: null };
+    const at = rest.indexOf(` ${brand} `);
+    if (at > 0 && isActie(rest.slice(0, at))) return { name: rest.slice(at + 1), actie: rest.slice(0, at) };
+  }
+  return { name: head, actie: null };
+}
+
+/**
+ * Nieuw formaat van ah.nl: "Alles van <merk> [actie] <merk> <naam> <inhoud> [Prijs per KG € x,xx] <euro> . <cent> [los]".
+ * Alleen het productblok telt; navigatietekst ("Bonus", "Mijn Bonus Box") en de rest van de pagina blijven buiten beeld.
+ */
+function parseNewFormat(raw: string): ParsedPage | null {
+  const start = raw.indexOf(BLOCK_START);
+  if (start < 0) return null;
+  const block = raw.slice(start + BLOCK_START.length);
+  const match = PRICE.exec(block);
+  if (!match) return null;
+  let head = block.slice(0, match.index).trim();
+  if (!SIZE_BEFORE_PRICE.test(head)) return null;
+
+  const price = Number(`${match[1]}.${match[2]}`);
+  const after = block.slice(match.index + match[0].length);
+  const second = NEXT_PRICE.exec(after);
+
+  const unit = UNIT_PRICE.exec(head);
+  if (unit) head = head.slice(0, unit.index).trim();
+  const { name: fullName, actie: brandActie } = splitBrand(head);
+  const size = SIZE_LAST.exec(fullName)?.[1] ?? null;
+  const name = fullName.replace(TRAILING_SIZES, "").trim();
+
+  const actie = brandActie ?? (unit?.[1] === "Normale prijs" ? "Normale prijs" : null);
+  return {
+    price,
+    // Een tweede prijs direct na de eerste is de doorgestreepte gewone prijs.
+    normalPrice: second ? Number(`${second[1]}.${second[2]}`) : null,
+    size,
+    name,
+    actie,
+    beginntLater: LATER.test(head),
+    loopt: unit?.[2] ?? null,
+  };
+}
+
 /** Leest de ruwe tekst bovenaan een AH-productpagina. Null als er geen prijs in staat. */
 export function parseAhRaw(raw: string): ParsedPage | null {
+  const modern = parseNewFormat(raw);
+  if (modern) return modern;
   const match = PRICE.exec(raw);
   if (!match) return null;
 

@@ -12,6 +12,80 @@ import {
   type SnapshotProduct,
 } from "./pricecheck";
 
+describe("parseAhRaw, nieuw formaat van ah.nl", () => {
+  const NAV = "Bonus 10% op Bio & AH Terra assortiment Mijn Bonus Box Terug naar overzicht ";
+  const TAIL = " Voeg toe Na bezorging minimaal 5 dagen houdbaar Bonus Mijn Bonus Box korting";
+
+  it("leest een gewoon product en haalt het merk niet dubbel in de naam", () => {
+    const parsed = parseAhRaw(`${NAV}Alles van AH AH Tomaten 500 g Prijs per KG € 3,78 1 . 89${TAIL}`);
+
+    expect(parsed).toMatchObject({ price: 1.89, normalPrice: null, size: "500 g", name: "AH Tomaten", actie: null });
+  });
+
+  it("haalt het dubbele merk met twee woorden weg", () => {
+    const parsed = parseAhRaw("Alles van AH Biologisch AH Biologisch Spaghetti 500 g Prijs per KG € 1,38 0 . 69 Voeg toe");
+
+    expect(parsed).toMatchObject({ price: 0.69, size: "500 g", name: "AH Biologisch Spaghetti" });
+  });
+
+  it("leest een product per stuk", () => {
+    const parsed = parseAhRaw(`${NAV}Alles van AH AH Paprika rood per stuk 1 . 29${TAIL}`);
+
+    expect(parsed).toMatchObject({ price: 1.29, size: "per stuk", name: "AH Paprika rood", actie: null });
+  });
+
+  it("leest stuks zonder gewicht en stuks met gewicht", () => {
+    expect(parseAhRaw("Alles van AH AH Knoflook 2 stuks 1 . 29 Voeg toe")).toMatchObject({
+      price: 1.29,
+      name: "AH Knoflook",
+      size: "2 stuks",
+    });
+    expect(parseAhRaw("Alles van AH AH Tortilla naturel wraps medium 8 stuks 320 g Prijs per KG € 2,94 0 . 94 Voeg toe")).toMatchObject({
+      price: 0.94,
+      name: "AH Tortilla naturel wraps medium",
+      size: "320 g",
+    });
+  });
+
+  it("leest liters en een merk van een ander huis", () => {
+    expect(parseAhRaw("Alles van AH AH Ketjap manis 0,5 l Prijs per LT € 2,96 1 . 48 Voeg toe")).toMatchObject({
+      price: 1.48,
+      size: "0,5 l",
+      name: "AH Ketjap manis",
+    });
+    expect(parseAhRaw("Alles van De Zaanse Hoeve De Zaanse Hoeve Mild 45+ geraspt 200 g Prijs per KG € 10,25 2 . 05 Voeg toe")).toMatchObject({
+      price: 2.05,
+      name: "De Zaanse Hoeve Mild 45+ geraspt",
+    });
+  });
+
+  it("negeert het achtervoegsel los", () => {
+    const parsed = parseAhRaw("Alles van AH AH Olijfolie mild 250 ml Prijs per LT € 11,96 2 . 99 los Voeg toe");
+
+    expect(parsed).toMatchObject({ price: 2.99, size: "250 ml", name: "AH Olijfolie mild", actie: null });
+  });
+
+  it("vindt een meer-stuks-actie in het productblok", () => {
+    const parsed = parseAhRaw(
+      "Alles van AH 2 voor 2.49 AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 Vandaag 1 . 69 Voeg toe Na bezorging minimaal 2 dagen houdbaar",
+    );
+
+    expect(parsed).toMatchObject({ price: 1.69, name: "AH Spinazie kleinverpakking", actie: "2 voor 2.49", loopt: "Vandaag" });
+    expect(compareToSnapshot({ id: "1", naam: "AH Spinazie kleinverpakking 200 g", price: 1.69 }, parsed)).toMatchObject({
+      status: "actie",
+      betrouwbaar: true,
+    });
+  });
+
+  it("vindt geen actie in navigatietekst of in de rest van de pagina", () => {
+    const parsed = parseAhRaw(`${NAV}Alles van AH AH Tomaten 500 g Prijs per KG € 3,78 1 . 89${TAIL}`);
+
+    expect(parsed?.actie).toBeNull();
+    expect(parsed?.beginntLater).toBe(false);
+    expect(parsed?.loopt).toBeNull();
+  });
+});
+
 describe("parseAhRaw", () => {
   it("leest prijs, inhoud en naam van een gewone productpagina", () => {
     const parsed = parseAhRaw("Terug Alles van AH 1 . 79 500 g AH Tomaten 500 g · Prijs per KG € 3,58");
