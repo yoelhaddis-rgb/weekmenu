@@ -14,7 +14,7 @@ import {
   reuseHighlights,
 } from "@/lib/demo";
 import { formatCuisines, formatDateNl, formatEuro } from "@/lib/format";
-import { siteConfig } from "@/lib/site";
+import { linkAttrs, siteConfig } from "@/lib/site";
 import { AllergyNotice } from "@/app/allergy-notice";
 import { swapHref } from "@/lib/swap";
 import type { MenuOption } from "@/lib/weekly/types";
@@ -69,7 +69,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
         <h1 className="text-2xl font-semibold">Jouw weekmenu, zo ziet het eruit</h1>
         <p className="text-sm/6 opacity-80">
           Een voorbeeldweek voor 2 personen, berekend op echte AH-prijzen van {formatDateNl(ctx.snapshotDate)}. Je hoeft
-          niets in te vullen en we slaan niets van je op.
+          niets in te vullen; alleen als je zelf feedback achterlaat, bewaren we die.
         </p>
       </header>
 
@@ -151,13 +151,13 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
           Dit is een experiment. Zou je dit elke week willen gebruiken, en wat mist er? Elke reactie helpt.
         </p>
         {feedbackUrl && (
-          <a href={feedbackUrl} className={primary} rel="noopener noreferrer" target="_blank">
+          <a {...linkAttrs(feedbackUrl, "/demo")} className={primary}>
             Geef je reactie
           </a>
         )}
       </section>
 
-      <AllergyNotice feedbackUrl={feedbackUrl} />
+      <AllergyNotice feedbackUrl={feedbackUrl} source="/demo" />
 
       <footer className="space-y-2 pt-4 text-xs/5 opacity-70">
         <p>

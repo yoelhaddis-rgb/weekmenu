@@ -16,7 +16,7 @@ import {
   recipeAloneCost,
   sharedIngredients,
 } from "@/lib/recipe-detail";
-import { siteConfig } from "@/lib/site";
+import { linkAttrs, siteConfig } from "@/lib/site";
 import { AllergyNotice } from "@/app/allergy-notice";
 import { clientKeyFrom } from "@/lib/web/client";
 import { getGuard } from "@/lib/web/guard";
@@ -239,11 +239,11 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         <section className={`${card} space-y-2`}>
           <h2 className="text-lg font-semibold">Mis je iets op deze pagina?</h2>
           <p className="text-sm/6 text-soft">Dit is een experiment. Elke reactie helpt, ook als iets niet klopt.</p>
-          <a href={feedbackUrl} className={secondary} rel="noopener noreferrer" target="_blank">Geef je reactie</a>
+          <a {...linkAttrs(feedbackUrl, `/demo/recept/${recipeId}`)} className={secondary}>Geef je reactie</a>
         </section>
       )}
 
-      <AllergyNotice feedbackUrl={feedbackUrl} />
+      <AllergyNotice feedbackUrl={feedbackUrl} source="/demo/recept" />
 
       <footer className="space-y-2 pt-4 text-xs/5 text-soft">
         <p>
