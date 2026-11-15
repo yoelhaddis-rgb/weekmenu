@@ -110,11 +110,11 @@ html {
   to { opacity: 1; transform: none; }
 }
 .rise {
-  animation: rise var(--m-rise) var(--m-ease) both;
+  animation: rise var(--m-rise) var(--m-ease) backwards;
   animation-delay: calc(var(--i, 0) * var(--m-stagger));
 }
 .card-in {
-  animation: rise var(--m-card) var(--m-ease) both;
+  animation: rise var(--m-card) var(--m-ease) backwards;
   animation-delay: calc(var(--i, 0) * var(--m-card-stagger));
 }
 .reveal {
@@ -128,6 +128,9 @@ html {
   transform: translateY(var(--m-rise-y));
 }
 
+/* Let op: de opkomst gebruikt fill-mode backwards (niet both). Een animatie die na afloop de eindstand blijft vasthouden zorgt dat
+   Chrome een foto pas laat meetellen voor LCP als de animatie weg is (kies-pagina: LCP 4,9 s i.p.v. 1,8 s). De eindstand staat
+   al in de gewone stijl, dus vasthouden is niet nodig. */
 /* Signatuur 1: de stapel receptkaarten waaiert één keer open. */
 @keyframes fan-open {
   from { opacity: 0; transform: translate(-50%, var(--m-fan-y)) scale(var(--m-fan-scale)) rotate(0deg); }
@@ -136,11 +139,18 @@ html {
 .fan-card {
   position: absolute;
   left: 50%;
-  top: 0.75rem;
-  width: 56%;
+  top: 0.5rem;
+  width: 48%;
   transform: translate(calc(-50% + var(--x, 0%)), 0) rotate(var(--r, 0deg));
-  animation: fan-open var(--m-fan) var(--m-ease) both;
+  animation: fan-open var(--m-fan) var(--m-ease) backwards;
   animation-delay: calc(var(--i, 0) * var(--m-fan-stagger) + 200ms);
+}
+
+@media (min-width: 768px) {
+  .fan-card {
+    top: 0.75rem;
+    width: 56%;
+  }
 }
 
 /* Signatuur 3: bottom sheet met scrim. */
@@ -157,6 +167,17 @@ html {
 ::view-transition-group(recipe-photo) {
   animation-duration: var(--m-transition);
   animation-timing-function: var(--m-ease);
+  overflow: clip;
+  border-radius: 1rem;
+}
+/* De kaartfoto is 4:3 en de receptfoto vierkant. Zonder dit rekt de browser de momentopnamen uit; met object-fit: cover
+   vullen ze het kader steeds met behoud van verhouding (de foto wordt bijgesneden, nooit vervormd). */
+::view-transition-old(recipe-photo),
+::view-transition-new(recipe-photo) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
 }
 ::view-transition-old(root),
 ::view-transition-new(root) {

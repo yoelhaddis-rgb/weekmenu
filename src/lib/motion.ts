@@ -42,7 +42,22 @@ export const MOTION = {
   countMs: 700,
   /** Gedeelde overgang van kaartfoto naar receptfoto. */
   transitionMs: 500,
+  /** GSAP op het keuzescherm (in seconden, want GSAP rekent zo): kaarten die bij filteren verschuiven. */
+  flipSec: 0.4,
+  /** Kaarten die bij filteren in- of uitfaden, en het keuzepaneel. */
+  fadeSec: 0.25,
+  fadeScale: 0.96,
+  fadeDistancePx: 6,
+  /** Vinkje dat verschijnt: schaalt zonder overshoot naar zijn plek. */
+  popSec: 0.3,
+  popScale: 0.7,
+  /** Korte schud van de balk als de keuze vol is: dit is het enige dat heen en weer beweegt. */
+  shakeSec: 0.3,
+  shakePx: 6,
 } as const;
+
+/** Naam waaronder GSAP de easing uit MOTION.ease kent (zie src/lib/gsap-motion.ts). */
+export const GSAP_EASE = "mix";
 
 /** De tokens als CSS custom properties, voor op het html-element. */
 export function motionCssVars(): Record<string, string> {

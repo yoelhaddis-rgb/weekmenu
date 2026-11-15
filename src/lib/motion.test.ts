@@ -54,6 +54,14 @@ describe("MOTION tokens", () => {
       scrimMs: 300,
       countMs: 700,
       transitionMs: 500,
+      flipSec: 0.4,
+      fadeSec: 0.25,
+      fadeScale: 0.96,
+      fadeDistancePx: 6,
+      popSec: 0.3,
+      popScale: 0.7,
+      shakeSec: 0.3,
+      shakePx: 6,
     });
   });
 
@@ -83,5 +91,21 @@ describe("tween", () => {
     expect(tween(10, 20, 0)).toBe(10);
     expect(tween(10, 20, 1)).toBe(20);
     expect(tween(10, 20, 0.5)).toBeGreaterThan(15);
+  });
+});
+
+describe("GSAP op het keuzescherm", () => {
+  const picker = readFileSync(join(process.cwd(), "src", "app", "demo", "kies", "picker.tsx"), "utf8");
+
+  it("gebruikt voor elke tween de tokens, geen eigen duur of veer", () => {
+    expect(picker).not.toMatch(/duration:\s*[0-9.]/);
+    expect(picker).not.toMatch(/ease:\s*"(?!none")/); // alleen GSAP_EASE (of "none" voor de lineaire schud)
+    expect(picker).not.toMatch(/back\.|elastic|bounce/);
+  });
+
+  it("geeft CustomEase de getallen van MOTION.ease", () => {
+    const gsapMotion = readFileSync(join(process.cwd(), "src", "lib", "gsap-motion.ts"), "utf8");
+    expect(gsapMotion).toContain("CustomEase.create(GSAP_EASE, MOTION.ease");
+    expect(MOTION.ease.replace(/^cubic-bezier\(|\)$/g, "").replace(/\s+/g, "")).toBe("0.22,1,0.36,1");
   });
 });

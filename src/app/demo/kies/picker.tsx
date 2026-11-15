@@ -9,7 +9,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { MAX_RECIPES_PER_MENU, MIN_RECIPES_PER_MENU } from "@/lib/algorithm/select";
 import { filterRecipes, kitchenCounts, toggleSelection, visibleIdsChanged } from "@/lib/browse";
 import { formatEuro } from "@/lib/format";
-import { MOTION, kitchenChipLabel, prefersReducedMotion } from "@/lib/motion";
+import { GSAP_EASE, MOTION, kitchenChipLabel, prefersReducedMotion } from "@/lib/motion";
+import "@/lib/gsap-motion";
 import { MAX_PERSONS, MIN_PERSONS } from "@/lib/persons";
 import { requestPrice } from "@/lib/price-client";
 import { pickHref } from "@/lib/recipe-detail";
@@ -99,15 +100,16 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
         return;
       }
       Flip.from(state, {
-        duration: 0.35,
-        ease: "power2.out",
+        duration: MOTION.flipSec,
+        ease: GSAP_EASE,
         absolute: true,
-        onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out", clearProps: "opacity,transform" }),
-        onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.96, duration: 0.2, ease: "power2.in" }),
+        onEnter: (els) =>
+          gsap.fromTo(els, { opacity: 0, scale: MOTION.fadeScale }, { opacity: 1, scale: 1, duration: MOTION.fadeSec, ease: GSAP_EASE, clearProps: "opacity,transform" }),
+        onLeave: (els) => gsap.to(els, { opacity: 0, scale: MOTION.fadeScale, duration: MOTION.fadeSec, ease: GSAP_EASE }),
         onComplete: releaseHeight,
       });
       // Vangnet: de vastgezette hoogte gaat er altijd af, ook als de beweging niets te doen had of is afgebroken.
-      gsap.delayedCall(0.8, releaseHeight);
+      gsap.delayedCall(MOTION.flipSec * 2, releaseHeight);
     },
     { scope: rootRef, dependencies: [keuken] },
   );
@@ -116,7 +118,7 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
   useGSAP(
     () => {
       if (kitchenOpen && panelRef.current && !prefersReducedMotion(window)) {
-        gsap.fromTo(panelRef.current, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out", clearProps: "opacity,transform" });
+        gsap.fromTo(panelRef.current, { opacity: 0, y: -MOTION.fadeDistancePx }, { opacity: 1, y: 0, duration: MOTION.fadeSec, ease: GSAP_EASE, clearProps: "opacity,transform" });
       }
     },
     { scope: rootRef, dependencies: [kitchenOpen] },
@@ -282,10 +284,10 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
     if (next.full && barRef.current) {
       // Eén kort schudden van de balk; een eerder schudden eerst stoppen.
       gsap.killTweensOf(barRef.current);
-      gsap.fromTo(barRef.current, { x: 0 }, { keyframes: { x: [-6, 6, -4, 4, 0] }, duration: 0.3, ease: "power1.inOut", clearProps: "transform" });
+      gsap.fromTo(barRef.current, { x: 0 }, { keyframes: { x: [-MOTION.shakePx, MOTION.shakePx, -MOTION.shakePx / 2, MOTION.shakePx / 2, 0] }, duration: MOTION.shakeSec, ease: "none", clearProps: "transform" });
     } else if (next.ids.includes(id)) {
       const badge = gridRef.current?.querySelector<HTMLElement>(`[data-pop="${CSS.escape(id)}"]`);
-      if (badge) gsap.fromTo(badge, { scale: 0.7 }, { scale: 1, duration: 0.25, ease: "back.out(2)", overwrite: true, clearProps: "transform" });
+      if (badge) gsap.fromTo(badge, { scale: MOTION.popScale }, { scale: 1, duration: MOTION.popSec, ease: GSAP_EASE, overwrite: true, clearProps: "transform" });
     }
   });
 

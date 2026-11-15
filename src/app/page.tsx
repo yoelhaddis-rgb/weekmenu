@@ -31,13 +31,13 @@ export default function Home() {
   const contactHref = feedbackUrl ?? (email ? `mailto:${email}` : null);
 
   return (
-    <main className="mx-auto max-w-xl space-y-8 px-5 py-12 md:max-w-4xl">
-      <header className="grid items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-10">
-        <div className="space-y-4">
+    <main className="mx-auto max-w-xl space-y-8 px-5 py-6 md:max-w-4xl md:py-12">
+      <header className="grid gap-y-4 md:grid-cols-[1.1fr_1fr] md:content-center md:gap-x-10 md:gap-y-6">
+        <div className="space-y-3 md:col-start-1 md:row-start-1 md:space-y-4">
           <p className="rise text-sm font-semibold uppercase tracking-wide text-soft" style={{ "--i": 0 } as CSSProperties}>
             Weekmenu · pilot
           </p>
-          <h1 className="text-4xl/10 font-semibold">
+          <h1 className="text-3xl/9 font-semibold md:text-4xl/10">
             <span className="rise block" style={{ "--i": 1 } as CSSProperties}>Een weekmenu</span>{" "}
             <span className="rise block" style={{ "--i": 2 } as CSSProperties}>dat past bij je</span>{" "}
             <span className="rise block" style={{ "--i": 3 } as CSSProperties}>Albert Heijn-mandje</span>
@@ -46,17 +46,9 @@ export default function Home() {
             Kies je gerechten, voor 1 tot 6 personen. Wij zoeken het mandje waarin de hele verpakkingen zo goed mogelijk
             opgaan. Eén tik vult je AH-mandje; je betaalt zelf in de AH-app.
           </p>
-          <div className="rise flex flex-col gap-2 sm:flex-row md:flex-col" style={{ "--i": 5 } as CSSProperties}>
-            <a href="/demo/kies" className={primary}>Kies je gerechten</a>
-            <a href="/demo" className={secondary}>Laat ons de voordeligste mix zoeken (2 personen)</a>
-          </div>
-          {contactHref && (
-            <p className="rise text-sm text-soft" style={{ "--i": 6 } as CSSProperties}>
-              Liever elke week een menu in je berichten? <a className="underline" href={contactHref} rel="noopener noreferrer">Doe mee aan de pilot</a>.
-            </p>
-          )}
         </div>
-        <div className="relative mx-auto h-60 w-full max-w-sm md:h-72" aria-label="Voorbeeldgerechten" role="group">
+        {/* Op mobiel staat de stapel tussen uitleg en knop, zodat alles boven de vouw past; vaste hoogte, dus geen verschuiving. */}
+        <div className="relative mx-auto h-44 w-full max-w-sm md:col-start-2 md:row-span-2 md:row-start-1 md:h-72 md:self-center" aria-label="Voorbeeldgerechten" role="group">
           {FAN.map(({ id, x, r, i, z }) => {
             const recipe = recipes.find((item) => item.id === id);
             if (!recipe) return null;
@@ -72,9 +64,22 @@ export default function Home() {
             );
           })}
         </div>
+        <div className="space-y-3 md:col-start-1 md:row-start-2 md:space-y-4">
+          <div className="rise flex flex-col gap-2 sm:flex-row md:flex-col" style={{ "--i": 5 } as CSSProperties}>
+            <a href="/demo/kies" className={primary}>Kies je gerechten</a>
+            <a href="/demo" className={secondary}>Laat ons de voordeligste mix zoeken (2 personen)</a>
+          </div>
+          {contactHref && (
+            <p className="rise text-sm text-soft" style={{ "--i": 6 } as CSSProperties}>
+              Liever elke week een menu in je berichten? <a className="underline" href={contactHref} rel="noopener noreferrer">Doe mee aan de pilot</a>.
+            </p>
+          )}
+        </div>
       </header>
 
-      <PriceNotice snapshotDate={priceDate} />
+      <div className="md:max-w-xl">
+        <PriceNotice snapshotDate={priceDate} />
+      </div>
 
       {example && (
         <Reveal className="md:max-w-xl">
