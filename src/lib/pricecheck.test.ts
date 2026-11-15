@@ -77,6 +77,35 @@ describe("parseAhRaw, nieuw formaat van ah.nl", () => {
     });
   });
 
+  it("pakt bij twee prijzen de gewone prijs via de eenheidsprijs, in beide volgordes", () => {
+    const a = parseAhRaw("Alles van AH 2 voor 2.49 AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 t/m zondag 1 . 69 1 . 27 Voeg toe");
+    expect(a).toMatchObject({ price: 1.27, normalPrice: 1.69 });
+    const b = parseAhRaw("Alles van AH AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 t/m zondag 1 . 27 1 . 69 Voeg toe");
+    expect(b).toMatchObject({ price: 1.27, normalPrice: 1.69 });
+  });
+
+  it("neemt geen normale prijs aan als de eenheidsprijs er niet bij past", () => {
+    const parsed = parseAhRaw("Alles van AH AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 t/m zondag 1 . 27 0 . 99 Voeg toe");
+
+    expect(parsed?.normalPrice).toBeNull();
+  });
+
+  it("zoekt de prijs niet voorbij Voeg toe, Niet leverbaar of Anderen kochten ook", () => {
+    expect(parseAhRaw("Alles van AH AH Tomaten 500 g Niet leverbaar Anderen kochten ook AH Appels 1 kg 1 . 99")).toBeNull();
+    expect(parseAhRaw("Alles van AH AH Tomaten 500 g Prijs per KG € 3,78 Anderen kochten ook AH Appels 1 kg 1 . 99")).toBeNull();
+  });
+
+  it("valt met Alles van niet terug op het oude pad over de hele pagina", () => {
+    expect(parseAhRaw("Alles van AH AH Tomaten 500 g Niet leverbaar Elders op de pagina 3 . 45 en meer")).toBeNull();
+  });
+
+  it("herkent Vanaf maandag na de eenheidsprijs", () => {
+    const parsed = parseAhRaw("Alles van AH AH Tomaten 500 g Normale prijs per KG € 3,78 Vanaf maandag 1 . 89 Voeg toe");
+
+    expect(parsed).toMatchObject({ price: 1.89, beginntLater: true });
+    expect(parsed?.actie).not.toBeNull();
+  });
+
   it("vindt geen actie in navigatietekst of in de rest van de pagina", () => {
     const parsed = parseAhRaw(`${NAV}Alles van AH AH Tomaten 500 g Prijs per KG € 3,78 1 . 89${TAIL}`);
 

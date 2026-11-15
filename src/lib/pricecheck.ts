@@ -48,7 +48,19 @@ const SIZE_TOKEN = String.raw`(?:per stuk|\d+(?:,\d+)? ?(?:kg|g|ml|cl|l|stuks|st
 const SIZE_BEFORE_PRICE = new RegExp(String.raw`(?:^| )${SIZE_TOKEN}(?: Prijs per | Normale prijs per |$)`, "i");
 const TRAILING_SIZES = new RegExp(String.raw`(?: ${SIZE_TOKEN})+$`, "i");
 const SIZE_LAST = new RegExp(String.raw`(${SIZE_TOKEN})$`, "i");
-const UNIT_PRICE = /\s*(Normale prijs|Prijs) per (?:KG|LT) € [\d.,]+(?: (Vandaag|Morgen|t\/m \p{L}+|Nog \d+ dagen?))?$/u;
+const UNIT_PRICE =
+  /\s*(Normale prijs|Prijs) per (KG|LT) € ([\d.,]+)(?: (Vandaag|Morgen|t\/m \p{L}+|Nog \d+ dagen?|Vanaf \p{L}+))?$/u;
+const BLOCK_END = /\b(?:Voeg toe|Kies|Anderen kochten ook|Niet leverbaar)\b/;
+const PRICE_TOLERANCE = 0.05;
+
+/** Eenheidsprijs (per kg of liter, "8,45") maal de inhoud van de verpakking; null als we de inhoud niet kunnen omrekenen. */
+function unitPriceTimesSize(unitPrice: string, size: string | null): number | null {
+  const m = /^(\d+(?:,\d+)?) ?(kg|g|ml|cl|l)$/i.exec(size ?? "");
+  if (!m) return null;
+  const amount = Number(m[1].replace(",", "."));
+  const factor = { kg: 1, g: 0.001, l: 1, ml: 0.001, cl: 0.01 }[m[2].toLowerCase() as "kg"];
+  return Number(unitPrice.replace(",", ".")) * amount * factor;
+}
 const NEXT_PRICE = /^(?: los)?\s+(\d{1,3}) \. (\d{2})(?!\d)/;
 
 const isActie = (text: string) => ACTIE_PATTERNS.some((pattern) => pattern.test(text));
@@ -70,42 +82,48 @@ function splitBrand(head: string): { name: string; actie: string | null } {
  * Nieuw formaat van ah.nl: "Alles van <merk> [actie] <merk> <naam> <inhoud> [Prijs per KG € x,xx] <euro> . <cent> [los]".
  * Alleen het productblok telt; navigatietekst ("Bonus", "Mijn Bonus Box") en de rest van de pagina blijven buiten beeld.
  */
-function parseNewFormat(raw: string): ParsedPage | null {
+function parseNewFormat(raw: string): ParsedPage | null | "oud" {
   const start = raw.indexOf(BLOCK_START);
-  if (start < 0) return null;
-  const block = raw.slice(start + BLOCK_START.length);
+  if (start < 0) return "oud";
+  const rest = raw.slice(start + BLOCK_START.length);
+  // Na deze woorden begint de rest van de pagina (knoppen, uitverkocht, andere producten): daar zoeken we niet meer.
+  const end = BLOCK_END.exec(rest)?.index ?? rest.length;
+  const block = rest.slice(0, end);
   const match = PRICE.exec(block);
   if (!match) return null;
   let head = block.slice(0, match.index).trim();
-  if (!SIZE_BEFORE_PRICE.test(head)) return null;
+  if (!SIZE_BEFORE_PRICE.test(head)) return "oud";
 
-  const price = Number(`${match[1]}.${match[2]}`);
-  const after = block.slice(match.index + match[0].length);
-  const second = NEXT_PRICE.exec(after);
+  const first = Number(`${match[1]}.${match[2]}`);
+  const secondMatch = NEXT_PRICE.exec(block.slice(match.index + match[0].length));
+  const second = secondMatch ? Number(`${secondMatch[1]}.${secondMatch[2]}`) : null;
 
+  const later = LATER.test(head);
   const unit = UNIT_PRICE.exec(head);
   if (unit) head = head.slice(0, unit.index).trim();
   const { name: fullName, actie: brandActie } = splitBrand(head);
   const size = SIZE_LAST.exec(fullName)?.[1] ?? null;
   const name = fullName.replace(TRAILING_SIZES, "").trim();
 
-  const actie = brandActie ?? (unit?.[1] === "Normale prijs" ? "Normale prijs" : null);
-  return {
-    price,
-    // Een tweede prijs direct na de eerste is de doorgestreepte gewone prijs.
-    normalPrice: second ? Number(`${second[1]}.${second[2]}`) : null,
-    size,
-    name,
-    actie,
-    beginntLater: LATER.test(head),
-    loopt: unit?.[2] ?? null,
-  };
+  // Bij twee prijzen is de gewone prijs de prijs die bij de eenheidsprijs past; past geen van beide, dan weten we het niet.
+  let price = first;
+  let normalPrice: number | null = null;
+  if (second !== null) {
+    const expected = unit ? unitPriceTimesSize(unit[3], size) : null;
+    if (expected !== null && Math.abs(expected - second) <= PRICE_TOLERANCE) normalPrice = second;
+    else if (expected !== null && Math.abs(expected - first) <= PRICE_TOLERANCE) [price, normalPrice] = [second, first];
+  }
+
+  const laterText = /Vanaf \p{L}+/u.exec(head + " " + (unit?.[4] ?? ""))?.[0];
+  const actie = brandActie ?? (unit?.[1] === "Normale prijs" ? "Normale prijs" : null) ?? (later ? (laterText ?? "Vanaf") : null);
+  const loopt = unit?.[4] && !LATER.test(unit[4]) ? unit[4] : null;
+  return { price, normalPrice, size, name, actie, beginntLater: later, loopt };
 }
 
 /** Leest de ruwe tekst bovenaan een AH-productpagina. Null als er geen prijs in staat. */
 export function parseAhRaw(raw: string): ParsedPage | null {
   const modern = parseNewFormat(raw);
-  if (modern) return modern;
+  if (modern !== "oud") return modern;
   const match = PRICE.exec(raw);
   if (!match) return null;
 
