@@ -443,8 +443,9 @@ describe("updatablePrice", () => {
     expect(run(4.29, "Terug Alles van AH voor 3.99 3 . 99 4.49 300 g AH Aubergine 300 g Vandaag")).toBe(4.49);
   });
 
-  it("neemt bij een 2-voor-actie de prijs voor één stuk over, want die verandert niet door de actie", () => {
-    expect(run(1.05, "Terug Alles van AH 2 voor 1.19 0 . 99 per stuk AH Aubergine per stuk Vanaf maandag")).toBe(0.99);
+  // FBB-73: bij stuks is de gewone prijs niet via een eenheidsprijs te controleren; een mens bevestigt de wijziging.
+  it("neemt bij een 2-voor-actie op een stuksproduct een gewijzigde prijs niet automatisch over", () => {
+    expect(run(1.05, "Terug Alles van AH 2 voor 1.19 0 . 99 per stuk AH Aubergine per stuk Vanaf maandag")).toBeNull();
   });
 
   it("neemt niets over als niet duidelijk is of de getoonde prijs de actieprijs is", () => {
@@ -512,5 +513,164 @@ describe("pricecheck, tekst na de prijs en eenheidsprijscontrole (Fable-review)"
   it("vertrouwt een meer-stuks-actie wel als de eenheidsprijs klopt", () => {
     const parsed = parseAhRaw("Alles van AH 2 voor 2.49 AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 Vandaag 1 . 69 Voeg toe");
     expect(isVerified(compareToSnapshot(snap(1.69), parsed))).toBe(true);
+  });
+});
+
+describe("pricecheck, restpunten FBB-73", () => {
+  const aubergine = (price: number) => ({ id: "4180", naam: "AH Aubergine", price });
+  const stuks = (prijs: string) => `Alles van AH 2 voor 1.19 AH Aubergine per stuk ${prijs} Voeg toe`;
+
+  it("neemt bij een stuksproduct met meer-stuks-actie een gewijzigde prijs niet automatisch over", () => {
+    const result = compareToSnapshot(aubergine(1.05), parseAhRaw(stuks("1 . 09")));
+    expect(result.status).toBe("actie");
+    expect(updatablePrice(result)).toBeNull();
+    expect(isVerified(result)).toBe(false);
+  });
+
+  it("bevestigt bij een stuksproduct met meer-stuks-actie wel een ongewijzigde prijs", () => {
+    expect(isVerified(compareToSnapshot(aubergine(1.09), parseAhRaw(stuks("1 . 09"))))).toBe(true);
+  });
+
+  it("geldt ook voor een verpakking van een aantal stuks", () => {
+    const parsed = parseAhRaw("Alles van AH 2 voor 2.00 AH Gele uien 3 stuks 0 . 95 Voeg toe");
+    const result = compareToSnapshot({ id: "525847", naam: "AH Gele uien", price: 0.89 }, parsed);
+    expect(updatablePrice(result)).toBeNull();
+  });
+
+  it("leest het productblok vanaf de laatste 'Alles van' vóór de prijs", () => {
+    const parsed = parseAhRaw("Menu Alles van de Bonus Bekijk Terug Alles van AH AH Tomaten 500 g 1 . 79 Voeg toe");
+    expect(parsed?.name).toBe("AH Tomaten");
+    expect(parsed?.price).toBe(1.79);
+  });
+
+  it.each([
+    ["promotekst na de prijs", "Alles van AH AH Kipfilet 300 g Prijs per KG € 13,30 3 . 99 voor 3.99 Vandaag", "AH Kipfilet", 4.49],
+    ["volumekorting in de naam", "Alles van AH AH Aubergine 2 voor 1.19 AH Aubergine per stuk 0 . 99", "AH Aubergine", 1.09],
+  ])("neemt niets automatisch over bij %s (review FBB-73)", (_label, raw, naam, price) => {
+    expect(updatablePrice(compareToSnapshot({ id: "1", naam, price }, parseAhRaw(raw)))).toBeNull();
+  });
+});
+
+describe("pricecheck, Codex-review FBB-73", () => {
+  const snap = (price: number) => ({ id: "4180", naam: "AH Aubergine", price });
+  const nothingAutomatic = (raw: string, price = 1.09) => {
+    const result = compareToSnapshot(snap(price), parseAhRaw(raw));
+    expect(updatablePrice(result)).toBeNull();
+    expect(isVerified(result)).toBe(false);
+  };
+
+  it("leest geen prijs uit navigatie vóór het productblok", () => {
+    nothingAutomatic("Menu 0 . 99 per stuk AH Aubergine per stuk Alles van AH AH Aubergine per stuk Niet leverbaar");
+  });
+
+  it("verliest geen actietekst als er twee keer 'Alles van' in het blok staat", () => {
+    nothingAutomatic("Alles van AH 25% korting op Alles van AH Aubergine per stuk 0 . 99 Voeg toe");
+  });
+
+  it("leest het blok na meerdere 'Alles van' wel, maar neemt niets automatisch over", () => {
+    const raw = "Menu Alles van de Bonus Bekijk Terug Alles van AH AH Tomaten 500 g 1 . 79 Voeg toe";
+    const result = compareToSnapshot({ id: "4088", naam: "AH Tomaten", price: 1.89 }, parseAhRaw(raw));
+    expect(updatablePrice(result)).toBeNull();
+  });
+
+  it("eist bij een meer-stuks-actie een geslaagde eenheidsprijscontrole, ook bij stuks plus gewicht", () => {
+    nothingAutomatic("Alles van AH 2 voor 1.19 AH Aubergine 2 stuks 300 g 0 . 99 Voeg toe");
+  });
+
+  it("ziet een actiebedrag met € niet aan voor de productprijs", () => {
+    nothingAutomatic("Terug Alles van AH 2 voor € 1 . 19 per stuk AH Aubergine per stuk");
+  });
+
+  it("ziet een actiebedrag met € ook zonder 'Alles van' niet aan voor de productprijs", () => {
+    nothingAutomatic("Terug 2 voor € 1 . 19 per stuk AH Aubergine per stuk");
+  });
+
+  it("neemt bij een meer-stuks-actie een wijziging wel over als de eenheidsprijs hem bevestigt", () => {
+    const parsed = parseAhRaw("Alles van AH 2 voor 2.49 AH Spinazie kleinverpakking 200 g Normale prijs per KG € 8,45 Vandaag 1 . 69 Voeg toe");
+    expect(updatablePrice(compareToSnapshot({ id: "1", naam: "AH Spinazie kleinverpakking", price: 1.59 }, parsed))).toBe(1.69);
+  });
+
+  it("applyCheck: stuks met meer-stuks-actie wijzigt geen prijs, bevestigt alleen een gelijke prijs", () => {
+    const raw = "Alles van AH 2 voor 1.19 AH Aubergine per stuk 1 . 09 Voeg toe";
+    const text = [
+      '      { "id": "1", "naam": "AH Aubergine", "size": 1, "price": 1.05, "gezien": "2026-10-05" },',
+      '      { "id": "2", "naam": "AH Aubergine", "size": 1, "price": 1.09, "gezien": "2026-10-05" },',
+      "",
+    ].join("\n");
+    const results = [1.05, 1.09].map((price, i) =>
+      compareToSnapshot({ id: String(i + 1), naam: "AH Aubergine", price }, parseAhRaw(raw)),
+    );
+    const { text: out, prices, seen } = applyCheck(text, results, "2026-11-19");
+    expect(prices).toEqual({});
+    expect(seen).toEqual(["2"]);
+    expect(out).toContain('"id": "1", "naam": "AH Aubergine", "size": 1, "price": 1.05, "gezien": "2026-10-05"');
+    expect(out).toContain('"id": "2", "naam": "AH Aubergine", "size": 1, "price": 1.09, "gezien": "2026-11-19"');
+  });
+});
+
+describe("pricecheck, Codex-herreview FBB-73", () => {
+  const nothingAutomatic = (raw: string, naam: string, price: number) => {
+    const result = compareToSnapshot({ id: "1", naam, price }, parseAhRaw(raw));
+    expect(updatablePrice(result)).toBeNull();
+    expect(isVerified(result)).toBe(false);
+  };
+
+  it("oud formaat: geen prijs uit navigatie vóór 'Alles van'", () => {
+    const parsed = parseAhRaw("Menu 0 . 99 per stuk AH Aubergine per stuk Alles van AH 1 . 19 per stuk AH Aubergine per stuk");
+    expect(parsed?.price).toBe(1.19);
+    // Een prijs vóór het productblok maakt het geheel onzeker: niets automatisch (final review FBB-73).
+    expect(parsed?.onzeker).toBe(true);
+    const result = compareToSnapshot({ id: "1", naam: "AH Aubergine", price: 1.79 }, parsed);
+    expect(updatablePrice(result)).toBeNull();
+    expect(isVerified(result)).toBe(false);
+  });
+
+  it("oud formaat: een tweede 'Alles van' vóór de prijs is onzeker", () => {
+    nothingAutomatic("Alles van AH 25% korting op Alles van AH 0 . 99 1.09 per stuk AH Aubergine per stuk", "AH Aubergine", 1.19);
+  });
+
+  it("oud formaat: een tweede 'Alles van' zonder actietekst is ook onzeker", () => {
+    nothingAutomatic("Alles van Menu Alles van AH 0 . 99 per stuk AH Aubergine per stuk", "AH Aubergine", 1.09);
+  });
+
+  it("meer-stuks: 'Prijs per KG' (zonder 'Normale') bevestigt de gewone prijs niet", () => {
+    nothingAutomatic("Alles van AH 2 voor 2.50 AH Spinazie 200 g Prijs per KG € 6,25 1 . 25 Voeg toe", "AH Spinazie", 1.69);
+  });
+
+  it("meer-stuks: een eenheidsprijs per liter past niet bij grammen", () => {
+    nothingAutomatic("Alles van AH 2 voor 2.50 AH Spinazie 200 g Normale prijs per LT € 6,25 1 . 25 Voeg toe", "AH Spinazie", 1.69);
+  });
+
+  it("meer-stuks in het oude formaat: een tweede bedrag wordt niet als gewone prijs overgenomen", () => {
+    nothingAutomatic("Alles van AH 2 voor 2.49 1 . 25 2.49 200 g AH Spinazie 200 g", "AH Spinazie", 2.29);
+  });
+
+  it.each([
+    "Alles van AH 2 voor: € 1 . 19 per stuk AH Aubergine per stuk",
+    "Terug 2 voor - 1 . 19 per stuk AH Aubergine per stuk",
+  ])("leest een actiebedrag met leestekens niet als prijs: %s", (raw) => {
+    nothingAutomatic(raw, "AH Aubergine", 1.09);
+  });
+
+  it("leest het latere productblok als navigatie het eerste afbreekt, maar onzeker", () => {
+    const parsed = parseAhRaw("Menu Alles van de Bonus Kies je winkel Alles van AH AH Aubergine per stuk 1 . 19 Voeg toe");
+    expect(parsed?.name).toBe("AH Aubergine");
+    expect(parsed?.price).toBe(1.19);
+    expect(parsed?.onzeker).toBe(true);
+  });
+});
+
+describe("pricecheck, Codex-review ronde 3 FBB-73 (regressies)", () => {
+  it("houdt actietekst vóór 'Alles van' in het oude formaat zichtbaar", () => {
+    const raw = "Bonus AH Avocado 2 voor € 1,99 Alles van AH 1 . 00 per stuk AH Avocado per stuk";
+    const result = compareToSnapshot({ id: "169797", naam: "AH Avocado", price: 1.45 }, parseAhRaw(raw));
+    expect(result.status).toBe("actie");
+    expect(updatablePrice(result)).toBeNull();
+  });
+
+  it("maakt een eenheidsprijs met de verkeerde eenheid (per KG bij ml) onzeker", () => {
+    const raw = "Alles van AH 2e halve prijs AH Kokosmelk 200 ml Normale prijs per KG € 8,45 Vandaag 1 . 27 Voeg toe";
+    const result = compareToSnapshot({ id: "161932", naam: "AH Kokosmelk", price: 1.27 }, parseAhRaw(raw));
+    expect(isVerified(result)).toBe(false);
   });
 });

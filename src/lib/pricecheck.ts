@@ -26,9 +26,13 @@ export interface ParsedPage {
   tweePrijzen?: boolean;
   /** Het productblok is niet eenduidig (tekst na de prijs, eenheidsprijs past niet): niets automatisch overnemen. */
   onzeker?: boolean;
+  /** De getoonde prijs past bij de eenheidsprijs (per kg/liter) op de pagina: dan is het zeker de gewone prijs. */
+  eenheidsprijsKlopt?: boolean;
 }
 
 const PRICE = /(?<![\d.,])(\d{1,3}) \. (\d{2})(?!\d)/;
+/** Een bedrag direct na "voor" of "voor €" is het totaal van een actie, nooit de productprijs. */
+const ACTIE_BEDRAG_VOOR = /\bvoor[^\p{L}\d]*$/iu;
 const SIZE = /^\s*(per stuk|\d+(?:,\d+)? ?(?:kg|g|ml|cl|l|stuks|stuk))(?![a-z])/i;
 const NORMAL_PRICE = /^\s*(\d+\.\d{2})(?=\s)/;
 const MEERVOUD_ACTIE = /\b(?:\d+ voor [\d.,]+|\d+e halve prijs|\d\+\d gratis)\b/i;
@@ -58,9 +62,11 @@ const BLOCK_END = /\b(?:Voeg toe|Kies alternatief|Kies je|Anderen kochten ook|Ni
 const PRICE_TOLERANCE = 0.05;
 
 /** Eenheidsprijs (per kg of liter, "8,45") maal de inhoud van de verpakking; null als we de inhoud niet kunnen omrekenen. */
-function unitPriceTimesSize(unitPrice: string, size: string | null): number | null {
+function unitPriceTimesSize(unitPrice: string, size: string | null, per: string): number | null {
   const m = /^(\d+(?:,\d+)?) ?(kg|g|ml|cl|l)$/i.exec(size ?? "");
   if (!m) return null;
+  // Een prijs per kilo past alleen bij gewicht, een prijs per liter alleen bij inhoud.
+  if ((per.toUpperCase() === "KG") !== /^k?g$/i.test(m[2])) return null;
   const amount = Number(m[1].replace(",", "."));
   const factor = { kg: 1, g: 0.001, l: 1, ml: 0.001, cl: 0.01 }[m[2].toLowerCase() as "kg"];
   return Number(unitPrice.replace(",", ".")) * amount * factor;
@@ -94,8 +100,18 @@ function parseNewFormat(raw: string): ParsedPage | null | "oud" {
   const end = BLOCK_END.exec(rest)?.index ?? rest.length;
   const block = rest.slice(0, end);
   const match = PRICE.exec(block);
-  if (!match) return null;
+  if (!match) {
+    // Navigatie kan het eerste blok afbreken; een later productblok lezen we dan, maar nooit automatisch.
+    const next = raw.indexOf(BLOCK_START, start + BLOCK_START.length);
+    const later = next >= 0 ? parseNewFormat(raw.slice(next)) : null;
+    return later && later !== "oud" ? { ...later, actie: later.actie ?? "onduidelijk productblok", onzeker: true } : null;
+  }
   let head = block.slice(0, match.index).trim();
+  if (ACTIE_BEDRAG_VOOR.test(head)) return null;
+  // Nog een "Alles van" vóór de prijs (navigatie, actietekst): naam vanaf de laatste lezen, maar niets automatisch overnemen.
+  const inner = head.lastIndexOf(BLOCK_START);
+  const meerdereBlokken = inner >= 0;
+  if (meerdereBlokken) head = head.slice(inner + BLOCK_START.length).trim();
   if (!SIZE_BEFORE_PRICE.test(head)) {
     // Oud formaat: de inhoud (of een doorgestreepte prijs) volgt direct na de prijs. Anders kunnen we dit blok niet lezen.
     const after = block.slice(match.index + match[0].length);
@@ -120,7 +136,7 @@ function parseNewFormat(raw: string): ParsedPage | null | "oud" {
   let price = first;
   let normalPrice: number | null = null;
   if (second !== null) {
-    const expected = unit?.[1] === "Normale prijs" ? unitPriceTimesSize(unit[3], size) : null;
+    const expected = unit?.[1] === "Normale prijs" ? unitPriceTimesSize(unit[3], size, unit[2]) : null;
     if (expected !== null && Math.abs(expected - second) <= PRICE_TOLERANCE) normalPrice = second;
     else if (expected !== null && Math.abs(expected - first) <= PRICE_TOLERANCE) [price, normalPrice] = [second, first];
   }
@@ -128,23 +144,34 @@ function parseNewFormat(raw: string): ParsedPage | null | "oud" {
   const laterText = /Vanaf \p{L}+/u.exec(head + " " + (unit?.[4] ?? ""))?.[0];
   const twoPrices = second !== null;
   // Eén prijs naast "Normale prijs per": die prijs moet bij de eenheidsprijs passen, anders is het een actieprijs.
-  const normalUnit = unit?.[1] === "Normale prijs" && !twoPrices ? unitPriceTimesSize(unit[3], size) : null;
-  const unitMismatch = normalUnit !== null && Math.abs(normalUnit - first) > PRICE_TOLERANCE;
-  const unsure = twoPrices || trailingText || unitMismatch;
+  const normalUnit = unit?.[1] === "Normale prijs" && !twoPrices ? unitPriceTimesSize(unit[3], size, unit[2]) : null;
+  const measurable = /^\d+(?:,\d+)? ?(?:kg|g|ml|cl|l)$/i.test(size ?? "");
+  const wrongUnit = unit?.[1] === "Normale prijs" && !twoPrices && measurable && normalUnit === null;
+  const unitMismatch = wrongUnit || (normalUnit !== null && Math.abs(normalUnit - first) > PRICE_TOLERANCE);
+  const unsure = twoPrices || trailingText || unitMismatch || meerdereBlokken;
+  // Alleen "Normale prijs per" met een passende eenheid bevestigt dat de getoonde prijs de gewone prijs is.
+  const unitOk = normalUnit !== null && !unitMismatch;
   const actie = brandActie ?? (unit?.[1] === "Normale prijs" ? "Normale prijs" : null) ?? (later ? (laterText ?? "Vanaf") : null) ?? (twoPrices ? "twee prijzen op de pagina" : null) ?? (unsure ? "onduidelijk productblok" : null);
   const loopt = unit?.[4] && !LATER.test(unit[4]) ? unit[4] : null;
-  return { price, normalPrice, size, name, actie, beginntLater: later, loopt, ...(twoPrices && { tweePrijzen: true }), ...(unsure && { onzeker: true }) };
+  return { price, normalPrice, size, name, actie, beginntLater: later, loopt, ...(twoPrices && { tweePrijzen: true }), ...(unsure && { onzeker: true }), ...(unitOk && { eenheidsprijsKlopt: true }) };
 }
 
 /** Leest de ruwe tekst bovenaan een AH-productpagina. Null als er geen prijs in staat. */
 export function parseAhRaw(raw: string): ParsedPage | null {
   const modern = parseNewFormat(raw);
   if (modern !== "oud") return modern;
-  const match = PRICE.exec(raw);
+  // Oud formaat: alleen vanaf het productblok lezen, nooit een prijs uit navigatie ervoor.
+  const start = raw.indexOf(BLOCK_START);
+  const text = start >= 0 ? raw.slice(start) : raw;
+  const match = PRICE.exec(text);
   if (!match) return null;
+  if (ACTIE_BEDRAG_VOOR.test(text.slice(0, match.index))) return null;
+  // Nog een "Alles van" vóór de prijs, of al een prijs vóór het productblok: dan weten we niet zeker welk blok klopt.
+  const meerdereBlokken =
+    start >= 0 && (text.lastIndexOf(BLOCK_START, match.index) > 0 || PRICE.test(raw.slice(0, start)));
 
   const price = Number(`${match[1]}.${match[2]}`);
-  let rest = raw.slice(match.index + match[0].length);
+  let rest = text.slice(match.index + match[0].length);
   const normal = NORMAL_PRICE.exec(rest);
   if (normal) rest = rest.slice(normal[0].length);
   const sizeMatch = SIZE.exec(rest);
@@ -158,7 +185,9 @@ export function parseAhRaw(raw: string): ParsedPage | null {
   }
   afterSize = afterSize.slice(0, end).trim();
 
-  const found = ACTIE_PATTERNS.map((pattern) => pattern.exec(raw)?.[0]).filter((text): text is string => !!text);
+  // Acties zoeken we in de hele tekst: een actie vóór "Alles van" mag niet uit beeld raken.
+  const found = ACTIE_PATTERNS.map((pattern) => pattern.exec(raw)?.[0]).filter((hit): hit is string => !!hit);
+  if (meerdereBlokken) found.push("onduidelijk productblok");
   return {
     price,
     normalPrice: normal ? Number(normal[1]) : null,
@@ -167,6 +196,7 @@ export function parseAhRaw(raw: string): ParsedPage | null {
     actie: found.length > 0 ? found.join(", ") : null,
     beginntLater: LATER.test(raw),
     loopt: LOOPT.exec(raw)?.[0] ?? null,
+    ...(meerdereBlokken && { onzeker: true }),
   };
 }
 
@@ -184,6 +214,8 @@ export interface CheckResult {
   /** Bij een actie: weten we zeker welke prijs de gewone prijs is (doorgestreept, of een actie die de prijs per stuk niet verandert)? */
   betrouwbaar?: boolean;
   loopt?: string;
+  /** Meer-stuks-actie zonder bevestigende eenheidsprijs (altijd bij stuks): een gelijke prijs bevestigen, een wijziging niet overnemen. */
+  geenAutoWijziging?: boolean;
 }
 
 /** Zo veel mag een prijs ineens veranderen voordat we hem niet meer automatisch overnemen. */
@@ -212,6 +244,8 @@ export function compareToSnapshot(snapshot: SnapshotProduct, parsed: ParsedPage 
   // Bij een lopende actie staat de gewone prijs doorgestreept op de pagina; die vergelijken we met onze snapshot.
   const normal = parsed.normalPrice ?? parsed.price;
   if (parsed.actie) {
+    // Een meer-stuks-actie zegt niets zeker over de gewone prijs, tenzij de eenheidsprijs hem bevestigt (bij stuks kan dat niet).
+    const alleenMeervoud = MEERVOUD_ACTIE.test(parsed.actie);
     return {
       id: snapshot.id,
       status: "actie",
@@ -221,6 +255,7 @@ export function compareToSnapshot(snapshot: SnapshotProduct, parsed: ParsedPage 
       betrouwbaar: !parsed.tweePrijzen && !parsed.onzeker && (parsed.normalPrice !== null || MEERVOUD_ACTIE.test(parsed.actie)),
       ...(parsed.normalPrice !== null && { actiePrijs: parsed.price }),
       ...(parsed.loopt && { loopt: parsed.loopt }),
+      ...(alleenMeervoud && !parsed.eenheidsprijsKlopt && { geenAutoWijziging: true }),
     };
   }
   if (normal === snapshot.price) return { id: snapshot.id, status: "ok" };
@@ -241,7 +276,7 @@ export function compareToSnapshot(snapshot: SnapshotProduct, parsed: ParsedPage 
 export function updatablePrice(result: CheckResult): number | null {
   if (result.nieuw === undefined || result.oud === undefined || result.nieuw === result.oud) return null;
   if (result.status === "prijs") return result.nieuw;
-  if (result.status !== "actie" || !result.betrouwbaar) return null;
+  if (result.status !== "actie" || !result.betrouwbaar || result.geenAutoWijziging) return null;
   return Math.abs(result.nieuw - result.oud) / result.oud > MAX_AUTO_PRICE_CHANGE ? null : result.nieuw;
 }
 
