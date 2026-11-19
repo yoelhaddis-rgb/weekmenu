@@ -35,11 +35,17 @@ const PRICE = /(?<![\d.,])(\d{1,3}) \. (\d{2})(?!\d)/;
 const ACTIE_BEDRAG_VOOR = /\bvoor[^\p{L}\d]*$/iu;
 const SIZE = /^\s*(per stuk|\d+(?:,\d+)? ?(?:kg|g|ml|cl|l|stuks|stuk))(?![a-z])/i;
 const NORMAL_PRICE = /^\s*(\d+\.\d{2})(?=\s)/;
+/** Meer-stuks-actie in de gewone schrijfwijze ("2 voor 1.99"): alleen die vertrouwen we (met eenheidsprijs). */
 const MEERVOUD_ACTIE = /\b(?:\d+ voor [\d.,]+|\d+e halve prijs|\d\+\d gratis)\b/i;
+/** Elke schrijfwijze van een meer-stuks-actie ("2 voor: € 1,99", "2 voor 2", "2 voor € 3,-"): afwijkend = een mens kijkt. */
+const MEERVOUD_ELK = /\b(?:\d+ voor\b|\d+e halve prijs|\d\+\d gratis)/i;
+/** Bedragen in een actietekst ("voor 1.99", "voor: € 1,99"): dat zijn actietotalen, nooit de gewone prijs. */
+const ACTIE_BEDRAG = /voor[^\p{L}\d]*(\d+[.,]\d{2})/giu;
 const LOOPT = /\b(?:Vandaag|Morgen|t\/m \p{L}+|Nog \d+ dagen?)\b/u;
 const ACTIE_PATTERNS = [
   /\bvoor [\d.]+/i,
   /\b\d+ voor [\d.,]+/i,
+  /\b\d+ voor\b/i,
   /\b\d+e halve prijs/i,
   /\b\d\+\d gratis/i,
   /\b\d+% korting/i,
@@ -104,7 +110,8 @@ function parseNewFormat(raw: string): ParsedPage | null | "oud" {
     // Navigatie kan het eerste blok afbreken; een later productblok lezen we dan, maar nooit automatisch.
     const next = raw.indexOf(BLOCK_START, start + BLOCK_START.length);
     const later = next >= 0 ? parseNewFormat(raw.slice(next)) : null;
-    return later && later !== "oud" ? { ...later, actie: later.actie ?? "onduidelijk productblok", onzeker: true } : null;
+    const found = later === "oud" ? parseOldFormat(raw.slice(next)) : later;
+    return found ? { ...found, actie: found.actie ?? "onduidelijk productblok", onzeker: true } : null;
   }
   let head = block.slice(0, match.index).trim();
   if (ACTIE_BEDRAG_VOOR.test(head)) return null;
@@ -159,7 +166,11 @@ function parseNewFormat(raw: string): ParsedPage | null | "oud" {
 /** Leest de ruwe tekst bovenaan een AH-productpagina. Null als er geen prijs in staat. */
 export function parseAhRaw(raw: string): ParsedPage | null {
   const modern = parseNewFormat(raw);
-  if (modern !== "oud") return modern;
+  return modern === "oud" ? parseOldFormat(raw) : modern;
+}
+
+/** Oud formaat van ah.nl: "<prijs> [gewone prijs] <inhoud> <naam> ...". */
+function parseOldFormat(raw: string): ParsedPage | null {
   // Oud formaat: alleen vanaf het productblok lezen, nooit een prijs uit navigatie ervoor.
   const start = raw.indexOf(BLOCK_START);
   const text = start >= 0 ? raw.slice(start) : raw;
@@ -245,14 +256,18 @@ export function compareToSnapshot(snapshot: SnapshotProduct, parsed: ParsedPage 
   const normal = parsed.normalPrice ?? parsed.price;
   if (parsed.actie) {
     // Een meer-stuks-actie zegt niets zeker over de gewone prijs, tenzij de eenheidsprijs hem bevestigt (bij stuks kan dat niet).
-    const alleenMeervoud = MEERVOUD_ACTIE.test(parsed.actie);
+    const alleenMeervoud = MEERVOUD_ELK.test(parsed.actie);
+    // Is de "gewone" prijs gelijk aan een actiebedrag, of zijn er twee bedragen bij een meer-stuks-actie zonder
+    // bevestigende eenheidsprijs, dan weten we niet welke de gewone prijs is (FBB-94).
+    const isActieBedrag = [...parsed.actie.matchAll(ACTIE_BEDRAG)].some((m) => Math.abs(Number(m[1].replace(",", ".")) - normal) < 0.005);
+    const tweeBedragenBijMeervoud = alleenMeervoud && parsed.normalPrice !== null && !parsed.eenheidsprijsKlopt;
     return {
       id: snapshot.id,
       status: "actie",
       oud: snapshot.price,
       nieuw: normal,
       actie: parsed.actie,
-      betrouwbaar: !parsed.tweePrijzen && !parsed.onzeker && (parsed.normalPrice !== null || MEERVOUD_ACTIE.test(parsed.actie)),
+      betrouwbaar: !parsed.tweePrijzen && !parsed.onzeker && (parsed.normalPrice !== null || MEERVOUD_ACTIE.test(parsed.actie)) && !isActieBedrag && !tweeBedragenBijMeervoud,
       ...(parsed.normalPrice !== null && { actiePrijs: parsed.price }),
       ...(parsed.loopt && { loopt: parsed.loopt }),
       ...(alleenMeervoud && !parsed.eenheidsprijsKlopt && { geenAutoWijziging: true }),

@@ -674,3 +674,68 @@ describe("pricecheck, Codex-review ronde 3 FBB-73 (regressies)", () => {
     expect(isVerified(result)).toBe(false);
   });
 });
+
+describe("pricecheck, FBB-94 volumeactie en bundeltotaal", () => {
+  const avocado = (price: number) => ({ id: "169797", naam: "AH Avocado", price });
+
+  it("bevestigt het bundeltotaal van een volumeactie niet als gewone prijs", () => {
+    const raw = "Alles van AH 2 voor 1.99 1 . 00 1.99 per stuk AH Avocado per stuk";
+    const same = compareToSnapshot(avocado(1.99), parseAhRaw(raw));
+    expect(isVerified(same)).toBe(false);
+    expect(updatablePrice(compareToSnapshot(avocado(1.85), parseAhRaw(raw)))).toBeNull();
+  });
+
+  it("herkent een volumeactie ook met leestekens ('2 voor: € 1,99')", () => {
+    const raw = "Alles van AH Bonus 2 voor: € 1,99 1 . 00 1.99 per stuk AH Avocado per stuk";
+    const parsed = parseAhRaw(raw);
+    expect(parsed?.actie).toMatch(/2 voor/);
+    const result = compareToSnapshot(avocado(1.85), parsed);
+    expect(updatablePrice(result)).toBeNull();
+    expect(isVerified(result)).toBe(false);
+  });
+
+  it("leest het oude formaat in een later blok na navigatie, maar onzeker", () => {
+    const parsed = parseAhRaw("Alles van de Bonus Kies je winkel Alles van AH 1 . 09 per stuk AH Aubergine per stuk");
+    expect(parsed?.price).toBe(1.09);
+    expect(parsed?.name).toBe("AH Aubergine");
+    expect(parsed?.onzeker).toBe(true);
+    const result = compareToSnapshot({ id: "4180", naam: "AH Aubergine", price: 1.05 }, parsed);
+    expect(updatablePrice(result)).toBeNull();
+    expect(isVerified(result)).toBe(false);
+  });
+
+  it("neemt een 'gewone' prijs die gelijk is aan het actiebedrag niet over", () => {
+    const raw = "Alles van AH voor 1.99 1 . 99 1.99 per stuk AH Avocado per stuk";
+    expect(updatablePrice(compareToSnapshot(avocado(1.85), parseAhRaw(raw)))).toBeNull();
+  });
+
+  it("bevestigt bij een volumeactie met twee bedragen geen gewone prijs", () => {
+    const raw = "Alles van AH 2 voor 1.99 1 . 00 1.20 per stuk AH Avocado per stuk";
+    expect(isVerified(compareToSnapshot(avocado(1.2), parseAhRaw(raw)))).toBe(false);
+  });
+
+  it("herkent '2 voor: €' als volumeactie, zodat twee bedragen niet worden overgenomen", () => {
+    const raw = "Alles van AH Bonus 2 voor: € 2,50 1 . 00 1.20 per stuk AH Avocado per stuk";
+    expect(updatablePrice(compareToSnapshot(avocado(1.15), parseAhRaw(raw)))).toBeNull();
+  });
+
+  it("bevestigt bij een stuksproduct met één prijs en volumeactie nog steeds een gelijke prijs (FBB-73)", () => {
+    const parsed = parseAhRaw("Alles van AH 2 voor 1.99 AH Avocado per stuk 1 . 45 Voeg toe");
+    expect(isVerified(compareToSnapshot(avocado(1.45), parsed))).toBe(true);
+  });
+});
+
+describe("pricecheck, Codex-review FBB-94: afwijkende schrijfwijzen van volumeacties", () => {
+  const check = (raw: string, naam: string, price: number) => {
+    const result = compareToSnapshot({ id: "1", naam, price }, parseAhRaw(raw));
+    return [updatablePrice(result), isVerified(result)];
+  };
+  it.each([
+    ["Alles van AH Bonus 2 voor 2 1 . 00 2.00 per stuk AH Avocado per stuk", "AH Avocado", 1.45],
+    ["Alles van AH 2 voor: € 3,30 AH Griekse feta 200 g Normale prijs per KG € 8,45 Vandaag 1 . 65 Voeg toe", "AH Griekse feta", 1.75],
+    ["Alles van AH Bonus 2 voor: € 2,90 1 . 45 per stuk AH Avocado per stuk", "AH Avocado", 1.45],
+    ["Alles van AH 2 voor € 3,- 1 . 50 per stuk AH Avocado per stuk", "AH Avocado", 1.45],
+  ])("niets automatisch bij %s", (raw, naam, price) => {
+    expect(check(raw, naam, price)).toEqual([null, false]);
+  });
+});
