@@ -14,6 +14,7 @@
     "test:watch": "vitest",
     "weekmenu": "tsx scripts/weekmenu.ts",
     "pricecheck": "tsx scripts/pricecheck.ts",
+    "bonus": "tsx scripts/bonus.ts",
     "feedback": "tsx --env-file=.env.local scripts/feedback.ts"
   },
   "dependencies": {
