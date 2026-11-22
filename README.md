@@ -71,6 +71,16 @@ AH-prijzen en bonussen wisselen wekelijks, en een snapshot ouder dan 7 dagen wor
    `npm run pricecheck -- --stats` toont per product de leeftijd in dagen en welk aandeel van de hoofdproducten (eerste product per ingrediënt, gewogen naar gebruik in de recepten) jonger is dan 7 dagen.
 5. Draai `npm test`; de tests controleren onder meer de datastructuur, unieke id's en dat elk recept een mandje krijgt.
 
+## Checkjebon als signaal (welke producten eerst controleren)
+De gepubliceerde export van [Checkjebon](https://github.com/supermarkt/checkjebon) (`data/supermarkets.json`) helpt bepalen welke AH-producten je eerst opnieuw uitleest. Download het bestand zelf. Er wordt niets gescraped.
+
+`npm run checkjebon -- supermarkets.json` koppelt de export op AH-id aan `data/producten.json` en zet in deze volgorde:
+1. exacte verpakking met prijsafwijking;
+2. onzekere verpakking (ca., multipack, rekeneenheid), ontbrekend of dubbel;
+3. exacte match zonder afwijking.
+
+Het script **schrijft niets**. Een Checkjebon-prijs wordt nooit een gebruikersprijs, `gezien`-datum of bonus: de export heeft geen controledatum per product. Prijzen veranderen alleen via `npm run pricecheck` op uitgelezen AH-pagina's, met de 7-dagengrens.
+
 ## Bonus van de week
 **Er wordt nooit iets automatisch geschreven.** Alleen de product-id's die je zelf met `--accept` noemt, komen in `data/producten.json`; "zeker" is een aanbeveling, geen schrijfopdracht.
 
