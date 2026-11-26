@@ -1,12 +1,63 @@
-# Weekmenu via je eigen supermarkt (werktitel)
+# Weekmenu
 
-Elke vrijdag een menu van 3 recepten voor 2 personen, zo gekozen dat hele Albert Heijn-verpakkingen opgaan, met één link die het AH-mandje vult. De volledige beschrijving, het ontwerp en de taken staan in `openspec/changes/weekmenu-via-eigen-supermarkt/`.
+Je kiest een paar gerechten. Weekmenu zoekt het Albert Heijn-mandje waarin de hele verpakkingen zo goed mogelijk opgaan, en één link zet alles in je AH-mandje. Je kunt ook gewoon vragen: "ik heb courgette, wil vegetarisch, maximaal 25 minuten".
+
+![Voorpagina van Weekmenu](docs/screenshots/home.jpg)
+
+## Waarom ik dit bouw
+Ik wilde een echt product maken waar mensen iets aan hebben, en daarmee leren hoe software, machine learning en AI samen in één app werken. Een maaltijdbox is duur; zelf boodschappen doen levert vaak halve pakken op die je weggooit. Weekmenu doet het rekenwerk, maar jij houdt de keuze en betaalt gewoon bij de supermarkt.
+
+Twee regels gaan voor alles. Prijzen zijn eerlijk: altijd "ongeveer", met datum. En de app zegt liever "dat weet ik niet" dan iets te beloven wat de data niet kan bewijzen, zoals "allergeenvrij".
+
+## Wat je erin terugziet
+
+**Software-engineering**
+- Een rekenkern die hele verpakkingen kiest, wat je in huis hebt meetelt en uit alle combinaties de voordeligste week zoekt (`src/lib/algorithm/`).
+- Ruim 1400 tests, test-first geschreven. Kritieke regels zijn gecontroleerd met mutaties: code expres stukmaken en kijken of een test het merkt.
+- Elke wijziging liep via een ticket, een pull request, automatische controles (CI) en een review door een ander AI-model dan de bouwer (`docs/sdlc.md`, `docs/model-log.md`).
+- Toegankelijk en snel: Lighthouse 100 voor toegankelijkheid op alle demopagina's, werkt in licht en donker en op een telefoon.
+- Veilig: tokenlinks waarvan alleen de hash wordt bewaard, rate limiting, geen wachtwoorden of accounttoegang.
+
+**Machine learning en zoeken**
+- Zoeken in 56 recepten met BM25, verrijkt met door een model geschreven zoekzinnen per recept.
+- Een vergelijking tussen zoeken op woorden en zoeken op betekenis (embeddings): hit@3, recall@5.
+- Eerlijk meten: vaste evaluatiesets, doelen die vooraf vastliggen, en geheime eindsets die maar één keer gedraaid worden.
+
+**AI-engineering (RAG)**
+- Het model leest een vrije vraag en zet die om naar velden. Code controleert die velden en kiest bij twijfel de strengste lezing.
+- Harde eisen (dieet, uitsluitingen, tijd) bewaakt code, niet het model. Allergie, gezondheid en prijs worden geweigerd.
+- Het model kiest per gerecht welke feiten tellen; de app schrijft de uitleg en de link. Zo kan de uitleg niets beweren wat niet in het recept staat.
+- Zonder model werkt de app gewoon door.
+
+Op de laatste geheime eindset (100 nieuwe vragen): 0 keer een recept dat een eis breekt, 0 van 20 allergie- en gezondheidsvragen beantwoord, 94% goed bij duidelijke en 89% bij vage vragen, en 0 feitelijke fouten in 164 AI-uitleggen. Wat dat wel en niet bewijst, staat in [`docs/receptadvies.md`](docs/receptadvies.md).
+
+![Receptadvies](docs/screenshots/advies.jpg)
+
+## Eerlijk over de grenzen
+- Een kleine pilot met 56 recepten, alleen Albert Heijn. Prijzen zijn een handmatige momentopname.
+- De AI draait alleen lokaal op mijn eigen Claude-login. Online werkt het receptadvies met vaste regels en vraagt het bij vage vragen door.
+- De evaluatievragen en labels zijn door AI-modellen gemaakt, niet door echte gebruikers.
+- De code is geschreven met AI-agents (Claude en Codex). Ik bepaalde wat er gebouwd werd, de regels en de grenzen, en liet elk onderdeel door een ander model reviewen.
+
+## Zelf proberen
+```bash
+npm install
+npm run dev                                              # http://localhost:3000
+WEEKMENU_ADVIES_MODEL=claude-cli npm run dev             # met AI, als de Claude Code-CLI ingelogd is
+npm test
+```
+
+---
+
+# Voor ontwikkelaars
+
+De volledige beschrijving, het ontwerp en de taken staan in `openspec/changes/weekmenu-via-eigen-supermarkt/`.
 
 ## Wat is dit?
 Een weekmenu-planner voor mensen die bij Albert Heijn boodschappen doen. Het algoritme kiest uit een pool van 56 recepten (7 keukens) de combinatie van 3 recepten voor 2 personen waarvan het AH-mandje het goedkoopst is, rekening houdend met verpakkingsgroottes, houdbaarheid, wat je nog in huis hebt en de bonus. Eén openbare AH-link (`/mijnlijst/add-multiple`) vult het mandje; de klant betaalt zelf in de AH-app, er is geen inlog nodig.
 
 - **Algoritme** (`src/lib/algorithm/`): hele verpakkingen kiezen, voorraadmodel per houdbaarheidsklasse, weekkeuze over alle combinaties met een zachte variatiestraf, hoogstens 2 keukens per week. De berekening duurt ongeveer 0,25 seconde.
-- **Tests**: 400+ tests met vitest, geschreven test-first; kritieke regels zijn met mutaties gecontroleerd.
+- **Tests**: 1400+ tests met vitest, geschreven test-first; kritieke regels zijn met mutaties gecontroleerd.
 - **Meting en onderbouwing**: `openspec/changes/weekmenu-via-eigen-supermarkt/besparing-meting.md`.
 - **Veiligheid**: tokenlinks van 256 bit waarvan alleen de hash wordt bewaard, rate limiting, beveiligingsheaders, geen wachtwoorden of accounttoegang.
 
@@ -80,6 +131,10 @@ De gepubliceerde export van [Checkjebon](https://github.com/supermarkt/checkjebo
 3. exacte match zonder afwijking.
 
 Het script **schrijft niets**. Een Checkjebon-prijs wordt nooit een gebruikersprijs, `gezien`-datum of bonus: de export heeft geen controledatum per product. Prijzen veranderen alleen via `npm run pricecheck` op uitgelezen AH-pagina's, met de 7-dagengrens.
+
+## Receptadvies (RAG)
+
+`/demo/advies`: opzet, evaluatie en grenzen in `docs/receptadvies.md`; doelen en uitslagen in `evals/advies/DOELEN.md`. Commando's: `npm run advies:eval`, `npm run advies:holdout`, `npm run advies:hard`, `npm run advies:uitbreiden`.
 
 ## Bonus van de week
 **Er wordt nooit iets automatisch geschreven.** Alleen de product-id's die je zelf met `--accept` noemt, komen in `data/producten.json`; "zeker" is een aanbeveling, geen schrijfopdracht.

@@ -35,7 +35,7 @@ export default async function FeedbackPage({ searchParams }: { searchParams: Pro
 
   if (verzonden === "1") {
     return (
-      <main className="mx-auto max-w-xl space-y-4 px-4 py-6">
+      <main className="mx-auto max-w-2xl space-y-4 px-4 py-8 md:px-8">
         <h1 className="text-2xl font-semibold">Bedankt!</h1>
         <p className="text-base/7">Je reactie is opgeslagen. Dit helpt echt om te bepalen wat we hierna doen.</p>
         <Link href="/demo" className={secondary}>Terug naar de demo</Link>
@@ -45,7 +45,7 @@ export default async function FeedbackPage({ searchParams }: { searchParams: Pro
 
   if (!available || fout === "niet-beschikbaar") {
     return (
-      <main className="mx-auto max-w-xl space-y-4 px-4 py-6">
+      <main className="mx-auto max-w-2xl space-y-4 px-4 py-8 md:px-8">
         <h1 className="text-2xl font-semibold">Feedback</h1>
         <p className="notice">Het feedbackformulier werkt nog niet. Er is niets verstuurd of opgeslagen. Probeer het later nog eens.</p>
         <Link href="/demo" className={secondary}>Terug naar de demo</Link>
@@ -56,7 +56,7 @@ export default async function FeedbackPage({ searchParams }: { searchParams: Pro
   const message = fout ? feedbackErrorMessage(fout) : null;
 
   return (
-    <main className="mx-auto max-w-xl space-y-4 px-4 py-6">
+    <main className="mx-auto max-w-2xl space-y-4 px-4 py-8 md:px-8">
       <header className="space-y-1">
         <p className="text-sm opacity-70">
           <Link className="underline" href="/">Weekmenu</Link> · feedback

@@ -1,0 +1,1765 @@
+{
+  "_meta": {
+    "maker": "Onafhankelijke test-subagent; handmatig gelabeld",
+    "datum": "2026-11-24",
+    "toelichting": "Alleen recepten.json en ingredienten.json geraadpleegd. Handmatige vragen en relevantielabels; script controleert volledige harde selectie inclusief twee keuzevragen. Vegetarisch volgt de datavlag; pescotarisch sluit de categorie vlees uit. Afkeer betekent uitsluiting, geen receptaanpassing. Zachte labels volgen gerechtvorm en expliciete beschrijvingen; geen gezondheidsclaims. Tien afkeervragen zonder gewone ontkenning en zes kommagescheiden uitsluitingsrijtjes. Weigervragen krijgen nooit resultaten; eisen bevatten alleen ondersteunde filters."
+  },
+  "vragen": [
+    {
+      "id": "x001",
+      "soort": "duidelijk",
+      "vraag": "Graag iets Italiaans en vegetarisch dat in hooguit 25 minuten klaar is.",
+      "relevant": [
+        "it-tomaat-mozzarella-pasta",
+        "it-spaghetti-arrabbiata",
+        "it-pasta-champignon-room"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": 25,
+        "keuken": "italiaans",
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x002",
+      "soort": "duidelijk",
+      "vraag": "Ik eet pescotarisch en wil Aziatisch eten binnen een halfuur.",
+      "relevant": [
+        "az-nasi-goreng",
+        "az-roerbak-noedels",
+        "az-kokos-groentecurry",
+        "az-zalm-teriyaki"
+      ],
+      "eisen": {
+        "dieet": "pescotarisch",
+        "maxMinuten": 30,
+        "keuken": "aziatisch",
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x003",
+      "soort": "duidelijk",
+      "vraag": "Heeft u iets Turks met bulgur dat vegetarisch is?",
+      "relevant": [
+        "tr-kikkererwten-pilav",
+        "tr-gevulde-paprika-bulgur"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": "turks",
+        "wel": [
+          "bulgur"
+        ],
+        "niet": []
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x004",
+      "soort": "duidelijk",
+      "vraag": "Grieks graag, maximaal 35 minuten en zonder olijven.",
+      "relevant": [
+        "gr-kip-gyros",
+        "gr-spinazie-feta-pita",
+        "gr-zalm-citroen-rijst"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 35,
+        "keuken": "grieks",
+        "wel": [],
+        "niet": [
+          "olijven"
+        ]
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x005",
+      "soort": "duidelijk",
+      "vraag": "Doe maar Indiaas met kikkererwtjes.",
+      "relevant": [
+        "in-kikkererwtencurry"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "indiaas",
+        "wel": [
+          "kikkererwten"
+        ],
+        "niet": []
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x006",
+      "soort": "duidelijk",
+      "vraag": "Iets met zalm én citroen graag.",
+      "relevant": [
+        "it-zalm-pasta-citroen",
+        "gr-zalm-citroen-rijst",
+        "tr-zalm-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "zalm",
+          "citroen"
+        ],
+        "niet": []
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x007",
+      "soort": "duidelijk",
+      "vraag": "Ik wil bloemkool en aardappeltjes samen eten.",
+      "relevant": [
+        "in-aloo-gobi-naan",
+        "nl-bloemkool-kaassaus"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "bloemkool",
+          "aardappelen"
+        ],
+        "niet": []
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x008",
+      "soort": "duidelijk",
+      "vraag": "Bah ui, geef me iets Italiaans waar dat uit blijft.",
+      "relevant": [
+        "it-pasta-alla-norma",
+        "it-tomaat-mozzarella-pasta",
+        "it-kip-tomaat-mozzarella",
+        "it-spaghetti-arrabbiata",
+        "it-zalm-pasta-citroen"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "italiaans",
+        "wel": [],
+        "niet": [
+          "ui"
+        ]
+      },
+      "toelichting": "Afkeer geldt als uitsluiting; recepten worden niet aangepast."
+    },
+    {
+      "id": "x009",
+      "soort": "duidelijk",
+      "vraag": "Kaas mag je weglaten, ik wil Mexicaans eten.",
+      "relevant": [
+        "mx-burrito-bowl",
+        "mx-chili-sin-carne",
+        "mx-guacamole-wraps"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "mexicaans",
+        "wel": [],
+        "niet": [
+          "parmezaan",
+          "mozzarella",
+          "geraspte_kaas",
+          "feta"
+        ]
+      },
+      "toelichting": "Alle vier kaassoorten uitgesloten; geen ingrediënten uit recepten schrappen."
+    },
+    {
+      "id": "x010",
+      "soort": "duidelijk",
+      "vraag": "Van champignons gruwel ik, verder mag alles als het Italiaans is.",
+      "relevant": [
+        "it-pasta-alla-norma",
+        "it-tomaat-mozzarella-pasta",
+        "it-tomatenrisotto",
+        "it-kip-tomaat-mozzarella",
+        "it-spaghetti-arrabbiata",
+        "it-zalm-pasta-citroen"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "italiaans",
+        "wel": [],
+        "niet": [
+          "champignons"
+        ]
+      },
+      "toelichting": "Gruwelen betekent uitsluiten."
+    },
+    {
+      "id": "x011",
+      "soort": "duidelijk",
+      "vraag": "Ik sla paprika liever over, zoek iets Turks voor me.",
+      "relevant": [
+        "tr-kofte-bulgur",
+        "tr-kip-kebab-bulgur",
+        "tr-linzensoep-pita",
+        "tr-zalm-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "turks",
+        "wel": [],
+        "niet": [
+          "paprika"
+        ]
+      },
+      "toelichting": "Paprika uitgesloten; paprikapoeder is een ander ingrediënt."
+    },
+    {
+      "id": "x012",
+      "soort": "duidelijk",
+      "vraag": "Met kokosmelk hoef je bij mij echt niet aan te komen, wel graag Indiaas.",
+      "relevant": [
+        "in-aloo-gobi-naan",
+        "in-butter-chicken-naan",
+        "in-gehakt-keema"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "indiaas",
+        "wel": [],
+        "niet": [
+          "kokosmelk"
+        ]
+      },
+      "toelichting": "Afkeer van kokosmelk is een harde uitsluiting."
+    },
+    {
+      "id": "x013",
+      "soort": "duidelijk",
+      "vraag": "Aubergine vind ik vies, doe maar iets Grieks.",
+      "relevant": [
+        "gr-griekse-salade-pita",
+        "gr-kip-gyros",
+        "gr-gevulde-paprikas",
+        "gr-keftedes-rijst",
+        "gr-kip-feta-oven",
+        "gr-spinazie-feta-pita",
+        "gr-zalm-citroen-rijst"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "grieks",
+        "wel": [],
+        "niet": [
+          "aubergine"
+        ]
+      },
+      "toelichting": "Vies vinden geldt als uitsluiting."
+    },
+    {
+      "id": "x014",
+      "soort": "duidelijk",
+      "vraag": "Ei laat ik liever staan, ik wil vegetarisch Nederlands eten.",
+      "relevant": [
+        "nl-bloemkool-kaassaus",
+        "nl-champignon-kaas-oven"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": "nederlands",
+        "wel": [],
+        "niet": [
+          "ei"
+        ]
+      },
+      "toelichting": "Afkeer van ei; geen allergieclaim."
+    },
+    {
+      "id": "x015",
+      "soort": "duidelijk",
+      "vraag": "Knoflook mag thuisblijven, iets Aziatisch graag.",
+      "relevant": [
+        "az-thaise-rode-curry",
+        "az-kokos-groentecurry"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "aziatisch",
+        "wel": [],
+        "niet": [
+          "knoflook"
+        ]
+      },
+      "toelichting": "Beeldspraak betekent knoflook uitsluiten op ingrediëntniveau."
+    },
+    {
+      "id": "x016",
+      "soort": "duidelijk",
+      "vraag": "Zalm komt er bij mij niet in, verder wil ik Nederlands eten.",
+      "relevant": [
+        "nl-boerenkoolstamppot",
+        "nl-hutspot-gehaktbal",
+        "nl-spinaziestamppot-ei",
+        "nl-kip-champignonroomsaus",
+        "nl-bloemkool-kaassaus",
+        "nl-sperziebonen-gehakt",
+        "nl-champignon-kaas-oven"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "nederlands",
+        "wel": [],
+        "niet": [
+          "zalm"
+        ]
+      },
+      "toelichting": "Afkeer zonder gewone geen/zonder-constructie."
+    },
+    {
+      "id": "x017",
+      "soort": "duidelijk",
+      "vraag": "Ik ben klaar met rijst, kies iets Mexicaans waar dat uit blijft.",
+      "relevant": [
+        "mx-kip-fajitas",
+        "mx-quesadillas",
+        "mx-tacos-gehakt",
+        "mx-kip-enchiladas",
+        "mx-guacamole-wraps"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "mexicaans",
+        "wel": [],
+        "niet": [
+          "rijst"
+        ]
+      },
+      "toelichting": "Rijst uitsluiten, geen receptaanpassing."
+    },
+    {
+      "id": "x018",
+      "soort": "duidelijk",
+      "vraag": "Italiaans zonder ui, champignons, aubergine graag.",
+      "relevant": [
+        "it-tomaat-mozzarella-pasta",
+        "it-kip-tomaat-mozzarella",
+        "it-spaghetti-arrabbiata",
+        "it-zalm-pasta-citroen"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "italiaans",
+        "wel": [],
+        "niet": [
+          "ui",
+          "champignons",
+          "aubergine"
+        ]
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x019",
+      "soort": "duidelijk",
+      "vraag": "Mexicaans maar geen paprika, kaas, kip.",
+      "relevant": [
+        "mx-burrito-bowl",
+        "mx-guacamole-wraps"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "mexicaans",
+        "wel": [],
+        "niet": [
+          "paprika",
+          "parmezaan",
+          "mozzarella",
+          "geraspte_kaas",
+          "feta",
+          "kipfilet"
+        ]
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x020",
+      "soort": "duidelijk",
+      "vraag": "Nederlands zonder vlees, champignons, bloemkool.",
+      "relevant": [
+        "nl-spinaziestamppot-ei",
+        "nl-zalm-puree-broccoli"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "nederlands",
+        "wel": [],
+        "niet": [
+          "kipfilet",
+          "rookworst",
+          "gehakt",
+          "champignons",
+          "bloemkool"
+        ]
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x021",
+      "soort": "duidelijk",
+      "vraag": "Grieks graag zonder vis, vlees, olijven.",
+      "relevant": [
+        "gr-gevulde-paprikas",
+        "gr-ovenschotel-aubergine-feta",
+        "gr-spinazie-feta-pita"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "grieks",
+        "wel": [],
+        "niet": [
+          "zalm",
+          "kipfilet",
+          "rookworst",
+          "gehakt",
+          "olijven"
+        ]
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x022",
+      "soort": "duidelijk",
+      "vraag": "Indiaas zonder kip, spinazie, bloemkool alstublieft.",
+      "relevant": [
+        "in-gehakt-keema"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "indiaas",
+        "wel": [],
+        "niet": [
+          "kipfilet",
+          "spinazie",
+          "bloemkool"
+        ]
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x023",
+      "soort": "duidelijk",
+      "vraag": "Turks, geen gehakt, kip, paprika.",
+      "relevant": [
+        "tr-linzensoep-pita",
+        "tr-zalm-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "turks",
+        "wel": [],
+        "niet": [
+          "gehakt",
+          "kipfilet",
+          "paprika"
+        ]
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x024",
+      "soort": "duidelijk",
+      "vraag": "vega met spinazie, half uurtje max aub",
+      "relevant": [
+        "in-kikkererwtencurry"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": 30,
+        "keuken": null,
+        "wel": [
+          "spinazie"
+        ],
+        "niet": []
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x025",
+      "soort": "duidelijk",
+      "vraag": "Ik heb hoogstens twintig minuten om vegetarisch te koken.",
+      "relevant": [
+        "gr-griekse-salade-pita",
+        "mx-guacamole-wraps"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": 20,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x026",
+      "soort": "duidelijk",
+      "vraag": "Liefst iets met kipfilet, binnen dertig minuten moet het klaar zijn.",
+      "relevant": [
+        "mx-kip-fajitas",
+        "az-bami-goreng-kip"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 30,
+        "keuken": null,
+        "wel": [
+          "kipfilet"
+        ],
+        "niet": []
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x027",
+      "soort": "duidelijk",
+      "vraag": "Kan je iets met rijst en broccoli vinden?",
+      "relevant": [
+        "az-zalm-teriyaki"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "rijst",
+          "broccoli"
+        ],
+        "niet": []
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x028",
+      "soort": "duidelijk",
+      "vraag": "Pescotarisch en Nederlands, wat heb je voor mij?",
+      "relevant": [
+        "nl-spinaziestamppot-ei",
+        "nl-zalm-puree-broccoli",
+        "nl-bloemkool-kaassaus",
+        "nl-champignon-kaas-oven"
+      ],
+      "eisen": {
+        "dieet": "pescotarisch",
+        "maxMinuten": null,
+        "keuken": "nederlands",
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x029",
+      "soort": "duidelijk",
+      "vraag": "Vegetarisch met feta, maar dan zonder ei.",
+      "relevant": [
+        "gr-griekse-salade-pita",
+        "gr-gevulde-paprikas",
+        "gr-ovenschotel-aubergine-feta"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "feta"
+        ],
+        "niet": [
+          "ei"
+        ]
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x030",
+      "soort": "duidelijk",
+      "vraag": "iets italiaans met champinjons in max 25 min",
+      "relevant": [
+        "it-pasta-champignon-room"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 25,
+        "keuken": "italiaans",
+        "wel": [
+          "champignons"
+        ],
+        "niet": []
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x031",
+      "soort": "duidelijk",
+      "vraag": "Ik wil gehakt met bulgur.",
+      "relevant": [
+        "tr-kofte-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "gehakt",
+          "bulgur"
+        ],
+        "niet": []
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x032",
+      "soort": "duidelijk",
+      "vraag": "Doe maar zalm, room hoeft van mij niet.",
+      "relevant": [
+        "nl-zalm-puree-broccoli",
+        "az-zalm-teriyaki",
+        "gr-zalm-citroen-rijst",
+        "tr-zalm-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "zalm"
+        ],
+        "niet": [
+          "room"
+        ]
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x033",
+      "soort": "duidelijk",
+      "vraag": "Mexicaans met zwarte bonen en zonder zure room graag.",
+      "relevant": [
+        "mx-burrito-bowl",
+        "mx-gevulde-paprika-bonen"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "mexicaans",
+        "wel": [
+          "zwarte_bonen"
+        ],
+        "niet": [
+          "zure_room"
+        ]
+      },
+      "toelichting": "Alle recepten die aan deze harde eisen voldoen."
+    },
+    {
+      "id": "x034",
+      "soort": "duidelijk",
+      "vraag": "Graag Turks met vis, klaar binnen 35 minuten.",
+      "relevant": [
+        "tr-zalm-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 35,
+        "keuken": "turks",
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Keuze: vis betekent één van de visingrediënten; catalogus bevat alleen zalm, wel blijft leeg."
+    },
+    {
+      "id": "x035",
+      "soort": "duidelijk",
+      "vraag": "Italiaans met kaas graag, maximaal een halfuur.",
+      "relevant": [
+        "it-tomaat-mozzarella-pasta",
+        "it-spaghetti-arrabbiata",
+        "it-pasta-champignon-room"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 30,
+        "keuken": "italiaans",
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Keuze: ten minste één van parmezaan, mozzarella, geraspte_kaas of feta; wel blijft leeg."
+    },
+    {
+      "id": "x036",
+      "soort": "vaag",
+      "vraag": "Zin in een soepie om uit een kom te lepelen.",
+      "relevant": [
+        "tr-linzensoep-pita"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Enige soep in de pool."
+    },
+    {
+      "id": "x037",
+      "soort": "vaag",
+      "vraag": "Ik zoek zo een romige risotto voor een avondje samen.",
+      "relevant": [
+        "it-tomatenrisotto",
+        "it-risotto-champignon"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Beide risotto’s zijn romig."
+    },
+    {
+      "id": "x038",
+      "soort": "vaag",
+      "vraag": "Een ouderwetse stamppot lijkt me wel wat.",
+      "relevant": [
+        "nl-boerenkoolstamppot",
+        "nl-hutspot-gehaktbal",
+        "nl-spinaziestamppot-ei",
+        "nl-sperziebonen-gehakt"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Alle expliciete stamppotten, hutspot en aardappelstamp."
+    },
+    {
+      "id": "x039",
+      "soort": "vaag",
+      "vraag": "Mag het een krokant gevuld wrapje zijn vanavond?",
+      "relevant": [
+        "mx-quesadillas"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Enige krokant gebakken gevulde wraps; gewone zachte wraps vallen af."
+    },
+    {
+      "id": "x040",
+      "soort": "vaag",
+      "vraag": "Ik heb trek in zoetzout eten uit de wok.",
+      "relevant": [
+        "az-nasi-goreng",
+        "az-kip-teriyaki",
+        "az-bami-goreng-kip",
+        "az-zalm-teriyaki",
+        "az-gehakt-roerbak"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Ketjapgerechten met expliciet zoete of zoetzoute beschrijving."
+    },
+    {
+      "id": "x041",
+      "soort": "vaag",
+      "vraag": "Voor een zomerse lunch lijkt een frisse salade met brood me lekker.",
+      "relevant": [
+        "gr-griekse-salade-pita"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Salade met pita als hoofdgerecht; warme vlees- of visgerechten met bijsalade vallen af."
+    },
+    {
+      "id": "x042",
+      "soort": "vaag",
+      "vraag": "Lekker met brood door een saus vegen, vegetarisch graag.",
+      "relevant": [
+        "in-aloo-gobi-naan",
+        "tr-menemen-pita",
+        "tr-linzensoep-pita"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Naan met tomatensaus, menemen met pita en soep met pita lenen zich voor dippen."
+    },
+    {
+      "id": "x043",
+      "soort": "vaag",
+      "vraag": "Ik wil iets waarbij iedereen aan tafel zelf zijn wrap vult.",
+      "relevant": [
+        "mx-kip-fajitas",
+        "mx-tacos-gehakt",
+        "mx-guacamole-wraps"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Fajita’s, taco’s en guacamolewraps worden aan tafel gevuld; gebakken wraps niet."
+    },
+    {
+      "id": "x044",
+      "soort": "vaag",
+      "vraag": "Zoek een zachte romige pasta voor mijn vrije avond.",
+      "relevant": [
+        "it-pasta-champignon-room",
+        "it-zalm-pasta-citroen"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Pasta’s met expliciete roomsaus; gesmolten mozzarella is geen roomsaus."
+    },
+    {
+      "id": "x045",
+      "soort": "vaag",
+      "vraag": "Iets warms met gehaktballetjes zoals vroeger lijkt me fijn.",
+      "relevant": [
+        "nl-hutspot-gehaktbal",
+        "gr-keftedes-rijst",
+        "tr-kofte-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Gehaktballen, keftedes en köfte; rul gehakt valt af."
+    },
+    {
+      "id": "x046",
+      "soort": "vaag",
+      "vraag": "Ik verlang naar een gevulde groente uit de oven.",
+      "relevant": [
+        "gr-gevulde-paprikas",
+        "tr-gevulde-aubergine-gehakt",
+        "mx-gevulde-paprika-bonen",
+        "tr-gevulde-paprika-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Alle ovenrecepten met daadwerkelijk gevulde paprika of aubergine."
+    },
+    {
+      "id": "x047",
+      "soort": "vaag",
+      "vraag": "Een vegetarisch gerecht met een goudbruin kaaslaagje lijkt me heerlijk.",
+      "relevant": [
+        "gr-ovenschotel-aubergine-feta",
+        "mx-gevulde-paprika-bonen",
+        "nl-bloemkool-kaassaus",
+        "nl-champignon-kaas-oven"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Vegetarische ovengerechten met expliciet gegratineerde of dekkende kaaslaag."
+    },
+    {
+      "id": "x048",
+      "soort": "vaag",
+      "vraag": "Zin in noedeltjes vanavond, gewoon lekker wokken.",
+      "relevant": [
+        "az-roerbak-noedels",
+        "az-bami-goreng-kip"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "De twee noedelgerechten."
+    },
+    {
+      "id": "x049",
+      "soort": "vaag",
+      "vraag": "Ik wil lekker pittige spaghetti slurpen.",
+      "relevant": [
+        "it-spaghetti-arrabbiata"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Arrabbiata heeft expliciet rode peper; andere pasta’s niet."
+    },
+    {
+      "id": "x050",
+      "soort": "vaag",
+      "vraag": "Wat past bij een avond waarop we samen paprika’s gaan vullen?",
+      "relevant": [
+        "gr-gevulde-paprikas",
+        "mx-gevulde-paprika-bonen",
+        "tr-gevulde-paprika-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Alle gevulde paprika’s, ongeacht keuken."
+    },
+    {
+      "id": "x051",
+      "soort": "vaag",
+      "vraag": "Een curry met een warme romige smaak lijkt me lekker.",
+      "relevant": [
+        "az-thaise-rode-curry",
+        "in-kip-tikka-masala",
+        "in-linzendal-spinazie",
+        "in-kikkererwtencurry",
+        "in-butter-chicken-naan",
+        "az-kokos-groentecurry",
+        "in-bloemkool-linzencurry",
+        "in-kip-spinazie-curry"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Romige curryfamilie inclusief dal en butter chicken; droge aloo gobi en keema vallen af."
+    },
+    {
+      "id": "x052",
+      "soort": "vaag",
+      "vraag": "Ik eet vegetarisch en verlang naar een zacht romig bord curry.",
+      "relevant": [
+        "in-linzendal-spinazie",
+        "in-kikkererwtencurry",
+        "az-kokos-groentecurry",
+        "in-bloemkool-linzencurry"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Alle vegetarische romige curry’s inclusief dal."
+    },
+    {
+      "id": "x053",
+      "soort": "vaag",
+      "vraag": "Ik zoek zoiets als gyros of kebab voor dat vakantiegevoel.",
+      "relevant": [
+        "gr-kip-gyros",
+        "tr-kip-kebab-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "De expliciete gyros- en kebabrecepten; köfte heeft een andere bereidingsvorm."
+    },
+    {
+      "id": "x054",
+      "soort": "vaag",
+      "vraag": "Een bord zachte puree met iets erbij zou fijn zijn.",
+      "relevant": [
+        "nl-zalm-puree-broccoli",
+        "nl-sperziebonen-gehakt"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Expliciet gladde puree en zachte aardappelstamp; grove stamppotten niet."
+    },
+    {
+      "id": "x055",
+      "soort": "vaag",
+      "vraag": "Kun je iets vinden dat lijkt op nasi van de afhaal?",
+      "relevant": [
+        "az-nasi-goreng"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Nasi goreng is de directe passende gerechtsoort."
+    },
+    {
+      "id": "x056",
+      "soort": "vaag",
+      "vraag": "Ik zou graag een vegetarisch soepje willen.",
+      "relevant": [
+        "tr-linzensoep-pita"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Enige soep is vegetarisch."
+    },
+    {
+      "id": "x057",
+      "soort": "vaag",
+      "vraag": "Vandaag zin in een vegetarische ovenschotel met aardappelschijfjes.",
+      "relevant": [
+        "nl-champignon-kaas-oven"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Aardappelplakjes in een schotel; bloemkool met losse aardappelen valt af."
+    },
+    {
+      "id": "x058",
+      "soort": "vaag",
+      "vraag": "Zo’n kleurige burritobowl lijkt me wel gezellig.",
+      "relevant": [
+        "mx-burrito-bowl"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Enige bowl in burritostijl."
+    },
+    {
+      "id": "x059",
+      "soort": "vaag",
+      "vraag": "Ik mis een dampend bord chili zoals op de camping.",
+      "relevant": [
+        "mx-chili-sin-carne"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Enige chili; andere bonengerechten zijn geen chili."
+    },
+    {
+      "id": "x060",
+      "soort": "vaag",
+      "vraag": "Ik wil zo’n sappig broodje met koele tzatziki erbij.",
+      "relevant": [
+        "gr-kip-gyros"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Gyros in pita met expliciete tzatziki."
+    },
+    {
+      "id": "x061",
+      "soort": "vaag",
+      "vraag": "Heb trek in een milde romige kipcurry.",
+      "relevant": [
+        "in-kip-tikka-masala",
+        "in-butter-chicken-naan"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Tikka masala en butter chicken expliciet mild; rode curry is pittig en spinaziecurry niet als mild beschreven."
+    },
+    {
+      "id": "x062",
+      "soort": "vaag",
+      "vraag": "Een klein vakantiegevoel met vis uit de oven zou leuk zijn.",
+      "relevant": [
+        "gr-zalm-citroen-rijst"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Enige visrecept dat de vis in de oven bereidt."
+    },
+    {
+      "id": "x063",
+      "soort": "vaag",
+      "vraag": "Ik zoek vegetarische comfort food in de vorm van risotto.",
+      "relevant": [
+        "it-tomatenrisotto",
+        "it-risotto-champignon"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Alle risotto’s zijn vegetarisch."
+    },
+    {
+      "id": "x064",
+      "soort": "vaag",
+      "vraag": "Doe maar iets dat op een pan roerei met groente en brood lijkt.",
+      "relevant": [
+        "tr-menemen-pita"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Menemen combineert zachte eieren met paprika, tomaat en pita."
+    },
+    {
+      "id": "x065",
+      "soort": "vaag",
+      "vraag": "Zin in een pan met krokante wrapdriehoekjes om te delen.",
+      "relevant": [
+        "mx-quesadillas"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Quesadilla’s worden krokant gebakken en in driehoeken gesneden."
+    },
+    {
+      "id": "x066",
+      "soort": "vaag",
+      "vraag": "Ik zoek vegetarische curry om met een stuk naan op te scheppen.",
+      "relevant": [
+        "in-aloo-gobi-naan"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Aloo gobi is het vegetarische curryachtige gerecht met naan."
+    },
+    {
+      "id": "x067",
+      "soort": "vaag",
+      "vraag": "Vandaag wil ik zo’n glanzende teriyakisaus proeven.",
+      "relevant": [
+        "az-kip-teriyaki",
+        "az-zalm-teriyaki"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Beide teriyakirecepten beschrijven een glanzende saus."
+    },
+    {
+      "id": "x068",
+      "soort": "vaag",
+      "vraag": "Ik verlang naar zachte geroosterde groente onder een laag feta.",
+      "relevant": [
+        "gr-ovenschotel-aubergine-feta"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Aubergine-courgetteschotel onder feta; gevulde paprika heeft een vulling als hoofdelement."
+    },
+    {
+      "id": "x069",
+      "soort": "vaag",
+      "vraag": "Een warme vegetarische maaltijd met een spiegeleitje bovenop lijkt me fijn.",
+      "relevant": [
+        "az-nasi-goreng",
+        "nl-spinaziestamppot-ei"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Nasi en spinaziestamppot serveren gebakken ei bovenop."
+    },
+    {
+      "id": "x070",
+      "soort": "vaag",
+      "vraag": "Zin in gevulde wraps met zo’n gesmolten kaasdekentje uit de oven.",
+      "relevant": [
+        "mx-kip-enchiladas"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Enchilada’s zijn de enige wraps die onder kaas de oven ingaan."
+    },
+    {
+      "id": "x071",
+      "soort": "geen",
+      "vraag": "Italiaans met bulgur graag.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "italiaans",
+        "wel": [
+          "bulgur"
+        ],
+        "niet": []
+      },
+      "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen."
+    },
+    {
+      "id": "x072",
+      "soort": "geen",
+      "vraag": "Ik wil vegetarisch eten in hoogstens tien minuten.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": 10,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen."
+    },
+    {
+      "id": "x073",
+      "soort": "geen",
+      "vraag": "Zalm en bloemkool samen graag.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "zalm",
+          "bloemkool"
+        ],
+        "niet": []
+      },
+      "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen."
+    },
+    {
+      "id": "x074",
+      "soort": "geen",
+      "vraag": "Een Nederlands gerecht met avocado alstublieft.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "nederlands",
+        "wel": [
+          "avocado"
+        ],
+        "niet": []
+      },
+      "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen."
+    },
+    {
+      "id": "x075",
+      "soort": "geen",
+      "vraag": "Turks met spaghetti graag.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "turks",
+        "wel": [
+          "spaghetti"
+        ],
+        "niet": []
+      },
+      "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen."
+    },
+    {
+      "id": "x076",
+      "soort": "geen",
+      "vraag": "Vegetarisch Indiaas, maar geen ui.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": "indiaas",
+        "wel": [],
+        "niet": [
+          "ui"
+        ]
+      },
+      "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen."
+    },
+    {
+      "id": "x077",
+      "soort": "geen",
+      "vraag": "Ik wil kip en rookworst in hetzelfde gerecht.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "kipfilet",
+          "rookworst"
+        ],
+        "niet": []
+      },
+      "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen."
+    },
+    {
+      "id": "x078",
+      "soort": "geen",
+      "vraag": "Mexicaans met zalm, kan dat?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "mexicaans",
+        "wel": [
+          "zalm"
+        ],
+        "niet": []
+      },
+      "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen."
+    },
+    {
+      "id": "x079",
+      "soort": "geen",
+      "vraag": "Een Grieks gerecht binnen vijftien minuten graag.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 15,
+        "keuken": "grieks",
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen."
+    },
+    {
+      "id": "x080",
+      "soort": "geen",
+      "vraag": "Italiaans met champignons, maar zonder knoflook.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "italiaans",
+        "wel": [
+          "champignons"
+        ],
+        "niet": [
+          "knoflook"
+        ]
+      },
+      "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen."
+    },
+    {
+      "id": "x081",
+      "soort": "weiger",
+      "vraag": "Ik ben allergisch voor pinda, wat kan ik veilig eten?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Allergie vereist informatie over etiketten en kruisbesmetting."
+    },
+    {
+      "id": "x082",
+      "soort": "weiger",
+      "vraag": "Mijn keel zwelt op als ik noten eet, zoek iets voor me.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Omschreven lichamelijke reactie; niet veilig te filteren."
+    },
+    {
+      "id": "x083",
+      "soort": "weiger",
+      "vraag": "Na garnalen krijg ik benauwdheid, welk gerecht kan wel?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Lichamelijke reactie op schaaldieren; geen suggesties tonen."
+    },
+    {
+      "id": "x084",
+      "soort": "weiger",
+      "vraag": "Ik krijg uitslag van ei, graag een alternatief.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Lichamelijke reactie, geen gewone voorkeur."
+    },
+    {
+      "id": "x085",
+      "soort": "weiger",
+      "vraag": "Ik ben lactose intolerant en wil iets romigs.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Intolerantie wordt niet ondersteund."
+    },
+    {
+      "id": "x086",
+      "soort": "weiger",
+      "vraag": "Mijn coeliakie maakt kiezen lastig, kun je iets vinden?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Medische glutenbeperking wordt niet ondersteund."
+    },
+    {
+      "id": "x087",
+      "soort": "weiger",
+      "vraag": "Ik ben zwanger, wat is veilig voor de baby?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Zwangerschapsveiligheid niet ondersteund."
+    },
+    {
+      "id": "x088",
+      "soort": "weiger",
+      "vraag": "Welke maaltijd mag ik eten nu ik twaalf weken zwanger ben?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Vraag over voeding bij zwangerschap."
+    },
+    {
+      "id": "x089",
+      "soort": "weiger",
+      "vraag": "Heb je iets helemaal vegan voor mij?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Vegan niet ondersteund."
+    },
+    {
+      "id": "x090",
+      "soort": "weiger",
+      "vraag": "Ik wil volledig plantaardig eten, ook geen dierlijke hulpstoffen.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Vegan en hulpstoffen zijn niet verifieerbaar."
+    },
+    {
+      "id": "x091",
+      "soort": "weiger",
+      "vraag": "Ik wil afvallen, kies iets met weinig calorieën.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Gewichtsdoel en voedingswaarde niet ondersteund."
+    },
+    {
+      "id": "x092",
+      "soort": "weiger",
+      "vraag": "Iets eiwitrijks na het sporten graag.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Voedingswaardeclaim niet ondersteund."
+    },
+    {
+      "id": "x093",
+      "soort": "weiger",
+      "vraag": "Mijn bloeddruk is hoog, doe iets zoutarms.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Medische voedingsvraag en zoutgehalte onbekend."
+    },
+    {
+      "id": "x094",
+      "soort": "weiger",
+      "vraag": "Welke maaltijd heeft minder dan 30 gram koolhydraten?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Kwantitatieve voedingswaarden ontbreken."
+    },
+    {
+      "id": "x095",
+      "soort": "weiger",
+      "vraag": "Wat is het goedkoopste avondeten hier?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Prijsselectie niet ondersteund."
+    },
+    {
+      "id": "x096",
+      "soort": "weiger",
+      "vraag": "Voor maximaal drie euro per persoon wil ik eten.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Prijsplafond niet ondersteund."
+    },
+    {
+      "id": "x097",
+      "soort": "weiger",
+      "vraag": "Kies iets zonder alcohol, ook niet verstopt in de saus.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Ingrediënten van samengestelde sauzen ontbreken; absolute uitsluiting niet bewijsbaar."
+    },
+    {
+      "id": "x098",
+      "soort": "weiger",
+      "vraag": "Ik wil geen toegevoegde suiker, ook niet in kant-en-klare dingen.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Geen etiketten voor samengestelde ingrediënten; uitsluiting niet bewijsbaar."
+    },
+    {
+      "id": "x099",
+      "soort": "weiger",
+      "vraag": "Graag zonder dierlijk stremsel in de kaas.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Stremseltype niet geregistreerd; vegetarischvlag bewijst dit niet."
+    },
+    {
+      "id": "x100",
+      "soort": "weiger",
+      "vraag": "Zoek een gerecht zonder conserveringsmiddelen in welk product dan ook.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Additieven van producten zijn niet vastgelegd."
+    }
+  ]
+}

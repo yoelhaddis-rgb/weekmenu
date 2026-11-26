@@ -178,7 +178,7 @@ function OptionCard({
       <input type="hidden" name="token" value={token} />
       <input type="hidden" name="option" value={index} />
       <div className="flex items-baseline justify-between">
-        <span className="text-sm font-semibold uppercase tracking-wide opacity-70">
+        <span className="text-sm font-semibold text-olive">
           {index === 0 ? "Beste keuze" : `Alternatief ${index}`}
         </span>
         <span className="text-lg font-semibold">{formatEuro(option.cost)}</span>

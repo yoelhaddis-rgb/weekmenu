@@ -1,42 +1,42 @@
 @import "tailwindcss";
 
 /*
- * Thema "Keukenpapier": warm papier, inktbruine tekst, tomaatrode knoppen, olijfgroen voor vegetarisch en mosterdgeel
- * voor voordeel. Blauw laten we weg: eten ziet er in warme tinten beter uit, en AH en HelloFresh hebben hun eigen kleur.
+ * Thema "Theedoek": selderijgroen papier, flessengroene tekst, tomaatrode knoppen en maïsgeel voor voordeel. De ruit van een
+ * theedoek (kop) en de kassabon (prijs) zijn de twee herkenningspunten; de rest blijft rustig.
  * De contrastverhoudingen worden bewaakt in src/lib/theme.test.ts.
  */
 :root {
   color-scheme: light dark;
-  --paper: #fbf5ea;
-  --card: #fffdf8;
-  --ink: #2e2a1e;
-  --soft: #6b6350;
-  --line: #e8dec9;
-  --terra: #b94a29;
-  --terra-dark: #9a3b1f;
-  --olive: #566230;
-  --mustard: #e3a52b;
-  --sage: #dde3c6;
+  --paper: #f1f6ec;
+  --card: #fcfefa;
+  --ink: #15291d;
+  --soft: #4f6356;
+  --line: #d3dfcb;
+  --terra: #c22f1b;
+  --terra-dark: #9b2312;
+  --olive: #2b6238;
+  --mustard: #f3c633;
+  --sage: #dbebcf;
   --on-terra: #ffffff;
-  --on-ink: #fbf5ea;
-  --on-mustard: #3a2a05;
+  --on-ink: #f1f6ec;
+  --on-mustard: #2d2603;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #1e1a14;
-    --card: #2a251d;
-    --ink: #f3ebdd;
-    --soft: #b8ae98;
-    --line: #3c352a;
-    --terra: #e8785a;
-    --terra-dark: #f08d72;
-    --olive: #a9b877;
-    --mustard: #e9b84a;
-    --sage: #34392a;
-    --on-terra: #2b1208;
-    --on-ink: #1e1a14;
-    --on-mustard: #3a2a05;
+    --paper: #10221a;
+    --card: #182d23;
+    --ink: #ecf5e8;
+    --soft: #a9bcae;
+    --line: #2b4437;
+    --terra: #ff8a6f;
+    --terra-dark: #ffa08a;
+    --olive: #a3d493;
+    --mustard: #f3ca4d;
+    --sage: #203c2e;
+    --on-terra: #33100a;
+    --on-ink: #10221a;
+    --on-mustard: #2d2603;
   }
 }
 
@@ -54,7 +54,7 @@
   --color-on-terra: var(--on-terra);
   --color-on-ink: var(--on-ink);
   --color-on-mustard: var(--on-mustard);
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-bricolage), "Trebuchet MS", system-ui, sans-serif;
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -63,7 +63,7 @@ body {
   color: var(--ink);
 }
 
-/* Titels in de serif; tekst blijft in de schreefloze letter. */
+/* Titels in de eigenwijze displayletter; tekst in de rustige schreefloze. */
 @layer base {
   h1,
   h2,
@@ -72,15 +72,34 @@ body {
   }
 }
 
-/* Aandachtsblokje (bijvoorbeeld "prijzen zijn een momentopname"): warm geel in plaats van een felle waarschuwing. */
 @layer components {
+  /* Aandachtsblokje (bijvoorbeeld "prijzen zijn een momentopname"): rustig geel met een gele rand links. */
   .notice {
     background: color-mix(in srgb, var(--mustard) 26%, var(--paper));
-    border: 1px solid color-mix(in srgb, var(--mustard) 70%, var(--paper));
+    border-left: 4px solid var(--mustard);
     color: var(--ink);
-    border-radius: 0.75rem;
-    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    padding: 0.625rem 1rem;
     font-size: 0.875rem;
+  }
+
+  /* De ruit van een theedoek, als rand boven elke pagina. */
+  .theedoek {
+    height: 14px;
+    background-color: var(--card);
+    background-image:
+      repeating-linear-gradient(90deg, color-mix(in srgb, var(--terra) 55%, transparent) 0 14px, transparent 14px 28px),
+      linear-gradient(color-mix(in srgb, var(--terra) 55%, transparent) 50%, transparent 50%);
+  }
+
+  /* De kassabon: scherpe hoeken en een gekartelde onderkant. */
+  .bon {
+    background: var(--card);
+    color: var(--ink);
+    padding: 1.25rem 1.25rem 1.75rem;
+    --tand: 10px;
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / var(--tand) 51% repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--tand) / 2) no-repeat;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / var(--tand) 51% repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--tand) / 2) no-repeat;
   }
 }
 

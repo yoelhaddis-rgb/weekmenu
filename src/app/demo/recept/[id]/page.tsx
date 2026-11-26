@@ -82,24 +82,26 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const nameOf = (id: string) => recipes.find((r) => r.id === id)?.naam ?? id;
 
   return (
-    <main className="mx-auto max-w-xl space-y-4 px-4 pb-32 pt-6">
+    <main className="mx-auto max-w-xl space-y-5 px-4 pb-32 pt-6 md:px-8 lg:max-w-6xl">
       <p className="text-sm">
         <Link className="underline" href={pickHref("/demo/kies", selected, persons, diet, avoid)}>← Terug naar je keuze</Link>
       </p>
 
       <PriceNotice snapshotDate={priceDate} />
 
-      <header className="space-y-3">
+      <div className="space-y-5 lg:grid lg:grid-cols-[420px_1fr] lg:items-start lg:gap-12 lg:space-y-0">
+      <header className="space-y-4 lg:sticky lg:top-6">
         <RecipePhoto id={recipe.id} name={recipe.naam} size="large" transitionName="recipe-photo" />
-        <h1 className="text-3xl font-semibold leading-tight">{recipe.naam}</h1>
+        <h1 className="text-4xl/[1.05] font-bold tracking-tight">{recipe.naam}</h1>
         <p className="flex flex-wrap gap-2 text-xs">
-          {recipe.tijd && <span className="rounded-lg bg-sage px-2.5 py-1 text-ink">ca. {recipe.tijd} min</span>}
-          {recipe.vegetarisch && <span className="rounded-lg bg-sage px-2.5 py-1 text-olive">vegetarisch</span>}
-          <span className="rounded-lg bg-sage px-2.5 py-1 text-ink">voor {persons} {persons === 1 ? "persoon" : "personen"}</span>
+          {recipe.tijd && <span className="rounded bg-sage px-2.5 py-1 text-ink">ca. {recipe.tijd} min</span>}
+          {recipe.vegetarisch && <span className="rounded bg-sage px-2.5 py-1 text-olive">vegetarisch</span>}
+          <span className="rounded bg-sage px-2.5 py-1 text-ink">voor {persons} {persons === 1 ? "persoon" : "personen"}</span>
         </p>
         {recipe.beschrijving && <p className="text-base/7">{recipe.beschrijving}</p>}
       </header>
 
+      <div className="space-y-5">
       <nav aria-label="Op deze pagina" className="sticky top-0 z-10 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur">
         <div className="flex gap-2 overflow-x-auto [scrollbar-width:none]">
           {[
@@ -138,8 +140,8 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           </p>
           <ol className="space-y-3">
             {recipe.stappen.map((stap, i) => (
-              <li key={i} className="flex gap-3 text-sm/6">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-terra text-xs font-semibold text-on-terra">
+              <li key={i} className="flex gap-3 text-base/7">
+                <span className="w-6 shrink-0 font-display text-xl font-bold text-terra">
                   {i + 1}
                 </span>
                 <span>{stap}</span>
@@ -203,6 +205,9 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
           </ul>
         </section>
       )}
+
+      </div>
+      </div>
 
       <div className="on-bar fixed inset-x-0 bottom-0 z-20 px-3 pb-3">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-on-ink shadow-lg">

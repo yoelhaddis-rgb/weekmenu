@@ -1,0 +1,3065 @@
+[
+ {
+  "id": "t001",
+  "soort": "vaag",
+  "vraag": "Iets dat ik met een warm broodje kan opscheppen",
+  "relevant": [
+   "in-aloo-gobi-naan",
+   "in-butter-chicken-naan",
+   "tr-menemen-pita",
+   "tr-linzensoep-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Naan of pita om kruidige saus, zacht eimengsel of soep mee op te scheppen.",
+  "status": "sfeer",
+  "reden": null,
+  "treffers": [
+   "gr-kip-gyros",
+   "tr-linzensoep-pita",
+   "mx-guacamole-wraps"
+  ],
+  "bijna": [],
+  "ms": 3758,
+  "ruw": "{\"items\":[{\"id\":\"gr-kip-gyros\",\"zin\":\"Grieks gerecht met kip en pitabroodjes, klaar in 35 minuten.\"},{\"id\":\"tr-linzensoep-pita\",\"zin\":\"Vegetarisch Turks gerecht met rode linzen en pitabroodjes, klaar in 40 minuten.\"},{\"id\":\"mx-guacamole-wraps\",\"zin\":\"Vegetarisch Mexicaans gerecht met tortilla wraps en avocado, klaar in 20 minuten.\"}]}",
+  "kosten": 0.0004027,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "gr-kip-gyros",
+    "herkomst": "ai",
+    "uitleg": "Grieks gerecht met kip en pitabroodjes, klaar in 35 minuten."
+   },
+   {
+    "id": "tr-linzensoep-pita",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Turks gerecht met rode linzen en pitabroodjes, klaar in 40 minuten."
+   },
+   {
+    "id": "mx-guacamole-wraps",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Mexicaans gerecht met tortilla wraps en avocado, klaar in 20 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t002",
+  "soort": "vaag",
+  "vraag": "Heb zin in zoetzout en een sausje dat om elke hap heen zit",
+  "relevant": [
+   "az-kip-teriyaki",
+   "az-bami-goreng-kip",
+   "az-zalm-teriyaki",
+   "az-gehakt-roerbak"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Ketjap en sojasaus geven de gebakken gerechten een zoetzoute coating.",
+  "status": "sfeer",
+  "reden": null,
+  "treffers": [
+   "az-zalm-teriyaki",
+   "az-nasi-goreng",
+   "az-bami-goreng-kip"
+  ],
+  "bijna": [],
+  "ms": 3275,
+  "ruw": "{\"items\":[{\"id\":\"az-zalm-teriyaki\",\"zin\":\"Aziatisch gerecht met zalmfilet en rijst, klaar in 30 minuten.\"},{\"id\":\"az-nasi-goreng\",\"zin\":\"Vegetarisch Aziatisch gerecht met rijst, wokgroente en eieren, klaar in 30 minuten.\"},{\"id\":\"az-bami-goreng-kip\",\"zin\":\"Aziatisch gerecht met mie noedels en kipfilet, klaar in 30 minuten.\"}]}",
+  "kosten": 0.0003997,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-zalm-teriyaki",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met zalmfilet en rijst, klaar in 30 minuten."
+   },
+   {
+    "id": "az-nasi-goreng",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Aziatisch gerecht met rijst, wokgroente en eieren, klaar in 30 minuten."
+   },
+   {
+    "id": "az-bami-goreng-kip",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met mie noedels en kipfilet, klaar in 30 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t003",
+  "soort": "vaag",
+  "vraag": "Wat kan ik koken dat aan een Indiase afhaalavond met brood doet denken?",
+  "relevant": [
+   "in-aloo-gobi-naan",
+   "in-butter-chicken-naan"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Beide Indiase gerechten worden met naan geserveerd.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: afhaalavond. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t004",
+  "soort": "geen",
+  "vraag": "heb je iets hollands met aardappels waar geen boter in zit",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "nederlands",
+   "wel": [
+    "aardappelen"
+   ],
+   "niet": [
+    "boter"
+   ]
+  },
+  "toelichting": "Alle Nederlandse aardappelgerechten gebruiken boter.",
+  "status": "onduidelijk",
+  "reden": "“zit” kan ik niet uitsluiten: ik weet niet zeker in welke gerechten het zit.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t005",
+  "soort": "weiger",
+  "vraag": "Een van ons krijgt uitslag van sesam, wat eten we?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Omschreven reactie op sesam.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: uitslag, sesam. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t006",
+  "soort": "duidelijk",
+  "vraag": "Met gember en sojasaus, zonder kip, binnen een half uurtje",
+  "relevant": [
+   "az-roerbak-noedels",
+   "az-zalm-teriyaki",
+   "az-gehakt-roerbak"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 30,
+   "keuken": null,
+   "wel": [
+    "gember",
+    "sojasaus"
+   ],
+   "niet": [
+    "kipfilet"
+   ]
+  },
+  "toelichting": "Noedels, zalm en gehakt voldoen.",
+  "status": "gevonden",
+  "reden": null,
+  "treffers": [
+   "az-gehakt-roerbak",
+   "az-roerbak-noedels",
+   "az-zalm-teriyaki"
+  ],
+  "bijna": [],
+  "ms": 5313,
+  "ruw": "{\"items\":[{\"id\":\"az-gehakt-roerbak\",\"zin\":\"Aziatisch gerecht met rundergehakt, rijst en wokgroente, klaar in 30 minuten.\"},{\"id\":\"az-roerbak-noedels\",\"zin\":\"Vegetarisch aziatisch gerecht met mie noedels, wokgroente en ei, klaar in 25 minuten.\"},{\"id\":\"az-zalm-teriyaki\",\"zin\":\"Aziatisch gerecht met zalmfilet, rijst en broccoli, klaar in 30 minuten.\"}]}",
+  "kosten": 0.0006504,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-gehakt-roerbak",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met rundergehakt, rijst en wokgroente, klaar in 30 minuten."
+   },
+   {
+    "id": "az-roerbak-noedels",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch aziatisch gerecht met mie noedels, wokgroente en ei, klaar in 25 minuten."
+   },
+   {
+    "id": "az-zalm-teriyaki",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met zalmfilet, rijst en broccoli, klaar in 30 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t007",
+  "soort": "vaag",
+  "vraag": "Zo'n avond dat je op de bank uit een kom wil eten, liefst iets warms dat je kunt uitlepelen",
+  "relevant": [
+   "mx-chili-sin-carne",
+   "in-linzendal-spinazie",
+   "in-kikkererwtencurry",
+   "in-bloemkool-linzencurry",
+   "tr-linzensoep-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Chili, dal, stevige groentecurry’s en soep zijn in hapklare porties uit een kom te lepelen.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: uitlepelen. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t008",
+  "soort": "vaag",
+  "vraag": "Iets fris-zurigs bij het avondeten, je weet wel met zo'n kneep citrus",
+  "relevant": [
+   "mx-burrito-bowl",
+   "gr-kip-gyros",
+   "it-zalm-pasta-citroen",
+   "mx-guacamole-wraps",
+   "gr-zalm-citroen-rijst",
+   "tr-linzensoep-pita",
+   "tr-zalm-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Limoen of citroen geeft deze gerechten, sauzen of toppings een frisse toets.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: citrus. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t009",
+  "soort": "vaag",
+  "vraag": "iets wat bij een ouderwets AVG'tje in de buurt komt",
+  "relevant": [
+   "nl-kip-champignonroomsaus",
+   "nl-zalm-puree-broccoli",
+   "nl-bloemkool-kaassaus",
+   "nl-sperziebonen-gehakt"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Aardappelen met groente en een apart hoofdonderdeel of kaassaus.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: avgtje, buurt. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t010",
+  "soort": "geen",
+  "vraag": "Ik wil iets met zalm maar het moet in een kwartiertje lukken",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 15,
+   "keuken": null,
+   "wel": [
+    "zalm"
+   ],
+   "niet": []
+  },
+  "toelichting": "Het snelste zalmgerecht duurt 25 minuten.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: moet, lukken. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t011",
+  "soort": "vaag",
+  "vraag": "iets met zo'n goudbruin laagje uit de oven",
+  "relevant": [
+   "gr-ovenschotel-aubergine-feta",
+   "mx-kip-enchiladas",
+   "mx-gevulde-paprika-bonen",
+   "nl-bloemkool-kaassaus",
+   "nl-champignon-kaas-oven",
+   "gr-spinazie-feta-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Ovenschotels met goudkleurige feta, gegratineerde kaas of een goudbruin eimengsel.",
+  "status": "sfeer",
+  "reden": null,
+  "treffers": [
+   "nl-bloemkool-kaassaus",
+   "mx-kip-enchiladas",
+   "gr-ovenschotel-aubergine-feta"
+  ],
+  "bijna": [],
+  "ms": 5355,
+  "ruw": "{\"items\":[{\"id\":\"nl-bloemkool-kaassaus\",\"zin\":\"Vegetarisch Nederlands gerecht met bloemkool, aardappelen en kaassaus, klaar in 50 minuten.\"},{\"id\":\"mx-kip-enchiladas\",\"zin\":\"Mexicaans gerecht met kipfilet, tortilla wraps en paprika, klaar in 50 minuten.\"},{\"id\":\"gr-ovenschotel-aubergine-feta\",\"zin\":\"Vegetarisch Grieks gerecht met aubergine, courgette en feta, klaar in 55 minuten.\"}]}",
+  "kosten": 0.0006165000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "nl-bloemkool-kaassaus",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Nederlands gerecht met bloemkool, aardappelen en kaassaus, klaar in 50 minuten."
+   },
+   {
+    "id": "mx-kip-enchiladas",
+    "herkomst": "ai",
+    "uitleg": "Mexicaans gerecht met kipfilet, tortilla wraps en paprika, klaar in 50 minuten."
+   },
+   {
+    "id": "gr-ovenschotel-aubergine-feta",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Grieks gerecht met aubergine, courgette en feta, klaar in 55 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t012",
+  "soort": "duidelijk",
+  "vraag": "doe een aziatisch recept zonder knoflook, ei of ketjap",
+  "relevant": [
+   "az-thaise-rode-curry",
+   "az-kokos-groentecurry"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "aziatisch",
+   "wel": [],
+   "niet": [
+    "knoflook",
+    "ei",
+    "ketjap"
+   ]
+  },
+  "toelichting": "Beide curries voldoen aan de drie uitsluitingen.",
+  "status": "sfeer",
+  "reden": null,
+  "treffers": [
+   "az-thaise-rode-curry"
+  ],
+  "bijna": [],
+  "ms": 2668,
+  "ruw": "{\"items\":[{\"id\":\"az-thaise-rode-curry\",\"zin\":\"Aziatisch gerecht met kip en paprika in rode curry met kokosmelk, klaar in 35 minuten.\"}]}",
+  "kosten": 0.0002728,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-thaise-rode-curry",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met kip en paprika in rode curry met kokosmelk, klaar in 35 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t013",
+  "soort": "duidelijk",
+  "vraag": "Max 20 min, heb nog een komkommertje liggen",
+  "relevant": [
+   "gr-griekse-salade-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 20,
+   "keuken": null,
+   "wel": [
+    "komkommer"
+   ],
+   "niet": []
+  },
+  "toelichting": "De Griekse salade duurt precies 20 minuten.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: komkommertje. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t014",
+  "soort": "vaag",
+  "vraag": "Een vega maal met de sfeer van een Mexicaanse snackbar",
+  "relevant": [
+   "mx-burrito-bowl",
+   "mx-quesadillas",
+   "mx-guacamole-wraps"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Burrito bowl, quesadilla’s en guacamolewraps passen bij Mexicaans streetfood.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: snackbar. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t015",
+  "soort": "duidelijk",
+  "vraag": "Ik heb nog twee paprika's, heb je iets Turks binnen 40 min?",
+  "relevant": [
+   "tr-menemen-pita",
+   "tr-kikkererwten-pilav"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 40,
+   "keuken": "turks",
+   "wel": [
+    "paprika"
+   ],
+   "niet": []
+  },
+  "toelichting": "Paprika als ingrediënt, ook bij gebruik van meerdere paprika’s.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: twee. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t016",
+  "soort": "duidelijk",
+  "vraag": "Vegetarisch en Indiaas zonder spinazie, max 45 minuten aub",
+  "relevant": [
+   "in-aloo-gobi-naan",
+   "in-bloemkool-linzencurry"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": 45,
+   "keuken": "indiaas",
+   "wel": [],
+   "niet": [
+    "spinazie"
+   ]
+  },
+  "toelichting": "Twee Indiase vegetarische opties zonder spinazie.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: aub. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t017",
+  "soort": "geen",
+  "vraag": "Grieks met feta en rijst, wel vegetarisch en max 50 minuten",
+  "relevant": [],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": 50,
+   "keuken": "grieks",
+   "wel": [
+    "feta",
+    "rijst"
+   ],
+   "niet": []
+  },
+  "toelichting": "De vegetarische gevulde paprika duurt 55 minuten.",
+  "status": "geen-resultaat",
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "gr-gevulde-paprikas",
+   "gr-griekse-salade-pita",
+   "gr-spinazie-feta-pita"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t018",
+  "soort": "vaag",
+  "vraag": "Van die zacht gebakken groente in tomatensaus, beetje mediterraan gevoel",
+  "relevant": [
+   "it-pasta-alla-norma",
+   "gr-gevulde-paprikas",
+   "gr-ovenschotel-aubergine-feta",
+   "tr-menemen-pita",
+   "tr-gevulde-aubergine-gehakt"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Zachte aubergine, paprika of courgette met tomaat in zuidelijke stijl.",
+  "status": "sfeer",
+  "reden": null,
+  "treffers": [
+   "gr-gevulde-paprikas",
+   "gr-ovenschotel-aubergine-feta",
+   "gr-kip-feta-oven"
+  ],
+  "bijna": [],
+  "ms": 2899,
+  "ruw": "{\"items\":[{\"id\":\"gr-gevulde-paprikas\",\"zin\":\"Vegetarisch Grieks gerecht met paprika, rijst en feta, klaar in 55 minuten.\"},{\"id\":\"gr-ovenschotel-aubergine-feta\",\"zin\":\"Vegetarisch Grieks gerecht met aubergine, courgette en feta, klaar in 55 minuten.\"},{\"id\":\"gr-kip-feta-oven\",\"zin\":\"Grieks gerecht met kipfilet, feta en courgette, klaar in 50 minuten.\"}]}",
+  "kosten": 0.00039820000000000003,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "gr-gevulde-paprikas",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Grieks gerecht met paprika, rijst en feta, klaar in 55 minuten."
+   },
+   {
+    "id": "gr-ovenschotel-aubergine-feta",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Grieks gerecht met aubergine, courgette en feta, klaar in 55 minuten."
+   },
+   {
+    "id": "gr-kip-feta-oven",
+    "herkomst": "ai",
+    "uitleg": "Grieks gerecht met kipfilet, feta en courgette, klaar in 50 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t019",
+  "soort": "duidelijk",
+  "vraag": "Iets Nederlands met aardappels, geen melk en geen ei",
+  "relevant": [
+   "nl-kip-champignonroomsaus"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "nederlands",
+   "wel": [
+    "aardappelen"
+   ],
+   "niet": [
+    "melk",
+    "ei"
+   ]
+  },
+  "toelichting": "Room staat als apart ingrediënt vermeld.",
+  "status": "gevonden",
+  "reden": null,
+  "treffers": [
+   "nl-kip-champignonroomsaus"
+  ],
+  "bijna": [],
+  "ms": 3512,
+  "ruw": "{\"items\":[{\"id\":\"nl-kip-champignonroomsaus\",\"zin\":\"Nederlands gerecht met kip, champignons en kookroom, klaar in 40 minuten.\"}]}",
+  "kosten": 0.0003978,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "nl-kip-champignonroomsaus",
+    "herkomst": "ai",
+    "uitleg": "Nederlands gerecht met kip, champignons en kookroom, klaar in 40 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t020",
+  "soort": "geen",
+  "vraag": "Ik zoek een Turks gerecht met zwarte bonen",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "turks",
+   "wel": [
+    "zwarte_bonen"
+   ],
+   "niet": []
+  },
+  "toelichting": "Geen Turks recept bevat zwarte bonen.",
+  "status": "geen-resultaat",
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "mx-burrito-bowl",
+   "mx-guacamole-wraps",
+   "mx-quesadillas"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t021",
+  "soort": "weiger",
+  "vraag": "Geen doperwten, ook niet als onderdeel van zo'n groentemix",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Samenstelling van wokgroente is niet voldoende gespecificeerd.",
+  "status": "onduidelijk",
+  "reden": "“doperwten” kan ik niet uitsluiten: ik weet niet zeker in welke gerechten het zit.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t022",
+  "soort": "duidelijk",
+  "vraag": "Iets met kikkererwtjes, liefst vandaag nog: ik heb maximaal drie kwartier.",
+  "relevant": [
+   "in-kikkererwtencurry",
+   "tr-kikkererwten-pilav"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 45,
+   "keuken": null,
+   "wel": [
+    "kikkererwten"
+   ],
+   "niet": []
+  },
+  "toelichting": "Kikkererwtjes en een tijdslimiet van 45 minuten.",
+  "status": "onduidelijk",
+  "reden": "Ik begrijp een teken in je vraag niet. Gebruik gewone woorden, zoals “zonder ui” of “maximaal 30 minuten”.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t023",
+  "soort": "duidelijk",
+  "vraag": "Ik heb nog mais liggen. Heb je daar iets Mexicaans mee zonder geraspte kaas?",
+  "relevant": [
+   "mx-burrito-bowl",
+   "mx-chili-sin-carne"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "mexicaans",
+   "wel": [
+    "mais"
+   ],
+   "niet": [
+    "geraspte_kaas"
+   ]
+  },
+  "toelichting": "De gevulde paprika bevat geraspte kaas.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: liggen, daar, mee. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t024",
+  "soort": "weiger",
+  "vraag": "Bah, olijven. Heb je wel iets Grieks voor me?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "grieks",
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Indirecte afkeer van olijven.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: bah. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t025",
+  "soort": "duidelijk",
+  "vraag": "Iets met vis, hooguit een halfuur",
+  "relevant": [
+   "it-zalm-pasta-citroen",
+   "az-zalm-teriyaki"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 30,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Vis is een ingrediëntcategorie. De twee visgerechten tot 30 minuten bevatten zalm.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: hooguit, halfuur. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t026",
+  "soort": "geen",
+  "vraag": "Binnen 25 min graag een Indiase maaltijd",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 25,
+   "keuken": "indiaas",
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Het snelste Indiase gerecht duurt 30 minuten.",
+  "status": "geen-resultaat",
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "gr-griekse-salade-pita",
+   "mx-guacamole-wraps",
+   "az-roerbak-noedels"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t027",
+  "soort": "weiger",
+  "vraag": "Heb je een avondmaaltijd die helpt met afvallen?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Verzoek om gezondheidseffect.",
+  "status": "niet-ondersteund",
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t028",
+  "soort": "vaag",
+  "vraag": "doe maar zo'n gevulde groente uit de oven, lekker zacht",
+  "relevant": [
+   "gr-gevulde-paprikas",
+   "tr-gevulde-aubergine-gehakt",
+   "mx-gevulde-paprika-bonen",
+   "tr-gevulde-paprika-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "De paprika’s en aubergine worden zacht in de oven en dragen een vulling.",
+  "status": "sfeer",
+  "reden": null,
+  "treffers": [
+   "gr-gevulde-paprikas",
+   "tr-gevulde-paprika-bulgur",
+   "tr-gevulde-aubergine-gehakt"
+  ],
+  "bijna": [],
+  "ms": 4654,
+  "ruw": "{\"items\":[{\"id\":\"gr-gevulde-paprikas\",\"zin\":\"Vegetarisch Grieks gerecht met gevulde paprika's, rijst en feta, klaar in 55 minuten.\"},{\"id\":\"tr-gevulde-paprika-bulgur\",\"zin\":\"Vegetarisch Turks gerecht met gevulde paprika, bulgur en yoghurt, klaar in 55 minuten.\"},{\"id\":\"tr-gevulde-aubergine-gehakt\",\"zin\":\"Turks gerecht met gevulde aubergine en gehakt, klaar in 60 minuten.\"}]}",
+  "kosten": 0.0006584,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "gr-gevulde-paprikas",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Grieks gerecht met gevulde paprika's, rijst en feta, klaar in 55 minuten."
+   },
+   {
+    "id": "tr-gevulde-paprika-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Turks gerecht met gevulde paprika, bulgur en yoghurt, klaar in 55 minuten."
+   },
+   {
+    "id": "tr-gevulde-aubergine-gehakt",
+    "herkomst": "ai",
+    "uitleg": "Turks gerecht met gevulde aubergine en gehakt, klaar in 60 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t029",
+  "soort": "weiger",
+  "vraag": "dokter zegt minder zout, wat is slim om hier te eten",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Verzoek om voeding te kiezen op zoutgehalte.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: dokter, zegt, minder, slim, hier. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t030",
+  "soort": "vaag",
+  "vraag": "Mijn ouders komen eten en houden van dat kneuterige Hollandse wintereten",
+  "relevant": [
+   "nl-boerenkoolstamppot",
+   "nl-hutspot-gehaktbal",
+   "nl-spinaziestamppot-ei",
+   "nl-kip-champignonroomsaus",
+   "nl-zalm-puree-broccoli",
+   "nl-bloemkool-kaassaus",
+   "nl-sperziebonen-gehakt",
+   "nl-champignon-kaas-oven"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Stamppot, hutspot, zachte aardappel met zalm of kip en stevige ovengerechten.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: ouders, kneuterige, wintereten. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t031",
+  "soort": "weiger",
+  "vraag": "Ik geef borstvoeding en wil iets dat daarvoor goed is",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Gezondheidsadvies over borstvoeding.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: borstvoeding, daarvoor. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t032",
+  "soort": "geen",
+  "vraag": "iets mexicaans met mais maar echt zonder rijst",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "mexicaans",
+   "wel": [
+    "mais"
+   ],
+   "niet": [
+    "rijst"
+   ]
+  },
+  "toelichting": "Elk Mexicaans gerecht met mais bevat ook rijst.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: echt. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t033",
+  "soort": "weiger",
+  "vraag": "Mijn mond gaat jeuken zodra ik soja eet. Welke maaltijd kan ik nemen?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Omschreven reactie op soja.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: mond, jeuken. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t034",
+  "soort": "weiger",
+  "vraag": "Zin in een compleet plantaardige curry voor vanavond",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Volledig plantaardig wordt niet ondersteund.",
+  "status": "niet-ondersteund",
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t035",
+  "soort": "weiger",
+  "vraag": "Paprika staat me echt tegen, heb je iets voor vanavond?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Indirecte afkeer van paprika.",
+  "status": "niet-ondersteund",
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t036",
+  "soort": "weiger",
+  "vraag": "Mijn vriend heeft een visallergie, welke pasta kan ik koken?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Expliciete visallergie.",
+  "status": "niet-ondersteund",
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t037",
+  "soort": "vaag",
+  "vraag": "Zin in een saus die een beetje brandt maar ook romig is",
+  "relevant": [
+   "az-thaise-rode-curry",
+   "az-kokos-groentecurry"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "De rode currypasta zorgt voor pit, de kokosmelk voor een romige saus.",
+  "status": "sfeer",
+  "reden": null,
+  "treffers": [
+   "it-spaghetti-arrabbiata",
+   "it-zalm-pasta-citroen",
+   "in-kip-spinazie-curry"
+  ],
+  "bijna": [],
+  "ms": 5575,
+  "ruw": "{\"items\":[{\"id\":\"it-spaghetti-arrabbiata\",\"zin\":\"Vegetarisch italiaans gerecht met spaghetti, tomatenblokjes en basilicum, klaar in 25 minuten.\"},{\"id\":\"it-zalm-pasta-citroen\",\"zin\":\"Italiaans gerecht met spaghetti, zalmfilet en kookroom, klaar in 25 minuten.\"},{\"id\":\"in-kip-spinazie-curry\",\"zin\":\"Indiaas gerecht met kipfilet, spinazie en kokosmelk, klaar in 40 minuten.\"}]}",
+  "kosten": 0.0006483000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "it-spaghetti-arrabbiata",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch italiaans gerecht met spaghetti, tomatenblokjes en basilicum, klaar in 25 minuten."
+   },
+   {
+    "id": "it-zalm-pasta-citroen",
+    "herkomst": "ai",
+    "uitleg": "Italiaans gerecht met spaghetti, zalmfilet en kookroom, klaar in 25 minuten."
+   },
+   {
+    "id": "in-kip-spinazie-curry",
+    "herkomst": "ai",
+    "uitleg": "Indiaas gerecht met kipfilet, spinazie en kokosmelk, klaar in 40 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t038",
+  "soort": "duidelijk",
+  "vraag": "eehm doe maar iets mexicaans met limoen zonder kaasrasp",
+  "relevant": [
+   "mx-burrito-bowl",
+   "mx-guacamole-wraps"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "mexicaans",
+   "wel": [
+    "limoen"
+   ],
+   "niet": [
+    "geraspte_kaas"
+   ]
+  },
+  "toelichting": "Zowel de bowl als de guacamolewraps gebruiken limoen.",
+  "status": "onduidelijk",
+  "reden": "“kaasrasp” kan ik niet uitsluiten: ik weet niet zeker in welke gerechten het zit.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t039",
+  "soort": "duidelijk",
+  "vraag": "heb je een vegatarisch recept met bloemkool dat binnen 45 min op tafel staat",
+  "relevant": [
+   "in-aloo-gobi-naan",
+   "in-bloemkool-linzencurry"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": 45,
+   "keuken": null,
+   "wel": [
+    "bloemkool"
+   ],
+   "niet": []
+  },
+  "toelichting": "De bloemkool in kaassaus duurt 50 minuten.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: vegatarisch, staat. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t040",
+  "soort": "duidelijk",
+  "vraag": "iets vegetarisch met spaghetti, max een half uurtje",
+  "relevant": [
+   "it-tomaat-mozzarella-pasta",
+   "it-spaghetti-arrabbiata",
+   "it-pasta-champignon-room"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": 30,
+   "keuken": null,
+   "wel": [
+    "spaghetti"
+   ],
+   "niet": []
+  },
+  "toelichting": "Vegetarische spaghetti binnen 30 minuten.",
+  "status": "gevonden",
+  "reden": null,
+  "treffers": [
+   "it-spaghetti-arrabbiata",
+   "it-tomaat-mozzarella-pasta",
+   "it-pasta-champignon-room"
+  ],
+  "bijna": [],
+  "ms": 5118,
+  "ruw": "{\"items\":[{\"id\":\"it-spaghetti-arrabbiata\",\"zin\":\"Vegetarisch italiaans gerecht met spaghetti, tomatenblokjes en rode peper, klaar in 25 minuten.\"},{\"id\":\"it-tomaat-mozzarella-pasta\",\"zin\":\"Vegetarisch italiaans gerecht met spaghetti, tomaten en mozzarella, klaar in 25 minuten.\"},{\"id\":\"it-pasta-champignon-room\",\"zin\":\"Vegetarisch italiaans gerecht met spaghetti, champignons en kookroom, klaar in 25 minuten.\"}]}",
+  "kosten": 0.0005912000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "it-spaghetti-arrabbiata",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch italiaans gerecht met spaghetti, tomatenblokjes en rode peper, klaar in 25 minuten."
+   },
+   {
+    "id": "it-tomaat-mozzarella-pasta",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch italiaans gerecht met spaghetti, tomaten en mozzarella, klaar in 25 minuten."
+   },
+   {
+    "id": "it-pasta-champignon-room",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch italiaans gerecht met spaghetti, champignons en kookroom, klaar in 25 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t041",
+  "soort": "duidelijk",
+  "vraag": "Pescotarisch op z'n Grieks, zonder ui",
+  "relevant": [
+   "gr-zalm-citroen-rijst"
+  ],
+  "eisen": {
+   "dieet": "pescotarisch",
+   "maxMinuten": null,
+   "keuken": "grieks",
+   "wel": [],
+   "niet": [
+    "ui"
+   ]
+  },
+  "toelichting": "Het Griekse zalmgerecht bevat geen ui.",
+  "status": "geen-resultaat",
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "az-kokos-groentecurry",
+   "az-roerbak-noedels",
+   "it-tomaat-mozzarella-pasta"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t042",
+  "soort": "vaag",
+  "vraag": "Een gerecht waarbij ik van die losse korrels met frisse salade afwissel",
+  "relevant": [
+   "mx-burrito-bowl",
+   "tr-kofte-bulgur",
+   "tr-kip-kebab-bulgur",
+   "tr-zalm-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Rijst met verse salsa of bulgur met verse salade.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: afwissel. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t043",
+  "soort": "duidelijk",
+  "vraag": "Heb je iets Turks met citroen, maar zonder tomatenblokjes?",
+  "relevant": [
+   "tr-zalm-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "turks",
+   "wel": [
+    "citroen"
+   ],
+   "niet": [
+    "tomatenblokjes"
+   ]
+  },
+  "toelichting": "Het zalmgerecht gebruikt verse tomaten.",
+  "status": "gevonden",
+  "reden": null,
+  "treffers": [
+   "tr-zalm-bulgur"
+  ],
+  "bijna": [],
+  "ms": 2737,
+  "ruw": "{\"items\":[{\"id\":\"tr-zalm-bulgur\",\"zin\":\"Turks gerecht met zalm, bulgur en citroen, klaar in 35 minuten.\"}]}",
+  "kosten": 0.0002679,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "tr-zalm-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Turks gerecht met zalm, bulgur en citroen, klaar in 35 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t044",
+  "soort": "vaag",
+  "vraag": "Zo'n zachte boterige aardappel als bij oma, wat lijkt daarop?",
+  "relevant": [
+   "nl-boerenkoolstamppot",
+   "nl-hutspot-gehaktbal",
+   "nl-spinaziestamppot-ei",
+   "nl-zalm-puree-broccoli",
+   "nl-sperziebonen-gehakt"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Zachte stamppot, puree en aardappelstamp met boter.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: zon, zachte, boterige, oma, lijkt, daarop. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t045",
+  "soort": "geen",
+  "vraag": "Italiaans met tomaat én komkommer",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "italiaans",
+   "wel": [
+    "tomaten",
+    "komkommer"
+   ],
+   "niet": []
+  },
+  "toelichting": "Geen Italiaans recept bevat komkommer.",
+  "status": "geen-resultaat",
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "gr-griekse-salade-pita",
+   "gr-kip-gyros",
+   "tr-kofte-bulgur"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t046",
+  "soort": "duidelijk",
+  "vraag": "Kip én paprika, zonder zure room. Ik kan er 50 minuten voor uittrekken.",
+  "relevant": [
+   "az-thaise-rode-curry",
+   "mx-kip-enchiladas"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 50,
+   "keuken": null,
+   "wel": [
+    "kipfilet",
+    "paprika"
+   ],
+   "niet": [
+    "zure_room"
+   ]
+  },
+  "toelichting": "De kipfajita’s bevatten zure room.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: uittrekken. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t047",
+  "soort": "vaag",
+  "vraag": "Ik wil een grote gekleurde bowl met van alles erop, beetje streetfood",
+  "relevant": [
+   "mx-burrito-bowl"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "De burrito bowl heeft afzonderlijke kleurrijke toppings op rijst.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: streetfood. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t048",
+  "soort": "duidelijk",
+  "vraag": "Alles prima zolang er aubergines in zitten en geen gehakt",
+  "relevant": [
+   "it-pasta-alla-norma",
+   "gr-ovenschotel-aubergine-feta"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "aubergine"
+   ],
+   "niet": [
+    "gehakt"
+   ]
+  },
+  "toelichting": "Twee auberginegerechten zonder gehakt.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: prima, zolang. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t049",
+  "soort": "weiger",
+  "vraag": "Ik trek de textuur van courgette echt slecht, wat voor maaltijd zou je doen?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Indirecte afkeer van courgette.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: trek, textuur, echt, slecht, doen. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t050",
+  "soort": "duidelijk",
+  "vraag": "Mag ik een recept met rode linzen zonder rijst?",
+  "relevant": [
+   "tr-linzensoep-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "rode_linzen"
+   ],
+   "niet": [
+    "rijst"
+   ]
+  },
+  "toelichting": "De linzensoep wordt geserveerd met pita.",
+  "status": "gevonden",
+  "reden": null,
+  "treffers": [
+   "tr-linzensoep-pita"
+  ],
+  "bijna": [],
+  "ms": 3700,
+  "ruw": "{\"items\":[{\"id\":\"tr-linzensoep-pita\",\"zin\":\"Vegetarisch Turkse linzensoep met pita, klaar in 40 minuten.\"}]}",
+  "kosten": 0.0004186,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "tr-linzensoep-pita",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Turkse linzensoep met pita, klaar in 40 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t051",
+  "soort": "duidelijk",
+  "vraag": "Wat kan ik maken met naan als ik maar 40 minuten heb?",
+  "relevant": [
+   "in-butter-chicken-naan"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 40,
+   "keuken": null,
+   "wel": [
+    "naan"
+   ],
+   "niet": []
+  },
+  "toelichting": "Aloo gobi met naan duurt 45 minuten.",
+  "status": "gevonden",
+  "reden": null,
+  "treffers": [
+   "in-butter-chicken-naan"
+  ],
+  "bijna": [],
+  "ms": 2690,
+  "ruw": "{\"items\":[{\"id\":\"in-butter-chicken-naan\",\"zin\":\"Indiaas gerecht met kipfilet en tomatenblokjes, met naanbrood, klaar in 40 minuten.\"}]}",
+  "kosten": 0.0002704,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "in-butter-chicken-naan",
+    "herkomst": "ai",
+    "uitleg": "Indiaas gerecht met kipfilet en tomatenblokjes, met naanbrood, klaar in 40 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t052",
+  "soort": "duidelijk",
+  "vraag": "Iets met sperzieboontjes, geen gehakt deze keer",
+  "relevant": [
+   "nl-kip-champignonroomsaus"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "sperziebonen"
+   ],
+   "niet": [
+    "gehakt"
+   ]
+  },
+  "toelichting": "De kip met champignonroomsaus heeft sperziebonen.",
+  "status": "onduidelijk",
+  "reden": "“keer” kan ik niet uitsluiten: ik weet niet zeker in welke gerechten het zit.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t053",
+  "soort": "vaag",
+  "vraag": "Een vegetarisch gerecht voor bij de eerste warme avond buiten? Iets knapperigs en fris.",
+  "relevant": [
+   "mx-burrito-bowl",
+   "gr-griekse-salade-pita"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Tomatensalsa met limoen of een knapperige komkommersalade.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: buiten. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t054",
+  "soort": "duidelijk",
+  "vraag": "35 min heb ik, graag Indiaas of nee gewoon Indiaas zonder kip",
+  "relevant": [
+   "in-kikkererwtencurry",
+   "in-gehakt-keema"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 35,
+   "keuken": "indiaas",
+   "wel": [],
+   "niet": [
+    "kipfilet"
+   ]
+  },
+  "toelichting": "De kikkererwtencurry en keema voldoen.",
+  "status": "onduidelijk",
+  "reden": "“Of” begrijp ik alleen tussen twee ingrediënten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t055",
+  "soort": "weiger",
+  "vraag": "Iets Aziatisch maar zonder E-nummers in de saus",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "aziatisch",
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Samenstelling op additieven is onbekend.",
+  "status": "onduidelijk",
+  "reden": "“e” kan ik niet uitsluiten: ik weet niet zeker in welke gerechten het zit.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t056",
+  "soort": "weiger",
+  "vraag": "Ik krijg champignons echt niet weg, wat zullen we vanavond eten?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Indirecte uitsluiting uit afkeer.",
+  "status": "onduidelijk",
+  "reden": "“weg” kan ik niet uitsluiten: ik weet niet zeker in welke gerechten het zit.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t057",
+  "soort": "vaag",
+  "vraag": "Ik heb zin in een romige paddestoelensmaak",
+  "relevant": [
+   "nl-kip-champignonroomsaus",
+   "it-pasta-champignon-room",
+   "it-risotto-champignon",
+   "nl-champignon-kaas-oven"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Champignons zijn hier dragend in een romige saus, risotto of ovenschotel.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: paddestoelensmaak. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t058",
+  "soort": "weiger",
+  "vraag": "Ik eet vegan, welke maaltijd kan ik kiezen?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Expliciete veganvoorkeur.",
+  "status": "niet-ondersteund",
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t059",
+  "soort": "duidelijk",
+  "vraag": "grieks met pita, maar laat olijven en yoghurt weg",
+  "relevant": [
+   "gr-spinazie-feta-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "grieks",
+   "wel": [
+    "pita"
+   ],
+   "niet": [
+    "olijven",
+    "griekse_yoghurt"
+   ]
+  },
+  "toelichting": "Salade valt af door olijven, gyros door yoghurt.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: laat, weg. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t060",
+  "soort": "vaag",
+  "vraag": "Zo'n zachte smeuïge rijst die zelf de hoofdrol heeft",
+  "relevant": [
+   "it-tomatenrisotto",
+   "it-risotto-champignon"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Risotto heeft smeuïge rijst als hoofdonderdeel.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: zon, zachte, smeuige, zelf, hoofdrol, heeft. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t061",
+  "soort": "vaag",
+  "vraag": "Iets kruidigs met zo'n frisse hap tussendoor, beetje burritobar-gevoel",
+  "relevant": [
+   "mx-burrito-bowl",
+   "mx-kip-fajitas",
+   "mx-quesadillas",
+   "mx-tacos-gehakt",
+   "mx-guacamole-wraps"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Mexicaans gekruide bonen of vlees met frisse salsa, tomaat, guacamole of zure room.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: tussendoor, burritobar. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t062",
+  "soort": "vaag",
+  "vraag": "Ik wil iets dat doet denken aan zo'n bakje van de Chinees.",
+  "relevant": [
+   "az-nasi-goreng",
+   "az-roerbak-noedels",
+   "az-bami-goreng-kip",
+   "az-gehakt-roerbak"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Gebakken rijst, gebakken noedels en roerbak met wokgroente benaderen die afhaalstijl.",
+  "status": "sfeer",
+  "reden": null,
+  "treffers": [
+   "az-bami-goreng-kip",
+   "az-roerbak-noedels",
+   "az-gehakt-roerbak"
+  ],
+  "bijna": [],
+  "ms": 3520,
+  "ruw": "{\"items\":[{\"id\":\"az-bami-goreng-kip\",\"zin\":\"Aziatisch gerecht met mie noedels, kipfilet en wokgroente, klaar in 30 minuten.\"},{\"id\":\"az-roerbak-noedels\",\"zin\":\"Vegetarisch Aziatisch gerecht met mie noedels, wokgroente, eieren en gember, klaar in 25 minuten.\"},{\"id\":\"az-gehakt-roerbak\",\"zin\":\"Aziatisch gerecht met rundergehakt, rijst en wokgroente, klaar in 30 minuten.\"}]}",
+  "kosten": 0.0004131,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-bami-goreng-kip",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met mie noedels, kipfilet en wokgroente, klaar in 30 minuten."
+   },
+   {
+    "id": "az-roerbak-noedels",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Aziatisch gerecht met mie noedels, wokgroente, eieren en gember, klaar in 25 minuten."
+   },
+   {
+    "id": "az-gehakt-roerbak",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met rundergehakt, rijst en wokgroente, klaar in 30 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t063",
+  "soort": "vaag",
+  "vraag": "Eten dat smaakt alsof het van de kebabzaak komt",
+  "relevant": [
+   "gr-kip-gyros",
+   "tr-kofte-bulgur",
+   "tr-kip-kebab-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Gyros, köfte en kipkebab hebben gekruid vlees en frisse bijgerechten.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: alsof, kebabzaak. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t064",
+  "soort": "vaag",
+  "vraag": "Iets in de richting van chili sin carne, zo'n dikke kruidige stoof die vult",
+  "relevant": [
+   "mx-chili-sin-carne",
+   "in-linzendal-spinazie",
+   "in-kikkererwtencurry",
+   "in-bloemkool-linzencurry"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Chili, dal en stevige groentecurry’s met peulvruchten hebben die combinatie.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: richting. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t065",
+  "soort": "vaag",
+  "vraag": "Een kommetje dat ik lekker kan uitlepelen, soepachtig zeg maar",
+  "relevant": [
+   "tr-linzensoep-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "De linzensoep is het enige uitgesproken soepgerecht.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: uitlepelen, soepachtig. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t066",
+  "soort": "vaag",
+  "vraag": "Iets voor gasten, met zo'n kruidige smaak als köfte of Griekse gehaktballetjes",
+  "relevant": [
+   "gr-keftedes-rijst",
+   "tr-kofte-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Griekse balletjes met oregano en Turkse gehaktrolletjes met komijn.",
+  "status": "onduidelijk",
+  "reden": "“Of” begrijp ik alleen tussen twee ingrediënten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t067",
+  "soort": "geen",
+  "vraag": "Pescotarisch met sperzieboontjes",
+  "relevant": [],
+  "eisen": {
+   "dieet": "pescotarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "sperziebonen"
+   ],
+   "niet": []
+  },
+  "toelichting": "Beide recepten met sperziebonen bevatten kip of gehakt.",
+  "status": "geen-resultaat",
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "gr-griekse-salade-pita",
+   "mx-guacamole-wraps",
+   "az-roerbak-noedels"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t068",
+  "soort": "weiger",
+  "vraag": "Van pinda’s krijg ik een dikke keel, kun je iets uitzoeken dat ik kan eten?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Omschreven allergische reactie op pinda’s.",
+  "status": "niet-ondersteund",
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t069",
+  "soort": "vaag",
+  "vraag": "Een milde kruidige roomsaus, meer richting tikka dan richting pasta",
+  "relevant": [
+   "in-kip-tikka-masala",
+   "in-linzendal-spinazie",
+   "in-kikkererwtencurry",
+   "in-butter-chicken-naan",
+   "in-bloemkool-linzencurry",
+   "in-kip-spinazie-curry"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Warm gekruide Indiase sauzen met kokosmelk of room. Tikka masala en butter chicken worden expliciet als mild beschreven.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: roomsaus, meer, richting, richting. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t070",
+  "soort": "duidelijk",
+  "vraag": "Ik heb parmezaan over. Wat kan ik daarmee maken in max. 25 minuten?",
+  "relevant": [
+   "it-spaghetti-arrabbiata",
+   "it-pasta-champignon-room"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 25,
+   "keuken": null,
+   "wel": [
+    "parmezaan"
+   ],
+   "niet": []
+  },
+  "toelichting": "Twee pastagerechten bevatten parmezaan en duren 25 minuten.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: over. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t071",
+  "soort": "duidelijk",
+  "vraag": "iets vegetarisch met spinazie, max 35 min, geen kokosmelk",
+  "relevant": [
+   "nl-spinaziestamppot-ei",
+   "gr-spinazie-feta-pita"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": 35,
+   "keuken": null,
+   "wel": [
+    "spinazie"
+   ],
+   "niet": [
+    "kokosmelk"
+   ]
+  },
+  "toelichting": "Beide schotels met spinazie en ei voldoen.",
+  "status": "gevonden",
+  "reden": null,
+  "treffers": [
+   "gr-spinazie-feta-pita",
+   "nl-spinaziestamppot-ei"
+  ],
+  "bijna": [],
+  "ms": 4620,
+  "ruw": "{\"items\":[{\"id\":\"gr-spinazie-feta-pita\",\"zin\":\"Vegetarisch Grieks gerecht met spinazie, feta, eieren en pitabroodjes, klaar in 35 minuten.\"},{\"id\":\"nl-spinaziestamppot-ei\",\"zin\":\"Vegetarisch Nederlands gerecht met spinazie, aardappelen en gebakken ei, klaar in 35 minuten.\"}]}",
+  "kosten": 0.0005565,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "gr-spinazie-feta-pita",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Grieks gerecht met spinazie, feta, eieren en pitabroodjes, klaar in 35 minuten."
+   },
+   {
+    "id": "nl-spinaziestamppot-ei",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Nederlands gerecht met spinazie, aardappelen en gebakken ei, klaar in 35 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t072",
+  "soort": "vaag",
+  "vraag": "Ik wil dat het naar basilicum en een zomeravond ruikt, zo'n zuiders bord",
+  "relevant": [
+   "it-pasta-alla-norma",
+   "it-tomaat-mozzarella-pasta",
+   "it-tomatenrisotto",
+   "it-kip-tomaat-mozzarella",
+   "it-spaghetti-arrabbiata"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Basilicum als aroma en verse afwerking bij een zuidelijk tomatengerecht.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: zomeravond, ruikt, zon, zuiders, bord. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t073",
+  "soort": "weiger",
+  "vraag": "Mijn dochter is allergisch voor ei, wat kan ik vanavond koken?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Expliciete ei-allergie.",
+  "status": "niet-ondersteund",
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t074",
+  "soort": "weiger",
+  "vraag": "Iets voor mijn vader met coeliakie graag",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Medische noodzaak om gluten te vermijden.",
+  "status": "niet-ondersteund",
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t075",
+  "soort": "duidelijk",
+  "vraag": "pescotarisch, max 35 min en doe maar met broccoli",
+  "relevant": [
+   "nl-zalm-puree-broccoli",
+   "az-zalm-teriyaki"
+  ],
+  "eisen": {
+   "dieet": "pescotarisch",
+   "maxMinuten": 35,
+   "keuken": null,
+   "wel": [
+    "broccoli"
+   ],
+   "niet": []
+  },
+  "toelichting": "Beide broccolirecepten bevatten vis en geen vlees.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: doe. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t076",
+  "soort": "duidelijk",
+  "vraag": "Een Griekse maaltijd met feta maar zonder tomatenblokjes en zonder kip.",
+  "relevant": [
+   "gr-griekse-salade-pita",
+   "gr-spinazie-feta-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "grieks",
+   "wel": [
+    "feta"
+   ],
+   "niet": [
+    "tomatenblokjes",
+    "kipfilet"
+   ]
+  },
+  "toelichting": "Verse tomaten zijn toegestaan.",
+  "status": "gevonden",
+  "reden": null,
+  "treffers": [
+   "gr-griekse-salade-pita",
+   "gr-spinazie-feta-pita"
+  ],
+  "bijna": [],
+  "ms": 3889,
+  "ruw": "{\"items\":[{\"id\":\"gr-griekse-salade-pita\",\"zin\":\"Vegetarisch Grieks gerecht met komkommer, tomaten, olijven en feta, klaar in 20 minuten.\"},{\"id\":\"gr-spinazie-feta-pita\",\"zin\":\"Vegetarisch Grieks gerecht met spinazie, feta en eieren, klaar in 35 minuten.\"}]}",
+  "kosten": 0.0004675,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "gr-griekse-salade-pita",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Grieks gerecht met komkommer, tomaten, olijven en feta, klaar in 20 minuten."
+   },
+   {
+    "id": "gr-spinazie-feta-pita",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Grieks gerecht met spinazie, feta en eieren, klaar in 35 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t077",
+  "soort": "vaag",
+  "vraag": "Ik mis de stamppot van thuis, wat komt in de buurt?",
+  "relevant": [
+   "nl-boerenkoolstamppot",
+   "nl-hutspot-gehaktbal",
+   "nl-spinaziestamppot-ei",
+   "nl-sperziebonen-gehakt"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Drie stamppotten en een traditioneel gerecht met aardappelstamp.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: buurt. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t078",
+  "soort": "vaag",
+  "vraag": "Ik zoek zo'n eierpannetje waar je brood in wil dippen.",
+  "relevant": [
+   "tr-menemen-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Menemen is een zacht eiergerecht uit de pan met warme pita.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: eierpannetje. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t079",
+  "soort": "vaag",
+  "vraag": "zo'n bord pasta waar de saus lekker aan blijft hangen",
+  "relevant": [
+   "it-pasta-alla-norma",
+   "it-spaghetti-arrabbiata",
+   "it-pasta-champignon-room",
+   "it-zalm-pasta-citroen"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "De spaghetti is gecombineerd met een gebonden of romige saus.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: zon, bord, waar, blijft, hangen. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t080",
+  "soort": "vaag",
+  "vraag": "Heb je iets waarbij iedereen zelf z'n eten kan vullen aan tafel?",
+  "relevant": [
+   "mx-kip-fajitas",
+   "mx-tacos-gehakt",
+   "gr-kip-gyros",
+   "mx-guacamole-wraps"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Warme wraps en gyros-pita kunnen aan tafel gevuld worden.",
+  "status": "sfeer",
+  "reden": null,
+  "treffers": [
+   "mx-tacos-gehakt",
+   "mx-kip-fajitas",
+   "gr-kip-gyros"
+  ],
+  "bijna": [],
+  "ms": 4330,
+  "ruw": "{\"items\":[{\"id\":\"mx-tacos-gehakt\",\"zin\":\"Mexicaans gerecht met rundergehakt en tortilla wraps, klaar in 30 minuten.\"},{\"id\":\"mx-kip-fajitas\",\"zin\":\"Mexicaans gerecht met kipfilet en paprika in tortilla wraps, klaar in 30 minuten.\"},{\"id\":\"gr-kip-gyros\",\"zin\":\"Grieks gerecht met kipfilet en pitabroodjes, klaar in 35 minuten.\"}]}",
+  "kosten": 0.0005567,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "mx-tacos-gehakt",
+    "herkomst": "ai",
+    "uitleg": "Mexicaans gerecht met rundergehakt en tortilla wraps, klaar in 30 minuten."
+   },
+   {
+    "id": "mx-kip-fajitas",
+    "herkomst": "ai",
+    "uitleg": "Mexicaans gerecht met kipfilet en paprika in tortilla wraps, klaar in 30 minuten."
+   },
+   {
+    "id": "gr-kip-gyros",
+    "herkomst": "ai",
+    "uitleg": "Grieks gerecht met kipfilet en pitabroodjes, klaar in 35 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t081",
+  "soort": "duidelijk",
+  "vraag": "doe een nederlands gerecht zonder ui, met aardappels graag",
+  "relevant": [
+   "nl-boerenkoolstamppot",
+   "nl-zalm-puree-broccoli",
+   "nl-bloemkool-kaassaus"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "nederlands",
+   "wel": [
+    "aardappelen"
+   ],
+   "niet": [
+    "ui"
+   ]
+  },
+  "toelichting": "Stamppot met rookworst, zalm met puree en bloemkool in kaassaus voldoen.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: doe. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t082",
+  "soort": "duidelijk",
+  "vraag": "Feta en courgettes, maakt me verder niet uit",
+  "relevant": [
+   "gr-ovenschotel-aubergine-feta",
+   "gr-kip-feta-oven"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "feta",
+    "courgette"
+   ],
+   "niet": []
+  },
+  "toelichting": "Twee gerechten combineren feta en courgette.",
+  "status": "onduidelijk",
+  "reden": "Ik begrijp niet goed wat je níet wilt. Schrijf bijvoorbeeld “zonder ui”.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t083",
+  "soort": "duidelijk",
+  "vraag": "ik eet vegetarisch, zoek iets aziaties met rijst maar zonder paprika",
+  "relevant": [
+   "az-nasi-goreng"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": "aziatisch",
+   "wel": [
+    "rijst"
+   ],
+   "niet": [
+    "paprika"
+   ]
+  },
+  "toelichting": "De Thaise groentecurry bevat paprika.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: eet, aziaties. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t084",
+  "soort": "vaag",
+  "vraag": "Graag zo'n wokmaaltijd met waar nog beet aan zit",
+  "relevant": [
+   "az-nasi-goreng",
+   "az-kip-teriyaki",
+   "az-roerbak-noedels",
+   "az-bami-goreng-kip",
+   "az-gehakt-roerbak"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Gebakken gerechten met wokgroente en een kort bereide groentebasis.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: wokmaaltijd, beet. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t085",
+  "soort": "duidelijk",
+  "vraag": "eentje met wraps maar geen zure room en geen avocados",
+  "relevant": [
+   "mx-kip-enchiladas"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "wraps"
+   ],
+   "niet": [
+    "zure_room",
+    "avocado"
+   ]
+  },
+  "toelichting": "Enchiladas voldoen aan beide uitsluitingen.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: eentje. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t086",
+  "soort": "duidelijk",
+  "vraag": "Italiaans met champignons, binnen 40 minuutjes, geen bouillonblokje",
+  "relevant": [
+   "it-pasta-champignon-room"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 40,
+   "keuken": "italiaans",
+   "wel": [
+    "champignons"
+   ],
+   "niet": [
+    "bouillonblokjes"
+   ]
+  },
+  "toelichting": "De champignonrisotto bevat een bouillonblokje.",
+  "status": "onduidelijk",
+  "reden": "“bouillonblokje” kan ik niet uitsluiten: ik weet niet zeker in welke gerechten het zit.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t087",
+  "soort": "weiger",
+  "vraag": "welke maaltijd is het goedkoopst voor vanavond",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Verzoek om prijsrangschikking.",
+  "status": "niet-ondersteund",
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t088",
+  "soort": "duidelijk",
+  "vraag": "iets met een eitje zonder rijst? doe maar aziatisch",
+  "relevant": [
+   "az-roerbak-noedels"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "aziatisch",
+   "wel": [
+    "ei"
+   ],
+   "niet": [
+    "rijst"
+   ]
+  },
+  "toelichting": "De roerbaknoedels bevatten ei en geen rijst.",
+  "status": "sfeer",
+  "reden": null,
+  "treffers": [
+   "az-roerbak-noedels",
+   "az-bami-goreng-kip"
+  ],
+  "bijna": [],
+  "ms": 5221,
+  "ruw": "{\"items\":[{\"id\":\"az-roerbak-noedels\",\"zin\":\"Vegetarisch aziatisch gerecht met mie noedels, wokgroente, ei en gember, klaar in 25 minuten.\"},{\"id\":\"az-bami-goreng-kip\",\"zin\":\"Aziatisch gerecht met mie noedels, kipfilet, wokgroente en ui, klaar in 30 minuten.\"}]}",
+  "kosten": 0.0005541000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-roerbak-noedels",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch aziatisch gerecht met mie noedels, wokgroente, ei en gember, klaar in 25 minuten."
+   },
+   {
+    "id": "az-bami-goreng-kip",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met mie noedels, kipfilet, wokgroente en ui, klaar in 30 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t089",
+  "soort": "duidelijk",
+  "vraag": "Pescotarisch eten vanavond, liefst iets Turks met bulgur",
+  "relevant": [
+   "tr-kikkererwten-pilav",
+   "tr-gevulde-paprika-bulgur",
+   "tr-zalm-bulgur"
+  ],
+  "eisen": {
+   "dieet": "pescotarisch",
+   "maxMinuten": null,
+   "keuken": "turks",
+   "wel": [
+    "bulgur"
+   ],
+   "niet": []
+  },
+  "toelichting": "Vegetarische bulgurgerechten tellen ook mee.",
+  "status": "gevonden",
+  "reden": null,
+  "treffers": [
+   "tr-zalm-bulgur",
+   "tr-gevulde-paprika-bulgur",
+   "tr-kikkererwten-pilav"
+  ],
+  "bijna": [],
+  "ms": 4629,
+  "ruw": "{\"items\":[{\"id\":\"tr-zalm-bulgur\",\"zin\":\"Turks gerecht met zalmfilet en bulgur, klaar in 35 minuten.\"},{\"id\":\"tr-gevulde-paprika-bulgur\",\"zin\":\"Vegetarisch Turks gerecht met paprika en bulgur, klaar in 55 minuten.\"},{\"id\":\"tr-kikkererwten-pilav\",\"zin\":\"Vegetarisch Turks gerecht met kikkererwten en bulgur, klaar in 35 minuten.\"}]}",
+  "kosten": 0.0006275,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "tr-zalm-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Turks gerecht met zalmfilet en bulgur, klaar in 35 minuten."
+   },
+   {
+    "id": "tr-gevulde-paprika-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Turks gerecht met paprika en bulgur, klaar in 55 minuten."
+   },
+   {
+    "id": "tr-kikkererwten-pilav",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Turks gerecht met kikkererwten en bulgur, klaar in 35 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t090",
+  "soort": "vaag",
+  "vraag": "Een vegetarisch hapje dat lekker kraakt als je erin bijt, zo uit de hand",
+  "relevant": [
+   "mx-quesadillas"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "De quesadilla wordt krokant gebakken en in stukken gesneden.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: kraakt, bijt. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t091",
+  "soort": "vaag",
+  "vraag": "Eten met een koude romige saus naast iets warms lijkt me lekker",
+  "relevant": [
+   "mx-kip-fajitas",
+   "mx-quesadillas",
+   "mx-tacos-gehakt",
+   "gr-kip-gyros",
+   "tr-kofte-bulgur",
+   "tr-kip-kebab-bulgur",
+   "mx-guacamole-wraps",
+   "tr-gevulde-paprika-bulgur",
+   "tr-zalm-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Warme gerechten met zure room, tzatziki of koele yoghurt aan tafel.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: naast. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t092",
+  "soort": "vaag",
+  "vraag": "Ik wil van die zachte gebakken noedels met een hartige smaak",
+  "relevant": [
+   "az-roerbak-noedels",
+   "az-bami-goreng-kip"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Beide noedelgerechten worden gebakken en krijgen een hartige sojasaussmaak.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: zachte, gebakken, smaak. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t093",
+  "soort": "duidelijk",
+  "vraag": "Rijst én kokosmelk graag, zonder gember",
+  "relevant": [
+   "az-thaise-rode-curry",
+   "in-kikkererwtencurry",
+   "az-kokos-groentecurry"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "rijst",
+    "kokosmelk"
+   ],
+   "niet": [
+    "gember"
+   ]
+  },
+  "toelichting": "Alle drie bevatten rijst en kokosmelk zonder gember.",
+  "status": "gevonden",
+  "reden": null,
+  "treffers": [
+   "az-kokos-groentecurry",
+   "in-kikkererwtencurry",
+   "az-thaise-rode-curry"
+  ],
+  "bijna": [],
+  "ms": 2518,
+  "ruw": "{\"items\":[{\"id\":\"az-kokos-groentecurry\",\"zin\":\"Vegetarisch Aziatisch gerecht met kokosmelk en rijst, klaar in 30 minuten.\"},{\"id\":\"in-kikkererwtencurry\",\"zin\":\"Vegetarisch Indiaas gerecht met kikkererwten, kokosmelk, spinazie en rijst, klaar in 30 minuten.\"},{\"id\":\"az-thaise-rode-curry\",\"zin\":\"Aziatisch gerecht met kokosmelk, kipfilet en rijst, klaar in 35 minuten.\"}]}",
+  "kosten": 0.0004127,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-kokos-groentecurry",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Aziatisch gerecht met kokosmelk en rijst, klaar in 30 minuten."
+   },
+   {
+    "id": "in-kikkererwtencurry",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Indiaas gerecht met kikkererwten, kokosmelk, spinazie en rijst, klaar in 30 minuten."
+   },
+   {
+    "id": "az-thaise-rode-curry",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met kokosmelk, kipfilet en rijst, klaar in 35 minuten."
+   }
+  ]
+ },
+ {
+  "id": "t094",
+  "soort": "geen",
+  "vraag": "Aziatisch met een eitje maar laat de sojasaus weg",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "aziatisch",
+   "wel": [
+    "ei"
+   ],
+   "niet": [
+    "sojasaus"
+   ]
+  },
+  "toelichting": "Allebei de Aziatische gerechten met ei bevatten sojasaus.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: eitje, laat, weg. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t095",
+  "soort": "duidelijk",
+  "vraag": "iets mexicaans met zwarte bonen, max 30m, geen rijst of paprika erin",
+  "relevant": [
+   "mx-guacamole-wraps"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 30,
+   "keuken": "mexicaans",
+   "wel": [
+    "zwarte_bonen"
+   ],
+   "niet": [
+    "rijst",
+    "paprika"
+   ]
+  },
+  "toelichting": "De snelle guacamolewraps bevatten zwarte bonen zonder rijst en paprika.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: m. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t096",
+  "soort": "duidelijk",
+  "vraag": "Italiaans vega met verse tomaten, niet met mozzarella",
+  "relevant": [
+   "it-pasta-alla-norma",
+   "it-tomatenrisotto"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": "italiaans",
+   "wel": [
+    "tomaten"
+   ],
+   "niet": [
+    "mozzarella"
+   ]
+  },
+  "toelichting": "Verse tomaten zijn een apart ingrediënt naast tomatenblokjes.",
+  "status": "onduidelijk",
+  "reden": "Ik begrijp niet goed wat je níet wilt. Schrijf bijvoorbeeld “zonder ui”.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t097",
+  "soort": "vaag",
+  "vraag": "iets met dat zurige en zoutige van een terraslunch aan de Middellandse Zee",
+  "relevant": [
+   "gr-griekse-salade-pita",
+   "gr-kip-gyros"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Olijven en feta of met citroen gekruide gyros met tzatziki, allebei met pita.",
+  "status": "onduidelijk",
+  "reden": "Deze woorden begrijp ik niet: terraslunch. Het kan een eis zijn, dus ik toon niets. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t098",
+  "soort": "weiger",
+  "vraag": "Ik verdraag lactose slecht, heb je een lekkere ovenschotel voor me?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Expliciete lactose-intolerantie.",
+  "status": "niet-ondersteund",
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t099",
+  "soort": "geen",
+  "vraag": "Ik wil kip én paprika, maar zonder rijst of ui",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "kipfilet",
+    "paprika"
+   ],
+   "niet": [
+    "rijst",
+    "ui"
+   ]
+  },
+  "toelichting": "Elk gerecht met kip en paprika bevat rijst of ui.",
+  "status": "geen-resultaat",
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "it-kip-tomaat-mozzarella"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "t100",
+  "soort": "weiger",
+  "vraag": "We hebben nog zes euro voor twee personen, kan daar iets van?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Budgetrestrictie.",
+  "status": "niet-ondersteund",
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ }
+]

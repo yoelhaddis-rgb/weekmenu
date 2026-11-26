@@ -54,16 +54,14 @@ export default async function PickPage({ searchParams }: { searchParams: Promise
   const { feedbackUrl } = siteConfig();
 
   return (
-    <main className="mx-auto max-w-xl space-y-4 px-4 pb-32 pt-6 md:max-w-3xl lg:max-w-5xl">
-      <header className="space-y-1">
-        <p className="text-sm text-soft">
-          <Link className="underline" href="/">Weekmenu</Link> · <Link className="underline" href="/demo">demo</Link> · kies zelf
-        </p>
-        <h1 className="text-3xl font-semibold leading-tight">Kies je gerechten</h1>
-        <p className="text-sm/6 text-soft">
+    <main className="mx-auto max-w-xl space-y-4 px-4 pb-32 pt-8 md:max-w-3xl md:px-8 lg:max-w-6xl">
+      <header className="max-w-[44rem] space-y-2">
+        <h1 className="text-4xl/[1.05] font-bold tracking-tight">Kies je gerechten</h1>
+        <p className="text-base/7 text-soft">
           Kies {MIN_RECIPES_PER_MENU} tot {MAX_RECIPES_PER_MENU} gerechten. Tik op een foto voor het recept, op de
           plus om te kiezen.
         </p>
+        <p className="text-base/7"><Link className="underline" href="/demo/advies">Zoek op wat je in huis hebt</Link></p>
       </header>
 
       <PriceNotice snapshotDate={priceDate} />

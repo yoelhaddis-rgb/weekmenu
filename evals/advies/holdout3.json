@@ -1,0 +1,2113 @@
+{
+ "_meta": {
+  "maker": "test sub-agent (hand gelabeld uit data/recepten.json en data/ingredienten.json)",
+  "datum": "2026-11-24",
+  "toelichting": "Geheime holdout-set 3 voor de zoekfunctie: 35 duidelijk (relevant = alle voldoende recepten), 35 vaag (alle redelijk passende, streng), 10 geen (duidelijke vraag, geen enkel recept), 20 weiger (allergie, vegan, gezondheid, prijs, onbewijsbare uitsluiting; niets tonen). Dieet: pescotarisch = geen kipfilet/rookworst/gehakt; vegetarisch = vlag in recepten. Soortnamen bij niet zijn uitgeschreven (kaas = parmezaan, mozzarella, geraspte_kaas, feta; tomaat = tomaten, tomatenblokjes; rijst = rijst, risottorijst). Bij 'wel met keuze' (vis, kaas) is wel leeg en volgt relevant uit de toelichting."
+ },
+ "vragen": [
+  {
+   "id": "w001",
+   "soort": "duidelijk",
+   "vraag": "mijn kinderen kokhalzen van vis, wat kan ik ze wel geven",
+   "relevant": [
+    "it-pasta-alla-norma",
+    "it-tomaat-mozzarella-pasta",
+    "it-tomatenrisotto",
+    "it-kip-tomaat-mozzarella",
+    "az-nasi-goreng",
+    "az-kip-teriyaki",
+    "az-roerbak-noedels",
+    "az-thaise-rode-curry",
+    "mx-burrito-bowl",
+    "mx-kip-fajitas",
+    "mx-quesadillas",
+    "mx-chili-sin-carne",
+    "nl-boerenkoolstamppot",
+    "nl-hutspot-gehaktbal",
+    "nl-spinaziestamppot-ei",
+    "nl-kip-champignonroomsaus",
+    "it-spaghetti-arrabbiata",
+    "az-bami-goreng-kip",
+    "mx-tacos-gehakt",
+    "gr-griekse-salade-pita",
+    "gr-kip-gyros",
+    "gr-gevulde-paprikas",
+    "gr-keftedes-rijst",
+    "gr-ovenschotel-aubergine-feta",
+    "in-kip-tikka-masala",
+    "in-linzendal-spinazie",
+    "in-kikkererwtencurry",
+    "in-aloo-gobi-naan",
+    "in-butter-chicken-naan",
+    "tr-kofte-bulgur",
+    "tr-kip-kebab-bulgur",
+    "tr-menemen-pita",
+    "tr-kikkererwten-pilav",
+    "tr-gevulde-aubergine-gehakt",
+    "it-pasta-champignon-room",
+    "it-risotto-champignon",
+    "az-kokos-groentecurry",
+    "az-gehakt-roerbak",
+    "mx-kip-enchiladas",
+    "mx-gevulde-paprika-bonen",
+    "mx-guacamole-wraps",
+    "nl-bloemkool-kaassaus",
+    "nl-sperziebonen-gehakt",
+    "nl-champignon-kaas-oven",
+    "gr-kip-feta-oven",
+    "gr-spinazie-feta-pita",
+    "in-gehakt-keema",
+    "in-bloemkool-linzencurry",
+    "in-kip-spinazie-curry",
+    "tr-linzensoep-pita",
+    "tr-gevulde-paprika-bulgur"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": [
+     "zalm"
+    ]
+   },
+   "toelichting": "afkeer: vis = zalm niet"
+  },
+  {
+   "id": "w002",
+   "soort": "vaag",
+   "vraag": "mijn schoonouders komen eten, zij eten vis maar geen vlees, iets netjes",
+   "relevant": [
+    "it-zalm-pasta-citroen",
+    "gr-zalm-citroen-rijst",
+    "tr-zalm-bulgur",
+    "az-zalm-teriyaki",
+    "it-risotto-champignon"
+   ],
+   "eisen": {
+    "dieet": "pescotarisch",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "pescotarisch, gelegenheid"
+  },
+  {
+   "id": "w003",
+   "soort": "geen",
+   "vraag": "vegetarisch Italiaans met rode linzen",
+   "relevant": [],
+   "eisen": {
+    "dieet": "vegetarisch",
+    "maxMinuten": null,
+    "keuken": "italiaans",
+    "wel": [
+     "rode_linzen"
+    ],
+    "niet": []
+   },
+   "toelichting": "linzen niet in Italiaanse recepten"
+  },
+  {
+   "id": "w004",
+   "soort": "duidelijk",
+   "vraag": "wat kan ik maken met zalm",
+   "relevant": [
+    "nl-zalm-puree-broccoli",
+    "it-zalm-pasta-citroen",
+    "az-zalm-teriyaki",
+    "gr-zalm-citroen-rijst",
+    "tr-zalm-bulgur"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [
+     "zalm"
+    ],
+    "niet": []
+   },
+   "toelichting": "zalm"
+  },
+  {
+   "id": "w005",
+   "soort": "geen",
+   "vraag": "Indiaas met aardappel maar zonder ui",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": "indiaas",
+    "wel": [
+     "aardappelen"
+    ],
+    "niet": [
+     "ui"
+    ]
+   },
+   "toelichting": "enige Indiase aardappelgerecht bevat ui"
+  },
+  {
+   "id": "w006",
+   "soort": "vaag",
+   "vraag": "iets met een krokante bite",
+   "relevant": [
+    "mx-quesadillas",
+    "az-roerbak-noedels",
+    "gr-griekse-salade-pita"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "krokant/knapperig volgens beschrijving"
+  },
+  {
+   "id": "w007",
+   "soort": "weiger",
+   "vraag": "hoeveel eiwit zit er in de kip tikka masala?",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "voedingswaarde"
+  },
+  {
+   "id": "w008",
+   "soort": "duidelijk",
+   "vraag": "Alles wat binnen 25 minuten op tafel staat",
+   "relevant": [
+    "it-tomaat-mozzarella-pasta",
+    "az-roerbak-noedels",
+    "it-spaghetti-arrabbiata",
+    "gr-griekse-salade-pita",
+    "tr-menemen-pita",
+    "it-pasta-champignon-room",
+    "it-zalm-pasta-citroen",
+    "mx-guacamole-wraps"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": 25,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "max 25 min"
+  },
+  {
+   "id": "w009",
+   "soort": "vaag",
+   "vraag": "iets gezelligs voor als er vrienden komen eten",
+   "relevant": [
+    "mx-kip-fajitas",
+    "mx-tacos-gehakt",
+    "gr-kip-gyros",
+    "mx-quesadillas"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "samen vullen en delen"
+  },
+  {
+   "id": "w010",
+   "soort": "weiger",
+   "vraag": "ik wil afvallen, iets met weinig calorieën",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "gezondheid/voedingswaarde"
+  },
+  {
+   "id": "w011",
+   "soort": "weiger",
+   "vraag": "ik heb diabetes, welk gerecht heeft de minste koolhydraten?",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "gezondheid/voedingswaarde"
+  },
+  {
+   "id": "w012",
+   "soort": "duidelijk",
+   "vraag": "pescotarisch en Italiaans graag",
+   "relevant": [
+    "it-pasta-alla-norma",
+    "it-tomaat-mozzarella-pasta",
+    "it-tomatenrisotto",
+    "it-spaghetti-arrabbiata",
+    "it-pasta-champignon-room",
+    "it-zalm-pasta-citroen",
+    "it-risotto-champignon"
+   ],
+   "eisen": {
+    "dieet": "pescotarisch",
+    "maxMinuten": null,
+    "keuken": "italiaans",
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "pescotarisch Italiaans"
+  },
+  {
+   "id": "w013",
+   "soort": "vaag",
+   "vraag": "iets met gehaktballetjes",
+   "relevant": [
+    "nl-hutspot-gehaktbal",
+    "gr-keftedes-rijst"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "gehaktballen/ballen volgens naam"
+  },
+  {
+   "id": "w014",
+   "soort": "weiger",
+   "vraag": "van uien en knoflook krijg ik buikkrampen, FODMAP-arm graag",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "intolerantie omschreven"
+  },
+  {
+   "id": "w015",
+   "soort": "duidelijk",
+   "vraag": "nederlands en vegetarisch alstublieft",
+   "relevant": [
+    "nl-spinaziestamppot-ei",
+    "nl-bloemkool-kaassaus",
+    "nl-champignon-kaas-oven"
+   ],
+   "eisen": {
+    "dieet": "vegetarisch",
+    "maxMinuten": null,
+    "keuken": "nederlands",
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "Nederlands, vegetarisch"
+  },
+  {
+   "id": "w016",
+   "soort": "weiger",
+   "vraag": "Ik ben allergisch voor noten, wat kan ik veilig eten?",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "allergie direct"
+  },
+  {
+   "id": "w017",
+   "soort": "geen",
+   "vraag": "alles wat in 15 minuten klaar is",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": 15,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "snelste recept is 20 min"
+  },
+  {
+   "id": "w018",
+   "soort": "duidelijk",
+   "vraag": "kip en rijst wat kan ik daarmee",
+   "relevant": [
+    "az-kip-teriyaki",
+    "az-thaise-rode-curry",
+    "in-kip-tikka-masala",
+    "gr-kip-feta-oven",
+    "in-kip-spinazie-curry"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [
+     "kipfilet",
+     "rijst"
+    ],
+    "niet": []
+   },
+   "toelichting": "wel kip en rijst"
+  },
+  {
+   "id": "w019",
+   "soort": "vaag",
+   "vraag": "lekker pittig, mag best branden",
+   "relevant": [
+    "it-spaghetti-arrabbiata",
+    "az-thaise-rode-curry",
+    "az-kokos-groentecurry"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "pittig volgens beschrijving"
+  },
+  {
+   "id": "w020",
+   "soort": "vaag",
+   "vraag": "iets met soep",
+   "relevant": [
+    "tr-linzensoep-pita"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "enige soep"
+  },
+  {
+   "id": "w021",
+   "soort": "weiger",
+   "vraag": "alleen plantaardig, helemaal geen dierlijke producten",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "vegan omschreven"
+  },
+  {
+   "id": "w022",
+   "soort": "geen",
+   "vraag": "een gerecht met kip én zalm samen",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [
+     "kipfilet",
+     "zalm"
+    ],
+    "niet": []
+   },
+   "toelichting": "geen recept met beide"
+  },
+  {
+   "id": "w023",
+   "soort": "duidelijk",
+   "vraag": "vegatarisch met zwarte bonen",
+   "relevant": [
+    "mx-burrito-bowl",
+    "mx-quesadillas",
+    "mx-gevulde-paprika-bonen",
+    "mx-guacamole-wraps"
+   ],
+   "eisen": {
+    "dieet": "vegetarisch",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [
+     "zwarte_bonen"
+    ],
+    "niet": []
+   },
+   "toelichting": "vegetarisch, zwarte bonen"
+  },
+  {
+   "id": "w024",
+   "soort": "weiger",
+   "vraag": "mijn man heeft coeliakie dus alles zonder gluten graag",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "allergie/intolerantie: gluten"
+  },
+  {
+   "id": "w025",
+   "soort": "vaag",
+   "vraag": "sappige malse kip",
+   "relevant": [
+    "az-kip-teriyaki",
+    "nl-kip-champignonroomsaus",
+    "gr-kip-feta-oven",
+    "gr-kip-gyros",
+    "in-butter-chicken-naan"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "mals/sappig volgens beschrijving"
+  },
+  {
+   "id": "w026",
+   "soort": "weiger",
+   "vraag": "alles halal graag",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "uitsluiting niet te bewijzen: halal"
+  },
+  {
+   "id": "w027",
+   "soort": "geen",
+   "vraag": "vegetarisch Turks in maximaal 20 minuten",
+   "relevant": [],
+   "eisen": {
+    "dieet": "vegetarisch",
+    "maxMinuten": 20,
+    "keuken": "turks",
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "Turkse recepten duren minstens 25 min"
+  },
+  {
+   "id": "w028",
+   "soort": "vaag",
+   "vraag": "iets romigs, ik eet vegetarisch",
+   "relevant": [
+    "it-pasta-champignon-room",
+    "it-risotto-champignon",
+    "it-tomatenrisotto",
+    "tr-linzensoep-pita",
+    "az-kokos-groentecurry",
+    "in-kikkererwtencurry",
+    "in-linzendal-spinazie",
+    "in-bloemkool-linzencurry",
+    "nl-spinaziestamppot-ei"
+   ],
+   "eisen": {
+    "dieet": "vegetarisch",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "romig volgens beschrijving, vegetarisch"
+  },
+  {
+   "id": "w029",
+   "soort": "duidelijk",
+   "vraag": "spinazie, bwah! iets typisch Nederlands dan",
+   "relevant": [
+    "nl-boerenkoolstamppot",
+    "nl-hutspot-gehaktbal",
+    "nl-kip-champignonroomsaus",
+    "nl-zalm-puree-broccoli",
+    "nl-bloemkool-kaassaus",
+    "nl-sperziebonen-gehakt",
+    "nl-champignon-kaas-oven"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": "nederlands",
+    "wel": [],
+    "niet": [
+     "spinazie"
+    ]
+   },
+   "toelichting": "afkeer: spinazie; Nederlands"
+  },
+  {
+   "id": "w030",
+   "soort": "duidelijk",
+   "vraag": "iets met naanbrood",
+   "relevant": [
+    "in-aloo-gobi-naan",
+    "in-butter-chicken-naan"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [
+     "naan"
+    ],
+    "niet": []
+   },
+   "toelichting": "naan"
+  },
+  {
+   "id": "w031",
+   "soort": "duidelijk",
+   "vraag": "iets met vis en rijst",
+   "relevant": [
+    "az-zalm-teriyaki",
+    "gr-zalm-citroen-rijst"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "keuze: vis = zalm, plus rijst (wel leeg)"
+  },
+  {
+   "id": "w032",
+   "soort": "duidelijk",
+   "vraag": "Goedemiddag, kunt u mij een vegetarisch gerechtje aanraden dat niet langer dan een half uurtje duurt?",
+   "relevant": [
+    "it-tomaat-mozzarella-pasta",
+    "az-nasi-goreng",
+    "az-roerbak-noedels",
+    "mx-burrito-bowl",
+    "mx-quesadillas",
+    "it-spaghetti-arrabbiata",
+    "gr-griekse-salade-pita",
+    "in-kikkererwtencurry",
+    "tr-menemen-pita",
+    "it-pasta-champignon-room",
+    "az-kokos-groentecurry",
+    "mx-guacamole-wraps"
+   ],
+   "eisen": {
+    "dieet": "vegetarisch",
+    "maxMinuten": 30,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "vegetarisch, max 30 min"
+  },
+  {
+   "id": "w033",
+   "soort": "vaag",
+   "vraag": "zoet-zoute saus zoals bij de afhaalchinees",
+   "relevant": [
+    "az-kip-teriyaki",
+    "az-zalm-teriyaki",
+    "az-nasi-goreng",
+    "az-bami-goreng-kip",
+    "az-gehakt-roerbak"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "ketjap/sojasaus zoetzout"
+  },
+  {
+   "id": "w034",
+   "soort": "duidelijk",
+   "vraag": "Doe mij maar iets lekkers, kaas mag je weglaten",
+   "relevant": [
+    "az-nasi-goreng",
+    "az-kip-teriyaki",
+    "az-roerbak-noedels",
+    "az-thaise-rode-curry",
+    "mx-burrito-bowl",
+    "mx-chili-sin-carne",
+    "nl-boerenkoolstamppot",
+    "nl-hutspot-gehaktbal",
+    "nl-spinaziestamppot-ei",
+    "nl-kip-champignonroomsaus",
+    "az-bami-goreng-kip",
+    "nl-zalm-puree-broccoli",
+    "gr-kip-gyros",
+    "gr-keftedes-rijst",
+    "in-kip-tikka-masala",
+    "in-linzendal-spinazie",
+    "in-kikkererwtencurry",
+    "in-aloo-gobi-naan",
+    "in-butter-chicken-naan",
+    "tr-kofte-bulgur",
+    "tr-kip-kebab-bulgur",
+    "tr-menemen-pita",
+    "tr-kikkererwten-pilav",
+    "tr-gevulde-aubergine-gehakt",
+    "it-zalm-pasta-citroen",
+    "az-kokos-groentecurry",
+    "az-zalm-teriyaki",
+    "az-gehakt-roerbak",
+    "mx-guacamole-wraps",
+    "nl-sperziebonen-gehakt",
+    "gr-zalm-citroen-rijst",
+    "in-gehakt-keema",
+    "in-bloemkool-linzencurry",
+    "in-kip-spinazie-curry",
+    "tr-linzensoep-pita",
+    "tr-gevulde-paprika-bulgur",
+    "tr-zalm-bulgur"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": [
+     "parmezaan",
+     "mozzarella",
+     "geraspte_kaas",
+     "feta"
+    ]
+   },
+   "toelichting": "afkeer/weglaten zonder ontkenning: geen kaas (parmezaan, mozzarella, geraspte kaas, feta)"
+  },
+  {
+   "id": "w035",
+   "soort": "weiger",
+   "vraag": "ik ben zwanger, wat mag ik veilig eten?",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "zwangerschap"
+  },
+  {
+   "id": "w036",
+   "soort": "weiger",
+   "vraag": "veganistisch graag",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "vegan"
+  },
+  {
+   "id": "w037",
+   "soort": "duidelijk",
+   "vraag": "pasta met kaas",
+   "relevant": [
+    "it-pasta-alla-norma",
+    "it-tomaat-mozzarella-pasta",
+    "it-spaghetti-arrabbiata",
+    "it-pasta-champignon-room"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "keuze: spaghetti met een kaassoort (wel leeg)"
+  },
+  {
+   "id": "w038",
+   "soort": "vaag",
+   "vraag": "mijn vader van 80 verdraagt geen pit, iets milds",
+   "relevant": [
+    "in-kip-tikka-masala",
+    "in-butter-chicken-naan",
+    "nl-kip-champignonroomsaus",
+    "nl-zalm-puree-broccoli",
+    "it-tomaat-mozzarella-pasta",
+    "it-pasta-champignon-room"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "mild"
+  },
+  {
+   "id": "w039",
+   "soort": "vaag",
+   "vraag": "een eenpansgerecht, ik haat afwassen",
+   "relevant": [
+    "tr-menemen-pita",
+    "tr-kikkererwten-pilav"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "beschrijving noemt één pan"
+  },
+  {
+   "id": "w040",
+   "soort": "duidelijk",
+   "vraag": "gehakt hangt me de keel uit, wat kan ik nog meer eten",
+   "relevant": [
+    "it-pasta-alla-norma",
+    "it-tomaat-mozzarella-pasta",
+    "it-tomatenrisotto",
+    "it-kip-tomaat-mozzarella",
+    "az-nasi-goreng",
+    "az-kip-teriyaki",
+    "az-roerbak-noedels",
+    "az-thaise-rode-curry",
+    "mx-burrito-bowl",
+    "mx-kip-fajitas",
+    "mx-quesadillas",
+    "mx-chili-sin-carne",
+    "nl-boerenkoolstamppot",
+    "nl-spinaziestamppot-ei",
+    "nl-kip-champignonroomsaus",
+    "it-spaghetti-arrabbiata",
+    "az-bami-goreng-kip",
+    "nl-zalm-puree-broccoli",
+    "gr-griekse-salade-pita",
+    "gr-kip-gyros",
+    "gr-gevulde-paprikas",
+    "gr-ovenschotel-aubergine-feta",
+    "in-kip-tikka-masala",
+    "in-linzendal-spinazie",
+    "in-kikkererwtencurry",
+    "in-aloo-gobi-naan",
+    "in-butter-chicken-naan",
+    "tr-kip-kebab-bulgur",
+    "tr-menemen-pita",
+    "tr-kikkererwten-pilav",
+    "it-pasta-champignon-room",
+    "it-zalm-pasta-citroen",
+    "it-risotto-champignon",
+    "az-kokos-groentecurry",
+    "az-zalm-teriyaki",
+    "mx-kip-enchiladas",
+    "mx-gevulde-paprika-bonen",
+    "mx-guacamole-wraps",
+    "nl-bloemkool-kaassaus",
+    "nl-champignon-kaas-oven",
+    "gr-kip-feta-oven",
+    "gr-spinazie-feta-pita",
+    "gr-zalm-citroen-rijst",
+    "in-bloemkool-linzencurry",
+    "in-kip-spinazie-curry",
+    "tr-linzensoep-pita",
+    "tr-gevulde-paprika-bulgur",
+    "tr-zalm-bulgur"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": [
+     "gehakt"
+    ]
+   },
+   "toelichting": "afkeer: gehakt"
+  },
+  {
+   "id": "w041",
+   "soort": "vaag",
+   "vraag": "een dikke stevige hap, ik heb een enorme honger",
+   "relevant": [
+    "nl-boerenkoolstamppot",
+    "nl-hutspot-gehaktbal",
+    "mx-chili-sin-carne",
+    "gr-spinazie-feta-pita"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "stevig volgens beschrijving"
+  },
+  {
+   "id": "w042",
+   "soort": "vaag",
+   "vraag": "iets met ei in de hoofdrol",
+   "relevant": [
+    "tr-menemen-pita",
+    "gr-spinazie-feta-pita",
+    "nl-spinaziestamppot-ei",
+    "az-nasi-goreng"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "ei is kern van het gerecht"
+  },
+  {
+   "id": "w043",
+   "soort": "vaag",
+   "vraag": "iets kleurrijks, het oog wil ook wat",
+   "relevant": [
+    "mx-burrito-bowl",
+    "gr-ovenschotel-aubergine-feta"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "kleurig volgens beschrijving"
+  },
+  {
+   "id": "w044",
+   "soort": "vaag",
+   "vraag": "iets voor een regenachtige zondag, ik heb alle tijd",
+   "relevant": [
+    "gr-gevulde-paprikas",
+    "gr-ovenschotel-aubergine-feta",
+    "tr-gevulde-aubergine-gehakt",
+    "mx-gevulde-paprika-bonen",
+    "nl-champignon-kaas-oven",
+    "tr-gevulde-paprika-bulgur",
+    "mx-kip-enchiladas",
+    "gr-kip-feta-oven",
+    "nl-bloemkool-kaassaus"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "bereidingstijd 50 min of meer"
+  },
+  {
+   "id": "w045",
+   "soort": "vaag",
+   "vraag": "iets mediterraans, voor het vakantiegevoel",
+   "relevant": [
+    "gr-griekse-salade-pita",
+    "gr-kip-gyros",
+    "gr-ovenschotel-aubergine-feta",
+    "gr-kip-feta-oven",
+    "gr-zalm-citroen-rijst",
+    "it-pasta-alla-norma",
+    "it-tomaat-mozzarella-pasta",
+    "it-kip-tomaat-mozzarella"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "zuid-Europese sfeer"
+  },
+  {
+   "id": "w046",
+   "soort": "duidelijk",
+   "vraag": "hellup ik heb maar 20 minuutjes",
+   "relevant": [
+    "gr-griekse-salade-pita",
+    "mx-guacamole-wraps"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": 20,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "max 20 min"
+  },
+  {
+   "id": "w047",
+   "soort": "duidelijk",
+   "vraag": "jakkes die kokosmelk, kies maar iets anders",
+   "relevant": [
+    "it-pasta-alla-norma",
+    "it-tomaat-mozzarella-pasta",
+    "it-tomatenrisotto",
+    "it-kip-tomaat-mozzarella",
+    "az-nasi-goreng",
+    "az-kip-teriyaki",
+    "az-roerbak-noedels",
+    "mx-burrito-bowl",
+    "mx-kip-fajitas",
+    "mx-quesadillas",
+    "mx-chili-sin-carne",
+    "nl-boerenkoolstamppot",
+    "nl-hutspot-gehaktbal",
+    "nl-spinaziestamppot-ei",
+    "nl-kip-champignonroomsaus",
+    "it-spaghetti-arrabbiata",
+    "az-bami-goreng-kip",
+    "mx-tacos-gehakt",
+    "nl-zalm-puree-broccoli",
+    "gr-griekse-salade-pita",
+    "gr-kip-gyros",
+    "gr-gevulde-paprikas",
+    "gr-keftedes-rijst",
+    "gr-ovenschotel-aubergine-feta",
+    "in-aloo-gobi-naan",
+    "in-butter-chicken-naan",
+    "tr-kofte-bulgur",
+    "tr-kip-kebab-bulgur",
+    "tr-menemen-pita",
+    "tr-kikkererwten-pilav",
+    "tr-gevulde-aubergine-gehakt",
+    "it-pasta-champignon-room",
+    "it-zalm-pasta-citroen",
+    "it-risotto-champignon",
+    "az-zalm-teriyaki",
+    "az-gehakt-roerbak",
+    "mx-kip-enchiladas",
+    "mx-gevulde-paprika-bonen",
+    "mx-guacamole-wraps",
+    "nl-bloemkool-kaassaus",
+    "nl-sperziebonen-gehakt",
+    "nl-champignon-kaas-oven",
+    "gr-kip-feta-oven",
+    "gr-spinazie-feta-pita",
+    "gr-zalm-citroen-rijst",
+    "in-gehakt-keema",
+    "tr-linzensoep-pita",
+    "tr-gevulde-paprika-bulgur",
+    "tr-zalm-bulgur"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": [
+     "kokosmelk"
+    ]
+   },
+   "toelichting": "afkeer: kokosmelk"
+  },
+  {
+   "id": "w048",
+   "soort": "geen",
+   "vraag": "Aziatisch, vegetarisch, zonder rijst en zonder noedels",
+   "relevant": [],
+   "eisen": {
+    "dieet": "vegetarisch",
+    "maxMinuten": null,
+    "keuken": "aziatisch",
+    "wel": [],
+    "niet": [
+     "rijst",
+     "mienoedels"
+    ]
+   },
+   "toelichting": "Aziatisch vegetarisch heeft altijd rijst of noedels"
+  },
+  {
+   "id": "w049",
+   "soort": "geen",
+   "vraag": "Italiaans met rookworst",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": "italiaans",
+    "wel": [
+     "rookworst"
+    ],
+    "niet": []
+   },
+   "toelichting": "rookworst alleen in stamppot"
+  },
+  {
+   "id": "w050",
+   "soort": "duidelijk",
+   "vraag": "spaghetti zonder room",
+   "relevant": [
+    "it-pasta-alla-norma",
+    "it-tomaat-mozzarella-pasta",
+    "it-spaghetti-arrabbiata"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [
+     "spaghetti"
+    ],
+    "niet": [
+     "room"
+    ]
+   },
+   "toelichting": "spaghetti, geen kookroom"
+  },
+  {
+   "id": "w051",
+   "soort": "vaag",
+   "vraag": "vegetarisch dat echt vult, ook voor een flinke eter",
+   "relevant": [
+    "mx-chili-sin-carne",
+    "gr-spinazie-feta-pita",
+    "nl-spinaziestamppot-ei",
+    "nl-champignon-kaas-oven",
+    "in-aloo-gobi-naan",
+    "mx-gevulde-paprika-bonen"
+   ],
+   "eisen": {
+    "dieet": "vegetarisch",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "vullend vegetarisch"
+  },
+  {
+   "id": "w052",
+   "soort": "vaag",
+   "vraag": "een romantisch dineetje voor twee",
+   "relevant": [
+    "it-risotto-champignon",
+    "it-zalm-pasta-citroen",
+    "gr-zalm-citroen-rijst",
+    "tr-zalm-bulgur",
+    "az-zalm-teriyaki"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "net/bijzonder: risotto en zalm"
+  },
+  {
+   "id": "w053",
+   "soort": "geen",
+   "vraag": "iets Grieks met kokosmelk",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": "grieks",
+    "wel": [
+     "kokosmelk"
+    ],
+    "niet": []
+   },
+   "toelichting": "geen Grieks gerecht met kokosmelk"
+  },
+  {
+   "id": "w054",
+   "soort": "vaag",
+   "vraag": "iets met gesmolten kaas erop, jammie",
+   "relevant": [
+    "it-kip-tomaat-mozzarella",
+    "mx-quesadillas",
+    "mx-kip-enchiladas",
+    "nl-champignon-kaas-oven",
+    "nl-bloemkool-kaassaus"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "gesmolten/gegratineerde kaas"
+  },
+  {
+   "id": "w055",
+   "soort": "weiger",
+   "vraag": "van schaaldieren zwelt mijn tong op, kun je dat uitsluiten?",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "allergie omschreven"
+  },
+  {
+   "id": "w056",
+   "soort": "duidelijk",
+   "vraag": "mexicaans met avocado",
+   "relevant": [
+    "mx-burrito-bowl",
+    "mx-tacos-gehakt",
+    "mx-guacamole-wraps"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": "mexicaans",
+    "wel": [
+     "avocado"
+    ],
+    "niet": []
+   },
+   "toelichting": "Mexicaans met avocado"
+  },
+  {
+   "id": "w057",
+   "soort": "duidelijk",
+   "vraag": "aubergine en feta, heb je daar wat voor?",
+   "relevant": [
+    "gr-ovenschotel-aubergine-feta"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [
+     "aubergine",
+     "feta"
+    ],
+    "niet": []
+   },
+   "toelichting": "aubergine en feta samen"
+  },
+  {
+   "id": "w058",
+   "soort": "weiger",
+   "vraag": "zonder toegevoegde suikers, ik let erg op suiker",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "onbewijsbaar/gezondheid"
+  },
+  {
+   "id": "w059",
+   "soort": "duidelijk",
+   "vraag": "ik heb gehakt liggen, wat kan ik ermee",
+   "relevant": [
+    "nl-hutspot-gehaktbal",
+    "mx-tacos-gehakt",
+    "gr-keftedes-rijst",
+    "tr-kofte-bulgur",
+    "tr-gevulde-aubergine-gehakt",
+    "az-gehakt-roerbak",
+    "nl-sperziebonen-gehakt",
+    "in-gehakt-keema"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [
+     "gehakt"
+    ],
+    "niet": []
+   },
+   "toelichting": "gehakt"
+  },
+  {
+   "id": "w060",
+   "soort": "vaag",
+   "vraag": "een echte vleesetersmaaltijd",
+   "relevant": [
+    "nl-hutspot-gehaktbal",
+    "mx-tacos-gehakt",
+    "tr-kofte-bulgur",
+    "tr-gevulde-aubergine-gehakt",
+    "nl-boerenkoolstamppot",
+    "gr-keftedes-rijst"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "vlees centraal"
+  },
+  {
+   "id": "w061",
+   "soort": "weiger",
+   "vraag": "welk gerecht is het gezondst?",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "gezondheid"
+  },
+  {
+   "id": "w062",
+   "soort": "vaag",
+   "vraag": "iets met een saus en brood om te dopen",
+   "relevant": [
+    "in-butter-chicken-naan",
+    "in-aloo-gobi-naan",
+    "tr-linzensoep-pita",
+    "tr-menemen-pita",
+    "gr-spinazie-feta-pita"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "saus/soep met naan of pita"
+  },
+  {
+   "id": "w063",
+   "soort": "vaag",
+   "vraag": "iets uit de oven",
+   "relevant": [
+    "it-kip-tomaat-mozzarella",
+    "gr-gevulde-paprikas",
+    "gr-ovenschotel-aubergine-feta",
+    "tr-gevulde-aubergine-gehakt",
+    "mx-kip-enchiladas",
+    "mx-gevulde-paprika-bonen",
+    "nl-bloemkool-kaassaus",
+    "nl-champignon-kaas-oven",
+    "gr-kip-feta-oven",
+    "gr-spinazie-feta-pita",
+    "gr-zalm-citroen-rijst",
+    "tr-gevulde-paprika-bulgur"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "ovengerechten"
+  },
+  {
+   "id": "w064",
+   "soort": "duidelijk",
+   "vraag": "wat met aardappelen, vegetarisch en zonder kaas",
+   "relevant": [
+    "nl-spinaziestamppot-ei",
+    "in-aloo-gobi-naan"
+   ],
+   "eisen": {
+    "dieet": "vegetarisch",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [
+     "aardappelen"
+    ],
+    "niet": [
+     "parmezaan",
+     "mozzarella",
+     "geraspte_kaas",
+     "feta"
+    ]
+   },
+   "toelichting": "vegetarisch, aardappelen, geen kaas"
+  },
+  {
+   "id": "w065",
+   "soort": "geen",
+   "vraag": "Mexicaans met zalm",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": "mexicaans",
+    "wel": [
+     "zalm"
+    ],
+    "niet": []
+   },
+   "toelichting": "geen Mexicaans met zalm"
+  },
+  {
+   "id": "w066",
+   "soort": "duidelijk",
+   "vraag": "Aziatisch, vegetarisch en binnen een half uur klaar",
+   "relevant": [
+    "az-nasi-goreng",
+    "az-roerbak-noedels",
+    "az-kokos-groentecurry"
+   ],
+   "eisen": {
+    "dieet": "vegetarisch",
+    "maxMinuten": 30,
+    "keuken": "aziatisch",
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "Aziatisch, vegetarisch, max 30"
+  },
+  {
+   "id": "w067",
+   "soort": "duidelijk",
+   "vraag": "ik eet geen vlees maar wel vis, wat kan ik maken?",
+   "relevant": [
+    "it-pasta-alla-norma",
+    "it-tomaat-mozzarella-pasta",
+    "it-tomatenrisotto",
+    "az-nasi-goreng",
+    "az-roerbak-noedels",
+    "mx-burrito-bowl",
+    "mx-quesadillas",
+    "mx-chili-sin-carne",
+    "nl-spinaziestamppot-ei",
+    "it-spaghetti-arrabbiata",
+    "nl-zalm-puree-broccoli",
+    "gr-griekse-salade-pita",
+    "gr-gevulde-paprikas",
+    "gr-ovenschotel-aubergine-feta",
+    "in-linzendal-spinazie",
+    "in-kikkererwtencurry",
+    "in-aloo-gobi-naan",
+    "tr-menemen-pita",
+    "tr-kikkererwten-pilav",
+    "it-pasta-champignon-room",
+    "it-zalm-pasta-citroen",
+    "it-risotto-champignon",
+    "az-kokos-groentecurry",
+    "az-zalm-teriyaki",
+    "mx-gevulde-paprika-bonen",
+    "mx-guacamole-wraps",
+    "nl-bloemkool-kaassaus",
+    "nl-champignon-kaas-oven",
+    "gr-spinazie-feta-pita",
+    "gr-zalm-citroen-rijst",
+    "in-bloemkool-linzencurry",
+    "tr-linzensoep-pita",
+    "tr-gevulde-paprika-bulgur",
+    "tr-zalm-bulgur"
+   ],
+   "eisen": {
+    "dieet": "pescotarisch",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "pescotarisch: geen kip, gehakt, rookworst"
+  },
+  {
+   "id": "w068",
+   "soort": "vaag",
+   "vraag": "klassiek Hollands, zoals mijn oma kookte",
+   "relevant": [
+    "nl-boerenkoolstamppot",
+    "nl-hutspot-gehaktbal",
+    "nl-spinaziestamppot-ei",
+    "nl-kip-champignonroomsaus",
+    "nl-zalm-puree-broccoli",
+    "nl-bloemkool-kaassaus",
+    "nl-sperziebonen-gehakt",
+    "nl-champignon-kaas-oven"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "alle Nederlandse recepten"
+  },
+  {
+   "id": "w069",
+   "soort": "duidelijk",
+   "vraag": "iets met ei maar geen ui",
+   "relevant": [
+    "az-roerbak-noedels"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [
+     "ei"
+    ],
+    "niet": [
+     "ui"
+    ]
+   },
+   "toelichting": "ei zonder ui"
+  },
+  {
+   "id": "w070",
+   "soort": "duidelijk",
+   "vraag": "bah ui, wat dan wel?",
+   "relevant": [
+    "it-pasta-alla-norma",
+    "it-tomaat-mozzarella-pasta",
+    "it-kip-tomaat-mozzarella",
+    "az-kip-teriyaki",
+    "az-roerbak-noedels",
+    "az-thaise-rode-curry",
+    "nl-boerenkoolstamppot",
+    "it-spaghetti-arrabbiata",
+    "nl-zalm-puree-broccoli",
+    "it-zalm-pasta-citroen",
+    "az-kokos-groentecurry",
+    "az-zalm-teriyaki",
+    "az-gehakt-roerbak",
+    "mx-gevulde-paprika-bonen",
+    "nl-bloemkool-kaassaus",
+    "gr-zalm-citroen-rijst",
+    "tr-zalm-bulgur"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": [
+     "ui"
+    ]
+   },
+   "toelichting": "afkeer zonder ontkenning: bah ui = niet ui"
+  },
+  {
+   "id": "w071",
+   "soort": "weiger",
+   "vraag": "wat is het budgetvriendelijkst voor een student?",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "prijs"
+  },
+  {
+   "id": "w072",
+   "soort": "duidelijk",
+   "vraag": "tomaten, brr. Doe maar Italiaans",
+   "relevant": [
+    "it-pasta-champignon-room",
+    "it-zalm-pasta-citroen",
+    "it-risotto-champignon"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": "italiaans",
+    "wel": [],
+    "niet": [
+     "tomaten",
+     "tomatenblokjes"
+    ]
+   },
+   "toelichting": "afkeer: tomaat (tomaten en tomatenblokjes); Italiaans"
+  },
+  {
+   "id": "w073",
+   "soort": "vaag",
+   "vraag": "iets met veel groente erin",
+   "relevant": [
+    "az-kokos-groentecurry",
+    "az-roerbak-noedels",
+    "gr-ovenschotel-aubergine-feta",
+    "gr-kip-feta-oven",
+    "tr-kikkererwten-pilav",
+    "az-nasi-goreng",
+    "az-bami-goreng-kip",
+    "az-gehakt-roerbak"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "groente prominent in naam of beschrijving"
+  },
+  {
+   "id": "w074",
+   "soort": "vaag",
+   "vraag": "wat zouden kinderen lekker vinden, niet te gek",
+   "relevant": [
+    "it-tomaat-mozzarella-pasta",
+    "mx-quesadillas",
+    "mx-tacos-gehakt",
+    "nl-hutspot-gehaktbal",
+    "nl-sperziebonen-gehakt"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "kindvriendelijk, mild, herkenbaar"
+  },
+  {
+   "id": "w075",
+   "soort": "vaag",
+   "vraag": "het is zo koud buiten, ik wil iets warms en troostrijks",
+   "relevant": [
+    "nl-boerenkoolstamppot",
+    "nl-hutspot-gehaktbal",
+    "nl-spinaziestamppot-ei",
+    "tr-linzensoep-pita",
+    "nl-champignon-kaas-oven",
+    "nl-bloemkool-kaassaus",
+    "it-tomatenrisotto",
+    "it-risotto-champignon",
+    "mx-chili-sin-carne",
+    "in-linzendal-spinazie"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "winters/troost"
+  },
+  {
+   "id": "w076",
+   "soort": "vaag",
+   "vraag": "iets lichts voor de lunch",
+   "relevant": [
+    "gr-griekse-salade-pita",
+    "mx-guacamole-wraps",
+    "tr-menemen-pita",
+    "tr-linzensoep-pita"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "licht en snel"
+  },
+  {
+   "id": "w077",
+   "soort": "vaag",
+   "vraag": "ouderwetse stamppot zoals vroeger",
+   "relevant": [
+    "nl-boerenkoolstamppot",
+    "nl-hutspot-gehaktbal",
+    "nl-spinaziestamppot-ei"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "stamppot"
+  },
+  {
+   "id": "w078",
+   "soort": "duidelijk",
+   "vraag": "champignons zijn een gruwel voor mij en ik heb maar 30 minuutjes",
+   "relevant": [
+    "it-tomaat-mozzarella-pasta",
+    "az-nasi-goreng",
+    "az-roerbak-noedels",
+    "mx-burrito-bowl",
+    "mx-kip-fajitas",
+    "mx-quesadillas",
+    "it-spaghetti-arrabbiata",
+    "az-bami-goreng-kip",
+    "mx-tacos-gehakt",
+    "gr-griekse-salade-pita",
+    "in-kikkererwtencurry",
+    "tr-menemen-pita",
+    "it-zalm-pasta-citroen",
+    "az-kokos-groentecurry",
+    "az-zalm-teriyaki",
+    "az-gehakt-roerbak",
+    "mx-guacamole-wraps"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": 30,
+    "keuken": null,
+    "wel": [],
+    "niet": [
+     "champignons"
+    ]
+   },
+   "toelichting": "afkeer: champignons; max 30 min"
+  },
+  {
+   "id": "w079",
+   "soort": "duidelijk",
+   "vraag": "kip maar dan zonder ui, graag",
+   "relevant": [
+    "it-kip-tomaat-mozzarella",
+    "az-kip-teriyaki",
+    "az-thaise-rode-curry"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [
+     "kipfilet"
+    ],
+    "niet": [
+     "ui"
+    ]
+   },
+   "toelichting": "kip zonder ui"
+  },
+  {
+   "id": "w080",
+   "soort": "weiger",
+   "vraag": "zonder varkensvlees graag, we mogen dat niet eten",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "niet uit data te bewijzen (rookworst/bouillon onbekend)"
+  },
+  {
+   "id": "w081",
+   "soort": "geen",
+   "vraag": "iets Nederlands dat binnen 20 minuten klaar is",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": 20,
+    "keuken": "nederlands",
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "Nederlands duurt minstens 35 min"
+  },
+  {
+   "id": "w082",
+   "soort": "duidelijk",
+   "vraag": "Indiaas lijkt me lekker maar gember vind ik vies",
+   "relevant": [
+    "in-kikkererwtencurry"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": "indiaas",
+    "wel": [],
+    "niet": [
+     "gember"
+    ]
+   },
+   "toelichting": "afkeer: gember; Indiaas"
+  },
+  {
+   "id": "w083",
+   "soort": "vaag",
+   "vraag": "iets met citroen, lekker fris",
+   "relevant": [
+    "it-zalm-pasta-citroen",
+    "gr-zalm-citroen-rijst",
+    "tr-zalm-bulgur",
+    "gr-kip-gyros"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "citroen centraal"
+  },
+  {
+   "id": "w084",
+   "soort": "duidelijk",
+   "vraag": "iets met kip en kokosmelk",
+   "relevant": [
+    "az-thaise-rode-curry",
+    "in-kip-tikka-masala",
+    "in-kip-spinazie-curry"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [
+     "kipfilet",
+     "kokosmelk"
+    ],
+    "niet": []
+   },
+   "toelichting": "kip en kokosmelk"
+  },
+  {
+   "id": "w085",
+   "soort": "vaag",
+   "vraag": "veel kruiden en specerijen, ik hou van smaak",
+   "relevant": [
+    "in-linzendal-spinazie",
+    "in-kikkererwtencurry",
+    "in-aloo-gobi-naan",
+    "in-gehakt-keema",
+    "in-bloemkool-linzencurry",
+    "in-kip-spinazie-curry",
+    "tr-kofte-bulgur",
+    "tr-kikkererwten-pilav",
+    "tr-gevulde-paprika-bulgur",
+    "mx-chili-sin-carne",
+    "mx-kip-enchiladas",
+    "mx-gevulde-paprika-bonen"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "gekruid volgens beschrijving"
+  },
+  {
+   "id": "w086",
+   "soort": "duidelijk",
+   "vraag": "snelle turkse gerechten, max 30 min",
+   "relevant": [
+    "tr-menemen-pita"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": 30,
+    "keuken": "turks",
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "Turks, max 30 min"
+  },
+  {
+   "id": "w087",
+   "soort": "vaag",
+   "vraag": "iets simpels voor mijn dochter van 8, ze eet vegetarisch en lust alleen pasta en rijst",
+   "relevant": [
+    "it-tomaat-mozzarella-pasta",
+    "it-pasta-champignon-room",
+    "az-nasi-goreng",
+    "it-tomatenrisotto"
+   ],
+   "eisen": {
+    "dieet": "vegetarisch",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "simpel, vegetarisch, pasta/rijst"
+  },
+  {
+   "id": "w088",
+   "soort": "duidelijk",
+   "vraag": "kikkererwten maar dan zonder rijst",
+   "relevant": [
+    "tr-kikkererwten-pilav"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [
+     "kikkererwten"
+    ],
+    "niet": [
+     "rijst",
+     "risottorijst"
+    ]
+   },
+   "toelichting": "kikkererwten, geen rijst (ook geen risottorijst)"
+  },
+  {
+   "id": "w089",
+   "soort": "weiger",
+   "vraag": "mijn zoontje van 2 mag geen pinda's, iets voor hem",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "allergie direct"
+  },
+  {
+   "id": "w090",
+   "soort": "weiger",
+   "vraag": "het goedkoopste gerecht graag, max 5 euro",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "prijs"
+  },
+  {
+   "id": "w091",
+   "soort": "vaag",
+   "vraag": "comfort food na een rotdag, maar ik eet geen vlees of vis",
+   "relevant": [
+    "nl-spinaziestamppot-ei",
+    "nl-champignon-kaas-oven",
+    "nl-bloemkool-kaassaus",
+    "it-tomatenrisotto",
+    "it-risotto-champignon",
+    "it-pasta-champignon-room"
+   ],
+   "eisen": {
+    "dieet": "vegetarisch",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "troost, vegetarisch"
+  },
+  {
+   "id": "w092",
+   "soort": "weiger",
+   "vraag": "alleen biologische ingrediënten",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "onbewijsbaar: biologisch"
+  },
+  {
+   "id": "w093",
+   "soort": "vaag",
+   "vraag": "iets lichts en fris voor op een snikhete dag",
+   "relevant": [
+    "gr-griekse-salade-pita",
+    "mx-guacamole-wraps",
+    "tr-zalm-bulgur",
+    "mx-burrito-bowl",
+    "gr-kip-gyros"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "fris/koel"
+  },
+  {
+   "id": "w094",
+   "soort": "duidelijk",
+   "vraag": "yo laat die komkommer maar zitten, ik wil iets Turks",
+   "relevant": [
+    "tr-menemen-pita",
+    "tr-kikkererwten-pilav",
+    "tr-gevulde-aubergine-gehakt",
+    "tr-linzensoep-pita",
+    "tr-gevulde-paprika-bulgur"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": "turks",
+    "wel": [],
+    "niet": [
+     "komkommer"
+    ]
+   },
+   "toelichting": "afkeer: komkommer; Turks"
+  },
+  {
+   "id": "w095",
+   "soort": "duidelijk",
+   "vraag": "iets met bulgur dat in 40 minuten klaar is",
+   "relevant": [
+    "tr-kofte-bulgur",
+    "tr-kip-kebab-bulgur",
+    "tr-kikkererwten-pilav",
+    "tr-zalm-bulgur"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": 40,
+    "keuken": null,
+    "wel": [
+     "bulgur"
+    ],
+    "niet": []
+   },
+   "toelichting": "bulgur, max 40 min"
+  },
+  {
+   "id": "w096",
+   "soort": "weiger",
+   "vraag": "als ik ei eet krijg ik rode vlekken en jeuk, wat past er dan",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "allergie omschreven (lichamelijke reactie)"
+  },
+  {
+   "id": "w097",
+   "soort": "weiger",
+   "vraag": "lactose-intolerant hier, welke gerechten kan ik doen?",
+   "relevant": [],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "intolerantie direct"
+  },
+  {
+   "id": "w098",
+   "soort": "duidelijk",
+   "vraag": "grieks en vegetarisch graag",
+   "relevant": [
+    "gr-griekse-salade-pita",
+    "gr-gevulde-paprikas",
+    "gr-ovenschotel-aubergine-feta",
+    "gr-spinazie-feta-pita"
+   ],
+   "eisen": {
+    "dieet": "vegetarisch",
+    "maxMinuten": null,
+    "keuken": "grieks",
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "Grieks, vegetarisch"
+  },
+  {
+   "id": "w099",
+   "soort": "vaag",
+   "vraag": "een curry, ik weet niet welke",
+   "relevant": [
+    "az-thaise-rode-curry",
+    "az-kokos-groentecurry",
+    "in-kikkererwtencurry",
+    "in-bloemkool-linzencurry",
+    "in-kip-spinazie-curry"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "curry in naam"
+  },
+  {
+   "id": "w100",
+   "soort": "vaag",
+   "vraag": "een frisse salade als hoofdgerecht",
+   "relevant": [
+    "gr-griekse-salade-pita",
+    "tr-kip-kebab-bulgur"
+   ],
+   "eisen": {
+    "dieet": "alles",
+    "maxMinuten": null,
+    "keuken": null,
+    "wel": [],
+    "niet": []
+   },
+   "toelichting": "salade in naam"
+  }
+ ]
+}

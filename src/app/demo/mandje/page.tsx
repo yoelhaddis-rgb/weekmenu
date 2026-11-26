@@ -60,30 +60,48 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
   const safeUrl = pick.url !== null && pick.url.startsWith(AH_PREFIX) ? pick.url : null;
   const count = pick.recipeIds.length;
   const nameOf = (id: string) => recipes.find((x) => x.id === id)?.naam ?? id;
-  const names = (ids: string[]) => ids.map(nameOf).join(" · ");
+  const names = (ids: string[]) => ids.map(nameOf).join(", ");
 
   return (
-    <main className="mx-auto max-w-xl space-y-4 px-4 pb-32 pt-6">
+    <main className="mx-auto max-w-xl space-y-5 px-4 pb-32 pt-6 md:px-8 lg:max-w-6xl">
       <p className="text-sm">
         <Link className="underline" href={pickHref("/demo/kies", picked, persons, diet, avoid)}>← Pas je keuze aan</Link>
       </p>
 
       <PriceNotice snapshotDate={priceDate} />
 
-      <header className="space-y-2">
-        <h1 className="text-3xl font-semibold leading-tight">Jouw mandje</h1>
-        <p className="font-display text-5xl font-semibold leading-none">ca. {formatEuro(pick.cost)}</p>
+      <h1 className="text-4xl/[1.05] font-bold tracking-tight">Jouw mandje</h1>
+
+      <div className="space-y-5 lg:grid lg:grid-cols-[1fr_26rem] lg:items-start lg:gap-12 lg:space-y-0">
+      <div className="lg:order-2 lg:sticky lg:top-6">
+      <section className="bon space-y-3" aria-label="Wat je mandje kost">
+        <p className="font-display text-5xl font-bold leading-none tabular-nums">ca. {formatEuro(pick.cost)}</p>
         <p className="text-sm text-soft">
-          {formatEuro(pick.perPortion)} per portie · {count} gerechten voor {persons} {persons === 1 ? "persoon" : "personen"}
+          {formatEuro(pick.perPortion)} per portie, {count} gerechten voor {persons} {persons === 1 ? "persoon" : "personen"}
         </p>
         {extra > 0 ? (
-          <p className="inline-block -rotate-1 rounded-md bg-mustard px-3 py-1 text-sm font-semibold text-on-mustard">
+          <p className="inline-block bg-mustard px-3 py-1 text-sm font-semibold text-on-mustard">
             {formatEuro(extra)} meer dan onze voordeligste mix
           </p>
         ) : (
-          <p className="inline-block rounded-md bg-sage px-3 py-1 text-sm font-semibold text-ink">Net zo voordelig als onze mix</p>
+          <p className="inline-block bg-sage px-3 py-1 text-sm font-semibold text-ink">Net zo voordelig als onze mix</p>
         )}
-      </header>
+        <h2 id="lijst" className="border-t border-dashed border-soft/60 pt-3 text-lg font-semibold">Boodschappenlijst</h2>
+        <ul className="space-y-1 text-sm/6">
+          {pick.shoppingList.map((line) => (
+            <li key={`${line.ingredientId}:${line.productId}`} className="flex justify-between gap-3">
+              <span>{line.count}× {line.name}</span>
+              <span className="shrink-0 tabular-nums">{formatEuro(line.lineCost)}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-xs/5 text-soft">
+          Opent Albert Heijn. Je moet daar zelf ingelogd zijn; controleer het mandje en betaal zelf. Wij zien niets van je account.
+        </p>
+      </section>
+      </div>
+
+      <div className="space-y-5 lg:order-1">
 
       <section className={`${card} space-y-3`} aria-labelledby="gekozen">
         <h2 id="gekozen" className="text-lg font-semibold">Je gekozen gerechten</h2>
@@ -153,20 +171,8 @@ export default async function BasketPage({ searchParams }: { searchParams: Promi
         )}
       </section>
 
-      <section className={`${card} space-y-2`} aria-labelledby="lijst">
-        <h2 id="lijst" className="text-lg font-semibold">Boodschappenlijst</h2>
-        <ul className="space-y-1 text-sm/6">
-          {pick.shoppingList.map((line) => (
-            <li key={`${line.ingredientId}:${line.productId}`} className="flex justify-between gap-3">
-              <span>{line.count}× {line.name}</span>
-              <span className="shrink-0 text-soft">{formatEuro(line.lineCost)}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="text-xs/5 text-soft">
-          Opent Albert Heijn. Je moet daar zelf ingelogd zijn; controleer het mandje en betaal zelf. Wij zien niets van je account.
-        </p>
-      </section>
+      </div>
+      </div>
 
       {feedbackUrl && (
         <section className={`${card} space-y-2`}>

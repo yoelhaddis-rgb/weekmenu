@@ -69,20 +69,19 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
   const { feedbackUrl } = siteConfig();
 
   return (
-    <main className="mx-auto max-w-xl space-y-4 px-4 py-6">
-      <header className="space-y-1">
-        <p className="text-sm opacity-70">
-          <Link className="underline" href="/">Weekmenu</Link> · demo
-        </p>
-        <h1 className="text-2xl font-semibold">Jouw weekmenu, zo ziet het eruit</h1>
-        <p className="text-sm/6 opacity-80">
+    <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 md:px-8">
+      <header className="max-w-[44rem] space-y-2">
+        <h1 className="text-4xl/[1.05] font-bold tracking-tight">Laat je verrassen</h1>
+        <p className="text-base/7 text-soft">
           Een voorbeeldweek voor 2 personen, berekend op echte AH-prijzen van {formatDateNl(priceDate)}. Je hoeft
           niets in te vullen; alleen als je zelf feedback achterlaat, bewaren we die.
         </p>
       </header>
 
-      <PriceNotice snapshotDate={priceDate} />
+      <div className="max-w-[44rem]"><PriceNotice snapshotDate={priceDate} /></div>
 
+      <div className="grid gap-6 lg:grid-cols-[22rem_1fr] lg:items-start lg:gap-10">
+      <div className="space-y-4">
       <Link href={pickHref("/demo/kies", [], undefined, diet, avoid)} className={secondary}>
         Liever zelf je gerechten kiezen?
       </Link>
@@ -94,7 +93,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
           <p role="status" className="notice">Je gaf meer dan 3 ingrediënten op die je niet lust; we gebruikten de eerste 3.</p>
         )}
         <h2 className="text-lg font-semibold">Welke keuken(s) wil je?</h2>
-        <p className="text-sm/6 opacity-80">
+        <p className="text-sm/6 text-soft">
           Kies er hoogstens {MAX_DEMO_CUISINES}, of kies niets en laat ons de voordeligste mix zoeken.
         </p>
         {tooMany && (
@@ -117,20 +116,23 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
             </label>
           ))}
         </fieldset>
-        <label className="flex min-h-11 items-center justify-between gap-3">
-          <span className="font-semibold">Hoeveel gerechten?</span>
+        <label className="block space-y-1">
+          <span className="block font-semibold">Hoeveel gerechten?</span>
           <select
             name="n"
             defaultValue={String(count)}
-            className="min-h-11 rounded-lg border border-current/30 bg-transparent px-3"
+            className="min-h-11 w-full rounded-lg border border-soft/80 bg-card px-3"
           >
             {Array.from({ length: MAX_RECIPES_PER_MENU - MIN_RECIPES_PER_MENU + 1 }, (_, i) => MIN_RECIPES_PER_MENU + i).map((c) => (
               <option key={c} value={c}>{c} gerechten voor 2 personen</option>
             ))}
           </select>
         </label>
-        <button type="submit" className={secondary}>Toon mijn menu</button>
+        <button type="submit" className={primary}>Toon mijn menu</button>
       </form>
+      </div>
+
+      <div className="space-y-6">
 
       {menu === null ? (
         <p className={card}>Met deze keuze is er geen menu van {count} recepten mogelijk. Kies minder recepten of een andere combinatie{diet !== "alles" ? ", of kies een ander filter" : ""}{avoid.length > 0 ? ", of haal een ingrediënt uit je lijst met wat je niet lust" : ""}.</p>
@@ -153,16 +155,19 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
               />
             ))}
           </section>
-          <p className="text-sm/6 opacity-80">
+          <p className="text-sm/6 text-soft">
             Zout, peper en water reken we als basis; die staan niet in de recepten. Bereidingsstappen zitten er nog niet
             bij: de gerechten zijn bewust eenvoudig.
           </p>
         </>
       )}
 
-      <section className={`${card} space-y-2`}>
+      </div>
+      </div>
+
+      <section className="max-w-[44rem] space-y-2">
         <h2 className="text-lg font-semibold">Wat vind je ervan?</h2>
-        <p className="text-sm/6 opacity-80">
+        <p className="text-sm/6 text-soft">
           Dit is een experiment. Zou je dit elke week willen gebruiken, en wat mist er? Elke reactie helpt.
         </p>
         {feedbackUrl && (
@@ -174,7 +179,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
 
       <AllergyNotice feedbackUrl={feedbackUrl} source="/demo" />
 
-      <footer className="space-y-2 pt-4 text-xs/5 opacity-70">
+      <footer className="space-y-2 pt-4 text-xs/5 text-soft">
         <p>
           Prijzen zijn een momentopname van {formatDateNl(priceDate)} en kunnen in de winkel of de AH-app
           afwijken. Weekmenu is niet verbonden aan Albert Heijn.
@@ -210,17 +215,17 @@ function Option({
 
   return (
     <details open={index === 0} className={card}>
-      <summary className="min-h-11 cursor-pointer">
+      <summary className="min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
         <span className="flex items-baseline justify-between gap-3">
-          <span className="text-sm font-semibold uppercase tracking-wide opacity-70">
-            {index === 0 ? "Beste keuze" : `Alternatief ${index}`}
+          <span className="text-sm font-semibold text-olive">
+            {index === 0 ? "Beste keuze" : `Alternatief ${index}`} <span className="font-normal text-soft">(open of dicht)</span>
           </span>
           <span className="text-right">
-            <span className="block text-lg font-semibold">{formatEuro(option.cost)}</span>
+            <span className="block font-display text-2xl font-bold tabular-nums">ca. {formatEuro(option.cost)}</span>
             <span className="block text-xs opacity-70">{formatEuro(option.perPortion)} per portie</span>
           </span>
         </span>
-        <span className="mt-1 block text-base">{chosen.map((r) => r.naam).join(" · ")}</span>
+        <span className="mt-1 block text-base">{chosen.map((r) => r.naam).join(", ")}</span>
       </summary>
 
       <div className="mt-3 space-y-4">
@@ -230,12 +235,12 @@ function Option({
           je AH-mandje nog van het bedrag af.
         </p>
 
-        <ul className="space-y-3" aria-label="Gerechten in dit menu">
+        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="Gerechten in dit menu">
           {chosen.map((recipe) => {
             const href = pickHref(`/demo/recept/${recipe.id}`, option.recipeIds, undefined, diet, avoid);
             return (
-              <li key={recipe.id} className="flex items-center gap-3">
-                <Link href={href} prefetch={false} tabIndex={-1} aria-hidden="true" className="block w-28 shrink-0 overflow-hidden rounded-xl">
+              <li key={recipe.id} className="flex items-center gap-3 sm:block sm:space-y-2">
+                <Link href={href} prefetch={false} tabIndex={-1} aria-hidden="true" className="block w-28 shrink-0 overflow-hidden rounded-xl sm:w-full">
                   <RecipePhoto id={recipe.id} name={recipe.naam} size="card" decorative />
                 </Link>
                 <div className="min-w-0 space-y-1">
@@ -251,7 +256,7 @@ function Option({
             );
           })}
         </ul>
-        <p className="text-xs/5 opacity-70">Tik op een gerecht voor de ingrediënten, stappen en kosten.</p>
+        <p className="text-xs/5 text-soft">Tik op een gerecht voor de ingrediënten, stappen en kosten.</p>
 
         {reuse.length > 0 && (
           <div>

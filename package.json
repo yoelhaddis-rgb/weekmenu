@@ -16,6 +16,10 @@
     "pricecheck": "tsx scripts/pricecheck.ts",
     "bonus": "tsx scripts/bonus.ts",
     "checkjebon": "tsx scripts/checkjebon.ts",
+    "advies:eval": "tsx scripts/advies-eval.ts",
+    "advies:uitbreiden": "tsx scripts/advies-uitbreiden.ts",
+    "advies:holdout": "tsx scripts/advies-holdout.ts",
+    "advies:hard": "tsx scripts/advies-hard.ts",
     "feedback": "tsx --env-file=.env.local scripts/feedback.ts"
   },
   "dependencies": {

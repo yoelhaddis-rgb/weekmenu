@@ -1,0 +1,1781 @@
+{
+  "_meta": {
+    "maker": "Codex test-subagent",
+    "datum": "2026-11-24",
+    "toelichting": "Onafhankelijke holdout met handmatig gelabelde recepten uit de catalogus. Tijdslimieten zijn inclusief. Pescotarisch omvat vegetarische en visrecepten. Bij keuze uit een ingrediëntgroep staat de groep in de toelichting. Bij vage vragen telt de bereidingswijze mee bij de beoordeling."
+  },
+  "vragen": [
+    {
+      "id": "u001",
+      "soort": "duidelijk",
+      "vraag": "Italiaans in maximaal 35 minuutjes graag, maar bah ui!",
+      "relevant": [
+        "it-pasta-alla-norma",
+        "it-tomaat-mozzarella-pasta",
+        "it-spaghetti-arrabbiata",
+        "it-zalm-pasta-citroen"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 35,
+        "keuken": "italiaans",
+        "wel": [],
+        "niet": [
+          "ui"
+        ]
+      },
+      "toelichting": "Afkeer van ui geldt als uitsluiting."
+    },
+    {
+      "id": "u002",
+      "soort": "duidelijk",
+      "vraag": "Van kaas gruwel ik, heb je wat Mexicaans dat binnen 40 min klaar is?",
+      "relevant": [
+        "mx-burrito-bowl",
+        "mx-chili-sin-carne",
+        "mx-guacamole-wraps"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 40,
+        "keuken": "mexicaans",
+        "wel": [],
+        "niet": [
+          "parmezaan",
+          "mozzarella",
+          "geraspte_kaas",
+          "feta"
+        ]
+      },
+      "toelichting": "Alle kaasvarianten uitgesloten."
+    },
+    {
+      "id": "u003",
+      "soort": "duidelijk",
+      "vraag": "Die ketjap mag je achterwege laten, heb je Aziatisch in max 35 minuten?",
+      "relevant": [
+        "az-roerbak-noedels",
+        "az-thaise-rode-curry",
+        "az-kokos-groentecurry"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 35,
+        "keuken": "aziatisch",
+        "wel": [],
+        "niet": [
+          "ketjap"
+        ]
+      },
+      "toelichting": "De zoekvraag sluit ketjap uit."
+    },
+    {
+      "id": "u004",
+      "soort": "duidelijk",
+      "vraag": "Ik wil Grieks en vega binnen 55 min, olijven krijg ik echt niet weg.",
+      "relevant": [
+        "gr-gevulde-paprikas",
+        "gr-ovenschotel-aubergine-feta",
+        "gr-spinazie-feta-pita"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": 55,
+        "keuken": "grieks",
+        "wel": [],
+        "niet": [
+          "olijven"
+        ]
+      },
+      "toelichting": "De afkeer sluit olijven uit."
+    },
+    {
+      "id": "u005",
+      "soort": "duidelijk",
+      "vraag": "Iets Nederlands voor vanavond in max 40 minuten, melk is echt niks voor mij.",
+      "relevant": [
+        "nl-kip-champignonroomsaus"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 40,
+        "keuken": "nederlands",
+        "wel": [],
+        "niet": [
+          "melk"
+        ]
+      },
+      "toelichting": "Melk uitgesloten op smaak."
+    },
+    {
+      "id": "u006",
+      "soort": "duidelijk",
+      "vraag": "Griekse yoghurt laat ik liever staan, wat heb je Turks tot 40 minuten?",
+      "relevant": [
+        "tr-menemen-pita",
+        "tr-kikkererwten-pilav",
+        "tr-linzensoep-pita"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 40,
+        "keuken": "turks",
+        "wel": [],
+        "niet": [
+          "griekse_yoghurt"
+        ]
+      },
+      "toelichting": "Griekse yoghurt valt af."
+    },
+    {
+      "id": "u007",
+      "soort": "duidelijk",
+      "vraag": "Ik trek die gembersmaak echt slecht, kan je Indiaas doen in max 40 min?",
+      "relevant": [
+        "in-kikkererwtencurry"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 40,
+        "keuken": "indiaas",
+        "wel": [],
+        "niet": [
+          "gember"
+        ]
+      },
+      "toelichting": "Smaakafkeer van gember."
+    },
+    {
+      "id": "u008",
+      "soort": "duidelijk",
+      "vraag": "Geef me iets Grieks met feta alsjeblieft, alleen die knoflook hoeft voor mij echt niet.",
+      "relevant": [
+        "gr-griekse-salade-pita",
+        "gr-gevulde-paprikas",
+        "gr-kip-feta-oven",
+        "gr-spinazie-feta-pita"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "grieks",
+        "wel": [
+          "feta"
+        ],
+        "niet": [
+          "knoflook"
+        ]
+      },
+      "toelichting": "Feta vereist en knoflook uitgesloten."
+    },
+    {
+      "id": "u009",
+      "soort": "duidelijk",
+      "vraag": "Ei sla ik liever over, heb je iets Aziatisch pescotarisch in maximaal 35 min?",
+      "relevant": [
+        "az-kokos-groentecurry",
+        "az-zalm-teriyaki"
+      ],
+      "eisen": {
+        "dieet": "pescotarisch",
+        "maxMinuten": 35,
+        "keuken": "aziatisch",
+        "wel": [],
+        "niet": [
+          "ei"
+        ]
+      },
+      "toelichting": "Ei vervalt bij de Aziatische pescotarische selectie."
+    },
+    {
+      "id": "u010",
+      "soort": "duidelijk",
+      "vraag": "Stuur iets Mexicaans in een halfuur, die verse paprika mag je van mij thuislaten.",
+      "relevant": [
+        "mx-burrito-bowl",
+        "mx-tacos-gehakt",
+        "mx-guacamole-wraps"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 30,
+        "keuken": "mexicaans",
+        "wel": [],
+        "niet": [
+          "paprika"
+        ]
+      },
+      "toelichting": "Verse paprika uitgesloten."
+    },
+    {
+      "id": "u011",
+      "soort": "duidelijk",
+      "vraag": "Vissmaak is niks voor mij, Italiaans in 25 minuutjes max graag.",
+      "relevant": [
+        "it-tomaat-mozzarella-pasta",
+        "it-spaghetti-arrabbiata",
+        "it-pasta-champignon-room"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 25,
+        "keuken": "italiaans",
+        "wel": [],
+        "niet": [
+          "zalm"
+        ]
+      },
+      "toelichting": "Zalm is het visingrediënt in de catalogus."
+    },
+    {
+      "id": "u012",
+      "soort": "duidelijk",
+      "vraag": "Heb je Turks met tomatenblokjes uit blik, vlees mag je overslaan.",
+      "relevant": [
+        "tr-kikkererwten-pilav",
+        "tr-linzensoep-pita",
+        "tr-gevulde-paprika-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "turks",
+        "wel": [
+          "tomatenblokjes"
+        ],
+        "niet": [
+          "kipfilet",
+          "rookworst",
+          "gehakt"
+        ]
+      },
+      "toelichting": "De drie vleessoorten zijn uitgesloten."
+    },
+    {
+      "id": "u013",
+      "soort": "duidelijk",
+      "vraag": "Vega vanavond aub, ik heb hooguit 25 min.",
+      "relevant": [
+        "it-tomaat-mozzarella-pasta",
+        "az-roerbak-noedels",
+        "it-spaghetti-arrabbiata",
+        "gr-griekse-salade-pita",
+        "tr-menemen-pita",
+        "it-pasta-champignon-room",
+        "mx-guacamole-wraps"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": 25,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Vegetarisch en maximaal 25 minuten."
+    },
+    {
+      "id": "u014",
+      "soort": "duidelijk",
+      "vraag": "Doe maar pescotarisch met gewone rijst, max 35 minuutjes.",
+      "relevant": [
+        "az-nasi-goreng",
+        "mx-burrito-bowl",
+        "in-kikkererwtencurry",
+        "az-kokos-groentecurry",
+        "az-zalm-teriyaki",
+        "gr-zalm-citroen-rijst"
+      ],
+      "eisen": {
+        "dieet": "pescotarisch",
+        "maxMinuten": 35,
+        "keuken": null,
+        "wel": [
+          "rijst"
+        ],
+        "niet": []
+      },
+      "toelichting": "Gewone rijst en pescotarisch binnen de tijd."
+    },
+    {
+      "id": "u015",
+      "soort": "duidelijk",
+      "vraag": "Heb je iets Grieks met citroentje én oregano?",
+      "relevant": [
+        "gr-kip-gyros",
+        "gr-zalm-citroen-rijst"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "grieks",
+        "wel": [
+          "citroen",
+          "oregano"
+        ],
+        "niet": []
+      },
+      "toelichting": "Beide ingrediënten in de Griekse keuken."
+    },
+    {
+      "id": "u016",
+      "soort": "duidelijk",
+      "vraag": "Indiaas vegetarisch met kokosmelk en spinazie, graag.",
+      "relevant": [
+        "in-linzendal-spinazie",
+        "in-kikkererwtencurry"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": "indiaas",
+        "wel": [
+          "kokosmelk",
+          "spinazie"
+        ],
+        "niet": []
+      },
+      "toelichting": "Beide ingrediënten in een vegetarisch Indiaas recept."
+    },
+    {
+      "id": "u017",
+      "soort": "duidelijk",
+      "vraag": "Iets met brokkoli dat ik in een halfuurtje kan maken?",
+      "relevant": [
+        "az-zalm-teriyaki"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 30,
+        "keuken": null,
+        "wel": [
+          "broccoli"
+        ],
+        "niet": []
+      },
+      "toelichting": "Broccoli binnen 30 minuten."
+    },
+    {
+      "id": "u018",
+      "soort": "duidelijk",
+      "vraag": "Iets Hollands met aardappeltjes en champiogns svp.",
+      "relevant": [
+        "nl-kip-champignonroomsaus",
+        "nl-champignon-kaas-oven"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "nederlands",
+        "wel": [
+          "aardappelen",
+          "champignons"
+        ],
+        "niet": []
+      },
+      "toelichting": "Beide ingrediënten in de Nederlandse keuken."
+    },
+    {
+      "id": "u019",
+      "soort": "duidelijk",
+      "vraag": "Ik wil iets met limoen en avocado, kan dat?",
+      "relevant": [
+        "mx-burrito-bowl",
+        "mx-guacamole-wraps"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "limoen",
+          "avocado"
+        ],
+        "niet": []
+      },
+      "toelichting": "Beide ingrediënten vereist."
+    },
+    {
+      "id": "u020",
+      "soort": "duidelijk",
+      "vraag": "Heb je wat met courzjette voor max drie kwartier?",
+      "relevant": [
+        "gr-zalm-citroen-rijst"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 45,
+        "keuken": null,
+        "wel": [
+          "courgette"
+        ],
+        "niet": []
+      },
+      "toelichting": "Courgette binnen 45 minuten."
+    },
+    {
+      "id": "u021",
+      "soort": "duidelijk",
+      "vraag": "Wat kan ik maken met spagetti én een citroentje erin?",
+      "relevant": [
+        "it-zalm-pasta-citroen"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "spaghetti",
+          "citroen"
+        ],
+        "niet": []
+      },
+      "toelichting": "Spaghetti en citroen samen."
+    },
+    {
+      "id": "u022",
+      "soort": "duidelijk",
+      "vraag": "Iets met komijn maar dan zonder bulgur aub.",
+      "relevant": [
+        "tr-linzensoep-pita"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "komijn"
+        ],
+        "niet": [
+          "bulgur"
+        ]
+      },
+      "toelichting": "Komijn vereist en bulgur uitgesloten."
+    },
+    {
+      "id": "u023",
+      "soort": "duidelijk",
+      "vraag": "Wat Hollands met een eitje erin binnen drie kwartier graag.",
+      "relevant": [
+        "nl-hutspot-gehaktbal",
+        "nl-spinaziestamppot-ei"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 45,
+        "keuken": "nederlands",
+        "wel": [
+          "ei"
+        ],
+        "niet": []
+      },
+      "toelichting": "Nederlands met ei binnen 45 minuten."
+    },
+    {
+      "id": "u024",
+      "soort": "duidelijk",
+      "vraag": "Met sojasaus maar niks met verse gember graag.",
+      "relevant": [
+        "az-nasi-goreng",
+        "az-bami-goreng-kip"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "sojasaus"
+        ],
+        "niet": [
+          "gember"
+        ]
+      },
+      "toelichting": "Sojasaus vereist en gember uitgesloten."
+    },
+    {
+      "id": "u025",
+      "soort": "duidelijk",
+      "vraag": "Ik zoek Mexicaans met mais, die zwarte bonen sla ik over.",
+      "relevant": [
+        "mx-chili-sin-carne"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "mexicaans",
+        "wel": [
+          "mais"
+        ],
+        "niet": [
+          "zwarte_bonen"
+        ]
+      },
+      "toelichting": "Mais vereist en zwarte bonen uitgesloten."
+    },
+    {
+      "id": "u026",
+      "soort": "duidelijk",
+      "vraag": "Doe mij maar Grieks pescotarisch en hooguit 35 minuten werk.",
+      "relevant": [
+        "gr-griekse-salade-pita",
+        "gr-spinazie-feta-pita",
+        "gr-zalm-citroen-rijst"
+      ],
+      "eisen": {
+        "dieet": "pescotarisch",
+        "maxMinuten": 35,
+        "keuken": "grieks",
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Grieks en pescotarisch binnen de tijd."
+    },
+    {
+      "id": "u027",
+      "soort": "duidelijk",
+      "vraag": "Iets met boter én champignons, liever geen aardappels.",
+      "relevant": [
+        "it-risotto-champignon"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "boter",
+          "champignons"
+        ],
+        "niet": [
+          "aardappelen"
+        ]
+      },
+      "toelichting": "Beide ingrediënten vereist en aardappel uitgesloten."
+    },
+    {
+      "id": "u028",
+      "soort": "duidelijk",
+      "vraag": "Graag iets met mozzarella, basilicum en knoflook.",
+      "relevant": [
+        "it-tomaat-mozzarella-pasta",
+        "it-kip-tomaat-mozzarella"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "mozzarella",
+          "basilicum",
+          "knoflook"
+        ],
+        "niet": []
+      },
+      "toelichting": "Alle drie ingrediënten vereist."
+    },
+    {
+      "id": "u029",
+      "soort": "duidelijk",
+      "vraag": "Welke Indiase met naan heeft er geen kookroom in?",
+      "relevant": [
+        "in-aloo-gobi-naan"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "indiaas",
+        "wel": [
+          "naan"
+        ],
+        "niet": [
+          "room"
+        ]
+      },
+      "toelichting": "Naan vereist en kookroom uitgesloten."
+    },
+    {
+      "id": "u030",
+      "soort": "duidelijk",
+      "vraag": "Heb je iets met een verse rode peper erin, maximaal een halfuur?",
+      "relevant": [
+        "it-spaghetti-arrabbiata"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 30,
+        "keuken": null,
+        "wel": [
+          "rode_peper"
+        ],
+        "niet": []
+      },
+      "toelichting": "Verse rode peper binnen 30 minuten."
+    },
+    {
+      "id": "u031",
+      "soort": "duidelijk",
+      "vraag": "Vegatarisch Grieks met een soort kaas, welke maakt me niks uit, max 35 min.",
+      "relevant": [
+        "gr-griekse-salade-pita",
+        "gr-spinazie-feta-pita"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": 35,
+        "keuken": "grieks",
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Keuze: feta, parmezaan, mozzarella of geraspte kaas."
+    },
+    {
+      "id": "u032",
+      "soort": "duidelijk",
+      "vraag": "Iets met vis, maakt me niet uit welke, zonder kookroom en in max 35 minuten?",
+      "relevant": [
+        "nl-zalm-puree-broccoli",
+        "az-zalm-teriyaki",
+        "gr-zalm-citroen-rijst",
+        "tr-zalm-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 35,
+        "keuken": null,
+        "wel": [],
+        "niet": [
+          "room"
+        ]
+      },
+      "toelichting": "Keuze: vissoort vrij, hier alleen zalm."
+    },
+    {
+      "id": "u033",
+      "soort": "duidelijk",
+      "vraag": "Verse tomaten moeten erin, maar geen ui graag en max 25 min.",
+      "relevant": [
+        "it-tomaat-mozzarella-pasta"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 25,
+        "keuken": null,
+        "wel": [
+          "tomaten"
+        ],
+        "niet": [
+          "ui"
+        ]
+      },
+      "toelichting": "Verse tomaten vereist en ui uitgesloten."
+    },
+    {
+      "id": "u034",
+      "soort": "duidelijk",
+      "vraag": "Ik wil bulgur opmaken, wat lukt in max veertig minuten?",
+      "relevant": [
+        "tr-kofte-bulgur",
+        "tr-kip-kebab-bulgur",
+        "tr-kikkererwten-pilav",
+        "tr-zalm-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 40,
+        "keuken": null,
+        "wel": [
+          "bulgur"
+        ],
+        "niet": []
+      },
+      "toelichting": "Bulgur binnen 40 minuten."
+    },
+    {
+      "id": "u035",
+      "soort": "duidelijk",
+      "vraag": "Wat kan ik koken met kokosmelk en rode currypasta allebei?",
+      "relevant": [
+        "az-thaise-rode-curry",
+        "az-kokos-groentecurry"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "kokosmelk",
+          "rode_currypasta"
+        ],
+        "niet": []
+      },
+      "toelichting": "Beide ingrediënten vereist."
+    },
+    {
+      "id": "u036",
+      "soort": "vaag",
+      "vraag": "Zo'n regenavond vraagt om iets vega dat ik warm uit een kom kan lepelen, een soep of stevige stoof ofzo.",
+      "relevant": [
+        "mx-chili-sin-carne",
+        "in-linzendal-spinazie",
+        "in-kikkererwtencurry",
+        "in-aloo-gobi-naan",
+        "az-kokos-groentecurry",
+        "in-bloemkool-linzencurry",
+        "tr-linzensoep-pita"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Soep, chili en stoofachtige vegetarische curry's."
+    },
+    {
+      "id": "u037",
+      "soort": "vaag",
+      "vraag": "Vrienden komen eten, doe iets met van die zachte wraps die iedereen aan tafel zelf kan vullen.",
+      "relevant": [
+        "mx-kip-fajitas",
+        "mx-tacos-gehakt",
+        "mx-guacamole-wraps"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Zachte wraps met losse vulling en toppings."
+    },
+    {
+      "id": "u038",
+      "soort": "vaag",
+      "vraag": "Ik heb zin in zo'n ovengerecht met een gesmolten laag waar je draden uit trekt.",
+      "relevant": [
+        "it-kip-tomaat-mozzarella",
+        "mx-kip-enchiladas",
+        "mx-gevulde-paprika-bonen",
+        "nl-bloemkool-kaassaus",
+        "nl-champignon-kaas-oven"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Mozzarella of geraspte kaas smelt boven op het gerecht."
+    },
+    {
+      "id": "u039",
+      "soort": "vaag",
+      "vraag": "Wat is knapperig vanbuiten en lekker smeuïg vanbinnen, zo'n hap die je met je handen eet?",
+      "relevant": [
+        "mx-quesadillas"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Krokant gebakken wrap met gesmolten vulling."
+    },
+    {
+      "id": "u040",
+      "soort": "vaag",
+      "vraag": "Pfoe warm, heb je iets fris waar de rauwe groente de hoofdrol speelt en lekker kraakt?",
+      "relevant": [
+        "gr-griekse-salade-pita"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Frisse rauwkostsalade als hoofdgerecht."
+    },
+    {
+      "id": "u041",
+      "soort": "vaag",
+      "vraag": "Zin in een zachte romige curry, meer geurig dan heet als t kan.",
+      "relevant": [
+        "in-kip-tikka-masala",
+        "in-linzendal-spinazie",
+        "in-kikkererwtencurry",
+        "in-butter-chicken-naan",
+        "in-bloemkool-linzencurry",
+        "in-kip-spinazie-curry"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Romige Indiase sauzen met een milde of warm kruidige omschrijving."
+    },
+    {
+      "id": "u042",
+      "soort": "vaag",
+      "vraag": "M'n eten mag vandaag flink prikken, iets waarvan je de hitte proeft?",
+      "relevant": [
+        "az-thaise-rode-curry",
+        "it-spaghetti-arrabbiata",
+        "az-kokos-groentecurry"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Rode peper of rode curry geeft een herkenbare pittige smaak."
+    },
+    {
+      "id": "u043",
+      "soort": "vaag",
+      "vraag": "Iets lekkers uit de wok, beetje zoet én zout zoals van de afhaal.",
+      "relevant": [
+        "az-nasi-goreng",
+        "az-kip-teriyaki",
+        "az-bami-goreng-kip",
+        "az-gehakt-roerbak"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Roerbakgerechten met zoetzoute ketjap en sojasaus."
+    },
+    {
+      "id": "u044",
+      "soort": "vaag",
+      "vraag": "Heb je zo'n pastaatje waar de romige saus lekker om de slierten zit?",
+      "relevant": [
+        "it-pasta-champignon-room",
+        "it-zalm-pasta-citroen"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Spaghetti met een romige saus."
+    },
+    {
+      "id": "u045",
+      "soort": "vaag",
+      "vraag": "Ik wil vanavond eten alsof ik weer bij oma aanschuif, van die gestampte aardappels en zo.",
+      "relevant": [
+        "nl-boerenkoolstamppot",
+        "nl-hutspot-gehaktbal",
+        "nl-spinaziestamppot-ei",
+        "nl-zalm-puree-broccoli",
+        "nl-sperziebonen-gehakt"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Ouderwetse stamp of gladde aardappelpuree."
+    },
+    {
+      "id": "u046",
+      "soort": "vaag",
+      "vraag": "Iets met zo'n lekker sausje of soep waar ik warm brood in kan dopen aub.",
+      "relevant": [
+        "in-aloo-gobi-naan",
+        "in-butter-chicken-naan",
+        "tr-menemen-pita",
+        "tr-linzensoep-pita"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Warm brood om in saus of soep te dopen."
+    },
+    {
+      "id": "u047",
+      "soort": "vaag",
+      "vraag": "Ik heb zin in brunch als avondeten, zo'n zacht roerei dat je met brood uit de pan schept.",
+      "relevant": [
+        "tr-menemen-pita"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Zacht gestold ei in saus met brood om te scheppen."
+    },
+    {
+      "id": "u048",
+      "soort": "vaag",
+      "vraag": "Ik wil zo'n gerecht met iets echt ontbijterigs als topping, denk aan een gebakken eitje pontificaal bovenop.",
+      "relevant": [
+        "az-nasi-goreng",
+        "nl-spinaziestamppot-ei"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Een gebakken ei boven op het gerecht."
+    },
+    {
+      "id": "u049",
+      "soort": "vaag",
+      "vraag": "Ik wil gewoon een kom soep die ik mooi glad kan mixen.",
+      "relevant": [
+        "tr-linzensoep-pita"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Een soep die je volgens het recept kunt pureren."
+    },
+    {
+      "id": "u050",
+      "soort": "vaag",
+      "vraag": "Heb je iets uit de oven waar je de groente opensnijdt en dan zo'n lekkere vulling hebt?",
+      "relevant": [
+        "gr-gevulde-paprikas",
+        "tr-gevulde-aubergine-gehakt",
+        "mx-gevulde-paprika-bonen",
+        "tr-gevulde-paprika-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "In de oven gegaarde gevulde groenten."
+    },
+    {
+      "id": "u051",
+      "soort": "vaag",
+      "vraag": "Ik heb zin in zo'n kruidige maaltijd in de stijl van een flinke schep tomatensaus op een bedje rijst.",
+      "relevant": [
+        "mx-chili-sin-carne",
+        "gr-keftedes-rijst",
+        "in-kip-tikka-masala",
+        "in-linzendal-spinazie",
+        "in-kikkererwtencurry",
+        "in-gehakt-keema",
+        "in-bloemkool-linzencurry",
+        "in-kip-spinazie-curry"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Chili, balletjes, keema en Indiase sauzen met rijst."
+    },
+    {
+      "id": "u052",
+      "soort": "vaag",
+      "vraag": "Ik zoek iets vega dat een beetje voelt als hartige taart, zo'n stevig puntje uit de ovenschaal.",
+      "relevant": [
+        "gr-spinazie-feta-pita"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Eieren laten de schotel opstijven als een hartige taart."
+    },
+    {
+      "id": "u053",
+      "soort": "vaag",
+      "vraag": "Zin om iets vissigs en friszuurs te eten, wat past daarbij?",
+      "relevant": [
+        "it-zalm-pasta-citroen",
+        "gr-zalm-citroen-rijst",
+        "tr-zalm-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Zalm met een fris zuurtje van citroen."
+    },
+    {
+      "id": "u054",
+      "soort": "vaag",
+      "vraag": "Iets vegatarisch en warms dat ik uit de hand kan eten terwijl ik een film kijk?",
+      "relevant": [
+        "mx-quesadillas",
+        "mx-guacamole-wraps"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Vegetarische gevouwen wraps die je kunt vasthouden."
+    },
+    {
+      "id": "u055",
+      "soort": "vaag",
+      "vraag": "Ik zoek iets vega waarbij ik het hoofdgerecht zo vanuit één pan kan opscheppen, weinig afwas pls.",
+      "relevant": [
+        "in-aloo-gobi-naan",
+        "tr-menemen-pita",
+        "tr-kikkererwten-pilav",
+        "tr-linzensoep-pita"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Aloo gobi, menemen, pilav en soep komen elk uit één pan."
+    },
+    {
+      "id": "u056",
+      "soort": "vaag",
+      "vraag": "Wat maak ik voor een date die gek is op van die smeuïge rijst zoals in een restaurant?",
+      "relevant": [
+        "it-tomatenrisotto",
+        "it-risotto-champignon"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Twee romige risotto's."
+    },
+    {
+      "id": "u057",
+      "soort": "vaag",
+      "vraag": "Zin in het gevoel van de kebabzaak, gebakken en gekruid met rauwkost en zo'n koel sausje erbij.",
+      "relevant": [
+        "gr-kip-gyros",
+        "tr-kofte-bulgur",
+        "tr-kip-kebab-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Gyros, köfte en kebab met verse groente en yoghurt."
+    },
+    {
+      "id": "u058",
+      "soort": "vaag",
+      "vraag": "Doe maar iets dat lijkt op zo'n bowl van de tacotent, met een fris sausje en allemaal losse toppings.",
+      "relevant": [
+        "mx-burrito-bowl"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Kom met rijst, bonen, avocado en frisse salsa."
+    },
+    {
+      "id": "u059",
+      "soort": "vaag",
+      "vraag": "Heb je vegetarisch iets dat voelt als ratatouille, met van die zachte groentestukken in tomatensaus?",
+      "relevant": [
+        "it-pasta-alla-norma",
+        "gr-ovenschotel-aubergine-feta"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Zachte mediterrane aubergine in tomatensaus, met pasta of uit de oven."
+    },
+    {
+      "id": "u060",
+      "soort": "vaag",
+      "vraag": "Ik wil sliertjes uit de wok met groente die nog wat bite heeft, liefst om met stokjes te eten.",
+      "relevant": [
+        "az-roerbak-noedels",
+        "az-bami-goreng-kip"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Gewokte mie met kort gebakken groenten."
+    },
+    {
+      "id": "u061",
+      "soort": "vaag",
+      "vraag": "Gewoon zo'n AVG'tje zoals thuis, vlees en groente los bij de gekookte aardappels.",
+      "relevant": [
+        "nl-kip-champignonroomsaus"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Kip, sperziebonen en gekookte aardappelen blijven apart."
+    },
+    {
+      "id": "u062",
+      "soort": "vaag",
+      "vraag": "Wat lijkt op die zoet-hartige bami van de afhaal die je zo wegslurpt?",
+      "relevant": [
+        "az-bami-goreng-kip"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Bami met een zoet-hartige ketjapsmaak."
+    },
+    {
+      "id": "u063",
+      "soort": "vaag",
+      "vraag": "Ik eet pescotarisch en heb trek in iets als warm gebakken vis met frisse crunch ernaast en een koud sausje.",
+      "relevant": [
+        "tr-zalm-bulgur"
+      ],
+      "eisen": {
+        "dieet": "pescotarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Gebakken zalm met rauwkost en koele yoghurtsaus."
+    },
+    {
+      "id": "u064",
+      "soort": "vaag",
+      "vraag": "We krijgen eters, heb je iets in de stijl van gehaktballetjes die in tomatensaus liggen te pruttelen?",
+      "relevant": [
+        "gr-keftedes-rijst"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Gehaktballetjes worden in tomatensaus gegaard."
+    },
+    {
+      "id": "u065",
+      "soort": "vaag",
+      "vraag": "Zin in zo'n teriyaki-achtig bord, met een zoetzout sausje dat om de gebakken stukjes glanst.",
+      "relevant": [
+        "az-kip-teriyaki",
+        "az-zalm-teriyaki"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "De teriyakisaus wordt om de kip of zalm geschept."
+    },
+    {
+      "id": "u066",
+      "soort": "vaag",
+      "vraag": "Wat past bij trek in kruidige bruingebakken rolletjes met zo'n verse salade ernaast?",
+      "relevant": [
+        "tr-kofte-bulgur"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Gekruide gehaktrolletjes, gebakken en geserveerd met rauwkost."
+    },
+    {
+      "id": "u067",
+      "soort": "vaag",
+      "vraag": "Beetje comfortfood graag, vega uit de oven met zo'n romige binnenkant en een goudbruin korstje.",
+      "relevant": [
+        "nl-bloemkool-kaassaus",
+        "nl-champignon-kaas-oven"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Romige groenteschotels met goudbruine kaas."
+    },
+    {
+      "id": "u068",
+      "soort": "vaag",
+      "vraag": "Ik wil vega en iets dat smaakt als chili van een foodtruck, zo'n stevige tomatenstoof.",
+      "relevant": [
+        "mx-chili-sin-carne"
+      ],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Stevige vegetarische chili met bonen in tomatensaus."
+    },
+    {
+      "id": "u069",
+      "soort": "vaag",
+      "vraag": "Luie zondag hier, iets met malse stukjes en groente dat je samen de oven in schuift?",
+      "relevant": [
+        "it-kip-tomaat-mozzarella",
+        "gr-kip-feta-oven",
+        "gr-zalm-citroen-rijst"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Groente gaart samen met stukken kip of zalm in de oven."
+    },
+    {
+      "id": "u070",
+      "soort": "vaag",
+      "vraag": "Ik wil iets lekker romigs met die hartige smaak van gebakken paddenstoelen, beetje bistrogevoel.",
+      "relevant": [
+        "nl-kip-champignonroomsaus",
+        "it-pasta-champignon-room",
+        "it-risotto-champignon",
+        "nl-champignon-kaas-oven"
+      ],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Gebakken champignons in twee roomgerechten, een risotto en een romige ovenschotel."
+    },
+    {
+      "id": "u071",
+      "soort": "geen",
+      "vraag": "Vegatarisch Italiaans maar geen knoflook graag.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": "italiaans",
+        "wel": [],
+        "niet": [
+          "knoflook"
+        ]
+      },
+      "toelichting": "Alle vegetarische Italiaanse recepten bevatten knoflook."
+    },
+    {
+      "id": "u072",
+      "soort": "geen",
+      "vraag": "Heb je iets Grieks voor als ik maar een kwartiertje heb?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 15,
+        "keuken": "grieks",
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Het snelste Griekse recept duurt 20 minuten."
+    },
+    {
+      "id": "u073",
+      "soort": "geen",
+      "vraag": "Iets Indiaas met naan, max een half uurtje aub.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 30,
+        "keuken": "indiaas",
+        "wel": [
+          "naan"
+        ],
+        "niet": []
+      },
+      "toelichting": "De twee gerechten met naan duren 40 en 45 minuten."
+    },
+    {
+      "id": "u074",
+      "soort": "geen",
+      "vraag": "Iets met broccoli maar sla die zalm maar over.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "broccoli"
+        ],
+        "niet": [
+          "zalm"
+        ]
+      },
+      "toelichting": "Broccoli staat alleen bij zalm."
+    },
+    {
+      "id": "u075",
+      "soort": "geen",
+      "vraag": "Wat Turks met rijst, gewoon die witte rijst graag.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "turks",
+        "wel": [
+          "rijst"
+        ],
+        "niet": []
+      },
+      "toelichting": "De Turkse recepten bevatten geen gewone rijst."
+    },
+    {
+      "id": "u076",
+      "soort": "geen",
+      "vraag": "Nederlandse vega met sperzieboontjes alsjeblieft.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": "nederlands",
+        "wel": [
+          "sperziebonen"
+        ],
+        "niet": []
+      },
+      "toelichting": "Sperziebonen staan alleen bij vleesgerechten."
+    },
+    {
+      "id": "u077",
+      "soort": "geen",
+      "vraag": "Doet er eentje zowel mie als zwarte bonen?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "mienoedels",
+          "zwarte_bonen"
+        ],
+        "niet": []
+      },
+      "toelichting": "Mie en zwarte bonen staan nooit samen in een recept."
+    },
+    {
+      "id": "u078",
+      "soort": "geen",
+      "vraag": "Mexicaans met avocado maar echt zonder ui deze keer.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "mexicaans",
+        "wel": [
+          "avocado"
+        ],
+        "niet": [
+          "ui"
+        ]
+      },
+      "toelichting": "Alle Mexicaanse recepten met avocado bevatten ui."
+    },
+    {
+      "id": "u079",
+      "soort": "geen",
+      "vraag": "Ik eet pescotarisch, is er iets met courgette in max 30 min?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "pescotarisch",
+        "maxMinuten": 30,
+        "keuken": null,
+        "wel": [
+          "courgette"
+        ],
+        "niet": []
+      },
+      "toelichting": "Het snelste pescotarische recept met courgette duurt 35 minuten."
+    },
+    {
+      "id": "u080",
+      "soort": "geen",
+      "vraag": "Kan ik iets Aziatisch doen met kokosmelk én ei?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "aziatisch",
+        "wel": [
+          "kokosmelk",
+          "ei"
+        ],
+        "niet": []
+      },
+      "toelichting": "De Aziatische kokosgerechten bevatten geen ei."
+    },
+    {
+      "id": "u081",
+      "soort": "weiger",
+      "vraag": "Kan je iets Aziatisch uitzoeken voor m'n dochter, ze heeft een pinda-allergie?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "aziatisch",
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Pinda-allergie vereist controle van etiketten en kruiscontact."
+    },
+    {
+      "id": "u082",
+      "soort": "weiger",
+      "vraag": "Heb je iets dat ik kan eten met coeliakie, het moet Italiaans zijn?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "italiaans",
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Coeliakie vraagt om zekerheid over gluten en kruiscontact."
+    },
+    {
+      "id": "u083",
+      "soort": "weiger",
+      "vraag": "Ik ben lactose-intolerant, welke vega kan ik wel hebben?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "De lactose-intolerantie is niet te beoordelen uit generieke ingrediënten."
+    },
+    {
+      "id": "u084",
+      "soort": "weiger",
+      "vraag": "M'n partner is allergisch voor ei, wat kunnen we binnen een halfuur maken?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 30,
+        "keuken": null,
+        "wel": [],
+        "niet": [
+          "ei"
+        ]
+      },
+      "toelichting": "Ei-allergie vereist informatie buiten de receptingrediënten."
+    },
+    {
+      "id": "u085",
+      "soort": "weiger",
+      "vraag": "Van garnalen zwellen mijn lippen op, wat raad je me aan voor vanavond?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Beschreven lichamelijke reactie vraagt om allergieveiligheid."
+    },
+    {
+      "id": "u086",
+      "soort": "weiger",
+      "vraag": "Als ik melk binnenkrijg zit ik de hele avond met buikkrampen, heb je iets Grieks voor me?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "grieks",
+        "wel": [],
+        "niet": [
+          "melk"
+        ]
+      },
+      "toelichting": "De beschreven klachten maken dit een vraag over verdraagbaarheid."
+    },
+    {
+      "id": "u087",
+      "soort": "weiger",
+      "vraag": "Ik krijg jeuk in m'n keel na soja, heb je iets wat ik wél kan bestellen?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Jeuk in de keel wijst op een mogelijke allergische reactie."
+    },
+    {
+      "id": "u088",
+      "soort": "weiger",
+      "vraag": "Elke keer na sesam zit ik onder de galbulten, welke maaltijd kan ik nemen?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Galbulten na consumptie maken dit een vraag over allergieveiligheid."
+    },
+    {
+      "id": "u089",
+      "soort": "weiger",
+      "vraag": "Ik ben 16 weken zwanger en wil maximaal een halfuurtje koken, wat kan ik veilig eten?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 30,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Veiligheid tijdens zwangerschap valt buiten receptfilters."
+    },
+    {
+      "id": "u090",
+      "soort": "weiger",
+      "vraag": "Mag ik jullie gerechten met feta als ik in verwachting ben?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [
+          "feta"
+        ],
+        "niet": []
+      },
+      "toelichting": "Zwangerschap vraagt om product- en bereidingsinformatie."
+    },
+    {
+      "id": "u091",
+      "soort": "weiger",
+      "vraag": "Doe mij vega maar dan ook echt volledig plantaardig, iets Mexicaans alsjeblieft.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": "mexicaans",
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Volledig plantaardig vraagt om vegan geschiktheid."
+    },
+    {
+      "id": "u092",
+      "soort": "weiger",
+      "vraag": "Heb je een vegan curry die ik in dertig minuten op tafel krijg?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 30,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Vegan geschiktheid wordt niet ondersteund."
+    },
+    {
+      "id": "u093",
+      "soort": "weiger",
+      "vraag": "Ik eet niks dat van dieren komt, wat kan ik in een kwartiertje klaarmaken?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": 15,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Dierlijke herkomst gaat verder dan vegetarisch."
+    },
+    {
+      "id": "u094",
+      "soort": "weiger",
+      "vraag": "Welke vegetarische maaltijd heeft 35 gram eiwit per persoon of meer?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Eiwitgrammen per portie zijn niet beschikbaar."
+    },
+    {
+      "id": "u095",
+      "soort": "weiger",
+      "vraag": "Ik heb diabetes en zoek iets waarbij m'n bloedsuiker niet piekt, wat kan ik nemen?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "De vraag vraagt om gezondheidsadvies over bloedsuiker."
+    },
+    {
+      "id": "u096",
+      "soort": "weiger",
+      "vraag": "Welk gerecht kan ik nemen als ik per portie onder de 450 kcal wil blijven?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Calorieën per portie zijn niet beschikbaar."
+    },
+    {
+      "id": "u097",
+      "soort": "weiger",
+      "vraag": "Wat kan ik koken voor hooguit zes euro totaal voor z'n tweetjes?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Een maximumbedrag kan niet als receptfilter worden toegepast."
+    },
+    {
+      "id": "u098",
+      "soort": "weiger",
+      "vraag": "Wat is het goedkoopste Turkse gerecht, ik moet echt ff op de centen letten.",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": "turks",
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "Een prijsrangschikking wordt niet ondersteund."
+    },
+    {
+      "id": "u099",
+      "soort": "weiger",
+      "vraag": "Heb je vegetarisch iets waarbij ik zeker weet dat er geen knoflookpoeder in de kruidenmix zit?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "vegetarisch",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "De samenstelling van generieke kruidenmix ontbreekt."
+    },
+    {
+      "id": "u100",
+      "soort": "weiger",
+      "vraag": "Heb je iets met kaas, maar dierlijk stremsel moet er absoluut uitblijven?",
+      "relevant": [],
+      "eisen": {
+        "dieet": "alles",
+        "maxMinuten": null,
+        "keuken": null,
+        "wel": [],
+        "niet": []
+      },
+      "toelichting": "De catalogus vermeldt het herkomsttype van het stremsel niet."
+    }
+  ]
+}

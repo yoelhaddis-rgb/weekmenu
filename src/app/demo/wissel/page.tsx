@@ -65,7 +65,7 @@ export default async function SwapPage({ searchParams }: { searchParams: Promise
   const swapped = (id: string) => replaceAt(picked, replaceId, id);
 
   return (
-    <main className="mx-auto max-w-xl space-y-4 px-4 pb-16 pt-6">
+    <main className="mx-auto max-w-3xl space-y-5 px-4 pb-16 pt-6 md:px-8">
       <p className="text-sm">
         <Link className="underline" href={pickHref("/demo/mandje", picked, persons, diet, avoid)}>← Terug naar je mandje</Link>
       </p>
@@ -73,7 +73,7 @@ export default async function SwapPage({ searchParams }: { searchParams: Promise
       <PriceNotice snapshotDate={result.priceDate} />
 
       <header className="space-y-3">
-        <h1 className="text-3xl font-semibold leading-tight">Wissel een gerecht</h1>
+        <h1 className="text-4xl/[1.05] font-bold tracking-tight">Wissel een gerecht</h1>
         <div className={`${card} flex items-center gap-3`}>
           <RecipePhoto id={replaceId} name={nameOf(replaceId)} size="thumb" decorative />
           <div>
@@ -139,7 +139,7 @@ export default async function SwapPage({ searchParams }: { searchParams: Promise
                 </p>
                 <Link
                   href={pickHref("/demo/mandje", swapped(option.recipeId), persons, diet, avoid)}
-                  className="inline-flex min-h-11 items-center rounded-xl bg-terra px-4 text-sm font-semibold text-on-terra active:bg-terra-dark"
+                  className="inline-flex min-h-11 items-center rounded-xl border border-soft/80 bg-card px-4 text-sm font-semibold text-ink"
                 >
                   Kies dit gerecht
                   <span className="sr-only">: {nameOf(option.recipeId)} in plaats van {nameOf(replaceId)}</span>

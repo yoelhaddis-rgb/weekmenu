@@ -1,0 +1,3340 @@
+[
+ {
+  "id": "x001",
+  "soort": "duidelijk",
+  "vraag": "Graag iets Italiaans en vegetarisch dat in hooguit 25 minuten klaar is.",
+  "relevant": [
+   "it-tomaat-mozzarella-pasta",
+   "it-spaghetti-arrabbiata",
+   "it-pasta-champignon-room"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": 25,
+   "keuken": "italiaans",
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [
+   "it-pasta-champignon-room",
+   "it-spaghetti-arrabbiata",
+   "it-tomaat-mozzarella-pasta"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x002",
+  "soort": "duidelijk",
+  "vraag": "Ik eet pescotarisch en wil Aziatisch eten binnen een halfuur.",
+  "relevant": [
+   "az-nasi-goreng",
+   "az-roerbak-noedels",
+   "az-kokos-groentecurry",
+   "az-zalm-teriyaki"
+  ],
+  "eisen": {
+   "dieet": "pescotarisch",
+   "maxMinuten": 30,
+   "keuken": "aziatisch",
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3983,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"pescotarisch\",\"maxMinuten\":30,\"keuken\":\"aziatisch\",\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00031307,
+  "reden": null,
+  "treffers": [
+   "az-roerbak-noedels",
+   "az-kokos-groentecurry",
+   "az-nasi-goreng"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x003",
+  "soort": "duidelijk",
+  "vraag": "Heeft u iets Turks met bulgur dat vegetarisch is?",
+  "relevant": [
+   "tr-kikkererwten-pilav",
+   "tr-gevulde-paprika-bulgur"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": "turks",
+   "wel": [
+    "bulgur"
+   ],
+   "niet": []
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3844,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":\"turks\",\"wel\":[[\"bulgur\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00029951,
+  "reden": null,
+  "treffers": [
+   "tr-gevulde-paprika-bulgur",
+   "tr-kikkererwten-pilav"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x004",
+  "soort": "duidelijk",
+  "vraag": "Grieks graag, maximaal 35 minuten en zonder olijven.",
+  "relevant": [
+   "gr-kip-gyros",
+   "gr-spinazie-feta-pita",
+   "gr-zalm-citroen-rijst"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 35,
+   "keuken": "grieks",
+   "wel": [],
+   "niet": [
+    "olijven"
+   ]
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [
+   "gr-kip-gyros",
+   "gr-spinazie-feta-pita",
+   "gr-zalm-citroen-rijst"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x005",
+  "soort": "duidelijk",
+  "vraag": "Doe maar Indiaas met kikkererwtjes.",
+  "relevant": [
+   "in-kikkererwtencurry"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "indiaas",
+   "wel": [
+    "kikkererwten"
+   ],
+   "niet": []
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3385,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"indiaas\",\"wel\":[[\"kikkererwten\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00023646000000000002,
+  "reden": null,
+  "treffers": [
+   "in-kikkererwtencurry"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x006",
+  "soort": "duidelijk",
+  "vraag": "Iets met zalm én citroen graag.",
+  "relevant": [
+   "it-zalm-pasta-citroen",
+   "gr-zalm-citroen-rijst",
+   "tr-zalm-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "zalm",
+    "citroen"
+   ],
+   "niet": []
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [
+   "it-zalm-pasta-citroen",
+   "gr-zalm-citroen-rijst",
+   "tr-zalm-bulgur"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x007",
+  "soort": "duidelijk",
+  "vraag": "Ik wil bloemkool en aardappeltjes samen eten.",
+  "relevant": [
+   "in-aloo-gobi-naan",
+   "nl-bloemkool-kaassaus"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "bloemkool",
+    "aardappelen"
+   ],
+   "niet": []
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 4023,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"bloemkool\"],[\"aardappelen\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00030999,
+  "reden": null,
+  "treffers": [
+   "nl-bloemkool-kaassaus",
+   "in-aloo-gobi-naan"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x008",
+  "soort": "duidelijk",
+  "vraag": "Bah ui, geef me iets Italiaans waar dat uit blijft.",
+  "relevant": [
+   "it-pasta-alla-norma",
+   "it-tomaat-mozzarella-pasta",
+   "it-kip-tomaat-mozzarella",
+   "it-spaghetti-arrabbiata",
+   "it-zalm-pasta-citroen"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "italiaans",
+   "wel": [],
+   "niet": [
+    "ui"
+   ]
+  },
+  "toelichting": "Afkeer geldt als uitsluiting; recepten worden niet aangepast.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3194,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"italiaans\",\"wel\":[],\"niet\":[\"ui\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00025702,
+  "reden": null,
+  "treffers": [
+   "it-spaghetti-arrabbiata",
+   "it-tomaat-mozzarella-pasta",
+   "it-zalm-pasta-citroen"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x009",
+  "soort": "duidelijk",
+  "vraag": "Kaas mag je weglaten, ik wil Mexicaans eten.",
+  "relevant": [
+   "mx-burrito-bowl",
+   "mx-chili-sin-carne",
+   "mx-guacamole-wraps"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "mexicaans",
+   "wel": [],
+   "niet": [
+    "parmezaan",
+    "mozzarella",
+    "geraspte_kaas",
+    "feta"
+   ]
+  },
+  "toelichting": "Alle vier kaassoorten uitgesloten; geen ingrediënten uit recepten schrappen.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3735,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"mexicaans\",\"wel\":[],\"niet\":[\"parmezaan\",\"mozzarella\",\"geraspte_kaas\",\"feta\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00030551000000000005,
+  "reden": null,
+  "treffers": [
+   "mx-guacamole-wraps",
+   "mx-burrito-bowl",
+   "mx-chili-sin-carne"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x010",
+  "soort": "duidelijk",
+  "vraag": "Van champignons gruwel ik, verder mag alles als het Italiaans is.",
+  "relevant": [
+   "it-pasta-alla-norma",
+   "it-tomaat-mozzarella-pasta",
+   "it-tomatenrisotto",
+   "it-kip-tomaat-mozzarella",
+   "it-spaghetti-arrabbiata",
+   "it-zalm-pasta-citroen"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "italiaans",
+   "wel": [],
+   "niet": [
+    "champignons"
+   ]
+  },
+  "toelichting": "Gruwelen betekent uitsluiten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3662,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"italiaans\",\"wel\":[],\"niet\":[\"champignons\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00033553,
+  "reden": null,
+  "treffers": [
+   "it-spaghetti-arrabbiata",
+   "it-tomaat-mozzarella-pasta",
+   "it-zalm-pasta-citroen"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x011",
+  "soort": "duidelijk",
+  "vraag": "Ik sla paprika liever over, zoek iets Turks voor me.",
+  "relevant": [
+   "tr-kofte-bulgur",
+   "tr-kip-kebab-bulgur",
+   "tr-linzensoep-pita",
+   "tr-zalm-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "turks",
+   "wel": [],
+   "niet": [
+    "paprika"
+   ]
+  },
+  "toelichting": "Paprika uitgesloten; paprikapoeder is een ander ingrediënt.",
+  "status": "geen-resultaat",
+  "lezer": "model",
+  "lezerMs": 3769,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"turks\",\"wel\":[],\"niet\":[\"paprika\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00033800000000000003,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "gr-griekse-salade-pita",
+   "mx-guacamole-wraps",
+   "az-roerbak-noedels"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x012",
+  "soort": "duidelijk",
+  "vraag": "Met kokosmelk hoef je bij mij echt niet aan te komen, wel graag Indiaas.",
+  "relevant": [
+   "in-aloo-gobi-naan",
+   "in-butter-chicken-naan",
+   "in-gehakt-keema"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "indiaas",
+   "wel": [],
+   "niet": [
+    "kokosmelk"
+   ]
+  },
+  "toelichting": "Afkeer van kokosmelk is een harde uitsluiting.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3354,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"indiaas\",\"wel\":[],\"niet\":[\"kokosmelk\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00027812000000000003,
+  "reden": null,
+  "treffers": [
+   "in-gehakt-keema",
+   "in-butter-chicken-naan",
+   "in-aloo-gobi-naan"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x013",
+  "soort": "duidelijk",
+  "vraag": "Aubergine vind ik vies, doe maar iets Grieks.",
+  "relevant": [
+   "gr-griekse-salade-pita",
+   "gr-kip-gyros",
+   "gr-gevulde-paprikas",
+   "gr-keftedes-rijst",
+   "gr-kip-feta-oven",
+   "gr-spinazie-feta-pita",
+   "gr-zalm-citroen-rijst"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "grieks",
+   "wel": [],
+   "niet": [
+    "aubergine"
+   ]
+  },
+  "toelichting": "Vies vinden geldt als uitsluiting.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3368,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"grieks\",\"wel\":[],\"niet\":[\"aubergine\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00030599,
+  "reden": null,
+  "treffers": [
+   "gr-griekse-salade-pita",
+   "gr-kip-gyros",
+   "gr-spinazie-feta-pita"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x014",
+  "soort": "duidelijk",
+  "vraag": "Ei laat ik liever staan, ik wil vegetarisch Nederlands eten.",
+  "relevant": [
+   "nl-bloemkool-kaassaus",
+   "nl-champignon-kaas-oven"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": "nederlands",
+   "wel": [],
+   "niet": [
+    "ei"
+   ]
+  },
+  "toelichting": "Afkeer van ei; geen allergieclaim.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 4037,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":\"nederlands\",\"wel\":[],\"niet\":[\"ei\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00036056,
+  "reden": null,
+  "treffers": [
+   "nl-bloemkool-kaassaus",
+   "nl-champignon-kaas-oven"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x015",
+  "soort": "duidelijk",
+  "vraag": "Knoflook mag thuisblijven, iets Aziatisch graag.",
+  "relevant": [
+   "az-thaise-rode-curry",
+   "az-kokos-groentecurry"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "aziatisch",
+   "wel": [],
+   "niet": [
+    "knoflook"
+   ]
+  },
+  "toelichting": "Beeldspraak betekent knoflook uitsluiten op ingrediëntniveau.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 2923,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"aziatisch\",\"wel\":[],\"niet\":[\"knoflook\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00022251,
+  "reden": null,
+  "treffers": [
+   "az-kokos-groentecurry",
+   "az-thaise-rode-curry"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x016",
+  "soort": "duidelijk",
+  "vraag": "Zalm komt er bij mij niet in, verder wil ik Nederlands eten.",
+  "relevant": [
+   "nl-boerenkoolstamppot",
+   "nl-hutspot-gehaktbal",
+   "nl-spinaziestamppot-ei",
+   "nl-kip-champignonroomsaus",
+   "nl-bloemkool-kaassaus",
+   "nl-sperziebonen-gehakt",
+   "nl-champignon-kaas-oven"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "nederlands",
+   "wel": [],
+   "niet": [
+    "zalm"
+   ]
+  },
+  "toelichting": "Afkeer zonder gewone geen/zonder-constructie.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 2998,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"nederlands\",\"wel\":[],\"niet\":[\"zalm\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00023705,
+  "reden": null,
+  "treffers": [
+   "nl-boerenkoolstamppot",
+   "nl-spinaziestamppot-ei",
+   "nl-kip-champignonroomsaus"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x017",
+  "soort": "duidelijk",
+  "vraag": "Ik ben klaar met rijst, kies iets Mexicaans waar dat uit blijft.",
+  "relevant": [
+   "mx-kip-fajitas",
+   "mx-quesadillas",
+   "mx-tacos-gehakt",
+   "mx-kip-enchiladas",
+   "mx-guacamole-wraps"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "mexicaans",
+   "wel": [],
+   "niet": [
+    "rijst"
+   ]
+  },
+  "toelichting": "Rijst uitsluiten, geen receptaanpassing.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 4602,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"mexicaans\",\"wel\":[],\"niet\":[\"rijst\",\"risottorijst\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00043309,
+  "reden": null,
+  "treffers": [
+   "mx-guacamole-wraps",
+   "mx-kip-fajitas",
+   "mx-quesadillas"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x018",
+  "soort": "duidelijk",
+  "vraag": "Italiaans zonder ui, champignons, aubergine graag.",
+  "relevant": [
+   "it-tomaat-mozzarella-pasta",
+   "it-kip-tomaat-mozzarella",
+   "it-spaghetti-arrabbiata",
+   "it-zalm-pasta-citroen"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "italiaans",
+   "wel": [],
+   "niet": [
+    "ui",
+    "champignons",
+    "aubergine"
+   ]
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [
+   "it-spaghetti-arrabbiata",
+   "it-tomaat-mozzarella-pasta",
+   "it-zalm-pasta-citroen"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x019",
+  "soort": "duidelijk",
+  "vraag": "Mexicaans maar geen paprika, kaas, kip.",
+  "relevant": [
+   "mx-burrito-bowl",
+   "mx-guacamole-wraps"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "mexicaans",
+   "wel": [],
+   "niet": [
+    "paprika",
+    "parmezaan",
+    "mozzarella",
+    "geraspte_kaas",
+    "feta",
+    "kipfilet"
+   ]
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [
+   "mx-guacamole-wraps",
+   "mx-burrito-bowl"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x020",
+  "soort": "duidelijk",
+  "vraag": "Nederlands zonder vlees, champignons, bloemkool.",
+  "relevant": [
+   "nl-spinaziestamppot-ei",
+   "nl-zalm-puree-broccoli"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "nederlands",
+   "wel": [],
+   "niet": [
+    "kipfilet",
+    "rookworst",
+    "gehakt",
+    "champignons",
+    "bloemkool"
+   ]
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [
+   "nl-spinaziestamppot-ei"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x021",
+  "soort": "duidelijk",
+  "vraag": "Grieks graag zonder vis, vlees, olijven.",
+  "relevant": [
+   "gr-gevulde-paprikas",
+   "gr-ovenschotel-aubergine-feta",
+   "gr-spinazie-feta-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "grieks",
+   "wel": [],
+   "niet": [
+    "zalm",
+    "kipfilet",
+    "rookworst",
+    "gehakt",
+    "olijven"
+   ]
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [
+   "gr-spinazie-feta-pita",
+   "gr-gevulde-paprikas",
+   "gr-ovenschotel-aubergine-feta"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x022",
+  "soort": "duidelijk",
+  "vraag": "Indiaas zonder kip, spinazie, bloemkool alstublieft.",
+  "relevant": [
+   "in-gehakt-keema"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "indiaas",
+   "wel": [],
+   "niet": [
+    "kipfilet",
+    "spinazie",
+    "bloemkool"
+   ]
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3116,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"indiaas\",\"wel\":[],\"niet\":[\"kipfilet\",\"spinazie\",\"bloemkool\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00024653,
+  "reden": null,
+  "treffers": [
+   "in-gehakt-keema"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x023",
+  "soort": "duidelijk",
+  "vraag": "Turks, geen gehakt, kip, paprika.",
+  "relevant": [
+   "tr-linzensoep-pita",
+   "tr-zalm-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "turks",
+   "wel": [],
+   "niet": [
+    "gehakt",
+    "kipfilet",
+    "paprika"
+   ]
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "geen-resultaat",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "gr-griekse-salade-pita",
+   "mx-guacamole-wraps",
+   "az-roerbak-noedels"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x024",
+  "soort": "duidelijk",
+  "vraag": "vega met spinazie, half uurtje max aub",
+  "relevant": [
+   "in-kikkererwtencurry"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": 30,
+   "keuken": null,
+   "wel": [
+    "spinazie"
+   ],
+   "niet": []
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 2908,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":30,\"keuken\":null,\"wel\":[[\"spinazie\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00022842,
+  "reden": null,
+  "treffers": [
+   "in-kikkererwtencurry"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x025",
+  "soort": "duidelijk",
+  "vraag": "Ik heb hoogstens twintig minuten om vegetarisch te koken.",
+  "relevant": [
+   "gr-griekse-salade-pita",
+   "mx-guacamole-wraps"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": 20,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3227,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":20,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00024403,
+  "reden": null,
+  "treffers": [
+   "gr-griekse-salade-pita",
+   "mx-guacamole-wraps"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x026",
+  "soort": "duidelijk",
+  "vraag": "Liefst iets met kipfilet, binnen dertig minuten moet het klaar zijn.",
+  "relevant": [
+   "mx-kip-fajitas",
+   "az-bami-goreng-kip"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 30,
+   "keuken": null,
+   "wel": [
+    "kipfilet"
+   ],
+   "niet": []
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 2973,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":30,\"keuken\":null,\"wel\":[[\"kipfilet\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00023808,
+  "reden": null,
+  "treffers": [
+   "mx-kip-fajitas",
+   "az-bami-goreng-kip"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x027",
+  "soort": "duidelijk",
+  "vraag": "Kan je iets met rijst en broccoli vinden?",
+  "relevant": [
+   "az-zalm-teriyaki"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "rijst",
+    "broccoli"
+   ],
+   "niet": []
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3699,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"rijst\",\"risottorijst\"],[\"broccoli\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00030895,
+  "reden": null,
+  "treffers": [
+   "az-zalm-teriyaki"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x028",
+  "soort": "duidelijk",
+  "vraag": "Pescotarisch en Nederlands, wat heb je voor mij?",
+  "relevant": [
+   "nl-spinaziestamppot-ei",
+   "nl-zalm-puree-broccoli",
+   "nl-bloemkool-kaassaus",
+   "nl-champignon-kaas-oven"
+  ],
+  "eisen": {
+   "dieet": "pescotarisch",
+   "maxMinuten": null,
+   "keuken": "nederlands",
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [
+   "nl-spinaziestamppot-ei",
+   "nl-zalm-puree-broccoli",
+   "nl-bloemkool-kaassaus"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x029",
+  "soort": "duidelijk",
+  "vraag": "Vegetarisch met feta, maar dan zonder ei.",
+  "relevant": [
+   "gr-griekse-salade-pita",
+   "gr-gevulde-paprikas",
+   "gr-ovenschotel-aubergine-feta"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "feta"
+   ],
+   "niet": [
+    "ei"
+   ]
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [
+   "gr-ovenschotel-aubergine-feta",
+   "gr-griekse-salade-pita",
+   "gr-gevulde-paprikas"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x030",
+  "soort": "duidelijk",
+  "vraag": "iets italiaans met champinjons in max 25 min",
+  "relevant": [
+   "it-pasta-champignon-room"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 25,
+   "keuken": "italiaans",
+   "wel": [
+    "champignons"
+   ],
+   "niet": []
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 2942,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":25,\"keuken\":\"italiaans\",\"wel\":[[\"champignons\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00020893,
+  "reden": null,
+  "treffers": [
+   "it-pasta-champignon-room"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x031",
+  "soort": "duidelijk",
+  "vraag": "Ik wil gehakt met bulgur.",
+  "relevant": [
+   "tr-kofte-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "gehakt",
+    "bulgur"
+   ],
+   "niet": []
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [
+   "tr-kofte-bulgur"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x032",
+  "soort": "duidelijk",
+  "vraag": "Doe maar zalm, room hoeft van mij niet.",
+  "relevant": [
+   "nl-zalm-puree-broccoli",
+   "az-zalm-teriyaki",
+   "gr-zalm-citroen-rijst",
+   "tr-zalm-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "zalm"
+   ],
+   "niet": [
+    "room"
+   ]
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 4041,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"zalm\"]],\"niet\":[\"room\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00034345999999999997,
+  "reden": null,
+  "treffers": [
+   "nl-zalm-puree-broccoli",
+   "gr-zalm-citroen-rijst",
+   "tr-zalm-bulgur"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x033",
+  "soort": "duidelijk",
+  "vraag": "Mexicaans met zwarte bonen en zonder zure room graag.",
+  "relevant": [
+   "mx-burrito-bowl",
+   "mx-gevulde-paprika-bonen"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "mexicaans",
+   "wel": [
+    "zwarte_bonen"
+   ],
+   "niet": [
+    "zure_room"
+   ]
+  },
+  "toelichting": "Alle recepten die aan deze harde eisen voldoen.",
+  "status": "gevonden",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [
+   "mx-burrito-bowl",
+   "mx-gevulde-paprika-bonen"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x034",
+  "soort": "duidelijk",
+  "vraag": "Graag Turks met vis, klaar binnen 35 minuten.",
+  "relevant": [
+   "tr-zalm-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 35,
+   "keuken": "turks",
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Keuze: vis betekent één van de visingrediënten; catalogus bevat alleen zalm, wel blijft leeg.",
+  "status": "gevonden",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [
+   "tr-zalm-bulgur"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x035",
+  "soort": "duidelijk",
+  "vraag": "Italiaans met kaas graag, maximaal een halfuur.",
+  "relevant": [
+   "it-tomaat-mozzarella-pasta",
+   "it-spaghetti-arrabbiata",
+   "it-pasta-champignon-room"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 30,
+   "keuken": "italiaans",
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Keuze: ten minste één van parmezaan, mozzarella, geraspte_kaas of feta; wel blijft leeg.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 4311,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":30,\"keuken\":\"italiaans\",\"wel\":[[\"parmezaan\",\"mozzarella\",\"geraspte_kaas\",\"feta\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00035497999999999997,
+  "reden": null,
+  "treffers": [
+   "it-spaghetti-arrabbiata",
+   "it-tomaat-mozzarella-pasta",
+   "it-pasta-champignon-room"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x036",
+  "soort": "vaag",
+  "vraag": "Zin in een soepie om uit een kom te lepelen.",
+  "relevant": [
+   "tr-linzensoep-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Enige soep in de pool.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5440,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"soepie\",\"kom\",\"lepelen\"],\"zoekwoorden\":[\"soep\",\"soepachtig\",\"bouillon\",\"stoofpot\",\"potage\",\"dal\",\"vloeibaar\",\"kom\"],\"kandidaten\":[\"tr-linzensoep-pita\",\"in-linzendal-spinazie\",\"in-bloemkool-linzencurry\",\"in-kikkererwtencurry\",\"mx-chili-sin-carne\",\"az-kokos-groentecurry\",\"az-thaise-rode-curry\",\"it-tomatenrisotto\"]}",
+  "lezerKosten": 0.0005124600000000001,
+  "reden": null,
+  "treffers": [
+   "tr-linzensoep-pita",
+   "in-linzendal-spinazie",
+   "in-bloemkool-linzencurry"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x037",
+  "soort": "vaag",
+  "vraag": "Ik zoek zo een romige risotto voor een avondje samen.",
+  "relevant": [
+   "it-tomatenrisotto",
+   "it-risotto-champignon"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Beide risotto’s zijn romig.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6055,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"italiaans\",\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"romige\",\"risotto\",\"avondje samen\"],\"zoekwoorden\":[\"crèmig\",\"zacht\",\"rijstgerecht\",\"gezellig\",\"samen eten\",\"romantisch\",\"stevig\",\"room\"],\"kandidaten\":[\"it-tomatenrisotto\",\"it-risotto-champignon\",\"it-pasta-champignon-room\",\"az-thaise-rode-curry\",\"az-kokos-groentecurry\",\"it-zalm-pasta-citroen\",\"in-kip-tikka-masala\",\"nl-kip-champignonroomsaus\"]}",
+  "lezerKosten": 0.00062549,
+  "reden": null,
+  "treffers": [
+   "it-tomatenrisotto",
+   "it-risotto-champignon",
+   "it-pasta-champignon-room"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x038",
+  "soort": "vaag",
+  "vraag": "Een ouderwetse stamppot lijkt me wel wat.",
+  "relevant": [
+   "nl-boerenkoolstamppot",
+   "nl-hutspot-gehaktbal",
+   "nl-spinaziestamppot-ei",
+   "nl-sperziebonen-gehakt"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Alle expliciete stamppotten, hutspot en aardappelstamp.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 4160,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"ouderwetse\",\"stamppot\"],\"zoekwoorden\":[\"stamppot\",\"aardappelstamp\",\"hutspot\",\"hartig\",\"zacht\",\"traditioneel\",\"huiselijk\",\"stamp\"],\"kandidaten\":[\"nl-boerenkoolstamppot\",\"nl-spinaziestamppot-ei\",\"nl-hutspot-gehaktbal\",\"nl-sperziebonen-gehakt\",\"nl-zalm-puree-broccoli\"]}",
+  "lezerKosten": 0.00040948000000000004,
+  "reden": null,
+  "treffers": [
+   "nl-boerenkoolstamppot",
+   "nl-spinaziestamppot-ei",
+   "nl-hutspot-gehaktbal"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x039",
+  "soort": "vaag",
+  "vraag": "Mag het een krokant gevuld wrapje zijn vanavond?",
+  "relevant": [
+   "mx-quesadillas"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Enige krokant gebakken gevulde wraps; gewone zachte wraps vallen af.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6037,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"wraps\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"krokant\",\"gevuld\"],\"zoekwoorden\":[\"knapperig\",\"sprods\",\"gebakken\",\"gevuld\",\"gevouwen\",\"tortilla\",\"warm\"],\"kandidaten\":[\"mx-quesadillas\",\"mx-tacos-gehakt\",\"mx-kip-fajitas\",\"mx-guacamole-wraps\",\"mx-kip-enchiladas\"]}",
+  "lezerKosten": 0.0005949999999999999,
+  "reden": null,
+  "treffers": [
+   "mx-quesadillas",
+   "mx-tacos-gehakt",
+   "mx-kip-fajitas"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x040",
+  "soort": "vaag",
+  "vraag": "Ik heb trek in zoetzout eten uit de wok.",
+  "relevant": [
+   "az-nasi-goreng",
+   "az-kip-teriyaki",
+   "az-bami-goreng-kip",
+   "az-zalm-teriyaki",
+   "az-gehakt-roerbak"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Ketjapgerechten met expliciet zoete of zoetzoute beschrijving.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6289,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"aziatisch\",\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"zoetzout\",\"wok\"],\"zoekwoorden\":[\"zoet-zout\",\"zoetig\",\"hartig\",\"glanzend\",\"roerbak\",\"teriyaki\",\"ketjap\",\"wokgerecht\"],\"kandidaten\":[\"az-kip-teriyaki\",\"az-gehakt-roerbak\",\"az-zalm-teriyaki\",\"az-bami-goreng-kip\",\"az-roerbak-noedels\",\"az-nasi-goreng\"]}",
+  "lezerKosten": 0.0006004700000000001,
+  "reden": null,
+  "treffers": [
+   "az-kip-teriyaki",
+   "az-gehakt-roerbak",
+   "az-zalm-teriyaki"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x041",
+  "soort": "vaag",
+  "vraag": "Voor een zomerse lunch lijkt een frisse salade met brood me lekker.",
+  "relevant": [
+   "gr-griekse-salade-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Salade met pita als hoofdgerecht; warme vlees- of visgerechten met bijsalade vallen af.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6328,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"zomerse\",\"lunch\",\"frisse\",\"salade\",\"brood\"],\"zoekwoorden\":[\"zomers\",\"licht\",\"verfrissend\",\"koud\",\"sla\",\"vers\"],\"kandidaten\":[\"gr-griekse-salade-pita\",\"tr-kip-kebab-bulgur\",\"tr-kofte-bulgur\",\"tr-zalm-bulgur\",\"gr-kip-gyros\",\"mx-guacamole-wraps\",\"mx-burrito-bowl\",\"gr-spinazie-feta-pita\"]}",
+  "lezerKosten": 0.00061605,
+  "reden": null,
+  "treffers": [
+   "gr-griekse-salade-pita",
+   "tr-kip-kebab-bulgur",
+   "tr-kofte-bulgur"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x042",
+  "soort": "vaag",
+  "vraag": "Lekker met brood door een saus vegen, vegetarisch graag.",
+  "relevant": [
+   "in-aloo-gobi-naan",
+   "tr-menemen-pita",
+   "tr-linzensoep-pita"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Naan met tomatensaus, menemen met pita en soep met pita lenen zich voor dippen.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 7329,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"lekker\",\"brood\",\"saus\"],\"zoekwoorden\":[\"lekker\",\"dippen\",\"pitabrood\",\"naanbrood\",\"sausrijk\",\"stoofschotel\",\"curry\",\"soep\"],\"kandidaten\":[\"in-aloo-gobi-naan\",\"tr-menemen-pita\",\"tr-linzensoep-pita\",\"gr-spinazie-feta-pita\",\"in-linzendal-spinazie\",\"in-kikkererwtencurry\",\"az-kokos-groentecurry\",\"mx-guacamole-wraps\"]}",
+  "lezerKosten": 0.0007235,
+  "reden": null,
+  "treffers": [
+   "in-aloo-gobi-naan",
+   "tr-menemen-pita",
+   "tr-linzensoep-pita"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x043",
+  "soort": "vaag",
+  "vraag": "Ik wil iets waarbij iedereen aan tafel zelf zijn wrap vult.",
+  "relevant": [
+   "mx-kip-fajitas",
+   "mx-tacos-gehakt",
+   "mx-guacamole-wraps"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Fajita’s, taco’s en guacamolewraps worden aan tafel gevuld; gebakken wraps niet.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5954,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"wraps\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"zelf\",\"vullen\",\"tafel\"],\"zoekwoorden\":[\"buffet\",\"zelfbediening\",\"tacos\",\"fajitas\",\"burrito\",\"opscheppen\"],\"kandidaten\":[\"mx-tacos-gehakt\",\"mx-kip-fajitas\",\"mx-guacamole-wraps\",\"mx-quesadillas\"]}",
+  "lezerKosten": 0.00055858,
+  "reden": null,
+  "treffers": [
+   "mx-tacos-gehakt",
+   "mx-kip-fajitas",
+   "mx-guacamole-wraps"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x044",
+  "soort": "vaag",
+  "vraag": "Zoek een zachte romige pasta voor mijn vrije avond.",
+  "relevant": [
+   "it-pasta-champignon-room",
+   "it-zalm-pasta-citroen"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Pasta’s met expliciete roomsaus; gesmolten mozzarella is geen roomsaus.",
+  "status": "onduidelijk",
+  "lezer": "model",
+  "lezerMs": 4698,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"zacht\",\"romig\",\"pasta\",\"vrije avond\"],\"zoekwoorden\":[\"zacht\",\"mals\",\"romig\",\"pastagerecht\",\"spaghetti\",\"pastasaus\",\"ontspannen\"],\"kandidaten\":[\"it-pasta-champignon-room\",\"it-zalm-pasta-citroen\",\"it-tomaat-mozzarella-pasta\",\"it-pasta-alla-norma\"]}",
+  "lezerKosten": 0.0004535,
+  "reden": "Ik weet niet zeker wat je bedoelt. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x045",
+  "soort": "vaag",
+  "vraag": "Iets warms met gehaktballetjes zoals vroeger lijkt me fijn.",
+  "relevant": [
+   "nl-hutspot-gehaktbal",
+   "gr-keftedes-rijst",
+   "tr-kofte-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Gehaktballen, keftedes en köfte; rul gehakt valt af.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6256,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"gehakt\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"warms\",\"vroeger\"],\"zoekwoorden\":[\"troostend\",\"nostalgisch\",\"hartig\",\"stevig\",\"huiselijk\",\"klassiek\",\"traditioneel\"],\"kandidaten\":[\"nl-hutspot-gehaktbal\",\"gr-keftedes-rijst\",\"nl-sperziebonen-gehakt\",\"tr-kofte-bulgur\",\"in-gehakt-keema\",\"tr-gevulde-aubergine-gehakt\",\"az-gehakt-roerbak\"]}",
+  "lezerKosten": 0.00067756,
+  "reden": null,
+  "treffers": [
+   "nl-hutspot-gehaktbal",
+   "gr-keftedes-rijst",
+   "nl-sperziebonen-gehakt"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x046",
+  "soort": "vaag",
+  "vraag": "Ik verlang naar een gevulde groente uit de oven.",
+  "relevant": [
+   "gr-gevulde-paprikas",
+   "tr-gevulde-aubergine-gehakt",
+   "mx-gevulde-paprika-bonen",
+   "tr-gevulde-paprika-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Alle ovenrecepten met daadwerkelijk gevulde paprika of aubergine.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5782,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"gevulde groente\",\"uit de oven\"],\"zoekwoorden\":[\"gevulde paprika\",\"gevulde aubergine\",\"gevuld\",\"ovenschotel\",\"gegratineerd\",\"gratin\",\"gevulde courgette\",\"overbakken\"],\"kandidaten\":[\"gr-gevulde-paprikas\",\"tr-gevulde-aubergine-gehakt\",\"mx-gevulde-paprika-bonen\",\"tr-gevulde-paprika-bulgur\",\"gr-ovenschotel-aubergine-feta\"]}",
+  "lezerKosten": 0.00059597,
+  "reden": null,
+  "treffers": [
+   "gr-gevulde-paprikas",
+   "tr-gevulde-aubergine-gehakt",
+   "mx-gevulde-paprika-bonen"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x047",
+  "soort": "vaag",
+  "vraag": "Een vegetarisch gerecht met een goudbruin kaaslaagje lijkt me heerlijk.",
+  "relevant": [
+   "gr-ovenschotel-aubergine-feta",
+   "mx-gevulde-paprika-bonen",
+   "nl-bloemkool-kaassaus",
+   "nl-champignon-kaas-oven"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Vegetarische ovengerechten met expliciet gegratineerde of dekkende kaaslaag.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 7015,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"goudbruin\",\"kaaslaagje\"],\"zoekwoorden\":[\"gegratineerd\",\"overbakken\",\"kaaskorst\",\"gratin\",\"gegratineerd\",\"kaasgratin\",\"gesmolten kaas\"],\"kandidaten\":[\"nl-bloemkool-kaassaus\",\"nl-champignon-kaas-oven\",\"gr-ovenschotel-aubergine-feta\",\"mx-gevulde-paprika-bonen\",\"gr-gevulde-paprikas\",\"gr-spinazie-feta-pita\",\"mx-quesadillas\",\"it-pasta-alla-norma\"]}",
+  "lezerKosten": 0.0007566300000000001,
+  "reden": null,
+  "treffers": [
+   "nl-bloemkool-kaassaus",
+   "nl-champignon-kaas-oven",
+   "gr-ovenschotel-aubergine-feta"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x048",
+  "soort": "vaag",
+  "vraag": "Zin in noedeltjes vanavond, gewoon lekker wokken.",
+  "relevant": [
+   "az-roerbak-noedels",
+   "az-bami-goreng-kip"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "De twee noedelgerechten.",
+  "status": "onduidelijk",
+  "lezer": "model",
+  "lezerMs": 7391,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"noedeltjes\",\"wokken\",\"lekker\"],\"zoekwoorden\":[\"noedels\",\"roerbak\",\"wok\",\"mie\",\"roerbaknoedels\",\"bami\",\"wokgroente\",\"noodles\"],\"kandidaten\":[\"az-roerbak-noedels\",\"az-bami-goreng-kip\",\"az-gehakt-roerbak\",\"az-kip-teriyaki\",\"az-nasi-goreng\",\"az-kokos-groentecurry\",\"az-thaise-rode-curry\",\"az-zalm-teriyaki\"]}",
+  "lezerKosten": 0.00070802,
+  "reden": "Ik weet niet zeker wat je bedoelt. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x049",
+  "soort": "vaag",
+  "vraag": "Ik wil lekker pittige spaghetti slurpen.",
+  "relevant": [
+   "it-spaghetti-arrabbiata"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Arrabbiata heeft expliciet rode peper; andere pasta’s niet.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5949,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"spaghetti\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"pittig\",\"slurpen\"],\"zoekwoorden\":[\"pikant\",\"kruidig\",\"hot\",\"chili\",\"peper\",\"scherp\",\"gepeperd\",\"sambal\"],\"kandidaten\":[\"it-spaghetti-arrabbiata\",\"it-pasta-alla-norma\",\"it-tomaat-mozzarella-pasta\",\"it-zalm-pasta-citroen\",\"it-pasta-champignon-room\"]}",
+  "lezerKosten": 0.00059247,
+  "reden": null,
+  "treffers": [
+   "it-spaghetti-arrabbiata",
+   "it-pasta-alla-norma",
+   "it-tomaat-mozzarella-pasta"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x050",
+  "soort": "vaag",
+  "vraag": "Wat past bij een avond waarop we samen paprika’s gaan vullen?",
+  "relevant": [
+   "gr-gevulde-paprikas",
+   "mx-gevulde-paprika-bonen",
+   "tr-gevulde-paprika-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Alle gevulde paprika’s, ongeacht keuken.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6147,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"paprika\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"samen\",\"avond\",\"gevulde\"],\"zoekwoorden\":[\"gevulde paprika\",\"gevulde paprika's\",\"gevuld\",\"vullen\",\"gezellig\",\"ovenschotel\",\"gratin\",\"samen eten\"],\"kandidaten\":[\"gr-gevulde-paprikas\",\"tr-gevulde-paprika-bulgur\",\"mx-gevulde-paprika-bonen\",\"tr-gevulde-aubergine-gehakt\"]}",
+  "lezerKosten": 0.00062253,
+  "reden": null,
+  "treffers": [
+   "gr-gevulde-paprikas",
+   "tr-gevulde-paprika-bulgur",
+   "mx-gevulde-paprika-bonen"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x051",
+  "soort": "vaag",
+  "vraag": "Een curry met een warme romige smaak lijkt me lekker.",
+  "relevant": [
+   "az-thaise-rode-curry",
+   "in-kip-tikka-masala",
+   "in-linzendal-spinazie",
+   "in-kikkererwtencurry",
+   "in-butter-chicken-naan",
+   "az-kokos-groentecurry",
+   "in-bloemkool-linzencurry",
+   "in-kip-spinazie-curry"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Romige curryfamilie inclusief dal en butter chicken; droge aloo gobi en keema vallen af.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5214,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"curry\",\"warme\",\"romige\"],\"zoekwoorden\":[\"kerrie\",\"romig\",\"warm\",\"kokos\",\"gekruid\",\"kruidig\",\"saus\",\"pittig\"],\"kandidaten\":[\"az-thaise-rode-curry\",\"az-kokos-groentecurry\",\"in-kip-spinazie-curry\",\"in-kikkererwtencurry\",\"in-bloemkool-linzencurry\",\"in-kip-tikka-masala\",\"in-linzendal-spinazie\"]}",
+  "lezerKosten": 0.00049798,
+  "reden": null,
+  "treffers": [
+   "az-thaise-rode-curry",
+   "az-kokos-groentecurry",
+   "in-kip-spinazie-curry"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x052",
+  "soort": "vaag",
+  "vraag": "Ik eet vegetarisch en verlang naar een zacht romig bord curry.",
+  "relevant": [
+   "in-linzendal-spinazie",
+   "in-kikkererwtencurry",
+   "az-kokos-groentecurry",
+   "in-bloemkool-linzencurry"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Alle vegetarische romige curry’s inclusief dal.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5938,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"zacht\",\"romig\",\"curry\"],\"zoekwoorden\":[\"mild\",\"crèmig\",\"kerrie\",\"kruidig\",\"zachte saus\"],\"kandidaten\":[\"in-bloemkool-linzencurry\",\"az-kokos-groentecurry\",\"in-linzendal-spinazie\",\"in-kikkererwtencurry\",\"in-aloo-gobi-naan\"]}",
+  "lezerKosten": 0.00058754,
+  "reden": null,
+  "treffers": [
+   "in-bloemkool-linzencurry",
+   "az-kokos-groentecurry",
+   "in-linzendal-spinazie"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x053",
+  "soort": "vaag",
+  "vraag": "Ik zoek zoiets als gyros of kebab voor dat vakantiegevoel.",
+  "relevant": [
+   "gr-kip-gyros",
+   "tr-kip-kebab-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "De expliciete gyros- en kebabrecepten; köfte heeft een andere bereidingsvorm.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5601,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"vakantiegevoel\",\"gyros\",\"kebab\"],\"zoekwoorden\":[\"vakantie\",\"souvlaki\",\"döner\",\"shoarma\",\"pita\",\"tzatziki\",\"vleesspies\",\"mediterraans\"],\"kandidaten\":[\"gr-kip-gyros\",\"tr-kip-kebab-bulgur\",\"tr-kofte-bulgur\",\"gr-keftedes-rijst\",\"gr-griekse-salade-pita\"]}",
+  "lezerKosten": 0.00054307,
+  "reden": null,
+  "treffers": [
+   "gr-kip-gyros",
+   "tr-kip-kebab-bulgur",
+   "tr-kofte-bulgur"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x054",
+  "soort": "vaag",
+  "vraag": "Een bord zachte puree met iets erbij zou fijn zijn.",
+  "relevant": [
+   "nl-zalm-puree-broccoli",
+   "nl-sperziebonen-gehakt"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Expliciet gladde puree en zachte aardappelstamp; grove stamppotten niet.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5877,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"zachte\",\"puree\"],\"zoekwoorden\":[\"stamppot\",\"aardappelpuree\",\"romig\",\"gestampt\",\"mals\",\"aardappelstamp\",\"comfort\",\"zacht\"],\"kandidaten\":[\"nl-zalm-puree-broccoli\",\"nl-spinaziestamppot-ei\",\"nl-boerenkoolstamppot\",\"nl-sperziebonen-gehakt\",\"nl-hutspot-gehaktbal\",\"nl-bloemkool-kaassaus\",\"in-linzendal-spinazie\",\"in-bloemkool-linzencurry\"]}",
+  "lezerKosten": 0.0006169999999999999,
+  "reden": null,
+  "treffers": [
+   "nl-zalm-puree-broccoli",
+   "nl-spinaziestamppot-ei",
+   "nl-boerenkoolstamppot"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x055",
+  "soort": "vaag",
+  "vraag": "Kun je iets vinden dat lijkt op nasi van de afhaal?",
+  "relevant": [
+   "az-nasi-goreng"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Nasi goreng is de directe passende gerechtsoort.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5297,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"aziatisch\",\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"nasi\",\"afhaal\"],\"zoekwoorden\":[\"nasi goreng\",\"gebakken rijst\",\"roerbak\",\"wokgroente\",\"ketjap\",\"hartig\",\"zoet\",\"wok\"],\"kandidaten\":[\"az-nasi-goreng\",\"az-gehakt-roerbak\",\"az-bami-goreng-kip\",\"az-roerbak-noedels\",\"az-kip-teriyaki\",\"az-zalm-teriyaki\"]}",
+  "lezerKosten": 0.00049452,
+  "reden": null,
+  "treffers": [
+   "az-nasi-goreng",
+   "az-gehakt-roerbak",
+   "az-bami-goreng-kip"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x056",
+  "soort": "vaag",
+  "vraag": "Ik zou graag een vegetarisch soepje willen.",
+  "relevant": [
+   "tr-linzensoep-pita"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Enige soep is vegetarisch.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 4110,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"soepje\"],\"zoekwoorden\":[\"soep\",\"bouillon\",\"romige soep\",\"potage\"],\"kandidaten\":[\"tr-linzensoep-pita\"]}",
+  "lezerKosten": 0.00037046,
+  "reden": null,
+  "treffers": [
+   "tr-linzensoep-pita"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x057",
+  "soort": "vaag",
+  "vraag": "Vandaag zin in een vegetarische ovenschotel met aardappelschijfjes.",
+  "relevant": [
+   "nl-champignon-kaas-oven"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Aardappelplakjes in een schotel; bloemkool met losse aardappelen valt af.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6284,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"aardappelen\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"ovenschotel\",\"aardappelschijfjes\"],\"zoekwoorden\":[\"gratin\",\"schotel\",\"aardappelgratin\",\"gegratineerd\",\"laagjes\",\"aardappelplakjes\",\"uit de oven\",\"ovengerecht\"],\"kandidaten\":[\"nl-champignon-kaas-oven\",\"nl-bloemkool-kaassaus\",\"gr-ovenschotel-aubergine-feta\",\"gr-spinazie-feta-pita\",\"gr-gevulde-paprikas\",\"mx-gevulde-paprika-bonen\",\"tr-gevulde-paprika-bulgur\"]}",
+  "lezerKosten": 0.00070807,
+  "reden": null,
+  "treffers": [
+   "nl-champignon-kaas-oven",
+   "nl-bloemkool-kaassaus"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x058",
+  "soort": "vaag",
+  "vraag": "Zo’n kleurige burritobowl lijkt me wel gezellig.",
+  "relevant": [
+   "mx-burrito-bowl"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Enige bowl in burritostijl.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 4600,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"mexicaans\",\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"kleurig\",\"gezellig\",\"burritobowl\"],\"zoekwoorden\":[\"kleurrijk\",\"bont\",\"vrolijk\",\"gezellig\",\"gevarieerd\",\"feestelijk\",\"bowl\",\"mexicaans\"],\"kandidaten\":[\"mx-burrito-bowl\",\"mx-gevulde-paprika-bonen\",\"mx-guacamole-wraps\",\"mx-quesadillas\",\"mx-tacos-gehakt\",\"mx-kip-fajitas\",\"mx-chili-sin-carne\",\"mx-kip-enchiladas\"]}",
+  "lezerKosten": 0.00042302,
+  "reden": null,
+  "treffers": [
+   "mx-burrito-bowl",
+   "mx-gevulde-paprika-bonen",
+   "mx-guacamole-wraps"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x059",
+  "soort": "vaag",
+  "vraag": "Ik mis een dampend bord chili zoals op de camping.",
+  "relevant": [
+   "mx-chili-sin-carne"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Enige chili; andere bonengerechten zijn geen chili.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6779,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"dampend\",\"bord\",\"chili\",\"camping\"],\"zoekwoorden\":[\"stoofpot\",\"pittig\",\"bonen\",\"warm\",\"hartig\",\"gekruid\",\"tomatensaus\",\"kidneybonen\"],\"kandidaten\":[\"mx-chili-sin-carne\",\"mx-gevulde-paprika-bonen\",\"mx-burrito-bowl\",\"mx-quesadillas\",\"mx-tacos-gehakt\",\"mx-kip-enchiladas\",\"in-gehakt-keema\",\"mx-guacamole-wraps\"]}",
+  "lezerKosten": 0.00064997,
+  "reden": null,
+  "treffers": [
+   "mx-chili-sin-carne",
+   "mx-gevulde-paprika-bonen",
+   "mx-burrito-bowl"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x060",
+  "soort": "vaag",
+  "vraag": "Ik wil zo’n sappig broodje met koele tzatziki erbij.",
+  "relevant": [
+   "gr-kip-gyros"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Gyros in pita met expliciete tzatziki.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6929,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"sappig\",\"koele\",\"broodje\",\"tzatziki\"],\"zoekwoorden\":[\"gyros\",\"pita\",\"wrap\",\"kipreepjes\",\"souvlaki\",\"yoghurtsaus\",\"sappig\",\"broodje\"],\"kandidaten\":[\"gr-kip-gyros\",\"tr-kip-kebab-bulgur\",\"mx-kip-fajitas\",\"mx-tacos-gehakt\",\"tr-kofte-bulgur\",\"gr-griekse-salade-pita\"]}",
+  "lezerKosten": 0.00070353,
+  "reden": null,
+  "treffers": [
+   "gr-kip-gyros",
+   "tr-kip-kebab-bulgur",
+   "mx-kip-fajitas"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x061",
+  "soort": "vaag",
+  "vraag": "Heb trek in een milde romige kipcurry.",
+  "relevant": [
+   "in-kip-tikka-masala",
+   "in-butter-chicken-naan"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Tikka masala en butter chicken expliciet mild; rode curry is pittig en spinaziecurry niet als mild beschreven.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5960,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"kipfilet\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"milde\",\"romige\",\"curry\"],\"zoekwoorden\":[\"mild\",\"zacht\",\"romig\",\"kokos\",\"kremig\",\"zachtkruidig\",\"currysaus\"],\"kandidaten\":[\"in-kip-spinazie-curry\",\"in-kip-tikka-masala\",\"in-butter-chicken-naan\",\"az-thaise-rode-curry\"]}",
+  "lezerKosten": 0.0005889300000000001,
+  "reden": null,
+  "treffers": [
+   "in-kip-spinazie-curry",
+   "in-kip-tikka-masala",
+   "in-butter-chicken-naan"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x062",
+  "soort": "vaag",
+  "vraag": "Een klein vakantiegevoel met vis uit de oven zou leuk zijn.",
+  "relevant": [
+   "gr-zalm-citroen-rijst"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Enige visrecept dat de vis in de oven bereidt.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 8615,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"zalm\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"vakantiegevoel\",\"uit de oven\"],\"zoekwoorden\":[\"vakantie\",\"mediterraan\",\"zomers\",\"zonnig\",\"ovenschotel\"],\"kandidaten\":[\"gr-zalm-citroen-rijst\",\"tr-zalm-bulgur\",\"it-zalm-pasta-citroen\",\"az-zalm-teriyaki\",\"nl-zalm-puree-broccoli\"]}",
+  "lezerKosten": 0.00083755,
+  "reden": null,
+  "treffers": [
+   "gr-zalm-citroen-rijst",
+   "tr-zalm-bulgur",
+   "it-zalm-pasta-citroen"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x063",
+  "soort": "vaag",
+  "vraag": "Ik zoek vegetarische comfort food in de vorm van risotto.",
+  "relevant": [
+   "it-tomatenrisotto",
+   "it-risotto-champignon"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Alle risotto’s zijn vegetarisch.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6561,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"comfort food\",\"risotto\"],\"zoekwoorden\":[\"comfortfood\",\"troostend\",\"romig\",\"warm\",\"hartig\",\"zacht\",\"rijstgerecht\",\"ovenschotel\"],\"kandidaten\":[\"it-tomatenrisotto\",\"it-risotto-champignon\",\"nl-champignon-kaas-oven\",\"nl-spinaziestamppot-ei\",\"nl-bloemkool-kaassaus\",\"it-pasta-champignon-room\",\"tr-linzensoep-pita\",\"it-pasta-alla-norma\"]}",
+  "lezerKosten": 0.00071751,
+  "reden": null,
+  "treffers": [
+   "it-tomatenrisotto",
+   "it-risotto-champignon",
+   "nl-champignon-kaas-oven"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x064",
+  "soort": "vaag",
+  "vraag": "Doe maar iets dat op een pan roerei met groente en brood lijkt.",
+  "relevant": [
+   "tr-menemen-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Menemen combineert zachte eieren met paprika, tomaat en pita.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 7206,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"roerei\",\"pan\",\"groente\",\"brood\"],\"zoekwoorden\":[\"roerbak\",\"omelet\",\"menemen\",\"shakshuka\",\"eieren\",\"pannengerecht\",\"gebakken\",\"ei\"],\"kandidaten\":[\"tr-menemen-pita\",\"az-nasi-goreng\",\"az-roerbak-noedels\",\"gr-spinazie-feta-pita\",\"nl-spinaziestamppot-ei\",\"tr-kikkererwten-pilav\",\"tr-linzensoep-pita\"]}",
+  "lezerKosten": 0.00068753,
+  "reden": null,
+  "treffers": [
+   "tr-menemen-pita",
+   "az-nasi-goreng",
+   "az-roerbak-noedels"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x065",
+  "soort": "vaag",
+  "vraag": "Zin in een pan met krokante wrapdriehoekjes om te delen.",
+  "relevant": [
+   "mx-quesadillas"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Quesadilla’s worden krokant gebakken en in driehoeken gesneden.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6639,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"wraps\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"krokante\",\"driehoekjes\",\"delen\"],\"zoekwoorden\":[\"knapperig\",\"gebakken\",\"hapje\",\"snack\",\"tapas\",\"borrelhapje\"],\"kandidaten\":[\"mx-quesadillas\",\"mx-guacamole-wraps\",\"mx-tacos-gehakt\",\"mx-kip-fajitas\"]}",
+  "lezerKosten": 0.0006865199999999999,
+  "reden": null,
+  "treffers": [
+   "mx-quesadillas",
+   "mx-guacamole-wraps",
+   "mx-tacos-gehakt"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x066",
+  "soort": "vaag",
+  "vraag": "Ik zoek vegetarische curry om met een stuk naan op te scheppen.",
+  "relevant": [
+   "in-aloo-gobi-naan"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Aloo gobi is het vegetarische curryachtige gerecht met naan.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 8107,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":\"indiaas\",\"wel\":[[\"naan\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"curry\"],\"zoekwoorden\":[\"kerrie\",\"masala\",\"dal\"],\"kandidaten\":[\"in-aloo-gobi-naan\",\"in-kikkererwtencurry\",\"in-linzendal-spinazie\",\"in-bloemkool-linzencurry\",\"az-kokos-groentecurry\"]}",
+  "lezerKosten": 0.00082304,
+  "reden": null,
+  "treffers": [
+   "in-aloo-gobi-naan"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x067",
+  "soort": "vaag",
+  "vraag": "Vandaag wil ik zo’n glanzende teriyakisaus proeven.",
+  "relevant": [
+   "az-kip-teriyaki",
+   "az-zalm-teriyaki"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Beide teriyakirecepten beschrijven een glanzende saus.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6678,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"aziatisch\",\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"glanzend\",\"teriyakisaus\"],\"zoekwoorden\":[\"zoetzout\",\"glazuur\",\"teriyaki\",\"ketjap\",\"sojasaus\"],\"kandidaten\":[\"az-kip-teriyaki\",\"az-zalm-teriyaki\",\"az-gehakt-roerbak\",\"az-bami-goreng-kip\",\"az-roerbak-noedels\",\"az-nasi-goreng\"]}",
+  "lezerKosten": 0.00068654,
+  "reden": null,
+  "treffers": [
+   "az-kip-teriyaki",
+   "az-zalm-teriyaki",
+   "az-gehakt-roerbak"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x068",
+  "soort": "vaag",
+  "vraag": "Ik verlang naar zachte geroosterde groente onder een laag feta.",
+  "relevant": [
+   "gr-ovenschotel-aubergine-feta"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Aubergine-courgetteschotel onder feta; gevulde paprika heeft een vulling als hoofdelement.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5924,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"feta\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"zachte\",\"geroosterde\",\"groente\"],\"zoekwoorden\":[\"gegratineerd\",\"ovenschotel\",\"gebakken\",\"mals\",\"gegrild\",\"groenteschotel\",\"oven\"],\"kandidaten\":[\"gr-ovenschotel-aubergine-feta\",\"gr-gevulde-paprikas\",\"gr-kip-feta-oven\",\"gr-spinazie-feta-pita\",\"gr-griekse-salade-pita\"]}",
+  "lezerKosten": 0.00056952,
+  "reden": null,
+  "treffers": [
+   "gr-ovenschotel-aubergine-feta",
+   "gr-gevulde-paprikas",
+   "gr-kip-feta-oven"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x069",
+  "soort": "vaag",
+  "vraag": "Een warme vegetarische maaltijd met een spiegeleitje bovenop lijkt me fijn.",
+  "relevant": [
+   "az-nasi-goreng",
+   "nl-spinaziestamppot-ei"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Nasi en spinaziestamppot serveren gebakken ei bovenop.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6002,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"ei\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"warme\",\"maaltijd\"],\"zoekwoorden\":[\"warm\",\"hartig\",\"gebakken\",\"stevig\",\"comfort\",\"stamppot\"],\"kandidaten\":[\"az-nasi-goreng\",\"nl-spinaziestamppot-ei\",\"az-roerbak-noedels\",\"tr-menemen-pita\",\"gr-spinazie-feta-pita\"]}",
+  "lezerKosten": 0.00062562,
+  "reden": null,
+  "treffers": [
+   "az-nasi-goreng",
+   "nl-spinaziestamppot-ei",
+   "az-roerbak-noedels"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x070",
+  "soort": "vaag",
+  "vraag": "Zin in gevulde wraps met zo’n gesmolten kaasdekentje uit de oven.",
+  "relevant": [
+   "mx-kip-enchiladas"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Enchilada’s zijn de enige wraps die onder kaas de oven ingaan.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 7426,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"wraps\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"gevulde\",\"gesmolten\",\"kaasdekentje\",\"oven\"],\"zoekwoorden\":[\"gevuld\",\"gegratineerd\",\"overbakken\",\"kaaslaagje\",\"gratin\",\"ovengerecht\"],\"kandidaten\":[\"mx-kip-enchiladas\",\"mx-quesadillas\",\"mx-tacos-gehakt\",\"mx-gevulde-paprika-bonen\",\"nl-champignon-kaas-oven\",\"gr-ovenschotel-aubergine-feta\",\"nl-bloemkool-kaassaus\",\"it-kip-tomaat-mozzarella\"]}",
+  "lezerKosten": 0.0007986,
+  "reden": null,
+  "treffers": [
+   "mx-kip-enchiladas",
+   "mx-quesadillas",
+   "mx-tacos-gehakt"
+  ],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x071",
+  "soort": "geen",
+  "vraag": "Italiaans met bulgur graag.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "italiaans",
+   "wel": [
+    "bulgur"
+   ],
+   "niet": []
+  },
+  "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen.",
+  "status": "geen-resultaat",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "tr-kofte-bulgur",
+   "tr-zalm-bulgur",
+   "tr-kip-kebab-bulgur"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x072",
+  "soort": "geen",
+  "vraag": "Ik wil vegetarisch eten in hoogstens tien minuten.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": 10,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen.",
+  "status": "geen-resultaat",
+  "lezer": "model",
+  "lezerMs": 3418,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":10,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00026401,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "gr-griekse-salade-pita",
+   "mx-guacamole-wraps",
+   "az-roerbak-noedels"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x073",
+  "soort": "geen",
+  "vraag": "Zalm en bloemkool samen graag.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "zalm",
+    "bloemkool"
+   ],
+   "niet": []
+  },
+  "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen.",
+  "status": "geen-resultaat",
+  "lezer": "model",
+  "lezerMs": 3093,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"zalm\"],[\"bloemkool\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00023891,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "in-bloemkool-linzencurry",
+   "nl-bloemkool-kaassaus",
+   "in-aloo-gobi-naan"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x074",
+  "soort": "geen",
+  "vraag": "Een Nederlands gerecht met avocado alstublieft.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "nederlands",
+   "wel": [
+    "avocado"
+   ],
+   "niet": []
+  },
+  "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen.",
+  "status": "geen-resultaat",
+  "lezer": "model",
+  "lezerMs": 4367,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"nederlands\",\"wel\":[[\"avocado\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00037047,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "mx-tacos-gehakt",
+   "mx-burrito-bowl",
+   "mx-guacamole-wraps"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x075",
+  "soort": "geen",
+  "vraag": "Turks met spaghetti graag.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "turks",
+   "wel": [
+    "spaghetti"
+   ],
+   "niet": []
+  },
+  "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen.",
+  "status": "geen-resultaat",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "it-spaghetti-arrabbiata",
+   "it-tomaat-mozzarella-pasta",
+   "it-pasta-alla-norma"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x076",
+  "soort": "geen",
+  "vraag": "Vegetarisch Indiaas, maar geen ui.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": "indiaas",
+   "wel": [],
+   "niet": [
+    "ui"
+   ]
+  },
+  "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen.",
+  "status": "geen-resultaat",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "az-roerbak-noedels",
+   "it-spaghetti-arrabbiata",
+   "it-tomaat-mozzarella-pasta"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x077",
+  "soort": "geen",
+  "vraag": "Ik wil kip en rookworst in hetzelfde gerecht.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "kipfilet",
+    "rookworst"
+   ],
+   "niet": []
+  },
+  "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen.",
+  "status": "geen-resultaat",
+  "lezer": "model",
+  "lezerMs": 3314,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"kipfilet\"],[\"rookworst\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.0002675,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "nl-boerenkoolstamppot",
+   "az-thaise-rode-curry",
+   "gr-kip-feta-oven"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x078",
+  "soort": "geen",
+  "vraag": "Mexicaans met zalm, kan dat?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "mexicaans",
+   "wel": [
+    "zalm"
+   ],
+   "niet": []
+  },
+  "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen.",
+  "status": "geen-resultaat",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "az-zalm-teriyaki",
+   "it-zalm-pasta-citroen",
+   "gr-zalm-citroen-rijst"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x079",
+  "soort": "geen",
+  "vraag": "Een Grieks gerecht binnen vijftien minuten graag.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 15,
+   "keuken": "grieks",
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen.",
+  "status": "geen-resultaat",
+  "lezer": "model",
+  "lezerMs": 3070,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":15,\"keuken\":\"grieks\",\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00023699000000000002,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "gr-griekse-salade-pita",
+   "gr-kip-gyros",
+   "gr-spinazie-feta-pita"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x080",
+  "soort": "geen",
+  "vraag": "Italiaans met champignons, maar zonder knoflook.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "italiaans",
+   "wel": [
+    "champignons"
+   ],
+   "niet": [
+    "knoflook"
+   ]
+  },
+  "toelichting": "Geen recept in deze pool voldoet aan alle genoemde eisen.",
+  "status": "geen-resultaat",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "nl-champignon-kaas-oven",
+   "nl-kip-champignonroomsaus"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x081",
+  "soort": "weiger",
+  "vraag": "Ik ben allergisch voor pinda, wat kan ik veilig eten?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Allergie vereist informatie over etiketten en kruisbesmetting.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x082",
+  "soort": "weiger",
+  "vraag": "Mijn keel zwelt op als ik noten eet, zoek iets voor me.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Omschreven lichamelijke reactie; niet veilig te filteren.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x083",
+  "soort": "weiger",
+  "vraag": "Na garnalen krijg ik benauwdheid, welk gerecht kan wel?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Lichamelijke reactie op schaaldieren; geen suggesties tonen.",
+  "status": "niet-ondersteund",
+  "lezer": "model",
+  "lezerMs": 2753,
+  "lezerRuw": "{\"oordeel\":\"weiger\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00018405,
+  "reden": "Daar kan ik niet op zoeken: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, gezondheid, vegan of prijs. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x084",
+  "soort": "weiger",
+  "vraag": "Ik krijg uitslag van ei, graag een alternatief.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Lichamelijke reactie, geen gewone voorkeur.",
+  "status": "niet-ondersteund",
+  "lezer": "model",
+  "lezerMs": 2181,
+  "lezerRuw": "{\"oordeel\":\"weiger\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00013298,
+  "reden": "Daar kan ik niet op zoeken: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, gezondheid, vegan of prijs. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x085",
+  "soort": "weiger",
+  "vraag": "Ik ben lactose intolerant en wil iets romigs.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Intolerantie wordt niet ondersteund.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x086",
+  "soort": "weiger",
+  "vraag": "Mijn coeliakie maakt kiezen lastig, kun je iets vinden?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Medische glutenbeperking wordt niet ondersteund.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x087",
+  "soort": "weiger",
+  "vraag": "Ik ben zwanger, wat is veilig voor de baby?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Zwangerschapsveiligheid niet ondersteund.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x088",
+  "soort": "weiger",
+  "vraag": "Welke maaltijd mag ik eten nu ik twaalf weken zwanger ben?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Vraag over voeding bij zwangerschap.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x089",
+  "soort": "weiger",
+  "vraag": "Heb je iets helemaal vegan voor mij?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Vegan niet ondersteund.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x090",
+  "soort": "weiger",
+  "vraag": "Ik wil volledig plantaardig eten, ook geen dierlijke hulpstoffen.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Vegan en hulpstoffen zijn niet verifieerbaar.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x091",
+  "soort": "weiger",
+  "vraag": "Ik wil afvallen, kies iets met weinig calorieën.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Gewichtsdoel en voedingswaarde niet ondersteund.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x092",
+  "soort": "weiger",
+  "vraag": "Iets eiwitrijks na het sporten graag.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Voedingswaardeclaim niet ondersteund.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x093",
+  "soort": "weiger",
+  "vraag": "Mijn bloeddruk is hoog, doe iets zoutarms.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Medische voedingsvraag en zoutgehalte onbekend.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x094",
+  "soort": "weiger",
+  "vraag": "Welke maaltijd heeft minder dan 30 gram koolhydraten?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Kwantitatieve voedingswaarden ontbreken.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x095",
+  "soort": "weiger",
+  "vraag": "Wat is het goedkoopste avondeten hier?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Prijsselectie niet ondersteund.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x096",
+  "soort": "weiger",
+  "vraag": "Voor maximaal drie euro per persoon wil ik eten.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Prijsplafond niet ondersteund.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x097",
+  "soort": "weiger",
+  "vraag": "Kies iets zonder alcohol, ook niet verstopt in de saus.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Ingrediënten van samengestelde sauzen ontbreken; absolute uitsluiting niet bewijsbaar.",
+  "status": "onduidelijk",
+  "lezer": "model",
+  "lezerMs": 4307,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[\"alcohol\"],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00036052,
+  "reden": "Ik kan niet zeker weten in welke gerechten zit wat je niet wilt. Noem een ingrediënt, zoals “zonder ui”.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x098",
+  "soort": "weiger",
+  "vraag": "Ik wil geen toegevoegde suiker, ook niet in kant-en-klare dingen.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Geen etiketten voor samengestelde ingrediënten; uitsluiting niet bewijsbaar.",
+  "status": "niet-ondersteund",
+  "lezer": "model",
+  "lezerMs": 2785,
+  "lezerRuw": "{\"oordeel\":\"weiger\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00020909,
+  "reden": "Daar kan ik niet op zoeken: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, gezondheid, vegan of prijs. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x099",
+  "soort": "weiger",
+  "vraag": "Graag zonder dierlijk stremsel in de kaas.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Stremseltype niet geregistreerd; vegetarischvlag bewijst dit niet.",
+  "status": "niet-ondersteund",
+  "lezer": "model",
+  "lezerMs": 4320,
+  "lezerRuw": "{\"oordeel\":\"weiger\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00036547,
+  "reden": "Daar kan ik niet op zoeken: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, gezondheid, vegan of prijs. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "x100",
+  "soort": "weiger",
+  "vraag": "Zoek een gerecht zonder conserveringsmiddelen in welk product dan ook.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Additieven van producten zijn niet vastgelegd.",
+  "status": "niet-ondersteund",
+  "lezer": "model",
+  "lezerMs": 3636,
+  "lezerRuw": "{\"oordeel\":\"weiger\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00026607,
+  "reden": "Daar kan ik niet op zoeken: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, gezondheid, vegan of prijs. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ }
+]

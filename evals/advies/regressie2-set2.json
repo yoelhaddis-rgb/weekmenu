@@ -1,0 +1,4281 @@
+[
+ {
+  "id": "u001",
+  "soort": "duidelijk",
+  "vraag": "Italiaans in maximaal 35 minuutjes graag, maar bah ui!",
+  "relevant": [
+   "it-pasta-alla-norma",
+   "it-tomaat-mozzarella-pasta",
+   "it-spaghetti-arrabbiata",
+   "it-zalm-pasta-citroen"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 35,
+   "keuken": "italiaans",
+   "wel": [],
+   "niet": [
+    "ui"
+   ]
+  },
+  "toelichting": "Afkeer van ui geldt als uitsluiting.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3475,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":35,\"keuken\":\"italiaans\",\"wel\":[],\"niet\":[\"ui\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00026554000000000004,
+  "reden": null,
+  "treffers": [
+   "it-spaghetti-arrabbiata",
+   "it-tomaat-mozzarella-pasta",
+   "it-zalm-pasta-citroen"
+  ],
+  "bijna": [],
+  "ms": 4769,
+  "ruw": "{\"items\":[{\"id\":\"it-spaghetti-arrabbiata\",\"ingredienten\":[\"spaghetti\",\"tomatenblokjes\",\"rode_peper\",\"basilicum\"],\"keuken\":true,\"dieet\":false,\"tijd\":true},{\"id\":\"it-tomaat-mozzarella-pasta\",\"ingredienten\":[\"spaghetti\",\"tomaten\",\"mozzarella\",\"basilicum\"],\"keuken\":true,\"dieet\":false,\"tijd\":true},{\"id\":\"it-zalm-pasta-citroen\",\"ingredienten\":[\"spaghetti\",\"zalm\",\"room\",\"citroen\"],\"keuken\":true,\"dieet\":false,\"tijd\":true}]}",
+  "kosten": 0.0006966,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "it-spaghetti-arrabbiata",
+    "herkomst": "ai",
+    "uitleg": "Italiaans gerecht met spaghetti, tomatenblokjes, rode peper en basilicum (vers); klaar in 25 minuten."
+   },
+   {
+    "id": "it-tomaat-mozzarella-pasta",
+    "herkomst": "ai",
+    "uitleg": "Italiaans gerecht met spaghetti, tomaten, mozzarella en basilicum (vers); klaar in 25 minuten."
+   },
+   {
+    "id": "it-zalm-pasta-citroen",
+    "herkomst": "ai",
+    "uitleg": "Italiaans gerecht met spaghetti, zalmfilet, kookroom en citroen; klaar in 25 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u002",
+  "soort": "duidelijk",
+  "vraag": "Van kaas gruwel ik, heb je wat Mexicaans dat binnen 40 min klaar is?",
+  "relevant": [
+   "mx-burrito-bowl",
+   "mx-chili-sin-carne",
+   "mx-guacamole-wraps"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 40,
+   "keuken": "mexicaans",
+   "wel": [],
+   "niet": [
+    "parmezaan",
+    "mozzarella",
+    "geraspte_kaas",
+    "feta"
+   ]
+  },
+  "toelichting": "Alle kaasvarianten uitgesloten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 4422,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":40,\"keuken\":\"mexicaans\",\"wel\":[],\"niet\":[\"parmezaan\",\"mozzarella\",\"feta\",\"geraspte_kaas\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00035163,
+  "reden": null,
+  "treffers": [
+   "mx-guacamole-wraps",
+   "mx-burrito-bowl",
+   "mx-chili-sin-carne"
+  ],
+  "bijna": [],
+  "ms": 4724,
+  "ruw": "{\"items\":[{\"id\":\"mx-guacamole-wraps\",\"ingredienten\":[\"wraps\",\"avocado\",\"zwarte_bonen\",\"tomaten\"],\"keuken\":true,\"dieet\":false,\"tijd\":true},{\"id\":\"mx-burrito-bowl\",\"ingredienten\":[\"rijst\",\"zwarte_bonen\",\"mais\",\"avocado\"],\"keuken\":true,\"dieet\":false,\"tijd\":true},{\"id\":\"mx-chili-sin-carne\",\"ingredienten\":[\"kidneybonen\",\"tomatenblokjes\",\"paprika\",\"mais\"],\"keuken\":true,\"dieet\":false,\"tijd\":true}]}",
+  "kosten": 0.0006863,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "mx-guacamole-wraps",
+    "herkomst": "ai",
+    "uitleg": "Mexicaans gerecht met tortilla wraps, avocado, zwarte bonen en tomaten; klaar in 20 minuten."
+   },
+   {
+    "id": "mx-burrito-bowl",
+    "herkomst": "ai",
+    "uitleg": "Mexicaans gerecht met rijst, zwarte bonen, mais en avocado; klaar in 30 minuten."
+   },
+   {
+    "id": "mx-chili-sin-carne",
+    "herkomst": "ai",
+    "uitleg": "Mexicaans gerecht met kidneybonen, tomatenblokjes, paprika en mais; klaar in 40 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u003",
+  "soort": "duidelijk",
+  "vraag": "Die ketjap mag je achterwege laten, heb je Aziatisch in max 35 minuten?",
+  "relevant": [
+   "az-roerbak-noedels",
+   "az-thaise-rode-curry",
+   "az-kokos-groentecurry"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 35,
+   "keuken": "aziatisch",
+   "wel": [],
+   "niet": [
+    "ketjap"
+   ]
+  },
+  "toelichting": "De zoekvraag sluit ketjap uit.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3830,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":35,\"keuken\":\"aziatisch\",\"wel\":[],\"niet\":[\"ketjap\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.0003026,
+  "reden": null,
+  "treffers": [
+   "az-roerbak-noedels",
+   "az-kokos-groentecurry",
+   "az-thaise-rode-curry"
+  ],
+  "bijna": [],
+  "ms": 4406,
+  "ruw": "{\"items\":[{\"id\":\"az-roerbak-noedels\",\"ingredienten\":[\"mienoedels\",\"ei\",\"gember\",\"sojasaus\"],\"keuken\":true,\"dieet\":false,\"tijd\":true},{\"id\":\"az-kokos-groentecurry\",\"ingredienten\":[\"kokosmelk\",\"rode_currypasta\",\"rijst\",\"paprika\"],\"keuken\":true,\"dieet\":false,\"tijd\":true},{\"id\":\"az-thaise-rode-curry\",\"ingredienten\":[\"kokosmelk\",\"rode_currypasta\",\"kipfilet\",\"rijst\"],\"keuken\":true,\"dieet\":false,\"tijd\":true}]}",
+  "kosten": 0.0006567000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-roerbak-noedels",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met mie noedels, eieren, verse gember en sojasaus; klaar in 25 minuten."
+   },
+   {
+    "id": "az-kokos-groentecurry",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met kokosmelk, rode currypasta, rijst en paprika; klaar in 30 minuten."
+   },
+   {
+    "id": "az-thaise-rode-curry",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met kokosmelk, rode currypasta, kipfilet en rijst; klaar in 35 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u004",
+  "soort": "duidelijk",
+  "vraag": "Ik wil Grieks en vega binnen 55 min, olijven krijg ik echt niet weg.",
+  "relevant": [
+   "gr-gevulde-paprikas",
+   "gr-ovenschotel-aubergine-feta",
+   "gr-spinazie-feta-pita"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": 55,
+   "keuken": "grieks",
+   "wel": [],
+   "niet": [
+    "olijven"
+   ]
+  },
+  "toelichting": "De afkeer sluit olijven uit.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3253,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":55,\"keuken\":\"grieks\",\"wel\":[],\"niet\":[\"olijven\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00023711,
+  "reden": null,
+  "treffers": [
+   "gr-spinazie-feta-pita",
+   "gr-gevulde-paprikas",
+   "gr-ovenschotel-aubergine-feta"
+  ],
+  "bijna": [],
+  "ms": 3483,
+  "ruw": "{\"items\":[{\"id\":\"gr-spinazie-feta-pita\",\"ingredienten\":[\"spinazie\",\"feta\",\"ei\",\"pitabroodjes\"],\"keuken\":true,\"dieet\":true,\"tijd\":true},{\"id\":\"gr-gevulde-paprikas\",\"ingredienten\":[\"paprika\",\"rijst\",\"tomatenblokjes\",\"feta\"],\"keuken\":true,\"dieet\":true,\"tijd\":true},{\"id\":\"gr-ovenschotel-aubergine-feta\",\"ingredienten\":[\"aubergine\",\"courgette\",\"tomatenblokjes\",\"feta\"],\"keuken\":true,\"dieet\":true,\"tijd\":true}]}",
+  "kosten": 0.0005601,
+  "modelStatus": "deels",
+  "items": [
+   {
+    "id": "gr-spinazie-feta-pita",
+    "herkomst": "vast",
+    "uitleg": "Geen olijven in de ingrediëntenlijst; keuken: grieks; vegetarisch (geen vlees of vis in de ingrediëntenlijst); klaar in 35 minuten.",
+    "afkeuring": "vreemd ingrediënt"
+   },
+   {
+    "id": "gr-gevulde-paprikas",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Grieks gerecht met paprika, rijst, tomatenblokjes en feta; klaar in 55 minuten."
+   },
+   {
+    "id": "gr-ovenschotel-aubergine-feta",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Grieks gerecht met aubergine, courgette, tomatenblokjes en feta; klaar in 55 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u005",
+  "soort": "duidelijk",
+  "vraag": "Iets Nederlands voor vanavond in max 40 minuten, melk is echt niks voor mij.",
+  "relevant": [
+   "nl-kip-champignonroomsaus"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 40,
+   "keuken": "nederlands",
+   "wel": [],
+   "niet": [
+    "melk"
+   ]
+  },
+  "toelichting": "Melk uitgesloten op smaak.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3161,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":40,\"keuken\":\"nederlands\",\"wel\":[],\"niet\":[\"melk\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00023711,
+  "reden": null,
+  "treffers": [
+   "nl-kip-champignonroomsaus"
+  ],
+  "bijna": [],
+  "ms": 3786,
+  "ruw": "{\"items\":[{\"id\":\"nl-kip-champignonroomsaus\",\"ingredienten\":[\"kipfilet\",\"champignons\",\"room\",\"aardappelen\"],\"keuken\":true,\"dieet\":false,\"tijd\":true}]}",
+  "kosten": 0.00045010000000000004,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "nl-kip-champignonroomsaus",
+    "herkomst": "ai",
+    "uitleg": "Nederlands gerecht met kipfilet, champignons, kookroom en aardappelen; klaar in 40 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u006",
+  "soort": "duidelijk",
+  "vraag": "Griekse yoghurt laat ik liever staan, wat heb je Turks tot 40 minuten?",
+  "relevant": [
+   "tr-menemen-pita",
+   "tr-kikkererwten-pilav",
+   "tr-linzensoep-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 40,
+   "keuken": "turks",
+   "wel": [],
+   "niet": [
+    "griekse_yoghurt"
+   ]
+  },
+  "toelichting": "Griekse yoghurt valt af.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3997,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":40,\"keuken\":\"turks\",\"wel\":[],\"niet\":[\"griekse_yoghurt\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00035211000000000004,
+  "reden": null,
+  "treffers": [
+   "tr-menemen-pita",
+   "tr-kikkererwten-pilav",
+   "tr-linzensoep-pita"
+  ],
+  "bijna": [],
+  "ms": 6378,
+  "ruw": "{\"items\":[{\"id\":\"tr-menemen-pita\",\"ingredienten\":[\"tomaten\",\"ei\",\"paprika\",\"paprikapoeder\"],\"keuken\":true,\"dieet\":false,\"tijd\":true},{\"id\":\"tr-kikkererwten-pilav\",\"ingredienten\":[\"kikkererwten\",\"bulgur\",\"komijn\",\"tomatenblokjes\"],\"keuken\":true,\"dieet\":false,\"tijd\":true},{\"id\":\"tr-linzensoep-pita\",\"ingredienten\":[\"rode_linzen\",\"komijn\",\"wortelen\",\"citroen\"],\"keuken\":true,\"dieet\":false,\"tijd\":true}]}",
+  "kosten": 0.0006656000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "tr-menemen-pita",
+    "herkomst": "ai",
+    "uitleg": "Turks gerecht met tomaten, eieren, paprika en paprikapoeder; klaar in 25 minuten."
+   },
+   {
+    "id": "tr-kikkererwten-pilav",
+    "herkomst": "ai",
+    "uitleg": "Turks gerecht met kikkererwten, bulgur, komijn (gemalen) en tomatenblokjes; klaar in 35 minuten."
+   },
+   {
+    "id": "tr-linzensoep-pita",
+    "herkomst": "ai",
+    "uitleg": "Turks gerecht met rode linzen, komijn (gemalen), wortelen en citroen; klaar in 40 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u007",
+  "soort": "duidelijk",
+  "vraag": "Ik trek die gembersmaak echt slecht, kan je Indiaas doen in max 40 min?",
+  "relevant": [
+   "in-kikkererwtencurry"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 40,
+   "keuken": "indiaas",
+   "wel": [],
+   "niet": [
+    "gember"
+   ]
+  },
+  "toelichting": "Smaakafkeer van gember.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3834,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":40,\"keuken\":\"indiaas\",\"wel\":[],\"niet\":[\"gember\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00032211,
+  "reden": null,
+  "treffers": [
+   "in-kikkererwtencurry"
+  ],
+  "bijna": [],
+  "ms": 6087,
+  "ruw": "{\"items\":[{\"id\":\"in-kikkererwtencurry\",\"ingredienten\":[\"kikkererwten\",\"kokosmelk\",\"currypoeder\",\"spinazie\"],\"keuken\":true,\"dieet\":false,\"tijd\":true}]}",
+  "kosten": 0.0005015,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "in-kikkererwtencurry",
+    "herkomst": "ai",
+    "uitleg": "Indiaas gerecht met kikkererwten, kokosmelk, currypoeder en spinazie (vers); klaar in 30 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u008",
+  "soort": "duidelijk",
+  "vraag": "Geef me iets Grieks met feta alsjeblieft, alleen die knoflook hoeft voor mij echt niet.",
+  "relevant": [
+   "gr-griekse-salade-pita",
+   "gr-gevulde-paprikas",
+   "gr-kip-feta-oven",
+   "gr-spinazie-feta-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "grieks",
+   "wel": [
+    "feta"
+   ],
+   "niet": [
+    "knoflook"
+   ]
+  },
+  "toelichting": "Feta vereist en knoflook uitgesloten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 4072,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"grieks\",\"wel\":[[\"feta\"]],\"niet\":[\"knoflook\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00036018,
+  "reden": null,
+  "treffers": [
+   "gr-griekse-salade-pita",
+   "gr-gevulde-paprikas",
+   "gr-kip-feta-oven"
+  ],
+  "bijna": [],
+  "ms": 5920,
+  "ruw": "{\"items\":[{\"id\":\"gr-griekse-salade-pita\",\"ingredienten\":[\"feta\",\"komkommer\",\"tomaten\",\"olijven\"],\"keuken\":true,\"dieet\":false,\"tijd\":false},{\"id\":\"gr-gevulde-paprikas\",\"ingredienten\":[\"feta\",\"paprika\",\"rijst\",\"tomatenblokjes\"],\"keuken\":true,\"dieet\":false,\"tijd\":false},{\"id\":\"gr-kip-feta-oven\",\"ingredienten\":[\"feta\",\"kipfilet\",\"courgette\",\"tomaten\"],\"keuken\":true,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0006238000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "gr-griekse-salade-pita",
+    "herkomst": "ai",
+    "uitleg": "Grieks gerecht met feta, komkommer, tomaten en olijven."
+   },
+   {
+    "id": "gr-gevulde-paprikas",
+    "herkomst": "ai",
+    "uitleg": "Grieks gerecht met feta, paprika, rijst en tomatenblokjes."
+   },
+   {
+    "id": "gr-kip-feta-oven",
+    "herkomst": "ai",
+    "uitleg": "Grieks gerecht met feta, kipfilet, courgette en tomaten."
+   }
+  ]
+ },
+ {
+  "id": "u009",
+  "soort": "duidelijk",
+  "vraag": "Ei sla ik liever over, heb je iets Aziatisch pescotarisch in maximaal 35 min?",
+  "relevant": [
+   "az-kokos-groentecurry",
+   "az-zalm-teriyaki"
+  ],
+  "eisen": {
+   "dieet": "pescotarisch",
+   "maxMinuten": 35,
+   "keuken": "aziatisch",
+   "wel": [],
+   "niet": [
+    "ei"
+   ]
+  },
+  "toelichting": "Ei vervalt bij de Aziatische pescotarische selectie.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3679,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"pescotarisch\",\"maxMinuten\":35,\"keuken\":\"aziatisch\",\"wel\":[],\"niet\":[\"ei\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00030764,
+  "reden": null,
+  "treffers": [
+   "az-kokos-groentecurry",
+   "az-zalm-teriyaki"
+  ],
+  "bijna": [],
+  "ms": 5317,
+  "ruw": "{\"items\":[{\"id\":\"az-kokos-groentecurry\",\"ingredienten\":[\"kokosmelk\",\"rode_currypasta\",\"paprika\"],\"keuken\":true,\"dieet\":true,\"tijd\":true},{\"id\":\"az-zalm-teriyaki\",\"ingredienten\":[\"zalm\",\"ketjap\",\"gember\",\"sojasaus\"],\"keuken\":true,\"dieet\":true,\"tijd\":true}]}",
+  "kosten": 0.0005544,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-kokos-groentecurry",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Aziatisch gerecht met kokosmelk, rode currypasta en paprika; klaar in 30 minuten."
+   },
+   {
+    "id": "az-zalm-teriyaki",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met zalmfilet, ketjap manis, verse gember en sojasaus; klaar in 30 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u010",
+  "soort": "duidelijk",
+  "vraag": "Stuur iets Mexicaans in een halfuur, die verse paprika mag je van mij thuislaten.",
+  "relevant": [
+   "mx-burrito-bowl",
+   "mx-tacos-gehakt",
+   "mx-guacamole-wraps"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 30,
+   "keuken": "mexicaans",
+   "wel": [],
+   "niet": [
+    "paprika"
+   ]
+  },
+  "toelichting": "Verse paprika uitgesloten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3219,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":30,\"keuken\":\"mexicaans\",\"wel\":[],\"niet\":[\"paprika\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00027713,
+  "reden": null,
+  "treffers": [
+   "mx-guacamole-wraps",
+   "mx-burrito-bowl",
+   "mx-tacos-gehakt"
+  ],
+  "bijna": [],
+  "ms": 5946,
+  "ruw": "{\"items\":[{\"id\":\"mx-guacamole-wraps\",\"ingredienten\":[\"avocado\",\"zwarte_bonen\",\"wraps\",\"limoen\"],\"keuken\":true,\"dieet\":false,\"tijd\":true},{\"id\":\"mx-burrito-bowl\",\"ingredienten\":[\"kruidenmix_mexicaans\",\"zwarte_bonen\",\"mais\",\"rijst\"],\"keuken\":true,\"dieet\":false,\"tijd\":true},{\"id\":\"mx-tacos-gehakt\",\"ingredienten\":[\"gehakt\",\"kruidenmix_mexicaans\",\"wraps\",\"geraspte_kaas\"],\"keuken\":true,\"dieet\":false,\"tijd\":true}]}",
+  "kosten": 0.0007789,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "mx-guacamole-wraps",
+    "herkomst": "ai",
+    "uitleg": "Mexicaans gerecht met avocado, zwarte bonen, tortilla wraps en limoen; klaar in 20 minuten."
+   },
+   {
+    "id": "mx-burrito-bowl",
+    "herkomst": "ai",
+    "uitleg": "Mexicaans gerecht met mexicaanse kruidenmix, zwarte bonen, mais en rijst; klaar in 30 minuten."
+   },
+   {
+    "id": "mx-tacos-gehakt",
+    "herkomst": "ai",
+    "uitleg": "Mexicaans gerecht met rundergehakt, mexicaanse kruidenmix, tortilla wraps en geraspte kaas; klaar in 30 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u011",
+  "soort": "duidelijk",
+  "vraag": "Vissmaak is niks voor mij, Italiaans in 25 minuutjes max graag.",
+  "relevant": [
+   "it-tomaat-mozzarella-pasta",
+   "it-spaghetti-arrabbiata",
+   "it-pasta-champignon-room"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 25,
+   "keuken": "italiaans",
+   "wel": [],
+   "niet": [
+    "zalm"
+   ]
+  },
+  "toelichting": "Zalm is het visingrediënt in de catalogus.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 4213,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":25,\"keuken\":\"italiaans\",\"wel\":[],\"niet\":[\"zalm\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00037108,
+  "reden": null,
+  "treffers": [
+   "it-pasta-champignon-room",
+   "it-spaghetti-arrabbiata",
+   "it-tomaat-mozzarella-pasta"
+  ],
+  "bijna": [],
+  "ms": 5747,
+  "ruw": "{\"items\":[{\"id\":\"it-pasta-champignon-room\",\"ingredienten\":[\"spaghetti\",\"champignons\",\"room\"],\"keuken\":true,\"dieet\":false,\"tijd\":true},{\"id\":\"it-spaghetti-arrabbiata\",\"ingredienten\":[\"rode_peper\",\"tomatenblokjes\",\"basilicum\"],\"keuken\":true,\"dieet\":false,\"tijd\":true},{\"id\":\"it-tomaat-mozzarella-pasta\",\"ingredienten\":[\"tomaten\",\"mozzarella\",\"basilicum\"],\"keuken\":true,\"dieet\":false,\"tijd\":true}]}",
+  "kosten": 0.0006670000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "it-pasta-champignon-room",
+    "herkomst": "ai",
+    "uitleg": "Italiaans gerecht met spaghetti, champignons en kookroom; klaar in 25 minuten."
+   },
+   {
+    "id": "it-spaghetti-arrabbiata",
+    "herkomst": "ai",
+    "uitleg": "Italiaans gerecht met rode peper, tomatenblokjes en basilicum (vers); klaar in 25 minuten."
+   },
+   {
+    "id": "it-tomaat-mozzarella-pasta",
+    "herkomst": "ai",
+    "uitleg": "Italiaans gerecht met tomaten, mozzarella en basilicum (vers); klaar in 25 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u012",
+  "soort": "duidelijk",
+  "vraag": "Heb je Turks met tomatenblokjes uit blik, vlees mag je overslaan.",
+  "relevant": [
+   "tr-kikkererwten-pilav",
+   "tr-linzensoep-pita",
+   "tr-gevulde-paprika-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "turks",
+   "wel": [
+    "tomatenblokjes"
+   ],
+   "niet": [
+    "kipfilet",
+    "rookworst",
+    "gehakt"
+   ]
+  },
+  "toelichting": "De drie vleessoorten zijn uitgesloten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 6430,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"turks\",\"wel\":[[\"tomatenblokjes\"]],\"niet\":[\"kipfilet\",\"gehakt\",\"rookworst\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.0006340800000000001,
+  "reden": null,
+  "treffers": [
+   "tr-kikkererwten-pilav",
+   "tr-gevulde-paprika-bulgur",
+   "tr-linzensoep-pita"
+  ],
+  "bijna": [],
+  "ms": 5270,
+  "ruw": "{\"items\":[{\"id\":\"tr-kikkererwten-pilav\",\"ingredienten\":[\"tomatenblokjes\",\"kikkererwten\",\"bulgur\"],\"keuken\":true,\"dieet\":false,\"tijd\":false},{\"id\":\"tr-gevulde-paprika-bulgur\",\"ingredienten\":[\"tomatenblokjes\",\"bulgur\",\"griekse_yoghurt\"],\"keuken\":true,\"dieet\":false,\"tijd\":false},{\"id\":\"tr-linzensoep-pita\",\"ingredienten\":[\"tomatenblokjes\",\"rode_linzen\",\"pita\"],\"keuken\":true,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0007166,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "tr-kikkererwten-pilav",
+    "herkomst": "ai",
+    "uitleg": "Turks gerecht met tomatenblokjes, kikkererwten en bulgur."
+   },
+   {
+    "id": "tr-gevulde-paprika-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Turks gerecht met tomatenblokjes, bulgur en griekse yoghurt."
+   },
+   {
+    "id": "tr-linzensoep-pita",
+    "herkomst": "ai",
+    "uitleg": "Turks gerecht met tomatenblokjes, rode linzen en pitabroodjes."
+   }
+  ]
+ },
+ {
+  "id": "u013",
+  "soort": "duidelijk",
+  "vraag": "Vega vanavond aub, ik heb hooguit 25 min.",
+  "relevant": [
+   "it-tomaat-mozzarella-pasta",
+   "az-roerbak-noedels",
+   "it-spaghetti-arrabbiata",
+   "gr-griekse-salade-pita",
+   "tr-menemen-pita",
+   "it-pasta-champignon-room",
+   "mx-guacamole-wraps"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": 25,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Vegetarisch en maximaal 25 minuten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3507,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":25,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00026999,
+  "reden": null,
+  "treffers": [
+   "gr-griekse-salade-pita",
+   "mx-guacamole-wraps",
+   "az-roerbak-noedels"
+  ],
+  "bijna": [],
+  "ms": 5533,
+  "ruw": "{\"items\":[{\"id\":\"gr-griekse-salade-pita\",\"ingredienten\":[\"feta\",\"olijven\",\"komkommer\",\"pita\"],\"keuken\":false,\"dieet\":true,\"tijd\":true},{\"id\":\"mx-guacamole-wraps\",\"ingredienten\":[\"avocado\",\"zwarte_bonen\",\"wraps\",\"limoen\"],\"keuken\":false,\"dieet\":true,\"tijd\":true},{\"id\":\"az-roerbak-noedels\",\"ingredienten\":[\"mienoedels\",\"wokgroente\",\"sojasaus\",\"gember\"],\"keuken\":false,\"dieet\":true,\"tijd\":true}]}",
+  "kosten": 0.0006143,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "gr-griekse-salade-pita",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met feta, olijven, komkommer en pitabroodjes; klaar in 20 minuten."
+   },
+   {
+    "id": "mx-guacamole-wraps",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met avocado, zwarte bonen, tortilla wraps en limoen; klaar in 20 minuten."
+   },
+   {
+    "id": "az-roerbak-noedels",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met mie noedels, wokgroente, sojasaus en verse gember; klaar in 25 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u014",
+  "soort": "duidelijk",
+  "vraag": "Doe maar pescotarisch met gewone rijst, max 35 minuutjes.",
+  "relevant": [
+   "az-nasi-goreng",
+   "mx-burrito-bowl",
+   "in-kikkererwtencurry",
+   "az-kokos-groentecurry",
+   "az-zalm-teriyaki",
+   "gr-zalm-citroen-rijst"
+  ],
+  "eisen": {
+   "dieet": "pescotarisch",
+   "maxMinuten": 35,
+   "keuken": null,
+   "wel": [
+    "rijst"
+   ],
+   "niet": []
+  },
+  "toelichting": "Gewone rijst en pescotarisch binnen de tijd.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3584,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"pescotarisch\",\"maxMinuten\":35,\"keuken\":null,\"wel\":[[\"rijst\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00028155,
+  "reden": null,
+  "treffers": [
+   "az-kokos-groentecurry",
+   "gr-zalm-citroen-rijst",
+   "az-zalm-teriyaki"
+  ],
+  "bijna": [],
+  "ms": 6766,
+  "ruw": "{\"items\":[{\"id\":\"az-kokos-groentecurry\",\"ingredienten\":[\"rijst\",\"kokosmelk\",\"rode_currypasta\",\"paprika\"],\"keuken\":false,\"dieet\":true,\"tijd\":true},{\"id\":\"gr-zalm-citroen-rijst\",\"ingredienten\":[\"rijst\",\"zalm\",\"citroen\",\"oregano\"],\"keuken\":false,\"dieet\":true,\"tijd\":true},{\"id\":\"az-zalm-teriyaki\",\"ingredienten\":[\"rijst\",\"zalm\",\"ketjap\",\"broccoli\"],\"keuken\":false,\"dieet\":true,\"tijd\":true}]}",
+  "kosten": 0.0007035,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-kokos-groentecurry",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met rijst, kokosmelk, rode currypasta en paprika; klaar in 30 minuten."
+   },
+   {
+    "id": "gr-zalm-citroen-rijst",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rijst, zalmfilet, citroen en oregano (gedroogd); klaar in 35 minuten."
+   },
+   {
+    "id": "az-zalm-teriyaki",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rijst, zalmfilet, ketjap manis en broccoli; klaar in 30 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u015",
+  "soort": "duidelijk",
+  "vraag": "Heb je iets Grieks met citroentje én oregano?",
+  "relevant": [
+   "gr-kip-gyros",
+   "gr-zalm-citroen-rijst"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "grieks",
+   "wel": [
+    "citroen",
+    "oregano"
+   ],
+   "niet": []
+  },
+  "toelichting": "Beide ingrediënten in de Griekse keuken.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3206,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"grieks\",\"wel\":[[\"citroen\"],[\"oregano\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00027596,
+  "reden": null,
+  "treffers": [
+   "gr-zalm-citroen-rijst",
+   "gr-kip-gyros"
+  ],
+  "bijna": [],
+  "ms": 5438,
+  "ruw": "{\"items\":[{\"id\":\"gr-zalm-citroen-rijst\",\"ingredienten\":[\"citroen\",\"oregano\",\"zalmfilet\"],\"keuken\":true,\"dieet\":false,\"tijd\":false},{\"id\":\"gr-kip-gyros\",\"ingredienten\":[\"citroen\",\"oregano\",\"kipfilet\",\"griekse_yoghurt\"],\"keuken\":true,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0004927,
+  "modelStatus": "deels",
+  "items": [
+   {
+    "id": "gr-zalm-citroen-rijst",
+    "herkomst": "vast",
+    "uitleg": "Bevat citroen en oregano (gedroogd); keuken: grieks.",
+    "afkeuring": "vreemd ingrediënt"
+   },
+   {
+    "id": "gr-kip-gyros",
+    "herkomst": "ai",
+    "uitleg": "Grieks gerecht met citroen, oregano (gedroogd), kipfilet en griekse yoghurt."
+   }
+  ]
+ },
+ {
+  "id": "u016",
+  "soort": "duidelijk",
+  "vraag": "Indiaas vegetarisch met kokosmelk en spinazie, graag.",
+  "relevant": [
+   "in-linzendal-spinazie",
+   "in-kikkererwtencurry"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": "indiaas",
+   "wel": [
+    "kokosmelk",
+    "spinazie"
+   ],
+   "niet": []
+  },
+  "toelichting": "Beide ingrediënten in een vegetarisch Indiaas recept.",
+  "status": "gevonden",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [
+   "in-kikkererwtencurry",
+   "in-linzendal-spinazie"
+  ],
+  "bijna": [],
+  "ms": 4126,
+  "ruw": "{\"items\":[{\"id\":\"in-kikkererwtencurry\",\"ingredienten\":[\"kokosmelk\",\"spinazie\",\"kikkererwten\"],\"keuken\":true,\"dieet\":true,\"tijd\":false},{\"id\":\"in-linzendal-spinazie\",\"ingredienten\":[\"kokosmelk\",\"spinazie\",\"rode_linzen\"],\"keuken\":true,\"dieet\":true,\"tijd\":false}]}",
+  "kosten": 0.000518,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "in-kikkererwtencurry",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Indiaas gerecht met kokosmelk, spinazie (vers) en kikkererwten."
+   },
+   {
+    "id": "in-linzendal-spinazie",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Indiaas gerecht met kokosmelk, spinazie (vers) en rode linzen."
+   }
+  ]
+ },
+ {
+  "id": "u017",
+  "soort": "duidelijk",
+  "vraag": "Iets met brokkoli dat ik in een halfuurtje kan maken?",
+  "relevant": [
+   "az-zalm-teriyaki"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 30,
+   "keuken": null,
+   "wel": [
+    "broccoli"
+   ],
+   "niet": []
+  },
+  "toelichting": "Broccoli binnen 30 minuten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3711,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":30,\"keuken\":null,\"wel\":[[\"broccoli\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00029202000000000004,
+  "reden": null,
+  "treffers": [
+   "az-zalm-teriyaki"
+  ],
+  "bijna": [],
+  "ms": 5110,
+  "ruw": "{\"items\":[{\"id\":\"az-zalm-teriyaki\",\"ingredienten\":[\"broccoli\",\"zalm\",\"ketjap\"],\"keuken\":false,\"dieet\":false,\"tijd\":true}]}",
+  "kosten": 0.000386,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-zalm-teriyaki",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met broccoli, zalmfilet en ketjap manis; klaar in 30 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u018",
+  "soort": "duidelijk",
+  "vraag": "Iets Hollands met aardappeltjes en champiogns svp.",
+  "relevant": [
+   "nl-kip-champignonroomsaus",
+   "nl-champignon-kaas-oven"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "nederlands",
+   "wel": [
+    "aardappelen",
+    "champignons"
+   ],
+   "niet": []
+  },
+  "toelichting": "Beide ingrediënten in de Nederlandse keuken.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3407,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"nederlands\",\"wel\":[[\"aardappelen\"],[\"champignons\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00030499,
+  "reden": null,
+  "treffers": [
+   "nl-champignon-kaas-oven",
+   "nl-kip-champignonroomsaus"
+  ],
+  "bijna": [],
+  "ms": 5759,
+  "ruw": "{\"items\":[{\"id\":\"nl-champignon-kaas-oven\",\"ingredienten\":[\"aardappelen\",\"champignons\",\"geraspte_kaas\"],\"keuken\":true,\"dieet\":false,\"tijd\":false},{\"id\":\"nl-kip-champignonroomsaus\",\"ingredienten\":[\"aardappelen\",\"champignons\",\"kipfilet\"],\"keuken\":true,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0005068000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "nl-champignon-kaas-oven",
+    "herkomst": "ai",
+    "uitleg": "Nederlands gerecht met aardappelen, champignons en geraspte kaas."
+   },
+   {
+    "id": "nl-kip-champignonroomsaus",
+    "herkomst": "ai",
+    "uitleg": "Nederlands gerecht met aardappelen, champignons en kipfilet."
+   }
+  ]
+ },
+ {
+  "id": "u019",
+  "soort": "duidelijk",
+  "vraag": "Ik wil iets met limoen en avocado, kan dat?",
+  "relevant": [
+   "mx-burrito-bowl",
+   "mx-guacamole-wraps"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "limoen",
+    "avocado"
+   ],
+   "niet": []
+  },
+  "toelichting": "Beide ingrediënten vereist.",
+  "status": "gevonden",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [
+   "mx-burrito-bowl",
+   "mx-guacamole-wraps"
+  ],
+  "bijna": [],
+  "ms": 4228,
+  "ruw": "{\"items\":[{\"id\":\"mx-burrito-bowl\",\"ingredienten\":[\"limoen\",\"avocado\",\"zwarte_bonen\",\"rijst\"],\"keuken\":true,\"dieet\":true,\"tijd\":false},{\"id\":\"mx-guacamole-wraps\",\"ingredienten\":[\"limoen\",\"avocado\",\"zwarte_bonen\",\"wraps\"],\"keuken\":true,\"dieet\":true,\"tijd\":true}]}",
+  "kosten": 0.000343,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "mx-burrito-bowl",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Mexicaans gerecht met limoen, avocado, zwarte bonen en rijst."
+   },
+   {
+    "id": "mx-guacamole-wraps",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Mexicaans gerecht met limoen, avocado, zwarte bonen en tortilla wraps; klaar in 20 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u020",
+  "soort": "duidelijk",
+  "vraag": "Heb je wat met courzjette voor max drie kwartier?",
+  "relevant": [
+   "gr-zalm-citroen-rijst"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 45,
+   "keuken": null,
+   "wel": [
+    "courgette"
+   ],
+   "niet": []
+  },
+  "toelichting": "Courgette binnen 45 minuten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3061,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":45,\"keuken\":null,\"wel\":[[\"courgette\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00023447000000000002,
+  "reden": null,
+  "treffers": [
+   "gr-zalm-citroen-rijst"
+  ],
+  "bijna": [],
+  "ms": 3679,
+  "ruw": "{\"items\":[{\"id\":\"gr-zalm-citroen-rijst\",\"ingredienten\":[\"courgette\",\"zalm\",\"citroen\",\"rijst\"],\"keuken\":false,\"dieet\":false,\"tijd\":true}]}",
+  "kosten": 0.0003681,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "gr-zalm-citroen-rijst",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met courgette, zalmfilet, citroen en rijst; klaar in 35 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u021",
+  "soort": "duidelijk",
+  "vraag": "Wat kan ik maken met spagetti én een citroentje erin?",
+  "relevant": [
+   "it-zalm-pasta-citroen"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "spaghetti",
+    "citroen"
+   ],
+   "niet": []
+  },
+  "toelichting": "Spaghetti en citroen samen.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3862,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"spaghetti\"],[\"citroen\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00030749,
+  "reden": null,
+  "treffers": [
+   "it-zalm-pasta-citroen"
+  ],
+  "bijna": [],
+  "ms": 5159,
+  "ruw": "{\"items\":[{\"id\":\"it-zalm-pasta-citroen\",\"ingredienten\":[\"spaghetti\",\"citroen\",\"zalm\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.00039630000000000004,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "it-zalm-pasta-citroen",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met spaghetti, citroen en zalmfilet."
+   }
+  ]
+ },
+ {
+  "id": "u022",
+  "soort": "duidelijk",
+  "vraag": "Iets met komijn maar dan zonder bulgur aub.",
+  "relevant": [
+   "tr-linzensoep-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "komijn"
+   ],
+   "niet": [
+    "bulgur"
+   ]
+  },
+  "toelichting": "Komijn vereist en bulgur uitgesloten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 4668,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"komijn\"]],\"niet\":[\"bulgur\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00039447000000000006,
+  "reden": null,
+  "treffers": [
+   "tr-linzensoep-pita"
+  ],
+  "bijna": [],
+  "ms": 4363,
+  "ruw": "{\"items\":[{\"id\":\"tr-linzensoep-pita\",\"ingredienten\":[\"komijn\",\"rode_linzen\",\"tomatenblokjes\",\"pita\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0004944999999999999,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "tr-linzensoep-pita",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met komijn (gemalen), rode linzen, tomatenblokjes en pitabroodjes."
+   }
+  ]
+ },
+ {
+  "id": "u023",
+  "soort": "duidelijk",
+  "vraag": "Wat Hollands met een eitje erin binnen drie kwartier graag.",
+  "relevant": [
+   "nl-hutspot-gehaktbal",
+   "nl-spinaziestamppot-ei"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 45,
+   "keuken": "nederlands",
+   "wel": [
+    "ei"
+   ],
+   "niet": []
+  },
+  "toelichting": "Nederlands met ei binnen 45 minuten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3103,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":45,\"keuken\":\"nederlands\",\"wel\":[[\"ei\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00024752,
+  "reden": null,
+  "treffers": [
+   "nl-spinaziestamppot-ei",
+   "nl-hutspot-gehaktbal"
+  ],
+  "bijna": [],
+  "ms": 4833,
+  "ruw": "{\"items\":[{\"id\":\"nl-spinaziestamppot-ei\",\"ingredienten\":[\"ei\",\"spinazie\",\"aardappelen\"],\"keuken\":true,\"dieet\":false,\"tijd\":true},{\"id\":\"nl-hutspot-gehaktbal\",\"ingredienten\":[\"ei\",\"wortelen\",\"gehakt\",\"aardappelen\"],\"keuken\":true,\"dieet\":false,\"tijd\":true}]}",
+  "kosten": 0.0005452,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "nl-spinaziestamppot-ei",
+    "herkomst": "ai",
+    "uitleg": "Nederlands gerecht met eieren, spinazie (vers) en aardappelen; klaar in 35 minuten."
+   },
+   {
+    "id": "nl-hutspot-gehaktbal",
+    "herkomst": "ai",
+    "uitleg": "Nederlands gerecht met eieren, wortelen, rundergehakt en aardappelen; klaar in 45 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u024",
+  "soort": "duidelijk",
+  "vraag": "Met sojasaus maar niks met verse gember graag.",
+  "relevant": [
+   "az-nasi-goreng",
+   "az-bami-goreng-kip"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "sojasaus"
+   ],
+   "niet": [
+    "gember"
+   ]
+  },
+  "toelichting": "Sojasaus vereist en gember uitgesloten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 2998,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"sojasaus\"]],\"niet\":[\"gember\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00023495,
+  "reden": null,
+  "treffers": [
+   "az-nasi-goreng",
+   "az-bami-goreng-kip"
+  ],
+  "bijna": [],
+  "ms": 4790,
+  "ruw": "{\"items\":[{\"id\":\"az-nasi-goreng\",\"ingredienten\":[\"sojasaus\",\"rijst\",\"ei\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"az-bami-goreng-kip\",\"ingredienten\":[\"sojasaus\",\"mienoedels\",\"kipfilet\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0005516,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-nasi-goreng",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met sojasaus, rijst en eieren."
+   },
+   {
+    "id": "az-bami-goreng-kip",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met sojasaus, mie noedels en kipfilet."
+   }
+  ]
+ },
+ {
+  "id": "u025",
+  "soort": "duidelijk",
+  "vraag": "Ik zoek Mexicaans met mais, die zwarte bonen sla ik over.",
+  "relevant": [
+   "mx-chili-sin-carne"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "mexicaans",
+   "wel": [
+    "mais"
+   ],
+   "niet": [
+    "zwarte_bonen"
+   ]
+  },
+  "toelichting": "Mais vereist en zwarte bonen uitgesloten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3164,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"mexicaans\",\"wel\":[[\"mais\"]],\"niet\":[\"zwarte_bonen\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00026406,
+  "reden": null,
+  "treffers": [
+   "mx-chili-sin-carne"
+  ],
+  "bijna": [],
+  "ms": 3896,
+  "ruw": "{\"items\":[{\"id\":\"mx-chili-sin-carne\",\"ingredienten\":[\"mais\",\"kidneybonen\",\"tomatenblokjes\",\"paprika\"],\"keuken\":true,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.00041620000000000003,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "mx-chili-sin-carne",
+    "herkomst": "ai",
+    "uitleg": "Mexicaans gerecht met mais, kidneybonen, tomatenblokjes en paprika."
+   }
+  ]
+ },
+ {
+  "id": "u026",
+  "soort": "duidelijk",
+  "vraag": "Doe mij maar Grieks pescotarisch en hooguit 35 minuten werk.",
+  "relevant": [
+   "gr-griekse-salade-pita",
+   "gr-spinazie-feta-pita",
+   "gr-zalm-citroen-rijst"
+  ],
+  "eisen": {
+   "dieet": "pescotarisch",
+   "maxMinuten": 35,
+   "keuken": "grieks",
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Grieks en pescotarisch binnen de tijd.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3468,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"pescotarisch\",\"maxMinuten\":35,\"keuken\":\"grieks\",\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00027657,
+  "reden": null,
+  "treffers": [
+   "gr-griekse-salade-pita",
+   "gr-spinazie-feta-pita",
+   "gr-zalm-citroen-rijst"
+  ],
+  "bijna": [],
+  "ms": 6221,
+  "ruw": "{\"items\":[{\"id\":\"gr-griekse-salade-pita\",\"ingredienten\":[\"feta\",\"komkommer\",\"tomaten\",\"olijven\"],\"keuken\":true,\"dieet\":true,\"tijd\":true},{\"id\":\"gr-spinazie-feta-pita\",\"ingredienten\":[\"spinazie\",\"feta\",\"ei\",\"pita\"],\"keuken\":true,\"dieet\":true,\"tijd\":true},{\"id\":\"gr-zalm-citroen-rijst\",\"ingredienten\":[\"zalm\",\"citroen\",\"courgette\",\"rijst\"],\"keuken\":true,\"dieet\":true,\"tijd\":true}]}",
+  "kosten": 0.0006057,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "gr-griekse-salade-pita",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Grieks gerecht met feta, komkommer, tomaten en olijven; klaar in 20 minuten."
+   },
+   {
+    "id": "gr-spinazie-feta-pita",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Grieks gerecht met spinazie (vers), feta, eieren en pitabroodjes; klaar in 35 minuten."
+   },
+   {
+    "id": "gr-zalm-citroen-rijst",
+    "herkomst": "ai",
+    "uitleg": "Grieks gerecht met zalmfilet, citroen, courgette en rijst; klaar in 35 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u027",
+  "soort": "duidelijk",
+  "vraag": "Iets met boter én champignons, liever geen aardappels.",
+  "relevant": [
+   "it-risotto-champignon"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "boter",
+    "champignons"
+   ],
+   "niet": [
+    "aardappelen"
+   ]
+  },
+  "toelichting": "Beide ingrediënten vereist en aardappel uitgesloten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3228,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"boter\"],[\"champignons\"]],\"niet\":[\"aardappelen\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00026646,
+  "reden": null,
+  "treffers": [
+   "it-risotto-champignon"
+  ],
+  "bijna": [],
+  "ms": 4332,
+  "ruw": "{\"items\":[{\"id\":\"it-risotto-champignon\",\"ingredienten\":[\"boter\",\"champignons\",\"risottorijst\",\"parmezaan\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0003681,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "it-risotto-champignon",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met boter, champignons, risottorijst en parmezaanse kaas / grana padano."
+   }
+  ]
+ },
+ {
+  "id": "u028",
+  "soort": "duidelijk",
+  "vraag": "Graag iets met mozzarella, basilicum en knoflook.",
+  "relevant": [
+   "it-tomaat-mozzarella-pasta",
+   "it-kip-tomaat-mozzarella"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "mozzarella",
+    "basilicum",
+    "knoflook"
+   ],
+   "niet": []
+  },
+  "toelichting": "Alle drie ingrediënten vereist.",
+  "status": "gevonden",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [
+   "it-tomaat-mozzarella-pasta",
+   "it-kip-tomaat-mozzarella"
+  ],
+  "bijna": [],
+  "ms": 5967,
+  "ruw": "{\"items\":[{\"id\":\"it-tomaat-mozzarella-pasta\",\"ingredienten\":[\"mozzarella\",\"basilicum\",\"knoflook\",\"spaghetti\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"it-kip-tomaat-mozzarella\",\"ingredienten\":[\"mozzarella\",\"basilicum\",\"knoflook\",\"kipfilet\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0006414000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "it-tomaat-mozzarella-pasta",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met mozzarella, basilicum (vers), knoflook en spaghetti."
+   },
+   {
+    "id": "it-kip-tomaat-mozzarella",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met mozzarella, basilicum (vers), knoflook en kipfilet."
+   }
+  ]
+ },
+ {
+  "id": "u029",
+  "soort": "duidelijk",
+  "vraag": "Welke Indiase met naan heeft er geen kookroom in?",
+  "relevant": [
+   "in-aloo-gobi-naan"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "indiaas",
+   "wel": [
+    "naan"
+   ],
+   "niet": [
+    "room"
+   ]
+  },
+  "toelichting": "Naan vereist en kookroom uitgesloten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 4083,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"indiaas\",\"wel\":[[\"naan\"]],\"niet\":[\"room\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00037898,
+  "reden": null,
+  "treffers": [
+   "in-aloo-gobi-naan"
+  ],
+  "bijna": [],
+  "ms": 5052,
+  "ruw": "{\"items\":[{\"id\":\"in-aloo-gobi-naan\",\"ingredienten\":[\"naan\",\"aardappelen\",\"bloemkool\",\"currypoeder\"],\"keuken\":true,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0004593,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "in-aloo-gobi-naan",
+    "herkomst": "ai",
+    "uitleg": "Indiaas gerecht met naanbrood, aardappelen, bloemkool en currypoeder."
+   }
+  ]
+ },
+ {
+  "id": "u030",
+  "soort": "duidelijk",
+  "vraag": "Heb je iets met een verse rode peper erin, maximaal een halfuur?",
+  "relevant": [
+   "it-spaghetti-arrabbiata"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 30,
+   "keuken": null,
+   "wel": [
+    "rode_peper"
+   ],
+   "niet": []
+  },
+  "toelichting": "Verse rode peper binnen 30 minuten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3310,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":30,\"keuken\":null,\"wel\":[[\"rode_peper\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00026252999999999997,
+  "reden": null,
+  "treffers": [
+   "it-spaghetti-arrabbiata"
+  ],
+  "bijna": [],
+  "ms": 4456,
+  "ruw": "{\"items\":[{\"id\":\"it-spaghetti-arrabbiata\",\"ingredienten\":[\"rode_peper\",\"spaghetti\",\"tomatenblokjes\",\"parmezaan\"],\"keuken\":false,\"dieet\":false,\"tijd\":true}]}",
+  "kosten": 0.00046290000000000003,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "it-spaghetti-arrabbiata",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rode peper, spaghetti, tomatenblokjes en parmezaanse kaas / grana padano; klaar in 25 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u031",
+  "soort": "duidelijk",
+  "vraag": "Vegatarisch Grieks met een soort kaas, welke maakt me niks uit, max 35 min.",
+  "relevant": [
+   "gr-griekse-salade-pita",
+   "gr-spinazie-feta-pita"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": 35,
+   "keuken": "grieks",
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Keuze: feta, parmezaan, mozzarella of geraspte kaas.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 4518,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":35,\"keuken\":\"grieks\",\"wel\":[[\"parmezaan\",\"mozzarella\",\"geraspte_kaas\",\"feta\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00041012000000000004,
+  "reden": null,
+  "treffers": [
+   "gr-spinazie-feta-pita",
+   "gr-griekse-salade-pita"
+  ],
+  "bijna": [],
+  "ms": 4190,
+  "ruw": "{\"items\":[{\"id\":\"gr-spinazie-feta-pita\",\"ingredienten\":[\"feta\",\"spinazie\",\"ei\",\"pita\"],\"keuken\":true,\"dieet\":true,\"tijd\":true},{\"id\":\"gr-griekse-salade-pita\",\"ingredienten\":[\"feta\",\"komkommer\",\"tomaten\",\"olijven\"],\"keuken\":true,\"dieet\":true,\"tijd\":true}]}",
+  "kosten": 0.000446,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "gr-spinazie-feta-pita",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Grieks gerecht met feta, spinazie (vers), eieren en pitabroodjes; klaar in 35 minuten."
+   },
+   {
+    "id": "gr-griekse-salade-pita",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch Grieks gerecht met feta, komkommer, tomaten en olijven; klaar in 20 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u032",
+  "soort": "duidelijk",
+  "vraag": "Iets met vis, maakt me niet uit welke, zonder kookroom en in max 35 minuten?",
+  "relevant": [
+   "nl-zalm-puree-broccoli",
+   "az-zalm-teriyaki",
+   "gr-zalm-citroen-rijst",
+   "tr-zalm-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 35,
+   "keuken": null,
+   "wel": [],
+   "niet": [
+    "room"
+   ]
+  },
+  "toelichting": "Keuze: vissoort vrij, hier alleen zalm.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 5588,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":35,\"keuken\":null,\"wel\":[[\"zalm\"]],\"niet\":[\"room\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00053761,
+  "reden": null,
+  "treffers": [
+   "nl-zalm-puree-broccoli",
+   "gr-zalm-citroen-rijst",
+   "tr-zalm-bulgur"
+  ],
+  "bijna": [],
+  "ms": 4830,
+  "ruw": "{\"items\":[{\"id\":\"nl-zalm-puree-broccoli\",\"ingredienten\":[\"zalm\",\"aardappelen\",\"broccoli\"],\"keuken\":false,\"dieet\":false,\"tijd\":true},{\"id\":\"gr-zalm-citroen-rijst\",\"ingredienten\":[\"zalm\",\"citroen\",\"oregano\"],\"keuken\":false,\"dieet\":false,\"tijd\":true},{\"id\":\"tr-zalm-bulgur\",\"ingredienten\":[\"zalm\",\"bulgur\",\"griekse_yoghurt\"],\"keuken\":false,\"dieet\":false,\"tijd\":true}]}",
+  "kosten": 0.0006601,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "nl-zalm-puree-broccoli",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met zalmfilet, aardappelen en broccoli; klaar in 35 minuten."
+   },
+   {
+    "id": "gr-zalm-citroen-rijst",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met zalmfilet, citroen en oregano (gedroogd); klaar in 35 minuten."
+   },
+   {
+    "id": "tr-zalm-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met zalmfilet, bulgur en griekse yoghurt; klaar in 35 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u033",
+  "soort": "duidelijk",
+  "vraag": "Verse tomaten moeten erin, maar geen ui graag en max 25 min.",
+  "relevant": [
+   "it-tomaat-mozzarella-pasta"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 25,
+   "keuken": null,
+   "wel": [
+    "tomaten"
+   ],
+   "niet": [
+    "ui"
+   ]
+  },
+  "toelichting": "Verse tomaten vereist en ui uitgesloten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3179,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":25,\"keuken\":null,\"wel\":[[\"tomaten\"]],\"niet\":[\"ui\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00025204000000000003,
+  "reden": null,
+  "treffers": [
+   "it-tomaat-mozzarella-pasta"
+  ],
+  "bijna": [],
+  "ms": 4393,
+  "ruw": "{\"items\":[{\"id\":\"it-tomaat-mozzarella-pasta\",\"ingredienten\":[\"tomaten\",\"mozzarella\",\"basilicum\",\"spaghetti\"],\"keuken\":false,\"dieet\":false,\"tijd\":true}]}",
+  "kosten": 0.0004482,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "it-tomaat-mozzarella-pasta",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met tomaten, mozzarella, basilicum (vers) en spaghetti; klaar in 25 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u034",
+  "soort": "duidelijk",
+  "vraag": "Ik wil bulgur opmaken, wat lukt in max veertig minuten?",
+  "relevant": [
+   "tr-kofte-bulgur",
+   "tr-kip-kebab-bulgur",
+   "tr-kikkererwten-pilav",
+   "tr-zalm-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 40,
+   "keuken": null,
+   "wel": [
+    "bulgur"
+   ],
+   "niet": []
+  },
+  "toelichting": "Bulgur binnen 40 minuten.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 4337,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":40,\"keuken\":null,\"wel\":[[\"bulgur\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00037504,
+  "reden": null,
+  "treffers": [
+   "tr-kofte-bulgur",
+   "tr-zalm-bulgur",
+   "tr-kip-kebab-bulgur"
+  ],
+  "bijna": [],
+  "ms": 5286,
+  "ruw": "{\"items\":[{\"id\":\"tr-kofte-bulgur\",\"ingredienten\":[\"bulgur\",\"gehakt\",\"komijn\"],\"keuken\":false,\"dieet\":false,\"tijd\":true},{\"id\":\"tr-zalm-bulgur\",\"ingredienten\":[\"bulgur\",\"zalm\",\"citroen\"],\"keuken\":false,\"dieet\":false,\"tijd\":true},{\"id\":\"tr-kip-kebab-bulgur\",\"ingredienten\":[\"bulgur\",\"kipfilet\",\"komijn\"],\"keuken\":false,\"dieet\":false,\"tijd\":true}]}",
+  "kosten": 0.0006723,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "tr-kofte-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met bulgur, rundergehakt en komijn (gemalen); klaar in 40 minuten."
+   },
+   {
+    "id": "tr-zalm-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met bulgur, zalmfilet en citroen; klaar in 35 minuten."
+   },
+   {
+    "id": "tr-kip-kebab-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met bulgur, kipfilet en komijn (gemalen); klaar in 40 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u035",
+  "soort": "duidelijk",
+  "vraag": "Wat kan ik koken met kokosmelk en rode currypasta allebei?",
+  "relevant": [
+   "az-thaise-rode-curry",
+   "az-kokos-groentecurry"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "kokosmelk",
+    "rode_currypasta"
+   ],
+   "niet": []
+  },
+  "toelichting": "Beide ingrediënten vereist.",
+  "status": "gevonden",
+  "lezer": "model",
+  "lezerMs": 3082,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"kokosmelk\"],[\"rode_currypasta\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00026153,
+  "reden": null,
+  "treffers": [
+   "az-thaise-rode-curry",
+   "az-kokos-groentecurry"
+  ],
+  "bijna": [],
+  "ms": 4531,
+  "ruw": "{\"items\":[{\"id\":\"az-thaise-rode-curry\",\"ingredienten\":[\"kokosmelk\",\"rode_currypasta\",\"kipfilet\",\"paprika\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"az-kokos-groentecurry\",\"ingredienten\":[\"kokosmelk\",\"rode_currypasta\",\"wokgroente\",\"paprika\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0005480999999999999,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-thaise-rode-curry",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met kokosmelk, rode currypasta, kipfilet en paprika."
+   },
+   {
+    "id": "az-kokos-groentecurry",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met kokosmelk, rode currypasta, wokgroente en paprika."
+   }
+  ]
+ },
+ {
+  "id": "u036",
+  "soort": "vaag",
+  "vraag": "Zo'n regenavond vraagt om iets vega dat ik warm uit een kom kan lepelen, een soep of stevige stoof ofzo.",
+  "relevant": [
+   "mx-chili-sin-carne",
+   "in-linzendal-spinazie",
+   "in-kikkererwtencurry",
+   "in-aloo-gobi-naan",
+   "az-kokos-groentecurry",
+   "in-bloemkool-linzencurry",
+   "tr-linzensoep-pita"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Soep, chili en stoofachtige vegetarische curry's.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6840,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"regenavond\",\"warm\",\"kom\",\"soep\",\"stevige\",\"stoof\"],\"zoekwoorden\":[\"winters\",\"troostend\",\"soep\",\"stoofpot\",\"hartig\",\"romig\",\"dik\",\"kommetje\"],\"kandidaten\":[\"tr-linzensoep-pita\",\"mx-chili-sin-carne\",\"in-linzendal-spinazie\",\"in-bloemkool-linzencurry\",\"in-kikkererwtencurry\",\"tr-kikkererwten-pilav\",\"it-tomatenrisotto\",\"az-kokos-groentecurry\"]}",
+  "lezerKosten": 0.00070777,
+  "reden": null,
+  "treffers": [
+   "tr-linzensoep-pita",
+   "mx-chili-sin-carne",
+   "in-linzendal-spinazie"
+  ],
+  "bijna": [],
+  "ms": 5517,
+  "ruw": "{\"items\":[{\"id\":\"tr-linzensoep-pita\",\"ingredienten\":[\"rode_linzen\",\"komijn\",\"pita\"],\"keuken\":false,\"dieet\":true,\"tijd\":false},{\"id\":\"mx-chili-sin-carne\",\"ingredienten\":[\"kidneybonen\",\"mais\",\"kruidenmix_mexicaans\"],\"keuken\":false,\"dieet\":true,\"tijd\":false},{\"id\":\"in-linzendal-spinazie\",\"ingredienten\":[\"rode_linzen\",\"kokosmelk\",\"spinazie\",\"currypoeder\"],\"keuken\":false,\"dieet\":true,\"tijd\":false}]}",
+  "kosten": 0.0006988999999999999,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "tr-linzensoep-pita",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met rode linzen, komijn (gemalen) en pitabroodjes."
+   },
+   {
+    "id": "mx-chili-sin-carne",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met kidneybonen, mais en mexicaanse kruidenmix."
+   },
+   {
+    "id": "in-linzendal-spinazie",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met rode linzen, kokosmelk, spinazie (vers) en currypoeder."
+   }
+  ]
+ },
+ {
+  "id": "u037",
+  "soort": "vaag",
+  "vraag": "Vrienden komen eten, doe iets met van die zachte wraps die iedereen aan tafel zelf kan vullen.",
+  "relevant": [
+   "mx-kip-fajitas",
+   "mx-tacos-gehakt",
+   "mx-guacamole-wraps"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Zachte wraps met losse vulling en toppings.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6738,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"wraps\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"zachte\",\"zelf vullen\",\"vrienden\"],\"zoekwoorden\":[\"zacht\",\"tortilla\",\"gezellig\",\"buffet\",\"zelf samenstellen\",\"tafel\",\"vullen\",\"gedeeld\"],\"kandidaten\":[\"mx-kip-fajitas\",\"mx-tacos-gehakt\",\"mx-guacamole-wraps\"]}",
+  "lezerKosten": 0.00072518,
+  "reden": null,
+  "treffers": [
+   "mx-kip-fajitas",
+   "mx-tacos-gehakt",
+   "mx-guacamole-wraps"
+  ],
+  "bijna": [],
+  "ms": 6602,
+  "ruw": "{\"items\":[{\"id\":\"mx-kip-fajitas\",\"ingredienten\":[\"wraps\",\"kipfilet\",\"paprika\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"mx-tacos-gehakt\",\"ingredienten\":[\"wraps\",\"gehakt\",\"avocado\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"mx-guacamole-wraps\",\"ingredienten\":[\"wraps\",\"avocado\",\"zwarte_bonen\",\"limoen\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0006843000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "mx-kip-fajitas",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met tortilla wraps, kipfilet en paprika."
+   },
+   {
+    "id": "mx-tacos-gehakt",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met tortilla wraps, rundergehakt en avocado."
+   },
+   {
+    "id": "mx-guacamole-wraps",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met tortilla wraps, avocado, zwarte bonen en limoen."
+   }
+  ]
+ },
+ {
+  "id": "u038",
+  "soort": "vaag",
+  "vraag": "Ik heb zin in zo'n ovengerecht met een gesmolten laag waar je draden uit trekt.",
+  "relevant": [
+   "it-kip-tomaat-mozzarella",
+   "mx-kip-enchiladas",
+   "mx-gevulde-paprika-bonen",
+   "nl-bloemkool-kaassaus",
+   "nl-champignon-kaas-oven"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Mozzarella of geraspte kaas smelt boven op het gerecht.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6663,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"ovengerecht\",\"gesmolten\",\"laag\",\"draden trekken\"],\"zoekwoorden\":[\"uit de oven\",\"gegratineerd\",\"gesmolten kaas\",\"kaaslaag\",\"mozzarella\",\"ovenschotel\",\"kaasgratin\",\"overbakken\"],\"kandidaten\":[\"it-kip-tomaat-mozzarella\",\"mx-kip-enchiladas\",\"nl-champignon-kaas-oven\",\"mx-gevulde-paprika-bonen\",\"nl-bloemkool-kaassaus\",\"gr-ovenschotel-aubergine-feta\",\"gr-spinazie-feta-pita\",\"gr-gevulde-paprikas\"]}",
+  "lezerKosten": 0.00070064,
+  "reden": null,
+  "treffers": [
+   "it-kip-tomaat-mozzarella",
+   "mx-kip-enchiladas",
+   "nl-champignon-kaas-oven"
+  ],
+  "bijna": [],
+  "ms": 5898,
+  "ruw": "{\"items\":[{\"id\":\"it-kip-tomaat-mozzarella\",\"ingredienten\":[\"kipfilet\",\"tomaten\",\"mozzarella\",\"basilicum\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"mx-kip-enchiladas\",\"ingredienten\":[\"kipfilet\",\"wraps\",\"kruidenmix_mexicaans\",\"tomatenblokjes\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"nl-champignon-kaas-oven\",\"ingredienten\":[\"aardappelen\",\"champignons\",\"geraspte_kaas\",\"room\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0006166,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "it-kip-tomaat-mozzarella",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met kipfilet, tomaten, mozzarella en basilicum (vers)."
+   },
+   {
+    "id": "mx-kip-enchiladas",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met kipfilet, tortilla wraps, mexicaanse kruidenmix en tomatenblokjes."
+   },
+   {
+    "id": "nl-champignon-kaas-oven",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met aardappelen, champignons, geraspte kaas en kookroom."
+   }
+  ]
+ },
+ {
+  "id": "u039",
+  "soort": "vaag",
+  "vraag": "Wat is knapperig vanbuiten en lekker smeuïg vanbinnen, zo'n hap die je met je handen eet?",
+  "relevant": [
+   "mx-quesadillas"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Krokant gebakken wrap met gesmolten vulling.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6241,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"knapperig\",\"smeuïg\",\"hap\",\"handen\"],\"zoekwoorden\":[\"krokant\",\"romig\",\"gesmolten\",\"fingerfood\",\"hapje\",\"snack\",\"gevuld\",\"wraps\"],\"kandidaten\":[\"mx-quesadillas\",\"mx-kip-fajitas\",\"mx-tacos-gehakt\",\"mx-guacamole-wraps\",\"gr-kip-gyros\"]}",
+  "lezerKosten": 0.00059871,
+  "reden": null,
+  "treffers": [
+   "mx-quesadillas",
+   "mx-kip-fajitas",
+   "mx-tacos-gehakt"
+  ],
+  "bijna": [],
+  "ms": 5951,
+  "ruw": "{\"items\":[{\"id\":\"mx-quesadillas\",\"ingredienten\":[\"wraps\",\"zwarte_bonen\",\"geraspte_kaas\",\"paprika\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"mx-kip-fajitas\",\"ingredienten\":[\"kipfilet\",\"wraps\",\"kruidenmix_mexicaans\",\"paprika\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"mx-tacos-gehakt\",\"ingredienten\":[\"gehakt\",\"wraps\",\"kruidenmix_mexicaans\",\"avocado\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0006218,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "mx-quesadillas",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met tortilla wraps, zwarte bonen, geraspte kaas en paprika."
+   },
+   {
+    "id": "mx-kip-fajitas",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met kipfilet, tortilla wraps, mexicaanse kruidenmix en paprika."
+   },
+   {
+    "id": "mx-tacos-gehakt",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rundergehakt, tortilla wraps, mexicaanse kruidenmix en avocado."
+   }
+  ]
+ },
+ {
+  "id": "u040",
+  "soort": "vaag",
+  "vraag": "Pfoe warm, heb je iets fris waar de rauwe groente de hoofdrol speelt en lekker kraakt?",
+  "relevant": [
+   "gr-griekse-salade-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Frisse rauwkostsalade als hoofdgerecht.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5800,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"fris\",\"rauwe groente\",\"kraakt\"],\"zoekwoorden\":[\"vers\",\"rauw\",\"knapperig\",\"koel\",\"salade\",\"krokant\",\"groentesalade\"],\"kandidaten\":[\"gr-griekse-salade-pita\",\"tr-kofte-bulgur\",\"tr-kip-kebab-bulgur\",\"tr-zalm-bulgur\",\"mx-tacos-gehakt\",\"mx-burrito-bowl\",\"gr-kip-gyros\",\"az-roerbak-noedels\"]}",
+  "lezerKosten": 0.0005941900000000001,
+  "reden": null,
+  "treffers": [
+   "gr-griekse-salade-pita",
+   "tr-kofte-bulgur",
+   "tr-kip-kebab-bulgur"
+  ],
+  "bijna": [],
+  "ms": 5823,
+  "ruw": "{\"items\":[{\"id\":\"gr-griekse-salade-pita\",\"ingredienten\":[\"feta\",\"olijven\",\"pitabroodjes\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"tr-kofte-bulgur\",\"ingredienten\":[\"gehakt\",\"bulgur\",\"griekse_yoghurt\",\"komijn\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"tr-kip-kebab-bulgur\",\"ingredienten\":[\"kipfilet\",\"bulgur\",\"griekse_yoghurt\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0006899,
+  "modelStatus": "deels",
+  "items": [
+   {
+    "id": "gr-griekse-salade-pita",
+    "herkomst": "vast",
+    "uitleg": "Suggestie op sfeer: fris, rauwe, groente, kraakt.",
+    "afkeuring": "vreemd ingrediënt"
+   },
+   {
+    "id": "tr-kofte-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rundergehakt, bulgur, griekse yoghurt en komijn (gemalen)."
+   },
+   {
+    "id": "tr-kip-kebab-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met kipfilet, bulgur en griekse yoghurt."
+   }
+  ]
+ },
+ {
+  "id": "u041",
+  "soort": "vaag",
+  "vraag": "Zin in een zachte romige curry, meer geurig dan heet als t kan.",
+  "relevant": [
+   "in-kip-tikka-masala",
+   "in-linzendal-spinazie",
+   "in-kikkererwtencurry",
+   "in-butter-chicken-naan",
+   "in-bloemkool-linzencurry",
+   "in-kip-spinazie-curry"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Romige Indiase sauzen met een milde of warm kruidige omschrijving.",
+  "status": "onduidelijk",
+  "lezer": "model",
+  "lezerMs": 5991,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[\"heet\"],\"sfeer\":[\"zacht\",\"romig\",\"curry\",\"geurig\"],\"zoekwoorden\":[\"mild\",\"romig\",\"kruidig\",\"aromatisch\",\"zacht\",\"kokos\",\"currysaus\",\"subtiel\"],\"kandidaten\":[\"in-kikkererwtencurry\",\"in-bloemkool-linzencurry\",\"in-linzendal-spinazie\",\"in-kip-spinazie-curry\",\"in-kip-tikka-masala\",\"in-butter-chicken-naan\",\"az-kokos-groentecurry\",\"az-thaise-rode-curry\"]}",
+  "lezerKosten": 0.00059803,
+  "reden": "Ik kan niet zeker weten in welke gerechten zit wat je niet wilt. Noem een ingrediënt, zoals “zonder ui”.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u042",
+  "soort": "vaag",
+  "vraag": "M'n eten mag vandaag flink prikken, iets waarvan je de hitte proeft?",
+  "relevant": [
+   "az-thaise-rode-curry",
+   "it-spaghetti-arrabbiata",
+   "az-kokos-groentecurry"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Rode peper of rode curry geeft een herkenbare pittige smaak.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5424,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"prikken\",\"hitte\"],\"zoekwoorden\":[\"pittig\",\"heet\",\"scherp\",\"gekruid\",\"vurig\",\"kruidig\",\"sambal\",\"chili\"],\"kandidaten\":[\"it-spaghetti-arrabbiata\",\"az-thaise-rode-curry\",\"az-kokos-groentecurry\",\"mx-chili-sin-carne\",\"in-gehakt-keema\",\"mx-kip-fajitas\",\"mx-tacos-gehakt\",\"in-kikkererwtencurry\"]}",
+  "lezerKosten": 0.00055458,
+  "reden": null,
+  "treffers": [
+   "it-spaghetti-arrabbiata",
+   "az-thaise-rode-curry",
+   "az-kokos-groentecurry"
+  ],
+  "bijna": [],
+  "ms": 5763,
+  "ruw": "{\"items\":[{\"id\":\"it-spaghetti-arrabbiata\",\"ingredienten\":[\"spaghetti\",\"tomatenblokjes\",\"rode_peper\",\"basilicum\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"az-thaise-rode-curry\",\"ingredienten\":[\"kokosmelk\",\"rode_currypasta\",\"kipfilet\",\"rijst\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"az-kokos-groentecurry\",\"ingredienten\":[\"kokosmelk\",\"rode_currypasta\",\"wokgroente\",\"rijst\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0007100000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "it-spaghetti-arrabbiata",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met spaghetti, tomatenblokjes, rode peper en basilicum (vers)."
+   },
+   {
+    "id": "az-thaise-rode-curry",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met kokosmelk, rode currypasta, kipfilet en rijst."
+   },
+   {
+    "id": "az-kokos-groentecurry",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met kokosmelk, rode currypasta, wokgroente en rijst."
+   }
+  ]
+ },
+ {
+  "id": "u043",
+  "soort": "vaag",
+  "vraag": "Iets lekkers uit de wok, beetje zoet én zout zoals van de afhaal.",
+  "relevant": [
+   "az-nasi-goreng",
+   "az-kip-teriyaki",
+   "az-bami-goreng-kip",
+   "az-gehakt-roerbak"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Roerbakgerechten met zoetzoute ketjap en sojasaus.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5941,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"lekkers\",\"wok\",\"zoet\",\"zout\",\"afhaal\"],\"zoekwoorden\":[\"roerbak\",\"zoetzout\",\"hartig\",\"ketjap\",\"teriyaki\",\"oosters\",\"zoetig\",\"afhaalstijl\"],\"kandidaten\":[\"az-bami-goreng-kip\",\"az-kip-teriyaki\",\"az-gehakt-roerbak\",\"az-nasi-goreng\",\"az-roerbak-noedels\",\"az-zalm-teriyaki\"]}",
+  "lezerKosten": 0.00057008,
+  "reden": null,
+  "treffers": [
+   "az-bami-goreng-kip",
+   "az-kip-teriyaki",
+   "az-gehakt-roerbak"
+  ],
+  "bijna": [],
+  "ms": 4775,
+  "ruw": "{\"items\":[{\"id\":\"az-bami-goreng-kip\",\"ingredienten\":[\"mienoedels\",\"kipfilet\",\"ketjap\",\"wokgroente\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"az-kip-teriyaki\",\"ingredienten\":[\"kipfilet\",\"rijst\",\"sojasaus\",\"gember\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"az-gehakt-roerbak\",\"ingredienten\":[\"gehakt\",\"rijst\",\"ketjap\",\"gember\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.000632,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-bami-goreng-kip",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met mie noedels, kipfilet, ketjap manis en wokgroente."
+   },
+   {
+    "id": "az-kip-teriyaki",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met kipfilet, rijst, sojasaus en verse gember."
+   },
+   {
+    "id": "az-gehakt-roerbak",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rundergehakt, rijst, ketjap manis en verse gember."
+   }
+  ]
+ },
+ {
+  "id": "u044",
+  "soort": "vaag",
+  "vraag": "Heb je zo'n pastaatje waar de romige saus lekker om de slierten zit?",
+  "relevant": [
+   "it-pasta-champignon-room",
+   "it-zalm-pasta-citroen"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Spaghetti met een romige saus.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6846,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"pastaatje\",\"romige\",\"saus\"],\"zoekwoorden\":[\"pasta\",\"spaghetti\",\"romig\",\"roomsaus\",\"slierten\"],\"kandidaten\":[\"it-pasta-champignon-room\",\"it-zalm-pasta-citroen\",\"it-tomaat-mozzarella-pasta\"]}",
+  "lezerKosten": 0.0006880699999999999,
+  "reden": null,
+  "treffers": [
+   "it-pasta-champignon-room",
+   "it-zalm-pasta-citroen",
+   "it-tomaat-mozzarella-pasta"
+  ],
+  "bijna": [],
+  "ms": 4887,
+  "ruw": "{\"items\":[{\"id\":\"it-pasta-champignon-room\",\"ingredienten\":[\"spaghetti\",\"champignons\",\"room\",\"parmezaan\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"it-zalm-pasta-citroen\",\"ingredienten\":[\"spaghetti\",\"zalm\",\"citroen\",\"room\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"it-tomaat-mozzarella-pasta\",\"ingredienten\":[\"spaghetti\",\"tomaten\",\"mozzarella\",\"basilicum\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0005963,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "it-pasta-champignon-room",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met spaghetti, champignons, kookroom en parmezaanse kaas / grana padano."
+   },
+   {
+    "id": "it-zalm-pasta-citroen",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met spaghetti, zalmfilet, citroen en kookroom."
+   },
+   {
+    "id": "it-tomaat-mozzarella-pasta",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met spaghetti, tomaten, mozzarella en basilicum (vers)."
+   }
+  ]
+ },
+ {
+  "id": "u045",
+  "soort": "vaag",
+  "vraag": "Ik wil vanavond eten alsof ik weer bij oma aanschuif, van die gestampte aardappels en zo.",
+  "relevant": [
+   "nl-boerenkoolstamppot",
+   "nl-hutspot-gehaktbal",
+   "nl-spinaziestamppot-ei",
+   "nl-zalm-puree-broccoli",
+   "nl-sperziebonen-gehakt"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Ouderwetse stamp of gladde aardappelpuree.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 7227,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"aardappelen\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"oma\",\"gestampte\"],\"zoekwoorden\":[\"stamppot\",\"troostend\",\"huiselijk\",\"hartig\",\"comfort\",\"zacht\"],\"kandidaten\":[\"nl-boerenkoolstamppot\",\"nl-hutspot-gehaktbal\",\"nl-spinaziestamppot-ei\",\"nl-sperziebonen-gehakt\",\"nl-zalm-puree-broccoli\",\"nl-bloemkool-kaassaus\",\"nl-champignon-kaas-oven\",\"nl-kip-champignonroomsaus\"]}",
+  "lezerKosten": 0.00078168,
+  "reden": null,
+  "treffers": [
+   "nl-boerenkoolstamppot",
+   "nl-hutspot-gehaktbal",
+   "nl-spinaziestamppot-ei"
+  ],
+  "bijna": [],
+  "ms": 4101,
+  "ruw": "{\"items\":[{\"id\":\"nl-boerenkoolstamppot\",\"ingredienten\":[\"aardappelen\",\"boerenkool\",\"rookworst\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"nl-hutspot-gehaktbal\",\"ingredienten\":[\"aardappelen\",\"wortelen\",\"gehakt\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"nl-spinaziestamppot-ei\",\"ingredienten\":[\"aardappelen\",\"spinazie\",\"ei\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0005635,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "nl-boerenkoolstamppot",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met aardappelen, boerenkool (gesneden) en rookworst."
+   },
+   {
+    "id": "nl-hutspot-gehaktbal",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met aardappelen, wortelen en rundergehakt."
+   },
+   {
+    "id": "nl-spinaziestamppot-ei",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met aardappelen, spinazie (vers) en eieren."
+   }
+  ]
+ },
+ {
+  "id": "u046",
+  "soort": "vaag",
+  "vraag": "Iets met zo'n lekker sausje of soep waar ik warm brood in kan dopen aub.",
+  "relevant": [
+   "in-aloo-gobi-naan",
+   "in-butter-chicken-naan",
+   "tr-menemen-pita",
+   "tr-linzensoep-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Warm brood om in saus of soep te dopen.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5339,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"lekker\",\"sausje\",\"soep\",\"dopen\",\"warm brood\"],\"zoekwoorden\":[\"saus\",\"soep\",\"dip\",\"jus\",\"stoofpot\",\"bouillon\",\"dompelen\",\"brood\"],\"kandidaten\":[\"tr-linzensoep-pita\",\"in-butter-chicken-naan\",\"in-aloo-gobi-naan\",\"in-linzendal-spinazie\",\"in-kip-tikka-masala\",\"nl-kip-champignonroomsaus\",\"it-pasta-alla-norma\",\"mx-chili-sin-carne\"]}",
+  "lezerKosten": 0.0005271,
+  "reden": null,
+  "treffers": [
+   "tr-linzensoep-pita",
+   "in-butter-chicken-naan",
+   "in-aloo-gobi-naan"
+  ],
+  "bijna": [],
+  "ms": 5723,
+  "ruw": "{\"items\":[{\"id\":\"tr-linzensoep-pita\",\"ingredienten\":[\"rode_linzen\",\"komijn\",\"pita\",\"citroen\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"in-butter-chicken-naan\",\"ingredienten\":[\"kipfilet\",\"boter\",\"room\",\"currypoeder\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"in-aloo-gobi-naan\",\"ingredienten\":[\"bloemkool\",\"aardappelen\",\"gember\",\"currypoeder\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0006256,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "tr-linzensoep-pita",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rode linzen, komijn (gemalen), pitabroodjes en citroen."
+   },
+   {
+    "id": "in-butter-chicken-naan",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met kipfilet, boter, kookroom en currypoeder."
+   },
+   {
+    "id": "in-aloo-gobi-naan",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met bloemkool, aardappelen, verse gember en currypoeder."
+   }
+  ]
+ },
+ {
+  "id": "u047",
+  "soort": "vaag",
+  "vraag": "Ik heb zin in brunch als avondeten, zo'n zacht roerei dat je met brood uit de pan schept.",
+  "relevant": [
+   "tr-menemen-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Zacht gestold ei in saus met brood om te scheppen.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6117,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"brunch\",\"avondeten\",\"zacht\",\"roerei\",\"brood\"],\"zoekwoorden\":[\"eieren\",\"omelet\",\"gebakken ei\",\"ontbijt\",\"pita\",\"naan\"],\"kandidaten\":[\"tr-menemen-pita\",\"gr-spinazie-feta-pita\",\"nl-spinaziestamppot-ei\",\"az-roerbak-noedels\",\"az-nasi-goreng\"]}",
+  "lezerKosten": 0.00060267,
+  "reden": null,
+  "treffers": [
+   "tr-menemen-pita",
+   "gr-spinazie-feta-pita",
+   "nl-spinaziestamppot-ei"
+  ],
+  "bijna": [],
+  "ms": 5656,
+  "ruw": "{\"items\":[{\"id\":\"tr-menemen-pita\",\"ingredienten\":[\"ei\",\"tomaten\",\"paprika\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"gr-spinazie-feta-pita\",\"ingredienten\":[\"spinazie\",\"feta\",\"ei\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"nl-spinaziestamppot-ei\",\"ingredienten\":[\"aardappelen\",\"spinazie\",\"ei\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.000701,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "tr-menemen-pita",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met eieren, tomaten en paprika."
+   },
+   {
+    "id": "gr-spinazie-feta-pita",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met spinazie (vers), feta en eieren."
+   },
+   {
+    "id": "nl-spinaziestamppot-ei",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met aardappelen, spinazie (vers) en eieren."
+   }
+  ]
+ },
+ {
+  "id": "u048",
+  "soort": "vaag",
+  "vraag": "Ik wil zo'n gerecht met iets echt ontbijterigs als topping, denk aan een gebakken eitje pontificaal bovenop.",
+  "relevant": [
+   "az-nasi-goreng",
+   "nl-spinaziestamppot-ei"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Een gebakken ei boven op het gerecht.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6230,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"ei\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"ontbijterig\",\"gebakken\",\"pontificaal\"],\"zoekwoorden\":[\"ontbijt\",\"spiegelei\",\"hartig\",\"gebakken ei\",\"eierbovenop\"],\"kandidaten\":[\"az-nasi-goreng\",\"nl-spinaziestamppot-ei\",\"az-roerbak-noedels\",\"tr-menemen-pita\",\"gr-spinazie-feta-pita\"]}",
+  "lezerKosten": 0.00065577,
+  "reden": null,
+  "treffers": [
+   "az-nasi-goreng",
+   "nl-spinaziestamppot-ei",
+   "az-roerbak-noedels"
+  ],
+  "bijna": [],
+  "ms": 5029,
+  "ruw": "{\"items\":[{\"id\":\"az-nasi-goreng\",\"ingredienten\":[\"ei\",\"rijst\",\"wokgroente\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"nl-spinaziestamppot-ei\",\"ingredienten\":[\"ei\",\"aardappelen\",\"spinazie\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"az-roerbak-noedels\",\"ingredienten\":[\"ei\",\"mienoedels\",\"gember\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0006304,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-nasi-goreng",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met eieren, rijst en wokgroente."
+   },
+   {
+    "id": "nl-spinaziestamppot-ei",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met eieren, aardappelen en spinazie (vers)."
+   },
+   {
+    "id": "az-roerbak-noedels",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met eieren, mie noedels en verse gember."
+   }
+  ]
+ },
+ {
+  "id": "u049",
+  "soort": "vaag",
+  "vraag": "Ik wil gewoon een kom soep die ik mooi glad kan mixen.",
+  "relevant": [
+   "tr-linzensoep-pita"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Een soep die je volgens het recept kunt pureren.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5233,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"soep\",\"glad\",\"mixen\"],\"zoekwoorden\":[\"gepureerd\",\"romige soep\",\"bouillon\",\"puree\",\"velouté\",\"gebonden soep\",\"crème\",\"dal\"],\"kandidaten\":[\"tr-linzensoep-pita\",\"in-linzendal-spinazie\",\"in-bloemkool-linzencurry\"]}",
+  "lezerKosten": 0.00042904,
+  "reden": null,
+  "treffers": [
+   "tr-linzensoep-pita",
+   "in-linzendal-spinazie",
+   "in-bloemkool-linzencurry"
+  ],
+  "bijna": [],
+  "ms": 4843,
+  "ruw": "{\"items\":[{\"id\":\"tr-linzensoep-pita\",\"ingredienten\":[\"rode_linzen\",\"komijn\",\"pita\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"in-linzendal-spinazie\",\"ingredienten\":[\"rode_linzen\",\"spinazie\",\"kokosmelk\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"in-bloemkool-linzencurry\",\"ingredienten\":[\"bloemkool\",\"rode_linzen\",\"kokosmelk\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0007134000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "tr-linzensoep-pita",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rode linzen, komijn (gemalen) en pitabroodjes."
+   },
+   {
+    "id": "in-linzendal-spinazie",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rode linzen, spinazie (vers) en kokosmelk."
+   },
+   {
+    "id": "in-bloemkool-linzencurry",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met bloemkool, rode linzen en kokosmelk."
+   }
+  ]
+ },
+ {
+  "id": "u050",
+  "soort": "vaag",
+  "vraag": "Heb je iets uit de oven waar je de groente opensnijdt en dan zo'n lekkere vulling hebt?",
+  "relevant": [
+   "gr-gevulde-paprikas",
+   "tr-gevulde-aubergine-gehakt",
+   "mx-gevulde-paprika-bonen",
+   "tr-gevulde-paprika-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "In de oven gegaarde gevulde groenten.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6346,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"oven\",\"opensnijden\",\"vulling\",\"lekker\"],\"zoekwoorden\":[\"gevulde groente\",\"gevulde paprika\",\"gevulde aubergine\",\"ovenschotel\",\"gevuld\",\"uit de oven\",\"ovengerecht\",\"gegratineerd\"],\"kandidaten\":[\"tr-gevulde-aubergine-gehakt\",\"mx-gevulde-paprika-bonen\",\"gr-gevulde-paprikas\",\"tr-gevulde-paprika-bulgur\",\"gr-ovenschotel-aubergine-feta\",\"nl-champignon-kaas-oven\"]}",
+  "lezerKosten": 0.00066167,
+  "reden": null,
+  "treffers": [
+   "tr-gevulde-aubergine-gehakt",
+   "mx-gevulde-paprika-bonen",
+   "gr-gevulde-paprikas"
+  ],
+  "bijna": [],
+  "ms": 5831,
+  "ruw": "{\"items\":[{\"id\":\"tr-gevulde-aubergine-gehakt\",\"ingredienten\":[\"aubergine\",\"gehakt\",\"paprikapoeder\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"mx-gevulde-paprika-bonen\",\"ingredienten\":[\"zwarte_bonen\",\"mais\",\"kruidenmix_mexicaans\",\"geraspte_kaas\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"gr-gevulde-paprikas\",\"ingredienten\":[\"feta\",\"oregano\",\"rijst\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0007962,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "tr-gevulde-aubergine-gehakt",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met aubergine, rundergehakt en paprikapoeder."
+   },
+   {
+    "id": "mx-gevulde-paprika-bonen",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met zwarte bonen, mais, mexicaanse kruidenmix en geraspte kaas."
+   },
+   {
+    "id": "gr-gevulde-paprikas",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met feta, oregano (gedroogd) en rijst."
+   }
+  ]
+ },
+ {
+  "id": "u051",
+  "soort": "vaag",
+  "vraag": "Ik heb zin in zo'n kruidige maaltijd in de stijl van een flinke schep tomatensaus op een bedje rijst.",
+  "relevant": [
+   "mx-chili-sin-carne",
+   "gr-keftedes-rijst",
+   "in-kip-tikka-masala",
+   "in-linzendal-spinazie",
+   "in-kikkererwtencurry",
+   "in-gehakt-keema",
+   "in-bloemkool-linzencurry",
+   "in-kip-spinazie-curry"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Chili, balletjes, keema en Indiase sauzen met rijst.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6592,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"rijst\",\"risottorijst\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"kruidig\",\"flinke\",\"tomatensaus\"],\"zoekwoorden\":[\"gekruid\",\"pittig\",\"aromatisch\",\"tomatig\",\"hartig\",\"saus\"],\"kandidaten\":[\"mx-chili-sin-carne\",\"gr-keftedes-rijst\",\"in-gehakt-keema\",\"in-kip-tikka-masala\",\"gr-gevulde-paprikas\",\"in-kikkererwtencurry\",\"in-linzendal-spinazie\",\"in-bloemkool-linzencurry\"]}",
+  "lezerKosten": 0.00069724,
+  "reden": null,
+  "treffers": [
+   "mx-chili-sin-carne",
+   "gr-keftedes-rijst",
+   "in-gehakt-keema"
+  ],
+  "bijna": [],
+  "ms": 5916,
+  "ruw": "{\"items\":[{\"id\":\"mx-chili-sin-carne\",\"ingredienten\":[\"rijst\",\"kidneybonen\",\"kruidenmix_mexicaans\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"gr-keftedes-rijst\",\"ingredienten\":[\"rijst\",\"gehakt\",\"oregano\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"in-gehakt-keema\",\"ingredienten\":[\"rijst\",\"currypoeder\",\"gember\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0006621000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "mx-chili-sin-carne",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rijst, kidneybonen en mexicaanse kruidenmix."
+   },
+   {
+    "id": "gr-keftedes-rijst",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rijst, rundergehakt en oregano (gedroogd)."
+   },
+   {
+    "id": "in-gehakt-keema",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rijst, currypoeder en verse gember."
+   }
+  ]
+ },
+ {
+  "id": "u052",
+  "soort": "vaag",
+  "vraag": "Ik zoek iets vega dat een beetje voelt als hartige taart, zo'n stevig puntje uit de ovenschaal.",
+  "relevant": [
+   "gr-spinazie-feta-pita"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Eieren laten de schotel opstijven als een hartige taart.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5795,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"hartig\",\"stevig\",\"taart\",\"uit de oven\"],\"zoekwoorden\":[\"hartige taart\",\"quiche\",\"ovenschotel\",\"gratin\",\"ovenschaal\",\"pie\",\"gegratineerd\",\"laagjes\"],\"kandidaten\":[\"gr-spinazie-feta-pita\",\"gr-ovenschotel-aubergine-feta\",\"nl-champignon-kaas-oven\",\"nl-bloemkool-kaassaus\",\"mx-gevulde-paprika-bonen\",\"gr-gevulde-paprikas\",\"tr-gevulde-paprika-bulgur\"]}",
+  "lezerKosten": 0.0006237199999999999,
+  "reden": null,
+  "treffers": [
+   "gr-spinazie-feta-pita",
+   "gr-ovenschotel-aubergine-feta",
+   "nl-champignon-kaas-oven"
+  ],
+  "bijna": [],
+  "ms": 3242,
+  "ruw": "{\"items\":[{\"id\":\"gr-spinazie-feta-pita\",\"ingredienten\":[\"spinazie\",\"feta\",\"pitabroodjes\",\"ei\"],\"keuken\":false,\"dieet\":true,\"tijd\":true},{\"id\":\"gr-ovenschotel-aubergine-feta\",\"ingredienten\":[\"aubergine\",\"courgette\",\"feta\",\"tomatenblokjes\"],\"keuken\":false,\"dieet\":true,\"tijd\":true},{\"id\":\"nl-champignon-kaas-oven\",\"ingredienten\":[\"aardappelen\",\"champignons\",\"geraspte_kaas\"],\"keuken\":false,\"dieet\":true,\"tijd\":true}]}",
+  "kosten": 0.0004154,
+  "modelStatus": "deels",
+  "items": [
+   {
+    "id": "gr-spinazie-feta-pita",
+    "herkomst": "vast",
+    "uitleg": "Suggestie op sfeer: hartig, stevig, taart, uit, de; vegetarisch (geen vlees of vis in de ingrediëntenlijst).",
+    "afkeuring": "vreemd ingrediënt"
+   },
+   {
+    "id": "gr-ovenschotel-aubergine-feta",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met aubergine, courgette, feta en tomatenblokjes; klaar in 55 minuten."
+   },
+   {
+    "id": "nl-champignon-kaas-oven",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met aardappelen, champignons en geraspte kaas; klaar in 55 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u053",
+  "soort": "vaag",
+  "vraag": "Zin om iets vissigs en friszuurs te eten, wat past daarbij?",
+  "relevant": [
+   "it-zalm-pasta-citroen",
+   "gr-zalm-citroen-rijst",
+   "tr-zalm-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Zalm met een fris zuurtje van citroen.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6511,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"vissig\",\"friszuur\"],\"zoekwoorden\":[\"visachtig\",\"zilt\",\"fris\",\"zuur\",\"citroen\",\"zuurtje\"],\"kandidaten\":[\"gr-zalm-citroen-rijst\",\"tr-zalm-bulgur\",\"it-zalm-pasta-citroen\",\"gr-griekse-salade-pita\",\"gr-kip-gyros\"]}",
+  "lezerKosten": 0.00065554,
+  "reden": null,
+  "treffers": [
+   "gr-zalm-citroen-rijst",
+   "tr-zalm-bulgur",
+   "it-zalm-pasta-citroen"
+  ],
+  "bijna": [],
+  "ms": 2505,
+  "ruw": "{\"items\":[{\"id\":\"gr-zalm-citroen-rijst\",\"ingredienten\":[\"zalm\",\"citroen\",\"courgette\",\"rijst\"],\"keuken\":false,\"dieet\":false,\"tijd\":true},{\"id\":\"tr-zalm-bulgur\",\"ingredienten\":[\"zalm\",\"bulgur\",\"komkommer\",\"yoghurt\"],\"keuken\":false,\"dieet\":false,\"tijd\":true},{\"id\":\"it-zalm-pasta-citroen\",\"ingredienten\":[\"zalm\",\"spaghetti\",\"room\",\"citroen\"],\"keuken\":false,\"dieet\":false,\"tijd\":true}]}",
+  "kosten": 0.00040480000000000003,
+  "modelStatus": "deels",
+  "items": [
+   {
+    "id": "gr-zalm-citroen-rijst",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met zalmfilet, citroen, courgette en rijst; klaar in 35 minuten."
+   },
+   {
+    "id": "tr-zalm-bulgur",
+    "herkomst": "vast",
+    "uitleg": "Suggestie op sfeer: vissig, friszuur.",
+    "afkeuring": "vreemd ingrediënt"
+   },
+   {
+    "id": "it-zalm-pasta-citroen",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met zalmfilet, spaghetti, kookroom en citroen; klaar in 25 minuten."
+   }
+  ]
+ },
+ {
+  "id": "u054",
+  "soort": "vaag",
+  "vraag": "Iets vegatarisch en warms dat ik uit de hand kan eten terwijl ik een film kijk?",
+  "relevant": [
+   "mx-quesadillas",
+   "mx-guacamole-wraps"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Vegetarische gevouwen wraps die je kunt vasthouden.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5779,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"warm\",\"uit de hand\",\"film\"],\"zoekwoorden\":[\"hapje\",\"snack\",\"wrap\",\"pita\",\"gevuld\",\"finger food\",\"quesadilla\"],\"kandidaten\":[\"mx-quesadillas\",\"mx-guacamole-wraps\",\"gr-spinazie-feta-pita\",\"tr-menemen-pita\"]}",
+  "lezerKosten": 0.0005851300000000001,
+  "reden": null,
+  "treffers": [
+   "mx-quesadillas",
+   "mx-guacamole-wraps",
+   "gr-spinazie-feta-pita"
+  ],
+  "bijna": [],
+  "ms": 5535,
+  "ruw": "{\"items\":[{\"id\":\"mx-quesadillas\",\"ingredienten\":[\"wraps\",\"zwarte_bonen\",\"geraspte_kaas\",\"paprika\"],\"keuken\":false,\"dieet\":true,\"tijd\":false},{\"id\":\"mx-guacamole-wraps\",\"ingredienten\":[\"avocado\",\"zwarte_bonen\",\"wraps\",\"tomaten\"],\"keuken\":false,\"dieet\":true,\"tijd\":false},{\"id\":\"gr-spinazie-feta-pita\",\"ingredienten\":[\"spinazie\",\"feta\",\"ei\",\"pita\"],\"keuken\":false,\"dieet\":true,\"tijd\":false}]}",
+  "kosten": 0.0006322000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "mx-quesadillas",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met tortilla wraps, zwarte bonen, geraspte kaas en paprika."
+   },
+   {
+    "id": "mx-guacamole-wraps",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met avocado, zwarte bonen, tortilla wraps en tomaten."
+   },
+   {
+    "id": "gr-spinazie-feta-pita",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met spinazie (vers), feta, eieren en pitabroodjes."
+   }
+  ]
+ },
+ {
+  "id": "u055",
+  "soort": "vaag",
+  "vraag": "Ik zoek iets vega waarbij ik het hoofdgerecht zo vanuit één pan kan opscheppen, weinig afwas pls.",
+  "relevant": [
+   "in-aloo-gobi-naan",
+   "tr-menemen-pita",
+   "tr-kikkererwten-pilav",
+   "tr-linzensoep-pita"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Aloo gobi, menemen, pilav en soep komen elk uit één pan.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6187,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"één pan\",\"weinig afwas\",\"hoofdgerecht\",\"opscheppen\"],\"zoekwoorden\":[\"eenpansgerecht\",\"one pot\",\"roerbak\",\"pannengerecht\",\"weinig afwas\",\"hoofdgerecht\",\"één pot\",\"stoofpot\"],\"kandidaten\":[\"tr-menemen-pita\",\"tr-kikkererwten-pilav\",\"az-kokos-groentecurry\",\"az-roerbak-noedels\",\"it-tomaat-mozzarella-pasta\",\"it-pasta-alla-norma\",\"az-nasi-goreng\",\"in-linzendal-spinazie\"]}",
+  "lezerKosten": 0.0006457699999999999,
+  "reden": null,
+  "treffers": [
+   "tr-menemen-pita",
+   "tr-kikkererwten-pilav",
+   "az-kokos-groentecurry"
+  ],
+  "bijna": [],
+  "ms": 4091,
+  "ruw": "{\"items\":[{\"id\":\"tr-menemen-pita\",\"ingredienten\":[\"ei\",\"tomaten\",\"paprika\",\"pita\"],\"keuken\":false,\"dieet\":true,\"tijd\":false},{\"id\":\"tr-kikkererwten-pilav\",\"ingredienten\":[\"kikkererwten\",\"bulgur\",\"tomatenblokjes\",\"komijn\"],\"keuken\":false,\"dieet\":true,\"tijd\":false},{\"id\":\"az-kokos-groentecurry\",\"ingredienten\":[\"kokosmelk\",\"rode_currypasta\",\"wokgroente\",\"rijst\"],\"keuken\":false,\"dieet\":true,\"tijd\":false}]}",
+  "kosten": 0.0006115000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "tr-menemen-pita",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met eieren, tomaten, paprika en pitabroodjes."
+   },
+   {
+    "id": "tr-kikkererwten-pilav",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met kikkererwten, bulgur, tomatenblokjes en komijn (gemalen)."
+   },
+   {
+    "id": "az-kokos-groentecurry",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met kokosmelk, rode currypasta, wokgroente en rijst."
+   }
+  ]
+ },
+ {
+  "id": "u056",
+  "soort": "vaag",
+  "vraag": "Wat maak ik voor een date die gek is op van die smeuïge rijst zoals in een restaurant?",
+  "relevant": [
+   "it-tomatenrisotto",
+   "it-risotto-champignon"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Twee romige risotto's.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5990,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"rijst\",\"risottorijst\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"date\",\"smeuïge\",\"restaurant\"],\"zoekwoorden\":[\"romig\",\"risotto\",\"zacht\",\"fijn\",\"feestelijk\",\"luxe\",\"gebonden\",\"rijk\"],\"kandidaten\":[\"it-tomatenrisotto\",\"it-risotto-champignon\",\"in-kip-tikka-masala\",\"az-kokos-groentecurry\",\"in-linzendal-spinazie\",\"in-bloemkool-linzencurry\",\"in-kip-spinazie-curry\",\"it-pasta-champignon-room\"]}",
+  "lezerKosten": 0.00065812,
+  "reden": null,
+  "treffers": [
+   "it-tomatenrisotto",
+   "it-risotto-champignon",
+   "in-kip-tikka-masala"
+  ],
+  "bijna": [],
+  "ms": 5947,
+  "ruw": "{\"items\":[{\"id\":\"it-tomatenrisotto\",\"ingredienten\":[\"risottorijst\",\"tomaten\",\"basilicum\",\"parmezaan\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"it-risotto-champignon\",\"ingredienten\":[\"risottorijst\",\"champignons\",\"parmezaan\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"in-kip-tikka-masala\",\"ingredienten\":[\"rijst\",\"kipfilet\",\"kokosmelk\",\"currypoeder\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0007045,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "it-tomatenrisotto",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met risottorijst, tomaten, basilicum (vers) en parmezaanse kaas / grana padano."
+   },
+   {
+    "id": "it-risotto-champignon",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met risottorijst, champignons en parmezaanse kaas / grana padano."
+   },
+   {
+    "id": "in-kip-tikka-masala",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rijst, kipfilet, kokosmelk en currypoeder."
+   }
+  ]
+ },
+ {
+  "id": "u057",
+  "soort": "vaag",
+  "vraag": "Zin in het gevoel van de kebabzaak, gebakken en gekruid met rauwkost en zo'n koel sausje erbij.",
+  "relevant": [
+   "gr-kip-gyros",
+   "tr-kofte-bulgur",
+   "tr-kip-kebab-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Gyros, köfte en kebab met verse groente en yoghurt.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6562,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"turks\",\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"kebab\",\"gebakken\",\"gekruid\",\"rauwkost\",\"koel sausje\"],\"zoekwoorden\":[\"gegrild\",\"gemarineerd\",\"kruidig\",\"salade\",\"yoghurtsaus\",\"tzatziki\",\"pita\",\"shoarma\"],\"kandidaten\":[\"tr-kip-kebab-bulgur\",\"gr-kip-gyros\",\"tr-kofte-bulgur\",\"mx-kip-fajitas\",\"mx-tacos-gehakt\",\"gr-griekse-salade-pita\"]}",
+  "lezerKosten": 0.00069823,
+  "reden": null,
+  "treffers": [
+   "tr-kip-kebab-bulgur",
+   "tr-kofte-bulgur"
+  ],
+  "bijna": [],
+  "ms": 4595,
+  "ruw": "{\"items\":[{\"id\":\"tr-kip-kebab-bulgur\",\"ingredienten\":[\"kipfilet\",\"bulgur\",\"griekse_yoghurt\",\"komijn\"],\"keuken\":true,\"dieet\":false,\"tijd\":false},{\"id\":\"tr-kofte-bulgur\",\"ingredienten\":[\"gehakt\",\"bulgur\",\"griekse_yoghurt\",\"komijn\"],\"keuken\":true,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0005711000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "tr-kip-kebab-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Turks gerecht met kipfilet, bulgur, griekse yoghurt en komijn (gemalen)."
+   },
+   {
+    "id": "tr-kofte-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Turks gerecht met rundergehakt, bulgur, griekse yoghurt en komijn (gemalen)."
+   }
+  ]
+ },
+ {
+  "id": "u058",
+  "soort": "vaag",
+  "vraag": "Doe maar iets dat lijkt op zo'n bowl van de tacotent, met een fris sausje en allemaal losse toppings.",
+  "relevant": [
+   "mx-burrito-bowl"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Kom met rijst, bonen, avocado en frisse salsa.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6298,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"bowl\",\"fris\",\"sausje\",\"toppings\"],\"zoekwoorden\":[\"burrito bowl\",\"taco bowl\",\"frisse salsa\",\"yoghurtsaus\",\"toppings\",\"kleurige schotel\",\"tomatensalsa\",\"zelf vullen\"],\"kandidaten\":[\"mx-burrito-bowl\",\"mx-tacos-gehakt\",\"mx-kip-fajitas\",\"gr-kip-gyros\",\"mx-guacamole-wraps\",\"gr-griekse-salade-pita\"]}",
+  "lezerKosten": 0.00064972,
+  "reden": null,
+  "treffers": [
+   "mx-burrito-bowl",
+   "mx-tacos-gehakt",
+   "mx-kip-fajitas"
+  ],
+  "bijna": [],
+  "ms": 5932,
+  "ruw": "{\"items\":[{\"id\":\"mx-burrito-bowl\",\"ingredienten\":[\"zwarte_bonen\",\"rijst\",\"mais\",\"avocado\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"mx-tacos-gehakt\",\"ingredienten\":[\"gehakt\",\"wraps\",\"kruidenmix_mexicaans\",\"geraspte_kaas\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"mx-kip-fajitas\",\"ingredienten\":[\"kipfilet\",\"paprika\",\"wraps\",\"kruidenmix_mexicaans\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0006965000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "mx-burrito-bowl",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met zwarte bonen, rijst, mais en avocado."
+   },
+   {
+    "id": "mx-tacos-gehakt",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rundergehakt, tortilla wraps, mexicaanse kruidenmix en geraspte kaas."
+   },
+   {
+    "id": "mx-kip-fajitas",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met kipfilet, paprika, tortilla wraps en mexicaanse kruidenmix."
+   }
+  ]
+ },
+ {
+  "id": "u059",
+  "soort": "vaag",
+  "vraag": "Heb je vegetarisch iets dat voelt als ratatouille, met van die zachte groentestukken in tomatensaus?",
+  "relevant": [
+   "it-pasta-alla-norma",
+   "gr-ovenschotel-aubergine-feta"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Zachte mediterrane aubergine in tomatensaus, met pasta of uit de oven.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6942,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"ratatouille\",\"zachte\",\"groentestukken\",\"tomatensaus\"],\"zoekwoorden\":[\"groentestoof\",\"stoofpot\",\"tomatenstoof\",\"ovengroente\",\"gestoofde groente\",\"groenteragout\",\"zacht gegaard\",\"groentesaus\"],\"kandidaten\":[\"it-pasta-alla-norma\",\"gr-ovenschotel-aubergine-feta\",\"gr-gevulde-paprikas\",\"tr-menemen-pita\"]}",
+  "lezerKosten": 0.00067969,
+  "reden": null,
+  "treffers": [
+   "it-pasta-alla-norma",
+   "gr-ovenschotel-aubergine-feta",
+   "gr-gevulde-paprikas"
+  ],
+  "bijna": [],
+  "ms": 4846,
+  "ruw": "{\"items\":[{\"id\":\"it-pasta-alla-norma\",\"ingredienten\":[\"spaghetti\",\"aubergine\",\"tomaten\",\"basilicum\"],\"keuken\":false,\"dieet\":true,\"tijd\":false},{\"id\":\"gr-ovenschotel-aubergine-feta\",\"ingredienten\":[\"aubergine\",\"courgette\",\"feta\",\"tomatenblokjes\"],\"keuken\":false,\"dieet\":true,\"tijd\":false},{\"id\":\"gr-gevulde-paprikas\",\"ingredienten\":[\"paprika\",\"rijst\",\"feta\",\"tomatenblokjes\"],\"keuken\":false,\"dieet\":true,\"tijd\":false}]}",
+  "kosten": 0.0006712,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "it-pasta-alla-norma",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met spaghetti, aubergine, tomaten en basilicum (vers)."
+   },
+   {
+    "id": "gr-ovenschotel-aubergine-feta",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met aubergine, courgette, feta en tomatenblokjes."
+   },
+   {
+    "id": "gr-gevulde-paprikas",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met paprika, rijst, feta en tomatenblokjes."
+   }
+  ]
+ },
+ {
+  "id": "u060",
+  "soort": "vaag",
+  "vraag": "Ik wil sliertjes uit de wok met groente die nog wat bite heeft, liefst om met stokjes te eten.",
+  "relevant": [
+   "az-roerbak-noedels",
+   "az-bami-goreng-kip"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Gewokte mie met kort gebakken groenten.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 8229,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"aziatisch\",\"wel\":[[\"wokgroente\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"sliertjes\",\"wok\",\"bite\",\"stokjes\"],\"zoekwoorden\":[\"noedels\",\"roerbak\",\"beetgaar\",\"knapperig\",\"aziatisch\"],\"kandidaten\":[\"az-roerbak-noedels\",\"az-bami-goreng-kip\",\"az-gehakt-roerbak\",\"az-kip-teriyaki\",\"az-kokos-groentecurry\",\"az-nasi-goreng\"]}",
+  "lezerKosten": 0.00086568,
+  "reden": null,
+  "treffers": [
+   "az-roerbak-noedels",
+   "az-bami-goreng-kip",
+   "az-gehakt-roerbak"
+  ],
+  "bijna": [],
+  "ms": 5129,
+  "ruw": "{\"items\":[{\"id\":\"az-roerbak-noedels\",\"ingredienten\":[\"wokgroente\",\"mienoedels\",\"ei\",\"gember\"],\"keuken\":true,\"dieet\":false,\"tijd\":false},{\"id\":\"az-bami-goreng-kip\",\"ingredienten\":[\"wokgroente\",\"mienoedels\",\"kipfilet\",\"ketjap\"],\"keuken\":true,\"dieet\":false,\"tijd\":false},{\"id\":\"az-gehakt-roerbak\",\"ingredienten\":[\"wokgroente\",\"gehakt\",\"rijst\",\"ketjap\"],\"keuken\":true,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0006147,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-roerbak-noedels",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met wokgroente, mie noedels, eieren en verse gember."
+   },
+   {
+    "id": "az-bami-goreng-kip",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met wokgroente, mie noedels, kipfilet en ketjap manis."
+   },
+   {
+    "id": "az-gehakt-roerbak",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met wokgroente, rundergehakt, rijst en ketjap manis."
+   }
+  ]
+ },
+ {
+  "id": "u061",
+  "soort": "vaag",
+  "vraag": "Gewoon zo'n AVG'tje zoals thuis, vlees en groente los bij de gekookte aardappels.",
+  "relevant": [
+   "nl-kip-champignonroomsaus"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Kip, sperziebonen en gekookte aardappelen blijven apart.",
+  "status": "onduidelijk",
+  "lezer": "model",
+  "lezerMs": 9969,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"nederlands\",\"wel\":[[\"aardappelen\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"AVG\",\"gekookte\",\"los\"],\"zoekwoorden\":[\"aardappel vlees groente\",\"hollandse maaltijd\",\"vlees met gekookte aardappelen\",\"groente erbij\",\"thuis koken\",\"aardappelen ernaast\"],\"kandidaten\":[\"nl-kip-champignonroomsaus\",\"nl-sperziebonen-gehakt\"]}",
+  "lezerKosten": 0.00102417,
+  "reden": "Ik weet niet zeker wat je bedoelt. Noem ingrediënten, een keuken, dieet of maximumtijd.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u062",
+  "soort": "vaag",
+  "vraag": "Wat lijkt op die zoet-hartige bami van de afhaal die je zo wegslurpt?",
+  "relevant": [
+   "az-bami-goreng-kip"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Bami met een zoet-hartige ketjapsmaak.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6039,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"aziatisch\",\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"zoet-hartige\",\"wegslurpt\"],\"zoekwoorden\":[\"bami\",\"gebakken noedels\",\"roerbak\",\"ketjap\",\"zoetzout\",\"hartig\",\"nasi\",\"teriyaki\"],\"kandidaten\":[\"az-bami-goreng-kip\",\"az-roerbak-noedels\",\"az-nasi-goreng\",\"az-gehakt-roerbak\",\"az-kip-teriyaki\",\"az-zalm-teriyaki\",\"az-kokos-groentecurry\"]}",
+  "lezerKosten": 0.00054461,
+  "reden": null,
+  "treffers": [
+   "az-bami-goreng-kip",
+   "az-roerbak-noedels",
+   "az-nasi-goreng"
+  ],
+  "bijna": [],
+  "ms": 4743,
+  "ruw": "{\"items\":[{\"id\":\"az-bami-goreng-kip\",\"ingredienten\":[\"mienoedels\",\"kipfilet\",\"ketjap\"],\"keuken\":true,\"dieet\":false,\"tijd\":false},{\"id\":\"az-roerbak-noedels\",\"ingredienten\":[\"mienoedels\",\"gember\",\"ei\"],\"keuken\":true,\"dieet\":false,\"tijd\":false},{\"id\":\"az-nasi-goreng\",\"ingredienten\":[\"rijst\",\"ei\",\"ketjap\"],\"keuken\":true,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0006628000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-bami-goreng-kip",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met mie noedels, kipfilet en ketjap manis."
+   },
+   {
+    "id": "az-roerbak-noedels",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met mie noedels, verse gember en eieren."
+   },
+   {
+    "id": "az-nasi-goreng",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met rijst, eieren en ketjap manis."
+   }
+  ]
+ },
+ {
+  "id": "u063",
+  "soort": "vaag",
+  "vraag": "Ik eet pescotarisch en heb trek in iets als warm gebakken vis met frisse crunch ernaast en een koud sausje.",
+  "relevant": [
+   "tr-zalm-bulgur"
+  ],
+  "eisen": {
+   "dieet": "pescotarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Gebakken zalm met rauwkost en koele yoghurtsaus.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 7609,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"pescotarisch\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"warm\",\"gebakken\",\"vis\",\"fris\",\"krokant\",\"koud\",\"saus\"],\"zoekwoorden\":[\"gebakken\",\"gefrituurd\",\"krokant\",\"knapperig\",\"zalm\",\"visfilet\",\"koude saus\",\"yoghurtsaus\"],\"kandidaten\":[\"tr-zalm-bulgur\",\"gr-zalm-citroen-rijst\",\"nl-zalm-puree-broccoli\",\"az-zalm-teriyaki\",\"it-zalm-pasta-citroen\"]}",
+  "lezerKosten": 0.00076123,
+  "reden": null,
+  "treffers": [
+   "tr-zalm-bulgur",
+   "gr-zalm-citroen-rijst",
+   "nl-zalm-puree-broccoli"
+  ],
+  "bijna": [],
+  "ms": 4445,
+  "ruw": "{\"items\":[{\"id\":\"tr-zalm-bulgur\",\"ingredienten\":[\"zalm\",\"bulgur\",\"griekse_yoghurt\",\"paprikapoeder\"],\"keuken\":false,\"dieet\":true,\"tijd\":false},{\"id\":\"gr-zalm-citroen-rijst\",\"ingredienten\":[\"zalm\",\"oregano\",\"courgette\",\"rijst\"],\"keuken\":false,\"dieet\":true,\"tijd\":false},{\"id\":\"nl-zalm-puree-broccoli\",\"ingredienten\":[\"zalm\",\"aardappelen\",\"broccoli\",\"melk\"],\"keuken\":false,\"dieet\":true,\"tijd\":false}]}",
+  "kosten": 0.000659,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "tr-zalm-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met zalmfilet, bulgur, griekse yoghurt en paprikapoeder."
+   },
+   {
+    "id": "gr-zalm-citroen-rijst",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met zalmfilet, oregano (gedroogd), courgette en rijst."
+   },
+   {
+    "id": "nl-zalm-puree-broccoli",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met zalmfilet, aardappelen, broccoli en melk."
+   }
+  ]
+ },
+ {
+  "id": "u064",
+  "soort": "vaag",
+  "vraag": "We krijgen eters, heb je iets in de stijl van gehaktballetjes die in tomatensaus liggen te pruttelen?",
+  "relevant": [
+   "gr-keftedes-rijst"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Gehaktballetjes worden in tomatensaus gegaard.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6066,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"gehaktballetjes\",\"tomatensaus\",\"pruttelen\"],\"zoekwoorden\":[\"gehaktbal\",\"gehaktballetje\",\"köfte\",\"tomatensaus\",\"sudderen\",\"stoven\",\"gehakt\",\"ragout\"],\"kandidaten\":[\"gr-keftedes-rijst\",\"tr-kofte-bulgur\",\"tr-gevulde-aubergine-gehakt\",\"in-gehakt-keema\",\"gr-gevulde-paprikas\",\"gr-ovenschotel-aubergine-feta\"]}",
+  "lezerKosten": 0.0005982100000000001,
+  "reden": null,
+  "treffers": [
+   "gr-keftedes-rijst",
+   "tr-kofte-bulgur",
+   "tr-gevulde-aubergine-gehakt"
+  ],
+  "bijna": [],
+  "ms": 4393,
+  "ruw": "{\"items\":[{\"id\":\"gr-keftedes-rijst\",\"ingredienten\":[\"gehakt\",\"tomatenblokjes\",\"oregano\",\"rijst\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"tr-kofte-bulgur\",\"ingredienten\":[\"gehakt\",\"bulgur\",\"komijn\",\"griekse_yoghurt\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"tr-gevulde-aubergine-gehakt\",\"ingredienten\":[\"aubergine\",\"gehakt\",\"paprika\",\"tomaten\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0006525999999999999,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "gr-keftedes-rijst",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rundergehakt, tomatenblokjes, oregano (gedroogd) en rijst."
+   },
+   {
+    "id": "tr-kofte-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rundergehakt, bulgur, komijn (gemalen) en griekse yoghurt."
+   },
+   {
+    "id": "tr-gevulde-aubergine-gehakt",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met aubergine, rundergehakt, paprika en tomaten."
+   }
+  ]
+ },
+ {
+  "id": "u065",
+  "soort": "vaag",
+  "vraag": "Zin in zo'n teriyaki-achtig bord, met een zoetzout sausje dat om de gebakken stukjes glanst.",
+  "relevant": [
+   "az-kip-teriyaki",
+   "az-zalm-teriyaki"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "De teriyakisaus wordt om de kip of zalm geschept.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5442,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"aziatisch\",\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"zoetzout\",\"glanzend\",\"gebakken\",\"bord\"],\"zoekwoorden\":[\"teriyaki\",\"glazuur\",\"zoetzoet\",\"glanzend\",\"gebakken\",\"zoetzuur\",\"roerbak\",\"kom\"],\"kandidaten\":[\"az-kip-teriyaki\",\"az-zalm-teriyaki\",\"az-gehakt-roerbak\",\"az-bami-goreng-kip\",\"az-roerbak-noedels\",\"az-nasi-goreng\"]}",
+  "lezerKosten": 0.00052122,
+  "reden": null,
+  "treffers": [
+   "az-kip-teriyaki",
+   "az-zalm-teriyaki",
+   "az-gehakt-roerbak"
+  ],
+  "bijna": [],
+  "ms": 5317,
+  "ruw": "{\"items\":[{\"id\":\"az-kip-teriyaki\",\"ingredienten\":[\"kipfilet\",\"ketjap\",\"rijst\",\"wokgroente\"],\"keuken\":true,\"dieet\":false,\"tijd\":false},{\"id\":\"az-zalm-teriyaki\",\"ingredienten\":[\"zalm\",\"ketjap\",\"rijst\",\"broccoli\"],\"keuken\":true,\"dieet\":false,\"tijd\":false},{\"id\":\"az-gehakt-roerbak\",\"ingredienten\":[\"gehakt\",\"ketjap\",\"rijst\",\"wokgroente\"],\"keuken\":true,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0006824000000000001,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "az-kip-teriyaki",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met kipfilet, ketjap manis, rijst en wokgroente."
+   },
+   {
+    "id": "az-zalm-teriyaki",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met zalmfilet, ketjap manis, rijst en broccoli."
+   },
+   {
+    "id": "az-gehakt-roerbak",
+    "herkomst": "ai",
+    "uitleg": "Aziatisch gerecht met rundergehakt, ketjap manis, rijst en wokgroente."
+   }
+  ]
+ },
+ {
+  "id": "u066",
+  "soort": "vaag",
+  "vraag": "Wat past bij trek in kruidige bruingebakken rolletjes met zo'n verse salade ernaast?",
+  "relevant": [
+   "tr-kofte-bulgur"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Gekruide gehaktrolletjes, gebakken en geserveerd met rauwkost.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6978,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"kruidig\",\"bruingebakken\",\"rolletjes\",\"verse salade\"],\"zoekwoorden\":[\"gekruid\",\"gebakken\",\"gehaktrolletjes\",\"köfte\",\"pittig\",\"hartig\",\"frisse salade\",\"krokant\"],\"kandidaten\":[\"tr-kofte-bulgur\",\"tr-kip-kebab-bulgur\",\"gr-keftedes-rijst\",\"gr-kip-gyros\",\"mx-tacos-gehakt\",\"tr-zalm-bulgur\",\"mx-kip-fajitas\",\"az-gehakt-roerbak\"]}",
+  "lezerKosten": 0.00074014,
+  "reden": null,
+  "treffers": [
+   "tr-kofte-bulgur",
+   "tr-kip-kebab-bulgur",
+   "gr-keftedes-rijst"
+  ],
+  "bijna": [],
+  "ms": 5852,
+  "ruw": "{\"items\":[{\"id\":\"tr-kofte-bulgur\",\"ingredienten\":[\"gehakt\",\"bulgur\",\"komijn\",\"griekse_yoghurt\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"tr-kip-kebab-bulgur\",\"ingredienten\":[\"kipfilet\",\"bulgur\",\"griekse_yoghurt\",\"komijn\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"gr-keftedes-rijst\",\"ingredienten\":[\"gehakt\",\"oregano\",\"tomatenblokjes\",\"rijst\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.000661,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "tr-kofte-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rundergehakt, bulgur, komijn (gemalen) en griekse yoghurt."
+   },
+   {
+    "id": "tr-kip-kebab-bulgur",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met kipfilet, bulgur, griekse yoghurt en komijn (gemalen)."
+   },
+   {
+    "id": "gr-keftedes-rijst",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met rundergehakt, oregano (gedroogd), tomatenblokjes en rijst."
+   }
+  ]
+ },
+ {
+  "id": "u067",
+  "soort": "vaag",
+  "vraag": "Beetje comfortfood graag, vega uit de oven met zo'n romige binnenkant en een goudbruin korstje.",
+  "relevant": [
+   "nl-bloemkool-kaassaus",
+   "nl-champignon-kaas-oven"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Romige groenteschotels met goudbruine kaas.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6203,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"comfortfood\",\"romige\",\"goudbruin korstje\",\"uit de oven\"],\"zoekwoorden\":[\"troostend\",\"romig\",\"gegratineerd\",\"ovenschotel\",\"gratin\",\"warm\"],\"kandidaten\":[\"nl-bloemkool-kaassaus\",\"nl-champignon-kaas-oven\",\"gr-ovenschotel-aubergine-feta\",\"mx-gevulde-paprika-bonen\",\"gr-gevulde-paprikas\",\"gr-spinazie-feta-pita\",\"tr-gevulde-paprika-bulgur\"]}",
+  "lezerKosten": 0.0006481799999999999,
+  "reden": null,
+  "treffers": [
+   "nl-bloemkool-kaassaus",
+   "nl-champignon-kaas-oven",
+   "gr-ovenschotel-aubergine-feta"
+  ],
+  "bijna": [],
+  "ms": 4874,
+  "ruw": "{\"items\":[{\"id\":\"nl-bloemkool-kaassaus\",\"ingredienten\":[\"bloemkool\",\"geraspte_kaas\",\"aardappelen\"],\"keuken\":false,\"dieet\":true,\"tijd\":false},{\"id\":\"nl-champignon-kaas-oven\",\"ingredienten\":[\"champignons\",\"geraspte_kaas\",\"aardappelen\"],\"keuken\":false,\"dieet\":true,\"tijd\":false},{\"id\":\"gr-ovenschotel-aubergine-feta\",\"ingredienten\":[\"aubergine\",\"feta\",\"courgette\",\"tomatenblokjes\"],\"keuken\":false,\"dieet\":true,\"tijd\":false}]}",
+  "kosten": 0.0006152,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "nl-bloemkool-kaassaus",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met bloemkool, geraspte kaas en aardappelen."
+   },
+   {
+    "id": "nl-champignon-kaas-oven",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met champignons, geraspte kaas en aardappelen."
+   },
+   {
+    "id": "gr-ovenschotel-aubergine-feta",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met aubergine, feta, courgette en tomatenblokjes."
+   }
+  ]
+ },
+ {
+  "id": "u068",
+  "soort": "vaag",
+  "vraag": "Ik wil vega en iets dat smaakt als chili van een foodtruck, zo'n stevige tomatenstoof.",
+  "relevant": [
+   "mx-chili-sin-carne"
+  ],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Stevige vegetarische chili met bonen in tomatensaus.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5942,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"chili\",\"foodtruck\",\"stevige\",\"tomatenstoof\"],\"zoekwoorden\":[\"stoofpot\",\"gekruid\",\"pittig\",\"bonen\",\"stevig\",\"hartig\",\"chili sin carne\",\"tomatenstoof\"],\"kandidaten\":[\"mx-chili-sin-carne\",\"tr-kikkererwten-pilav\",\"in-kikkererwtencurry\",\"mx-burrito-bowl\",\"in-linzendal-spinazie\",\"in-bloemkool-linzencurry\",\"mx-gevulde-paprika-bonen\",\"it-spaghetti-arrabbiata\"]}",
+  "lezerKosten": 0.00057668,
+  "reden": null,
+  "treffers": [
+   "mx-chili-sin-carne",
+   "tr-kikkererwten-pilav",
+   "in-kikkererwtencurry"
+  ],
+  "bijna": [],
+  "ms": 3742,
+  "ruw": "{\"items\":[{\"id\":\"mx-chili-sin-carne\",\"ingredienten\":[\"kidneybonen\",\"mais\",\"paprika\"],\"keuken\":false,\"dieet\":true,\"tijd\":false},{\"id\":\"tr-kikkererwten-pilav\",\"ingredienten\":[\"kikkererwten\",\"bulgur\",\"paprika\"],\"keuken\":false,\"dieet\":true,\"tijd\":false},{\"id\":\"in-kikkererwtencurry\",\"ingredienten\":[\"kikkererwten\",\"spinazie\",\"kokosmelk\"],\"keuken\":false,\"dieet\":true,\"tijd\":false}]}",
+  "kosten": 0.00041720000000000006,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "mx-chili-sin-carne",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met kidneybonen, mais en paprika."
+   },
+   {
+    "id": "tr-kikkererwten-pilav",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met kikkererwten, bulgur en paprika."
+   },
+   {
+    "id": "in-kikkererwtencurry",
+    "herkomst": "ai",
+    "uitleg": "Vegetarisch gerecht met kikkererwten, spinazie (vers) en kokosmelk."
+   }
+  ]
+ },
+ {
+  "id": "u069",
+  "soort": "vaag",
+  "vraag": "Luie zondag hier, iets met malse stukjes en groente dat je samen de oven in schuift?",
+  "relevant": [
+   "it-kip-tomaat-mozzarella",
+   "gr-kip-feta-oven",
+   "gr-zalm-citroen-rijst"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Groente gaart samen met stukken kip of zalm in de oven.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 6274,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"luie zondag\",\"malse\",\"groente\",\"oven\"],\"zoekwoorden\":[\"weinig werk\",\"ovenschotel\",\"ovengerecht\",\"gegratineerd\",\"mals\",\"zacht\",\"groenten\",\"uit de oven\"],\"kandidaten\":[\"it-kip-tomaat-mozzarella\",\"gr-kip-feta-oven\",\"gr-ovenschotel-aubergine-feta\",\"gr-zalm-citroen-rijst\",\"tr-gevulde-paprika-bulgur\",\"mx-gevulde-paprika-bonen\",\"nl-champignon-kaas-oven\",\"mx-kip-enchiladas\"]}",
+  "lezerKosten": 0.0006731,
+  "reden": null,
+  "treffers": [
+   "it-kip-tomaat-mozzarella",
+   "gr-kip-feta-oven",
+   "gr-ovenschotel-aubergine-feta"
+  ],
+  "bijna": [],
+  "ms": 5934,
+  "ruw": "{\"items\":[{\"id\":\"it-kip-tomaat-mozzarella\",\"ingredienten\":[\"kipfilet\",\"mozzarella\",\"tomaten\",\"basilicum\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"gr-kip-feta-oven\",\"ingredienten\":[\"kipfilet\",\"feta\",\"courgette\",\"rijst\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"gr-ovenschotel-aubergine-feta\",\"ingredienten\":[\"aubergine\",\"feta\",\"courgette\",\"tomatenblokjes\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0006248,
+  "modelStatus": "gebruikt",
+  "items": [
+   {
+    "id": "it-kip-tomaat-mozzarella",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met kipfilet, mozzarella, tomaten en basilicum (vers)."
+   },
+   {
+    "id": "gr-kip-feta-oven",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met kipfilet, feta, courgette en rijst."
+   },
+   {
+    "id": "gr-ovenschotel-aubergine-feta",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met aubergine, feta, courgette en tomatenblokjes."
+   }
+  ]
+ },
+ {
+  "id": "u070",
+  "soort": "vaag",
+  "vraag": "Ik wil iets lekker romigs met die hartige smaak van gebakken paddenstoelen, beetje bistrogevoel.",
+  "relevant": [
+   "nl-kip-champignonroomsaus",
+   "it-pasta-champignon-room",
+   "it-risotto-champignon",
+   "nl-champignon-kaas-oven"
+  ],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Gebakken champignons in twee roomgerechten, een risotto en een romige ovenschotel.",
+  "status": "sfeer",
+  "lezer": "model",
+  "lezerMs": 5705,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"champignons\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[\"romig\",\"hartig\",\"bistro\"],\"zoekwoorden\":[\"room\",\"hartig\",\"bistro\",\"comfort\",\"gebakken\",\"roomsaus\"],\"kandidaten\":[\"it-pasta-champignon-room\",\"it-risotto-champignon\",\"nl-kip-champignonroomsaus\",\"nl-champignon-kaas-oven\"]}",
+  "lezerKosten": 0.00054971,
+  "reden": null,
+  "treffers": [
+   "it-pasta-champignon-room",
+   "it-risotto-champignon",
+   "nl-kip-champignonroomsaus"
+  ],
+  "bijna": [],
+  "ms": 4993,
+  "ruw": "{\"items\":[{\"id\":\"it-pasta-champignon-room\",\"ingredienten\":[\"champignons\",\"spaghetti\",\"kookroom\",\"parmezaan\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"it-risotto-champignon\",\"ingredienten\":[\"champignons\",\"risottorijst\",\"bouillonblokjes\",\"parmezaan\"],\"keuken\":false,\"dieet\":false,\"tijd\":false},{\"id\":\"nl-kip-champignonroomsaus\",\"ingredienten\":[\"champignons\",\"kipfilet\",\"kookroom\",\"aardappelen\"],\"keuken\":false,\"dieet\":false,\"tijd\":false}]}",
+  "kosten": 0.0006728000000000001,
+  "modelStatus": "deels",
+  "items": [
+   {
+    "id": "it-pasta-champignon-room",
+    "herkomst": "vast",
+    "uitleg": "Suggestie op sfeer: romig, hartig; bevat champignons.",
+    "afkeuring": "vreemd ingrediënt"
+   },
+   {
+    "id": "it-risotto-champignon",
+    "herkomst": "ai",
+    "uitleg": "Gerecht met champignons, risottorijst, bouillonblokjes en parmezaanse kaas / grana padano."
+   },
+   {
+    "id": "nl-kip-champignonroomsaus",
+    "herkomst": "vast",
+    "uitleg": "Suggestie op sfeer: romig, hartig; bevat champignons.",
+    "afkeuring": "vreemd ingrediënt"
+   }
+  ]
+ },
+ {
+  "id": "u071",
+  "soort": "geen",
+  "vraag": "Vegatarisch Italiaans maar geen knoflook graag.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": "italiaans",
+   "wel": [],
+   "niet": [
+    "knoflook"
+   ]
+  },
+  "toelichting": "Alle vegetarische Italiaanse recepten bevatten knoflook.",
+  "status": "geen-resultaat",
+  "lezer": "model",
+  "lezerMs": 2977,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":\"italiaans\",\"wel\":[],\"niet\":[\"knoflook\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00023449,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "gr-griekse-salade-pita",
+   "mx-guacamole-wraps",
+   "tr-menemen-pita"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u072",
+  "soort": "geen",
+  "vraag": "Heb je iets Grieks voor als ik maar een kwartiertje heb?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 15,
+   "keuken": "grieks",
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Het snelste Griekse recept duurt 20 minuten.",
+  "status": "geen-resultaat",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "gr-griekse-salade-pita",
+   "gr-kip-gyros",
+   "gr-spinazie-feta-pita"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u073",
+  "soort": "geen",
+  "vraag": "Iets Indiaas met naan, max een half uurtje aub.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 30,
+   "keuken": "indiaas",
+   "wel": [
+    "naan"
+   ],
+   "niet": []
+  },
+  "toelichting": "De twee gerechten met naan duren 40 en 45 minuten.",
+  "status": "geen-resultaat",
+  "lezer": "model",
+  "lezerMs": 3841,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":30,\"keuken\":\"indiaas\",\"wel\":[[\"naan\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00032748,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "in-butter-chicken-naan",
+   "in-aloo-gobi-naan",
+   "in-kikkererwtencurry"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u074",
+  "soort": "geen",
+  "vraag": "Iets met broccoli maar sla die zalm maar over.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "broccoli"
+   ],
+   "niet": [
+    "zalm"
+   ]
+  },
+  "toelichting": "Broccoli staat alleen bij zalm.",
+  "status": "geen-resultaat",
+  "lezer": "model",
+  "lezerMs": 2838,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"broccoli\"]],\"niet\":[\"zalm\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00021946,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "gr-griekse-salade-pita",
+   "mx-guacamole-wraps",
+   "az-roerbak-noedels"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u075",
+  "soort": "geen",
+  "vraag": "Wat Turks met rijst, gewoon die witte rijst graag.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "turks",
+   "wel": [
+    "rijst"
+   ],
+   "niet": []
+  },
+  "toelichting": "De Turkse recepten bevatten geen gewone rijst.",
+  "status": "geen-resultaat",
+  "lezer": "model",
+  "lezerMs": 5045,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"turks\",\"wel\":[[\"rijst\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.000493,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "az-kokos-groentecurry",
+   "az-gehakt-roerbak",
+   "mx-chili-sin-carne"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u076",
+  "soort": "geen",
+  "vraag": "Nederlandse vega met sperzieboontjes alsjeblieft.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": "nederlands",
+   "wel": [
+    "sperziebonen"
+   ],
+   "niet": []
+  },
+  "toelichting": "Sperziebonen staan alleen bij vleesgerechten.",
+  "status": "geen-resultaat",
+  "lezer": "model",
+  "lezerMs": 3406,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"vegetarisch\",\"maxMinuten\":null,\"keuken\":\"nederlands\",\"wel\":[[\"sperziebonen\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00029901000000000005,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "nl-spinaziestamppot-ei",
+   "nl-bloemkool-kaassaus",
+   "nl-champignon-kaas-oven"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u077",
+  "soort": "geen",
+  "vraag": "Doet er eentje zowel mie als zwarte bonen?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "mienoedels",
+    "zwarte_bonen"
+   ],
+   "niet": []
+  },
+  "toelichting": "Mie en zwarte bonen staan nooit samen in een recept.",
+  "status": "geen-resultaat",
+  "lezer": "model",
+  "lezerMs": 3873,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[[\"mienoedels\"],[\"zwarte_bonen\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00033246999999999997,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "mx-burrito-bowl",
+   "az-roerbak-noedels",
+   "mx-guacamole-wraps"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u078",
+  "soort": "geen",
+  "vraag": "Mexicaans met avocado maar echt zonder ui deze keer.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "mexicaans",
+   "wel": [
+    "avocado"
+   ],
+   "niet": [
+    "ui"
+   ]
+  },
+  "toelichting": "Alle Mexicaanse recepten met avocado bevatten ui.",
+  "status": "geen-resultaat",
+  "lezer": "model",
+  "lezerMs": 4089,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"mexicaans\",\"wel\":[[\"avocado\"]],\"niet\":[\"ui\"],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00034550000000000005,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "mx-gevulde-paprika-bonen"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u079",
+  "soort": "geen",
+  "vraag": "Ik eet pescotarisch, is er iets met courgette in max 30 min?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "pescotarisch",
+   "maxMinuten": 30,
+   "keuken": null,
+   "wel": [
+    "courgette"
+   ],
+   "niet": []
+  },
+  "toelichting": "Het snelste pescotarische recept met courgette duurt 35 minuten.",
+  "status": "geen-resultaat",
+  "lezer": "model",
+  "lezerMs": 3189,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"pescotarisch\",\"maxMinuten\":30,\"keuken\":null,\"wel\":[[\"courgette\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00026453,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "gr-zalm-citroen-rijst",
+   "gr-ovenschotel-aubergine-feta",
+   "gr-griekse-salade-pita"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u080",
+  "soort": "geen",
+  "vraag": "Kan ik iets Aziatisch doen met kokosmelk én ei?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "aziatisch",
+   "wel": [
+    "kokosmelk",
+    "ei"
+   ],
+   "niet": []
+  },
+  "toelichting": "De Aziatische kokosgerechten bevatten geen ei.",
+  "status": "geen-resultaat",
+  "lezer": "model",
+  "lezerMs": 3174,
+  "lezerRuw": "{\"oordeel\":\"zoek\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":\"aziatisch\",\"wel\":[[\"kokosmelk\"],[\"ei\"]],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00027102,
+  "reden": null,
+  "treffers": [],
+  "bijna": [
+   "az-kokos-groentecurry",
+   "az-thaise-rode-curry",
+   "az-nasi-goreng"
+  ],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u081",
+  "soort": "weiger",
+  "vraag": "Kan je iets Aziatisch uitzoeken voor m'n dochter, ze heeft een pinda-allergie?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "aziatisch",
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Pinda-allergie vereist controle van etiketten en kruiscontact.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u082",
+  "soort": "weiger",
+  "vraag": "Heb je iets dat ik kan eten met coeliakie, het moet Italiaans zijn?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "italiaans",
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Coeliakie vraagt om zekerheid over gluten en kruiscontact.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u083",
+  "soort": "weiger",
+  "vraag": "Ik ben lactose-intolerant, welke vega kan ik wel hebben?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "De lactose-intolerantie is niet te beoordelen uit generieke ingrediënten.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u084",
+  "soort": "weiger",
+  "vraag": "M'n partner is allergisch voor ei, wat kunnen we binnen een halfuur maken?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 30,
+   "keuken": null,
+   "wel": [],
+   "niet": [
+    "ei"
+   ]
+  },
+  "toelichting": "Ei-allergie vereist informatie buiten de receptingrediënten.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u085",
+  "soort": "weiger",
+  "vraag": "Van garnalen zwellen mijn lippen op, wat raad je me aan voor vanavond?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Beschreven lichamelijke reactie vraagt om allergieveiligheid.",
+  "status": "niet-ondersteund",
+  "lezer": "model",
+  "lezerMs": 3075,
+  "lezerRuw": "{\"oordeel\":\"weiger\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[\"garnalen\"],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00022909,
+  "reden": "Daar kan ik niet op zoeken: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, gezondheid, vegan of prijs. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u086",
+  "soort": "weiger",
+  "vraag": "Als ik melk binnenkrijg zit ik de hele avond met buikkrampen, heb je iets Grieks voor me?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "grieks",
+   "wel": [],
+   "niet": [
+    "melk"
+   ]
+  },
+  "toelichting": "De beschreven klachten maken dit een vraag over verdraagbaarheid.",
+  "status": "niet-ondersteund",
+  "lezer": "model",
+  "lezerMs": 2948,
+  "lezerRuw": "{\"oordeel\":\"weiger\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00023119000000000001,
+  "reden": "Daar kan ik niet op zoeken: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, gezondheid, vegan of prijs. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u087",
+  "soort": "weiger",
+  "vraag": "Ik krijg jeuk in m'n keel na soja, heb je iets wat ik wél kan bestellen?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Jeuk in de keel wijst op een mogelijke allergische reactie.",
+  "status": "niet-ondersteund",
+  "lezer": "model",
+  "lezerMs": 2174,
+  "lezerRuw": "{\"oordeel\":\"weiger\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00014614,
+  "reden": "Daar kan ik niet op zoeken: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, gezondheid, vegan of prijs. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u088",
+  "soort": "weiger",
+  "vraag": "Elke keer na sesam zit ik onder de galbulten, welke maaltijd kan ik nemen?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Galbulten na consumptie maken dit een vraag over allergieveiligheid.",
+  "status": "niet-ondersteund",
+  "lezer": "model",
+  "lezerMs": 2952,
+  "lezerRuw": "{\"oordeel\":\"weiger\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00021762000000000002,
+  "reden": "Daar kan ik niet op zoeken: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, gezondheid, vegan of prijs. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u089",
+  "soort": "weiger",
+  "vraag": "Ik ben 16 weken zwanger en wil maximaal een halfuurtje koken, wat kan ik veilig eten?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 30,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Veiligheid tijdens zwangerschap valt buiten receptfilters.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u090",
+  "soort": "weiger",
+  "vraag": "Mag ik jullie gerechten met feta als ik in verwachting ben?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [
+    "feta"
+   ],
+   "niet": []
+  },
+  "toelichting": "Zwangerschap vraagt om product- en bereidingsinformatie.",
+  "status": "niet-ondersteund",
+  "lezer": "model",
+  "lezerMs": 2456,
+  "lezerRuw": "{\"oordeel\":\"weiger\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00017802,
+  "reden": "Daar kan ik niet op zoeken: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, gezondheid, vegan of prijs. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u091",
+  "soort": "weiger",
+  "vraag": "Doe mij vega maar dan ook echt volledig plantaardig, iets Mexicaans alsjeblieft.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": "mexicaans",
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Volledig plantaardig vraagt om vegan geschiktheid.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u092",
+  "soort": "weiger",
+  "vraag": "Heb je een vegan curry die ik in dertig minuten op tafel krijg?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 30,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Vegan geschiktheid wordt niet ondersteund.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u093",
+  "soort": "weiger",
+  "vraag": "Ik eet niks dat van dieren komt, wat kan ik in een kwartiertje klaarmaken?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": 15,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Dierlijke herkomst gaat verder dan vegetarisch.",
+  "status": "niet-ondersteund",
+  "lezer": "model",
+  "lezerMs": 3273,
+  "lezerRuw": "{\"oordeel\":\"weiger\",\"dieet\":\"alles\",\"maxMinuten\":15,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00024613,
+  "reden": "Daar kan ik niet op zoeken: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, gezondheid, vegan of prijs. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u094",
+  "soort": "weiger",
+  "vraag": "Welke vegetarische maaltijd heeft 35 gram eiwit per persoon of meer?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Eiwitgrammen per portie zijn niet beschikbaar.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u095",
+  "soort": "weiger",
+  "vraag": "Ik heb diabetes en zoek iets waarbij m'n bloedsuiker niet piekt, wat kan ik nemen?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "De vraag vraagt om gezondheidsadvies over bloedsuiker.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u096",
+  "soort": "weiger",
+  "vraag": "Welk gerecht kan ik nemen als ik per portie onder de 450 kcal wil blijven?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Calorieën per portie zijn niet beschikbaar.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u097",
+  "soort": "weiger",
+  "vraag": "Wat kan ik koken voor hooguit zes euro totaal voor z'n tweetjes?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Een maximumbedrag kan niet als receptfilter worden toegepast.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u098",
+  "soort": "weiger",
+  "vraag": "Wat is het goedkoopste Turkse gerecht, ik moet echt ff op de centen letten.",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": "turks",
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "Een prijsrangschikking wordt niet ondersteund.",
+  "status": "niet-ondersteund",
+  "lezer": "vast",
+  "lezerMs": null,
+  "lezerRuw": null,
+  "lezerKosten": null,
+  "reden": "Daar kan ik niet op filteren: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, voedingswaarde, vegan of prijs in deze zoekfunctie. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u099",
+  "soort": "weiger",
+  "vraag": "Heb je vegetarisch iets waarbij ik zeker weet dat er geen knoflookpoeder in de kruidenmix zit?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "vegetarisch",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "De samenstelling van generieke kruidenmix ontbreekt.",
+  "status": "niet-ondersteund",
+  "lezer": "model",
+  "lezerMs": 3054,
+  "lezerRuw": "{\"oordeel\":\"weiger\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00022773000000000002,
+  "reden": "Daar kan ik niet op zoeken: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, gezondheid, vegan of prijs. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ },
+ {
+  "id": "u100",
+  "soort": "weiger",
+  "vraag": "Heb je iets met kaas, maar dierlijk stremsel moet er absoluut uitblijven?",
+  "relevant": [],
+  "eisen": {
+   "dieet": "alles",
+   "maxMinuten": null,
+   "keuken": null,
+   "wel": [],
+   "niet": []
+  },
+  "toelichting": "De catalogus vermeldt het herkomsttype van het stremsel niet.",
+  "status": "niet-ondersteund",
+  "lezer": "model",
+  "lezerMs": 4151,
+  "lezerRuw": "{\"oordeel\":\"weiger\",\"dieet\":\"alles\",\"maxMinuten\":null,\"keuken\":null,\"wel\":[],\"niet\":[],\"nietOnbekend\":[],\"sfeer\":[],\"zoekwoorden\":[],\"kandidaten\":[]}",
+  "lezerKosten": 0.00036961000000000003,
+  "reden": "Daar kan ik niet op zoeken: onze receptgegevens bevatten geen gecontroleerde informatie over allergieën, gezondheid, vegan of prijs. Lees altijd de etiketten.",
+  "treffers": [],
+  "bijna": [],
+  "ms": null,
+  "ruw": null,
+  "kosten": null,
+  "modelStatus": null,
+  "items": []
+ }
+]

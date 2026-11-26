@@ -551,7 +551,7 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
       <div className="on-bar fixed inset-x-0 bottom-0 z-20 px-3 pb-3">
         <div
           ref={barRef}
-          className="mx-auto flex max-w-xl items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-on-ink shadow-lg md:max-w-3xl lg:max-w-5xl"
+          className="mx-auto flex max-w-xl items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-on-ink shadow-lg md:max-w-3xl lg:max-w-6xl"
         >
           <button
             ref={barButtonRef}

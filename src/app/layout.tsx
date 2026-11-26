@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import { motionCssVars } from "@/lib/motion";
 import { siteConfig } from "@/lib/site";
 import { RouteChangeNotifier } from "./route-change-notifier";
+import { SiteHeader } from "./site-header";
 import "./globals.css";
 
 const { siteUrl } = siteConfig();
 
-// Titels in een serif (kookboek), tekst in een rustige schreefloze letter. next/font haalt ze bij het bouwen binnen.
-const display = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
+// Titels in een eigenwijze displayletter, tekst in een rustige schreefloze. next/font haalt ze bij het bouwen binnen.
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
 const sans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
 
 export const metadata: Metadata = {
@@ -31,7 +32,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="nl" className={`${display.variable} ${sans.variable}`} style={motionCssVars()}>
       <body className="font-sans antialiased">
         <RouteChangeNotifier />
-        {children}
+        <a href="#inhoud" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:bg-card focus:px-4 focus:py-3">Naar de inhoud</a>
+        <SiteHeader />
+        <div id="inhoud">{children}</div>
       </body>
     </html>
   );
