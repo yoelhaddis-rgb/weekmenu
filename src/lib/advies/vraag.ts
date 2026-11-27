@@ -71,9 +71,9 @@ export function receptTekst(r: Recipe, ingredienten: Record<string, Ingredient>)
 
 export function leesTijd(invoer: string): { tekst: string; max: number | null } | string {
   let t = invoer
-    .replace(/anderhalf uur(tje)?|anderhalve uur/g, "90 minuten")
+    .replace(/anderhalf ?uur(tje)?|anderhalve uur/g, "90 minuten")
     .replace(/drie ?kwartier/g, "45 minuten")
-    .replace(/(een )?half uur(tje)?/g, "30 minuten")
+    .replace(/(een )?half ?uur(tje)?/g, "30 minuten")
     .replace(/(een )?kwartier(tje)?/g, "15 minuten")
     .replace(/\b(een|1) uur(tje)?\b/g, "60 minuten");
   if (/\d\s*[.,]\s*\d|\d\s*(-|–|tot|a)\s*\d/.test(t)) return "Ik kan deze tijd niet precies lezen. Noem één maximum in hele minuten.";

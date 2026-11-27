@@ -39,7 +39,7 @@ npm run dev                   # lokaal
 npm run weekmenu -- stats     # analytics en prijsnauwkeurigheid (server uit!)
 npm run pricecheck -- <ah-raw.jsonl> [--apply]   # vergelijk uitgelezen AH-tekst met data/producten.json
 ```
-README bevat de volledige lijst, de deploy-stappen voor Vercel en de verversingsprocedure.
+`docs/ontwikkelaars.md` bevat de volledige lijst, de deploy-stappen voor Vercel en de verversingsprocedure; de README is het projectoverzicht.
 
 ## Waar wat staat
 - `src/lib/algorithm/` rekenkern; `src/lib/weekly/` service, menu's, tracking; `src/lib/demo.ts` publieke demo; `src/lib/pricecheck.ts` prijscontrole; `src/lib/store/` opslag.

@@ -197,3 +197,14 @@ describe("Codex-review FBB-119", () => {
   it.each(["Iets troostends, meer dan 30 minuten", "Iets troostends, boven de 30 minuten"])("minimumtijd: %s", async (t) => expect(await leeg(t, { maxMinuten: 60, sfeer: ["troostends"], kandidaten: ["it-tomaat-mozzarella-pasta"] })).toEqual([]));
   it("niet meer dan is een maximum", async () => expect((await vraag("Iets troostends, niet meer dan 30 minuten", { maxMinuten: 30, sfeer: ["troostends"], kandidaten: ["it-tomaat-mozzarella-pasta"] })).advies.treffers).toHaveLength(1));
 });
+
+describe("Codex-review FBB-124", () => {
+  const s = { sfeer: ["troostends"], kandidaten: ["it-tomaat-mozzarella-pasta", "it-tomatenrisotto"] };
+  it("een onbekend woord midden in een kommarij breekt de rij niet", async () =>
+    expect(await leeg("Iets troostends zonder paprika, bouillon en mozzarella", { ...s, wel: [["mozzarella"]] })).toEqual([]));
+  it.each(["Iets troostends, niet minder dan 30 minuten", "Iets troostends, niet korter dan 30 minuten"])("minimumtijd: %s", async (t) => expect(await leeg(t, { ...s, maxMinuten: 60 })).toEqual([]));
+  it.each([["Iets troostends, maximaal een halfuur", 30], ["Iets troostends, binnen een kwartiertje", 15], ["Iets troostends, max een halfuurtje", 30]])("tijd in één woord: %s", async (t, max) => {
+    for (const x of (await vraag(t, { ...s, maxMinuten: 60 })).advies.treffers) expect(R.find((r) => r.id === x.id)!.tijd).toBeLessThanOrEqual(max);
+  });
+  it.each(["Iets troostends, niet pescotarisch", "Iets troostends, geen pescotariër"])("ontkend dieet: %s", async (t) => expect(await leeg(t, { ...s, dieet: "pescotarisch" })).toEqual([]));
+});

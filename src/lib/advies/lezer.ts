@@ -108,6 +108,11 @@ export function leesOntkenningen(tekst: string, ingredienten: Record<string, Ing
       } else if (t[j] === "," && vind(j + 1)) {
         naKomma = true;
         j++;
+      } else if (t[j] === "," && isLos(t[j + 1]) && (vind(j + 2) || [",", "en", "of"].includes(t[j + 2] ?? ""))) {
+        // "zonder paprika, bouillon en mozzarella": ook een onbekend woord midden in de rij.
+        losse.push(t[j + 1]);
+        naKomma = true;
+        j += 2;
       } else if (begin && /^[a-z]+$/.test(t[j]) && !["met", "wel", "maar", "in", "graag"].includes(t[j])) {
         // Een bijvoeglijk woord vóór een ingrediënt ("verse tomaten"), of zelf wat niet gewenst is ("bouillon").
         if (!vind(j + 1)) losse.push(t[j]);
@@ -135,7 +140,10 @@ export function controleerVelden(ruw: string, v: Velden, ingredienten: Record<st
   if (/vegeta|vegata|\bvega\b|vleesloos|vleesvrij/.test(tekst)) {
     if (/(geen|niet|non)[ -](vegeta|vega\b)/.test(tekst)) return onduidelijk;
     dieet = "vegetarisch";
-  } else if (/pes[ck][eo]tari/.test(tekst) && dieet === "alles") dieet = "pescotarisch";
+  } else if (/pes[ck][eo]tari/.test(tekst)) {
+    if (/(geen|niet|non)[ -]pes[ck][eo]tari/.test(tekst)) return onduidelijk;
+    if (dieet === "alles") dieet = "pescotarisch";
+  }
 
   const niet = new Set(v.niet);
   const gewenst = new Set(v.wel.flat());
@@ -168,7 +176,7 @@ export function controleerVelden(ruw: string, v: Velden, ingredienten: Record<st
   let max = v.maxMinuten;
   if (typeof gelezen !== "string" && gelezen.max !== null) max = Math.min(max ?? gelezen.max, gelezen.max);
   if (noemtTijd && max === null) return onduidelijk;
-  if (/\b(minstens|minimaal|langer|vanaf|meer dan|boven)\b/.test(tekst.replace(/niet (langer|meer) dan/g, ""))) return onduidelijk;
+  if (/\b(minstens|minimaal|langer|vanaf|meer dan|boven)\b|niet (minder|korter) dan/.test(tekst.replace(/niet (langer|meer) dan/g, ""))) return onduidelijk;
 
   const wel: Groep[] = v.wel.map((ids) => ({ ids, label: ids.length > 3 || ids.length === 0 ? "wat je noemde" : ids.map((id) => ingredienten[id].naam.replace(/\(.*?\)/g, "").trim().toLowerCase()).join(" of ") }));
   const eigen = new Set(tokens.map(stam));

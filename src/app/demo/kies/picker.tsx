@@ -245,7 +245,7 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
     closeTimer.current = setTimeout(() => {
       setSheet("closed");
       if (sheetCloseFocusTarget(pickedRef.current) === "bar") barButtonRef.current?.focus();
-      else gridRef.current?.querySelector<HTMLElement>("li:not(.hidden) button[aria-pressed]")?.focus();
+      else gridRef.current?.querySelector<HTMLElement>("li:not(.hidden) [data-kies]")?.focus();
     }, prefersReducedMotion(window) ? 0 : MOTION.scrimMs);
   };
 
@@ -312,14 +312,13 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
 
   return (
     <div ref={rootRef} className="space-y-4">
-      <form method="get" className="flex flex-wrap items-end gap-x-3 gap-y-2 rounded-2xl border border-line bg-card p-3">
-        <input type="hidden" name="p" value={persons} />
+      <form id="kies-filters" method="get" className="flex flex-wrap items-end gap-x-3 gap-y-2 rounded-2xl border border-line bg-card p-3">
         {picked.map(id => <input key={id} type="hidden" name="r" value={id} />)}
         <div className="min-w-0 flex-1">{filterFields}</div>
         <button type="submit" className="min-h-11 shrink-0 rounded-xl border border-line px-4 text-sm font-semibold">Pas toe</button>
       </form>
       <noscript>
-        <p className="notice">Zet JavaScript aan om gerechten te kiezen. Je kunt de recepten zonder wel bekijken.</p>
+        <p className="notice">Zonder JavaScript kies je met de plus; de pagina laadt dan opnieuw met je keuze. Pas het aantal personen aan met Pas toe.</p>
       </noscript>
 
       <div ref={filterRef} className="sticky top-0 z-10 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur">
@@ -391,6 +390,8 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
             <span className="relative inline-flex">
               <select
                 id="aantal-personen"
+                name="p"
+                form="kies-filters"
                 value={persons}
                 onChange={(event) => setPersons(Number(event.target.value))}
                 className="min-h-11 cursor-pointer appearance-none rounded-full border border-line bg-card py-0 pl-4 pr-9 text-sm font-medium text-ink"
@@ -455,11 +456,15 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
                   </span>
                 </span>
               </Link>
-              <button
-                type="button"
-                aria-pressed={selected}
+              {/* Zonder JavaScript een gewone link naar dezelfde pagina met de nieuwe keuze; met JavaScript een snelle knop. */}
+              <a
+                href={pickHref("/demo/kies", toggleSelection(picked, recipe.id).ids, persons, diet, avoid)}
+                data-kies=""
                 aria-label={selected ? `Haal ${recipe.naam} uit je keuze` : `Kies ${recipe.naam}`}
-                onClick={() => toggle(recipe.id)}
+                onClick={(event) => {
+                  event.preventDefault();
+                  toggle(recipe.id);
+                }}
                 className="absolute right-0 top-0 flex size-12 items-center justify-center"
               >
                 <span
@@ -470,7 +475,7 @@ export function Picker({ recipes, initialPicked, initialPersons, filterFields, d
                 >
                   <Icon kind={selected ? "check" : "plus"} />
                 </span>
-              </button>
+              </a>
             </li>
           );
         })}
