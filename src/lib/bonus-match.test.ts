@@ -799,7 +799,7 @@ describe("planBonusImport, zesde her-review (echte catalogus)", () => {
 
 describe("planBonusImport, echte plaktekst van 16 t/m 22 nov 2026 (fixture, echte catalogus)", () => {
   const TODAY = "2026-11-16";
-  const FIXTURE = readFileSync(join(process.cwd(), "src", "lib", "__fixtures__", "ah-bonus-2026-11-16.txt"), "utf8");
+  const FIXTURE = readFileSync(join(process.cwd(), "src", "lib", "__fixtures__", "ah-bonus-sample.txt"), "utf8");
   const kies = (accept: string[] = []) => {
     const { week, weekFout, acties } = parseBonusText(FIXTURE, TODAY);
     return planBonusImport(ECHT, week, acties, TODAY, new Set(accept), weekFout);
@@ -813,17 +813,17 @@ describe("planBonusImport, echte plaktekst van 16 t/m 22 nov 2026 (fixture, echt
   it("de echte kaarten worden goed gelezen (schoon, meerstuks, uitgesloten)", () => {
     const acties = parseBonusText(FIXTURE, TODAY).acties;
     const vind = (naam: string) => acties.find((a) => a.naam === naam);
-    expect(vind("AH Witlof")).toMatchObject({ soort: "enkel-prijs", actieprijs: 1.49, normalePrijs: 2.29, inhoud: "4 stuks" });
-    expect(vind("AH Witlof")?.uitgesloten).toBeUndefined();
-    expect(vind("AH Bakkersbrood Les Pains Bastille heel")?.uitgesloten).toBeUndefined();
-    expect(vind("Rivella 4-pack")).toMatchObject({ soort: "enkel-prijs", inhoud: "4 x 1,5 l" });
-    expect(vind("Alle Omo wasmiddelen")).toMatchObject({ soort: "meerstuks", uitgesloten: expect.any(String) });
-    expect(vind("AH Stoofvlees")).toMatchObject({ soort: "onbekend", uitgesloten: expect.stringMatching(/gewicht/) });
-    expect(vind("AH Conica premium p13")?.uitgesloten).toBeTruthy();
-    expect(vind("AH Gemengde bloemen germini")?.uitgesloten).toBeTruthy();
-    expect(vind("Alle Arla Protein gekoelde zuivel")).toMatchObject({ voetnoot: true, uitgesloten: expect.any(String) });
-    expect(vind("Alle Campina yoghurt literpakken en kwark")?.uitgesloten).toMatch(/meerstuks/);
-    expect(acties.map((a) => a.naam)).not.toContain("Red Bull Energy drink juneberry 12-pack");
+    expect(vind("AH Spitskool")).toMatchObject({ soort: "enkel-prijs", actieprijs: 1.59, normalePrijs: 2.39, inhoud: "4 stuks" });
+    expect(vind("AH Spitskool")?.uitgesloten).toBeUndefined();
+    expect(vind("AH Bakkersbrood Les Pains Lumiere heel")?.uitgesloten).toBeUndefined();
+    expect(vind("Frisko 4-pack")).toMatchObject({ soort: "enkel-prijs", inhoud: "4 x 1,5 l" });
+    expect(vind("Alle Bruno wasmiddelen")).toMatchObject({ soort: "meerstuks", uitgesloten: expect.any(String) });
+    expect(vind("AH Draadjesvlees")).toMatchObject({ soort: "onbekend", uitgesloten: expect.stringMatching(/gewicht/) });
+    expect(vind("AH Fraser premium p15")?.uitgesloten).toBeTruthy();
+    expect(vind("AH Gemengde bloemen margrieten")?.uitgesloten).toBeTruthy();
+    expect(vind("Alle Bergmelk Protein gekoelde zuivel")).toMatchObject({ voetnoot: true, uitgesloten: expect.any(String) });
+    expect(vind("Alle Weidelust yoghurt literpakken en kwark")?.uitgesloten).toMatch(/meerstuks/);
+    expect(acties.map((a) => a.naam)).not.toContain("Zapp Energy drink bosbes 12-pack");
     expect(acties.map((a) => a.naam)).not.toContain("AH Aftelkalender");
   });
 
@@ -832,10 +832,10 @@ describe("planBonusImport, echte plaktekst van 16 t/m 22 nov 2026 (fixture, echt
     expect(r.matches.map((m) => [m.product.id, m.status, m.bonusPrice ?? null])).toEqual([
       ["395946", "twijfel", null],
       ["4102", "twijfel", null],
-      ["4004", "twijfel", 3.99],
+      ["4004", "twijfel", 4.09],
       ["4011", "twijfel", null],
       ["3954", "twijfel", null],
-      ["378626", "twijfel", 0.99],
+      ["378626", "twijfel", 1.09],
     ]);
     expect(r.geschreven).toEqual([]);
     expect(r.text).toBe(ECHT);
@@ -846,10 +846,10 @@ describe("planBonusImport, echte plaktekst van 16 t/m 22 nov 2026 (fixture, echt
     const { week, weekFout, acties } = parseBonusText(tekst, TODAY);
     return planBonusImport(ECHT, week, acties, TODAY, new Set(accept), weekFout);
   };
-  const OVEN = "AH Ovenspecialiteiten\n2 voor 12.00\nAH Ovenspecialiteiten\n";
+  const OVEN = "AH Ovenschotels\n2 voor 12.10\nAH Ovenschotels\n";
   const GEHAKT_KAART = "AH Rundergehakt 300 g\nvoor 3.99\nAH Rundergehakt 300 g\n\n3.99\n\n4.69\n\n300 g\n\n0\n0\n";
   /** De armbandadvertentie bevat "gratis" (een voorwaardewoord): die sluit de kaart ervoor uit. Voor de controle een neutrale tekst. */
-  const NEUTRALE_AD = (tekst: string) => tekst.replace("Een gratis armband met betekenis", "Een mooie armband met betekenis");
+  const NEUTRALE_AD = (tekst: string) => tekst.replace("Een gratis kookboek met verhalen", "Een mooi kookboek met verhalen");
   /** De vier hero-blokken bovenaan wisselen elke week; zonder die blokken is de kop helemaal bekend (voor controles en varianten). */
   const ZONDER_HERO = (tekst: string) => {
     const regels = tekst.split("\n");
@@ -899,9 +899,9 @@ describe("planBonusImport, echte plaktekst van 16 t/m 22 nov 2026 (fixture, echt
     const tekst = FIXTURE.replaceAll("AH Mager rundergehakt 300g", "AH Rundergehakt 300 g");
     const r = variant(tekst);
     expect(zekerVoor4004(r)).toBe(false);
-    expect(r.matches.find((m) => m.product.id === "4004")).toMatchObject({ status: "twijfel", bonusPrice: 3.99, reden: expect.stringMatching(/kop/) });
+    expect(r.matches.find((m) => m.product.id === "4004")).toMatchObject({ status: "twijfel", bonusPrice: 4.09, reden: expect.stringMatching(/kop/) });
     expect(r.text).toBe(ECHT);
-    expect(variant(tekst, ["4004"]).geschreven.map((m) => [m.product.id, m.bonusPrice])).toEqual([["4004", 3.99]]);
+    expect(variant(tekst, ["4004"]).geschreven.map((m) => [m.product.id, m.bonusPrice])).toEqual([["4004", 4.09]]);
     expect(zekerVoor4004(variant(BASIS.replace("Bonus per afdeling", "Alleen deze week voor leden\nBonus per afdeling")))).toBe(false);
   });
 
@@ -947,8 +947,8 @@ describe("planBonusImport, echte plaktekst van 16 t/m 22 nov 2026 (fixture, echt
 
   it("nooit automatisch: --accept op een zeker id (aanbevolen) schrijft het wel", () => {
     const r = variant(BASIS, ["4004"]);
-    expect(r.geschreven.map((m) => [m.product.id, m.status, m.bonusPrice])).toEqual([["4004", "zeker", 3.99]]);
-    expect(r.text).toContain('"id": "4004", "naam": "AH Rundergehakt 300 g", "size": 300, "price": 4.15, "bonusPrice": 3.99, "bonusGeldigVanaf": "2026-11-16", "bonusGeldigTot": "2026-11-22"');
+    expect(r.geschreven.map((m) => [m.product.id, m.status, m.bonusPrice])).toEqual([["4004", "zeker", 4.09]]);
+    expect(r.text).toContain('"id": "4004", "naam": "AH Rundergehakt 300 g", "size": 300, "price": 4.15, "bonusPrice": 4.09, "bonusGeldigVanaf": "2026-11-16", "bonusGeldigTot": "2026-11-22"');
   });
 
   it("nooit automatisch: de Codex-varianten met --accept 4004 weigeren (uitgesloten kaart of mager past niet)", () => {
@@ -957,10 +957,10 @@ describe("planBonusImport, echte plaktekst van 16 t/m 22 nov 2026 (fixture, echt
     expect(parseBonusText(VARIANT_B(FIXTURE), TODAY).acties.find((a) => a.naam === "AH Rundergehakt 300 g")?.uitgesloten).toBeTruthy();
   });
 
-  it("--accept 378626 schrijft Heinz voor 0.99 met de week; --accept 4004 (mager rundergehakt) weigert", () => {
+  it("--accept 378626 schrijft Heinz voor 1.09 met de week; --accept 4004 (mager rundergehakt) weigert", () => {
     const r = kies(["378626"]);
-    expect(r.geschreven.map((m) => [m.product.id, m.bonusPrice])).toEqual([["378626", 0.99]]);
-    expect(r.text).toContain('"bonusPrice": 0.99, "bonusGeldigVanaf": "2026-11-16", "bonusGeldigTot": "2026-11-22"');
+    expect(r.geschreven.map((m) => [m.product.id, m.bonusPrice])).toEqual([["378626", 1.09]]);
+    expect(r.text).toContain('"bonusPrice": 1.09, "bonusGeldigVanaf": "2026-11-16", "bonusGeldigTot": "2026-11-22"');
     expect(() => kies(["4004"])).toThrow(/4004.*mager/);
   });
 });

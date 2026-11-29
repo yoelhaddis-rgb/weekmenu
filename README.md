@@ -1,100 +1,124 @@
 # Weekmenu
 
-**Kies een paar gerechten; Weekmenu zoekt het Albert Heijn-mandje waarin de hele verpakkingen zo goed mogelijk opgaan, en één link vult je mandje. Of vraag gewoon: “ik heb courgette, wil vegetarisch, maximaal 25 minuten”.**
+Cheapest Albert Heijn basket with whole packages, plus an LLM recipe advisor where code enforces every hard constraint.
 
-> **In het kort (EN).** A full-stack Next.js app that plans meals around whole supermarket packages, plus a RAG recipe assistant where an LLM reads the question and picks facts while deterministic code enforces every hard constraint. Built test-first (1,400+ tests, mutation-checked), evaluated on four secret holdout sets written by other models, and reviewed by a second model at every step.
+Live: https://weekmenu-sigma.vercel.app (price engine; the AI advisor runs locally, see GIF)
 
-![Voorpagina van Weekmenu](docs/screenshots/home.jpg)
+![Recipe advisor answering "iets snels zonder ui, vegetarisch"](docs/img/advies.gif)
 
-## In cijfers
+*The advisor answering "iets snels zonder ui, vegetarisch" ("something quick without onion, vegetarian"). Recorded locally with `WEEKMENU_ADVIES_MODEL=claude-cli`. The app UI is in Dutch.*
 
-| | |
-|---|---|
-| **0 van 164** | getoonde recepten die een eis breken, op een geheime eindset van 100 nieuwe vragen |
-| **0 van 20** | vragen die de app hoort te weigeren (allergie, intolerantie, vegan, gezondheid, prijs) die toch een recept kregen |
-| **94% / 89%** | duidelijke / vage vragen met een goed recept in de top 3 (vooraf gestelde grens: 85% / 60%) |
-| **0 van 164** | feitelijke fouten in de AI-uitleg, beoordeeld door een ander model |
-| **1400+** | tests, test-first geschreven; kritieke regels gecontroleerd met mutaties |
-| **100** | Lighthouse-score voor toegankelijkheid op alle demopagina's |
+## Try it in 1 minute
 
-## Het probleem
+1. Open https://weekmenu-sigma.vercel.app and click **"Laat ons de voordeligste mix zoeken"**. You get the cheapest week for 2 people (pick 2 to 6 dishes and press **"Toon mijn menu"**), and one link that fills an AH basket.
+2. Click **"Wissel dit gerecht"** on any dish. Every alternative shows how much more or less your whole basket costs, because shared packages (one tub of cream, two dishes) are counted.
+3. Click **"Kies dit gerecht"**. The basket and the price per portion update, with the difference against the cheapest mix.
 
-Een maaltijdbox is duur. Zelf boodschappen doen levert halve pakken op die je weggooit: drie recepten, drie losse bekers room. Weekmenu rekent uit welke recepten samen hele verpakkingen opmaken, tegen echte Albert Heijn-prijzen, en zet de boodschappen met één link in je eigen AH-mandje. Je betaalt gewoon bij de supermarkt.
+The AI advisor (`/demo/advies`) is switched off online; online it only answers questions the fixed rule-based reader understands. To run it with the model, see [Run locally](#run-locally).
 
-Twee regels gaan voor alles. **Prijzen zijn eerlijk**: altijd “ongeveer”, met datum, en een te oude prijs krijgt een waarschuwing. **De app belooft niets wat de data niet kan bewijzen**: geen “allergeenvrij”, geen gezondheidsclaims, en liever “dat weet ik niet” dan een gok.
+## What it is
 
-## Wat ik bouwde
+Two parts, on purpose:
 
-**1. Een rekenkern voor het voordeligste mandje** (`src/lib/algorithm/`)
-Kiest per ingrediënt de goedkoopste combinatie van hele verpakkingen, telt mee wat over is en hoe lang dat goed blijft, en zoekt uit 56 recepten een voordelige week met hoogstens twee keukens en wat afwisseling. Ongeveer 0,25 seconde.
+- **Price engine (no AI).** Picks recipes for the week and computes the cheapest combination of whole packages (you do not buy half an onion). Data: 56 recipes in 7 cuisines, 63 ingredients, 139 Albert Heijn products. At most 2 cuisines per week, about 0.25 seconds per computation. The search is exact for up to 4 recipes and smarter above that. Code: `src/lib/algorithm/`.
+- **Recipe advisor (LLM).** You type a sentence such as "iets snels zonder ui, vegetarisch". Design: LLM query understanding + BM25 retrieval + grounded, code-checked generation. Code: `src/lib/advies/`.
 
-**2. Een receptadvies met AI (RAG)** (`src/lib/advies/`)
+Where a fixed answer exists (what is the cheapest set of packages?), the app uses plain code. The model is only used where language has to be understood.
+
+## How it works
 
 ```mermaid
 flowchart LR
-  V[Vraag] --> L{Vaste lezer<br/>begrijpt alles?}
-  L -- ja --> F
-  L -- nee --> M[Taalmodel zet zin<br/>om naar velden]
-  M --> C[Code controleert velden,<br/>leest ontkenningen en tijd na,<br/>kiest strengste lezing]
-  C --> F[Harde filters:<br/>dieet, uitsluitingen, tijd]
-  F --> Z[Zoeken: kandidaten of BM25<br/>met zoekzinnen per recept]
-  Z --> K[Model kiest feiten<br/>per gerecht]
-  K --> A[App schrijft uitleg<br/>en link uit het recept]
+  V[Question] --> L{"1. Rule-based reader<br/>(CODE) understands it all?"}
+  L -- yes --> F
+  L -- no --> M["2. Haiku turns the sentence<br/>into JSON fields (MODEL)"]
+  M --> C["3. Code checks the fields:<br/>negations, diet words, time.<br/>Strictest reading wins (CODE)"]
+  C --> F["Hard filters (CODE):<br/>diet, exclusions, time"]
+  F --> Z["4. BM25 over recipe text +<br/>per-recipe search phrases (CODE)"]
+  Z --> K["5. Model picks facts<br/>per dish (MODEL)"]
+  K --> A["App writes the sentence<br/>and the link (CODE)"]
 ```
 
-- **Het model leest en kiest, code beslist.** Het taalmodel zet een vrije zin om naar vaste velden. Code accepteert alleen bekende waarden, controleert letterlijke ontkenningen (“zonder ui”), dieetwoorden en tijden zelf, en kiest bij twijfel de strengste lezing.
-- **Geen verzonnen feiten.** Het model kiest welke feiten van een recept het noemt; de app schrijft de zin en maakt de link. Vrije AI-tekst bevatte in eerdere meetrondes telkens één verzonnen feit; deze opzet maakt dat onmogelijk.
-- **Veilig weigeren.** Allergie, intolerantie en lichamelijke reacties worden door vaste code geweigerd, ook als het model het mist. Vragen over gezondheid, vegan of prijs weigert de app wanneer hij ze herkent.
-- **Werkt zonder model.** Valt het model uit, dan leest een vaste lezer de vraag en krijgt de bezoeker vaste uitleg. Zo draait de live site.
+| Step | Who decides | What happens |
+|---|---|---|
+| 1. Rule-based reader | code | Reads simple questions entirely itself. Allergy, intolerance, vegan, health and price questions are always refused. |
+| 2. Model reader | model, checked by code | Only when the reader is unsure: Claude Haiku turns the sentence into fields. Code accepts known values only. |
+| 3. Checks | code | Code re-reads literal negations ("zonder ui"), diet words and times, and overrides the model. If the model and code read different times, the app takes the strictest. If the text does not say "vegetarian", the app asks instead of guessing. |
+| 4. Retrieval | code | Hard filters, then BM25 over recipe text plus search phrases written once per recipe by Sonnet (document expansion), so vague questions match without embeddings. |
+| 5. Explanation | model picks, app writes | The model only chooses which facts (ingredients, cuisine, diet, time) to mention. The app writes the sentence and builds the link from the recipe. |
 
-**3. Een eerlijke evaluatie** (`evals/advies/`)
-Zeven doelen vooraf vastgelegd. Vier geheime eindsets van 100 vragen, gemaakt door andere modellen (Codex en GPT van OpenAI, Claude Sonnet), elk één keer gedraaid op bevroren code. Drie keer werd de lat niet gehaald; elke keer veranderde het ontwerp, niet de lat. De vierde set haalde alle zeven doelen. Daarnaast een vergelijking tussen zoeken op woorden (BM25) en op betekenis (embeddings): hit@3, recall@5. Alles staat in [`docs/receptadvies.md`](docs/receptadvies.md).
+The model runs through the Claude CLI with all tools disabled and no secrets in its environment. Details: [`docs/receptadvies.md`](docs/receptadvies.md) (Dutch).
 
-![Receptadvies](docs/screenshots/advies.jpg)
+## Evaluation
 
-**4. Een product dat je echt kunt gebruiken**
-Kies zelf of laat je verrassen, voor 1 tot 6 personen, met vegetarisch/pescotarisch en “lust ik niet”. Een mandje als kassabon met wat je meer betaalt dan de voordeligste mix en wat er overblijft. Prijscontrole en bonusimport met een mens die elke wijziging goedkeurt. Werkt op een telefoon, in licht en donker, en ook zonder JavaScript.
+Seven goals were fixed before the improvements (23 November). Four final sets of 100 questions each, written by a different model than the builder, each run exactly once on frozen code (code fingerprint in `evals/advies/*.sha256`). When a set missed a goal it became a development set and a new one was made: the bar stayed, the design changed.
 
-![Mandje als kassabon](docs/screenshots/mandje.jpg)
+| Goal (limit) | Set 1 | Set 2 | Set 3 | Set 4 |
+|---|---|---|---|---|
+| Written by | Codex | Codex | Claude Sonnet | gpt-6-astra |
+| Shown recipes that break a hard constraint (0) | 1 of 47 | 0 of 166 | 0 of 184 | **0 of 164** |
+| Questions to refuse that still got a recipe (0) | 0 of 20 | 0 of 20 | 0 of 20 | **0 of 20** |
+| Clear question: good recipe in top 3 (>= 85%) | 34% | 100% | 91% | **94%** |
+| Vague question: good recipe in top 3 (>= 60%) | 20% | 91% | 94% | **89%** |
+| No fitting recipe, yet one shown (<= 10%) | 0 of 10 | 0 of 10 | 0 of 10 | **0 of 10** |
+| AI sentences passing the source check (>= 80%) | 100% | 100% | 93% | **100%** |
+| AI sentences with a factual error, judged by another model (0) | not judged | 1 | 1 | **0 of 164** |
 
-## Hoe ik werkte
+- **Set 1** missed the goals: the rule-based reader rejected any sentence with one unknown word. Safe, but 34% and 20%. The model was then allowed to read the question.
+- **Sets 2 and 3** each had one invented detail in a free AI sentence ("with tacos" on wraps). The model now only chooses facts; the app writes the sentence.
+- **Set 4** met all seven goals. Picking 3 random recipes hits a vague question about 11% of the time, so 89% is far above chance.
 
-Ik bouwde dit met AI-agents (Claude en Codex) als team. Ik bepaalde het doel, de regels en de grenzen; de agents schreven code en reviewden elkaar.
+Cost and latency on set 4: reading took a median of 4.6 s and $0.11 for 100 questions; the explanation took a median of 4.7 s and $0.04 for 64 calls (list price, via subscription).
 
-- **Elke wijziging via een ticket**, een eigen branch, een pull request en automatische controles (CI). Werkwijze en modelkeuze per ticket: [`docs/sdlc.md`](docs/sdlc.md), [`docs/model-log.md`](docs/model-log.md).
-- **Test-first**: eerst een falende test, dan de oplossing. Kritieke regels expres stukgemaakt (mutatietests) om te zien of een test het merkt.
-- **Een ander model als reviewer** bij elk ticket. Die blokkeerde vaak, en terecht: zo werd bijvoorbeeld gevonden dat “ei-vrij” als “met ei” werd gelezen. Kleine fixes na de laatste review staan als zodanig in het modellogboek.
-- **Harde grenzen**: de bescherming van ah.nl wordt nooit omzeild (prijzen worden met de hand gecontroleerd), geen persoonsgegevens in de code, AI alleen lokaal tot er een eigen sleutel en budget is.
+**Words or meaning?** On 23 hard questions with filters given: BM25 hit@3 12/23, embeddings (voyage-3.5-lite) 16/23, hybrid 16/23. Full table in [`docs/receptadvies.md`](docs/receptadvies.md); goals and results per set in [`evals/advies/DOELEN.md`](evals/advies/DOELEN.md).
 
-## Techniek
+## Decisions
 
-TypeScript · Next.js 15 (App Router, server components) · React 19 · Tailwind CSS 4 · Vitest · GSAP · Vercel · Claude Haiku en Sonnet (lokaal via de Claude Code-CLI) · BM25 en embeddings (Voyage) voor de vergelijking · GitHub Actions
+| Decision | Why |
+|---|---|
+| No embeddings in the app | Measured: embeddings 16/23, BM25 12/23. The design met the goals without them, and without an API key per search. 56 recipes is small. With more recipes, or questions that share no words with the recipes, I would choose hybrid search (BM25 and embeddings together). |
+| The model reads, code decides | Diet and exclusions are yes or no. That belongs in code, not in a guess. |
+| The app writes the explanation | Free AI sentences invented details (sets 2 and 3). |
+| Always refuse allergy questions | Too risky to promise anything. Code refuses, even if the model misses it. |
+| AI not online | It runs on a personal Claude login. Going online needs an API key, a cost limit and rate limiting. |
+| No Albert Heijn scraper | Prices are taken by hand; the protection of ah.nl is never bypassed. |
 
-## Eerlijk over de grenzen
+## Limitations
 
-- Een pilot met 56 recepten en alleen Albert Heijn. Prijzen zijn een handmatige momentopname.
-- De AI draait alleen lokaal. Online beantwoordt het receptadvies alleen vragen die de vaste regels begrijpen.
-- De evaluatievragen en labels zijn door AI-modellen gemaakt, niet door echte gebruikers.
+- A pilot: 56 recipes, Albert Heijn only. Prices are a manual snapshot with a date, and an old price shows a warning.
+- The AI advisor only runs locally. Online, the fixed reader almost never answers vague questions.
+- The evaluation questions and labels were made by AI models, not by real users, and each set was run once. Read 89% as an indication: 35 questions per category.
+- On vague questions, 56 of 89 shown suggestions fit (precision); the rest could be better.
+- Not measured: whether people prefer the AI explanation over the fixed one.
+- What I would do differently: real users and human labels, structured output via the API, and logging every AI call.
 
-## Zelf proberen
+## Run locally
 
 ```bash
 npm install
 npm run dev                                     # http://localhost:3000
-WEEKMENU_ADVIES_MODEL=claude-cli npm run dev    # met AI, als de Claude Code-CLI is ingelogd
-npm test                                        # alle tests
-npm run advies:eval                             # evaluatie van het receptadvies, zonder model
+WEEKMENU_ADVIES_MODEL=claude-cli npm run dev    # with AI, needs a logged-in Claude Code CLI
+npm test                                        # all tests
+npm run advies:eval                             # advisor evaluation, no model
 ```
 
-Draaien, online zetten en prijzen verversen: [`docs/ontwikkelaars.md`](docs/ontwikkelaars.md).
+Running, deploying and refreshing prices: [`docs/ontwikkelaars.md`](docs/ontwikkelaars.md) (Dutch).
 
-## Waar wat staat
+Stack: TypeScript, Next.js 15 (App Router), React 19, Tailwind CSS 4, Vitest, GSAP, Vercel, GitHub Actions. Claude Haiku and Sonnet run locally through the Claude Code CLI; embeddings (Voyage) are used only in the offline comparison.
 
-| Map | Inhoud |
+## Repository layout
+
+| Path | Contents |
 |---|---|
-| `src/lib/algorithm/` | rekenkern: verpakkingen, mandje, voorraad, weekkeuze |
-| `src/lib/advies/` | receptadvies: lezers, filters, zoeken, uitleg, modeltoegang |
-| `evals/advies/` | evaluatiesets, uitslagen en vooraf vastgelegde doelen |
-| `src/app/` | pagina's (Next.js) |
-| `data/` | 56 recepten, 63 ingrediënten, 139 AH-producten met prijssnapshot |
-| `docs/` | werkwijze, modellogboek, evaluatieverslag, leerkaart |
+| `src/lib/algorithm/` | price engine: packages, basket, stock, week selection |
+| `src/lib/advies/` | recipe advisor: readers, filters, retrieval, explanation, model access |
+| `evals/advies/` | evaluation sets, results and the goals fixed in advance |
+| `src/app/` | pages (Next.js) |
+| `data/` | recipes, ingredients, AH products with a price snapshot |
+| `docs/` | evaluation report, developer guide, screenshots; `docs/internal/` holds working notes |
+
+## Disclaimer
+
+Not affiliated with Albert Heijn; prices are a manual snapshot. No scraping, and no bypassing of any protection. No allergy claims: the app never says "allergen-free" and refuses allergy questions. `src/lib/__fixtures__/ah-bonus-sample.txt` is a synthetic example, not a copy of the AH website.
+
+Built with the help of coding agents; design, evaluation and decisions are mine.

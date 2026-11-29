@@ -103,8 +103,8 @@ describe("parseBonusText, soorten", () => {
   });
 
   it("een staffel (2 stuks 17.99 / 1 stuk 9.99, echte Omo-kaart) is meerstuks: nooit een bonus", () => {
-    expect(first(tekst(kaart("Alle Omo wasmiddelen", ["2 stuks 17.99", "1 stuk 9.99"])))).toMatchObject({
-      naam: "Alle Omo wasmiddelen",
+    expect(first(tekst(kaart("Alle Bruno wasmiddelen", ["2 stuks 17.99", "1 stuk 9.99"])))).toMatchObject({
+      naam: "Alle Bruno wasmiddelen",
       soort: "meerstuks",
       actietekst: "2 stuks 17.99 / 1 stuk 9.99",
       uitgesloten: expect.any(String),
@@ -127,7 +127,7 @@ describe("parseBonusText, soorten", () => {
       tekst(
         kaart("Spa: gratis bezorging bij 12 euro", "gratis bezorging bij 12 euro", "hele week"),
         kaart("Jazz appels: 2 euro korting op bezorging", "€2 bezorgkorting", "hele week"),
-        kaart("AH Witlof", "voor 1.49", "1.49", "2.29", "4 stuks", "0", "0"),
+        kaart("AH Spitskool", "voor 1.49", "1.49", "2.29", "4 stuks", "0", "0"),
       ),
     );
     expect(acties.map((a) => a.soort)).toEqual(["bezorging", "bezorging", "enkel-prijs"]);
@@ -135,7 +135,7 @@ describe("parseBonusText, soorten", () => {
   });
 
   it.each([["100 gram 1.79"], ["per 100 gram 1.59"]])("prijs per gewicht (%s) is onbekend en uitgesloten", (actie) => {
-    expect(first(tekst(kaart("AH Stoofvlees", actie, "8.95", "9.99", "ca. 500 g", "0", "0")))).toMatchObject({
+    expect(first(tekst(kaart("AH Draadjesvlees", actie, "8.95", "9.99", "ca. 500 g", "0", "0")))).toMatchObject({
       soort: "onbekend",
       uitgesloten: expect.stringMatching(/gewicht/),
     });
@@ -200,7 +200,7 @@ describe("parseBonusText, ruis en secties", () => {
     const { acties } = parse(
       tekst(
         kaart("Alle AH Quiches en pies", ["uitgelicht", "1+1 gratis"]),
-        ["Een gratis armband met betekenis", "Maak het verschil", "Advertentie"],
+        ["Een gratis kookboek met verhalen", "Lees meer", "Advertentie"],
         kaart("AH Spruitjes", "voor 0.89", "0.89", "1.49", "500 g", "0", "0"),
       ),
     );
@@ -449,7 +449,7 @@ describe("parseBonusText, eigenaarsbesluit: één weekkop bovenaan", () => {
     expect(parse(tekst(AVOCADO, regel, SPRUITJES)).week).toBeNull();
   });
 
-  it.each([["Alle Reus wasmiddelen t/m 23 wasbeurten en Fleuril t/m 54 wasbeurten"], ["Alle Nutrilon 800 gram 2 t/m 5*"]])(
+  it.each([["Alle Wasmeester wasmiddelen t/m 20 wasbeurten en Zachtjes t/m 50 wasbeurten"], ["Alle Nutrilon 800 gram 2 t/m 5*"]])(
     "eindreview 1: %j is geen datumregel; de week blijft geldig",
     (naam) => {
       expect(parse(tekst(kaart(naam, "1+2 gratis"), AVOCADO)).week).toEqual({ vanaf: "2026-11-09", tot: "2026-11-15" });
@@ -479,15 +479,15 @@ describe("parseBonusText, eigenaarsbesluit: neutrale en uitsluitende regels", ()
   const schoon = (a: { soort: string; uitgesloten?: string }) => a.soort.startsWith("enkel") && a.uitgesloten === undefined;
 
   it("een afdelingskop (Diepvries) in de staart is neutraal", () => {
-    expect(schoon(first(tekst(kaart("Alle Dr. Oetker Ristorante", ["uitgelicht", "voor 2.99"], "Diepvries"), kaart("AH Witlof", "voor 1.49"))))).toBe(true);
-    const twee = parse(tekst(kaart("AH Bakkersbrood", "voor 1.49", "Diepvries"), kaart("AH Witlof", "voor 1.49"))).acties;
+    expect(schoon(first(tekst(kaart("Alle Dr. Oetker Ristorante", ["uitgelicht", "voor 2.99"], "Diepvries"), kaart("AH Spitskool", "voor 1.49"))))).toBe(true);
+    const twee = parse(tekst(kaart("AH Bakkersbrood", "voor 1.49", "Diepvries"), kaart("AH Spitskool", "voor 1.49"))).acties;
     expect(twee.map(schoon)).toEqual([true, true]);
   });
 
   it.each([["Alleen in de winkel"], ["Vers uit onze oven"], ["uitgelicht"], ["Feestfavoriet"]])("%s is neutraal, in de kop en in de staart", (regel) => {
     expect(schoon(first(tekst(kaart("AH Bakkersbrood", [regel, "voor 1.49"], "1.49", "2.29", "per stuk", "0", "0"))))).toBe(true);
     expect(schoon(first(tekst(kaart("AH Bakkersbrood", "voor 1.49", regel, "1.49", "2.29", "per stuk", "0", "0"))))).toBe(true);
-    const twee = parse(tekst(kaart("AH Bakkersbrood", "voor 1.49", regel), kaart("AH Witlof", "voor 1.49"))).acties;
+    const twee = parse(tekst(kaart("AH Bakkersbrood", "voor 1.49", regel), kaart("AH Spitskool", "voor 1.49"))).acties;
     expect(twee.map(schoon)).toEqual([true, true]);
   });
 
@@ -500,40 +500,40 @@ describe("parseBonusText, eigenaarsbesluit: neutrale en uitsluitende regels", ()
   );
 
   it("een voetnoot onder een naam met * sluit alleen die kaart uit; zonder * ook de volgende", () => {
-    const met = parse(tekst(kaart("Alle Croky*", "voor 1.49", "*M.u.v. voordeelpack"), kaart("AH Witlof", "voor 1.49"))).acties;
+    const met = parse(tekst(kaart("Alle Croky*", "voor 1.49", "*M.u.v. voordeelpack"), kaart("AH Spitskool", "voor 1.49"))).acties;
     expect(met.map(schoon)).toEqual([false, true]);
-    const zonder = parse(tekst(kaart("Alle Croky", "voor 1.49", "*M.u.v. voordeelpack"), kaart("AH Witlof", "voor 1.49"))).acties;
+    const zonder = parse(tekst(kaart("Alle Croky", "voor 1.49", "*M.u.v. voordeelpack"), kaart("AH Spitskool", "voor 1.49"))).acties;
     expect(zonder.map(schoon)).toEqual([false, false]);
   });
 
   it("een advertentieblok is neutraal en sluit de kaart ervoor af", () => {
     const { acties } = parse(
       tekst(
-        kaart("AH Ovenspecialiteiten", "voor 5.99"),
-        ["Een mooie armband met betekenis", "Maak het verschil", "Advertentie"],
-        kaart("AH Witlof", "voor 1.49", "1.49", "4 stuks", "0", "0"),
+        kaart("AH Ovenschotels", "voor 5.99"),
+        ["Een mooi kookboek met verhalen", "Lees meer", "Advertentie"],
+        kaart("AH Spitskool", "voor 1.49", "1.49", "4 stuks", "0", "0"),
       ),
     );
     expect(acties.map(schoon)).toEqual([true, true]);
   });
 
-  it.each([["Een gratis armband met betekenis"], ["Exclusief voor AH Premium"], ["Alleen met je Bonuskaart"], ["op=op"], ["Voor leden"], ["Zie de voorwaarden"], ["Word lid"], ["Actie loopt t / m zondag"]])(
+  it.each([["Een gratis kookboek met verhalen"], ["Exclusief voor AH Premium"], ["Alleen met je Bonuskaart"], ["op=op"], ["Voor leden"], ["Zie de voorwaarden"], ["Word lid"], ["Actie loopt t / m zondag"]])(
     "eindreview 2: een voorwaarde (%j) in of vlak boven een advertentieblok sluit de kaart ervoor uit",
     (regel) => {
       const { acties } = parse(
-        tekst(kaart("AH Ovenspecialiteiten", "voor 5.99", "5.99", "7.99", "0", "0"), [regel, "Maak het verschil", "Advertentie"], kaart("AH Witlof", "voor 1.49")),
+        tekst(kaart("AH Ovenschotels", "voor 5.99", "5.99", "7.99", "0", "0"), [regel, "Lees meer", "Advertentie"], kaart("AH Spitskool", "voor 1.49")),
       );
       expect(schoon(acties[0])).toBe(false);
     },
   );
 
   it("prijzen na een advertentie horen bij geen kaart: de volgende kaart is uitgesloten", () => {
-    const { acties } = parse(tekst(kaart("AH Ovenspecialiteiten", "voor 5.99"), ["Probeer nu", "Advertentie", "3.99"], kaart("AH Witlof", "voor 1.49")));
+    const { acties } = parse(tekst(kaart("AH Ovenschotels", "voor 5.99"), ["Probeer nu", "Advertentie", "3.99"], kaart("AH Spitskool", "voor 1.49")));
     expect(acties.map(schoon)).toEqual([true, false]);
   });
 
   it("een voorwaarde vlak boven een advertentie hoort niet bij de advertentie", () => {
-    const { acties } = parse(tekst(kaart("AH Ovenspecialiteiten", "voor 5.99"), ["bij aankoop van 2", "Probeer nu", "Advertentie"], kaart("AH Witlof", "voor 1.49")));
+    const { acties } = parse(tekst(kaart("AH Ovenschotels", "voor 5.99"), ["bij aankoop van 2", "Probeer nu", "Advertentie"], kaart("AH Spitskool", "voor 1.49")));
     expect(acties[0].uitgesloten).toBeTruthy();
   });
 });

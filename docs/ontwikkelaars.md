@@ -2,14 +2,14 @@
 
 Praktische handleiding: draaien, online zetten, prijzen en bonussen verversen. Het overzicht van het project staat in de [README](../README.md).
 
-De volledige beschrijving, het ontwerp en de taken staan in `openspec/changes/weekmenu-via-eigen-supermarkt/`.
+De volledige beschrijving, het ontwerp en de taken staan in `docs/internal/openspec/changes/weekmenu-via-eigen-supermarkt/`.
 
 ## Wat is dit?
 Een weekmenu-planner voor mensen die bij Albert Heijn boodschappen doen. Het algoritme kiest uit een pool van 56 recepten (7 keukens) de combinatie van 3 recepten voor 2 personen waarvan het AH-mandje het goedkoopst is, rekening houdend met verpakkingsgroottes, houdbaarheid, wat je nog in huis hebt en de bonus. Eén openbare AH-link (`/mijnlijst/add-multiple`) vult het mandje; de klant betaalt zelf in de AH-app, er is geen inlog nodig.
 
 - **Algoritme** (`src/lib/algorithm/`): hele verpakkingen kiezen, voorraadmodel per houdbaarheidsklasse, weekkeuze over alle combinaties met een zachte variatiestraf, hoogstens 2 keukens per week. De berekening duurt ongeveer 0,25 seconde.
 - **Tests**: 1400+ tests met vitest, geschreven test-first; kritieke regels zijn met mutaties gecontroleerd.
-- **Meting en onderbouwing**: `openspec/changes/weekmenu-via-eigen-supermarkt/besparing-meting.md`.
+- **Meting en onderbouwing**: `docs/internal/openspec/changes/weekmenu-via-eigen-supermarkt/besparing-meting.md`.
 - **Veiligheid**: tokenlinks van 256 bit waarvan alleen de hash wordt bewaard, rate limiting, beveiligingsheaders, geen wachtwoorden of accounttoegang.
 
 ## Demo online zetten (Vercel)
@@ -84,7 +84,7 @@ De gepubliceerde export van [Checkjebon](https://github.com/supermarkt/checkjebo
 
 Het script **schrijft niets**. Een Checkjebon-prijs wordt nooit een gebruikersprijs, `gezien`-datum of bonus: de export heeft geen controledatum per product. Prijzen veranderen alleen via `npm run pricecheck` op uitgelezen AH-pagina's, met de 7-dagengrens.
 
-## Receptadvies (RAG)
+## Receptadvies
 
 `/demo/advies`: opzet, evaluatie en grenzen in [`receptadvies.md`](receptadvies.md); doelen en uitslagen in `evals/advies/DOELEN.md`. Commando's: `npm run advies:eval`, `npm run advies:holdout`, `npm run advies:hard`, `npm run advies:uitbreiden`.
 

@@ -15,7 +15,7 @@ Elke wijziging loopt via een ticket in Orbit (project **Weekmenu**, team `FBB`).
 5. **PR** met het sjabloon; ticket naar *In Review*.
 6. **Review** door een ander model dan de bouwer (zie tabel). Blokkerende punten eerst; grotere nits worden een nieuw ticket.
 7. **CI groen** op de laatste commit; nooit rood mergen.
-8. **Merge naar `main`**. Ticket naar *Done* met een opmerking (PR, wat, review, model). Eén regel in `docs/model-log.md`.
+8. **Merge naar `main`**. Ticket naar *Done* met een opmerking (PR, wat, review, model). Eén regel in `docs/internal/model-log.md`.
 9. **Live zetten alleen na "ja" van de eigenaar.** Een merge naar `main` deployt niet vanzelf (`vercel.json`: `git.deploymentEnabled.main = false`); elke PR heeft wel een preview-URL. Na akkoord: `vercel deploy --prod` vanaf een schone checkout van `main`, daarna de productie-URL controleren.
 
 ## Wie bouwt, wie reviewt
@@ -33,7 +33,7 @@ Twee keer afgekeurd → één model hoger, met reden in het ticket.
 
 - [ ] Acceptatiecriteria en "klaar als" van het ticket gehaald
 - [ ] Tests eerst rood gezien, nu groen; `tsc`, eslint en `next build` groen
-- [ ] Harde regels uit `CLAUDE.md`: geen omzeilen van AH-bescherming, prijzen "ongeveer" met datum, geen gezondheids-/allergieclaims, geen HelloFresh-vergelijking in de app, geen persoonsgegevens in de repo
+- [ ] Harde regels uit `.claude/CLAUDE.md`: geen omzeilen van AH-bescherming, prijzen "ongeveer" met datum, geen gezondheids-/allergieclaims, geen HelloFresh-vergelijking in de app, geen persoonsgegevens in de repo
 - [ ] Toegankelijk: echte labels, zichtbare focus, 44 px knoppen, werkt zonder muis en zonder JavaScript waar de pagina dat belooft
 - [ ] Review door een ander model; bevindingen verwerkt
-- [ ] Rij in `docs/model-log.md`
+- [ ] Rij in `docs/internal/model-log.md`
