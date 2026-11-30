@@ -121,4 +121,4 @@ Stack: TypeScript, Next.js 15 (App Router), React 19, Tailwind CSS 4, Vitest, GS
 
 Not affiliated with Albert Heijn; prices are a manual snapshot. No scraping, and no bypassing of any protection. No allergy claims: the app never says "allergen-free" and refuses allergy questions. `src/lib/__fixtures__/ah-bonus-sample.txt` is a synthetic example, not a copy of the AH website.
 
-Built with the help of coding agents; design, evaluation and decisions are mine.
+Code mostly written by coding agents in a ticket, build and independent-review workflow I set up (logs in docs/internal). I chose the questions, metrics, goals and what to accept.
